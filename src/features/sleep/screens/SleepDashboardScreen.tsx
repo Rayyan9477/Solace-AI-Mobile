@@ -77,23 +77,11 @@ export interface SleepDashboardScreenProps {
 // Defaults / fixtures
 // ---------------------------------------------------------------------------
 
-const DEFAULT_ENTRY: SleepEntry = {
-  durationMinutes: 7 * 60 + 48,
-  qualityPercent: 86,
-  bedtime: "11:14 PM",
-  wakeTime: "7:02 AM",
-  stages: { deep: 112, core: 225, rem: 66, awake: 65 },
-};
-
-const DEFAULT_HISTORY: SleepHistoryDay[] = [
-  { label: "M", hours: 5.2 },
-  { label: "T", hours: 6.8 },
-  { label: "W", hours: 7.4 },
-  { label: "T", hours: 6.5 },
-  { label: "F", hours: 7.8 },
-  { label: "S", hours: 8.1 },
-  { label: "S", hours: 7.8, isToday: true },
-];
+// Phase 1 (2026-07-27): `DEFAULT_ENTRY` and `DEFAULT_HISTORY` were DELETED.
+// They fabricated a complete night (7h 48m, 86% quality, a full stage
+// breakdown) and seven days of history, shown to every user as their own
+// data — for a repository that nothing in the app can even write to. Absent
+// data now renders an empty state.
 
 const formatHM = (mins: number): { h: number; m: number } => ({
   h: Math.floor(mins / 60),
@@ -105,8 +93,8 @@ const formatHM = (mins: number): { h: number; m: number } => ({
 // ---------------------------------------------------------------------------
 
 export function SleepDashboardScreen({
-  lastNight = DEFAULT_ENTRY,
-  weekHistory = DEFAULT_HISTORY,
+  lastNight,
+  weekHistory,
   onBack,
   onLogSleep,
   onMore,
@@ -115,19 +103,29 @@ export function SleepDashboardScreen({
 }: SleepDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
-  const { h, m } = formatHM(lastNight.durationMinutes);
+  // Truthfulness contract (Phase 1): `lastNight` and `weekHistory` used to
+  // default to a complete invented night (7h 48m, 86% quality, a full stage
+  // breakdown) and seven fabricated days. Since `sleep.create()` has no call
+  // sites anywhere in the app, every user saw that fixture as their own data.
+  // Absent data now renders an empty state.
+  const hasEntry = lastNight !== undefined;
+  const history = weekHistory ?? [];
+  const hasHistory = history.length > 0;
+
+  const { h, m } = formatHM(lastNight?.durationMinutes ?? 0);
+  const stages = lastNight?.stages;
   const stageRows = useMemo(
     () => [
-      { id: "deep", label: "Deep", value: lastNight.stages.deep, color: palette.lavender[300] },
-      { id: "core", label: "Core", value: lastNight.stages.core, color: palette.sage[300] },
-      { id: "rem", label: "REM", value: lastNight.stages.rem, color: palette.peach[300] },
-      { id: "awake", label: "Awake", value: lastNight.stages.awake, color: palette.warm[200] },
+      { id: "deep", label: "Deep", value: stages?.deep ?? 0, color: palette.lavender[300] },
+      { id: "core", label: "Core", value: stages?.core ?? 0, color: palette.sage[300] },
+      { id: "rem", label: "REM", value: stages?.rem ?? 0, color: palette.peach[300] },
+      { id: "awake", label: "Awake", value: stages?.awake ?? 0, color: palette.warm[200] },
     ],
     [
-      lastNight.stages.deep,
-      lastNight.stages.core,
-      lastNight.stages.rem,
-      lastNight.stages.awake,
+      stages?.deep,
+      stages?.core,
+      stages?.rem,
+      stages?.awake,
       palette.lavender,
       palette.sage,
       palette.peach,
@@ -213,7 +211,48 @@ export function SleepDashboardScreen({
           </TouchableOpacity>
         </View>
 
-        {/* Hero last-night card */}
+        {/* Hero last-night card — only when a night has actually been logged */}
+        {!hasEntry ? (
+          <HeroCard radius={24} style={styles.heroCard}>
+            <GlassCard variant="strong" radius={23} style={styles.heroInner}>
+              <View
+                style={styles.heroBlobWrap}
+                pointerEvents="none"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                <SmokeBlob size={180} tint="lavender" opacity={0.45} />
+              </View>
+
+              <View testID="sleep-empty-state">
+                <View style={styles.heroBracketRow}>
+                  <AppIcon name="moon" size={14} color={palette.lavender[300]} />
+                  <BracketLabel variant="default" style={styles.heroBracket}>
+                    No sleep logged
+                  </BracketLabel>
+                </View>
+
+                <Text
+                  accessibilityRole="header"
+                  style={[
+                    styles.cardTitle,
+                    { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
+                  ]}
+                >
+                  How did you sleep?
+                </Text>
+                <Text
+                  style={[
+                    styles.heroSchedule,
+                    { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
+                  ]}
+                >
+                  Log a night to see your duration, stages and weekly trend.
+                </Text>
+              </View>
+            </GlassCard>
+          </HeroCard>
+        ) : (
         <HeroCard radius={24} style={styles.heroCard}>
           <GlassCard variant="strong" radius={23} style={styles.heroInner}>
             <View
@@ -276,7 +315,7 @@ export function SleepDashboardScreen({
                   ]}
                 >
                   Quality
-                  <Text style={{ fontFamily: typography.fontFamily.mono }}>{` ${lastNight.qualityPercent}%`}</Text>
+                  <Text style={{ fontFamily: typography.fontFamily.mono }}>{` ${lastNight?.qualityPercent ?? 0}%`}</Text>
                 </Text>
               </View>
               <Text
@@ -285,13 +324,15 @@ export function SleepDashboardScreen({
                   { color: palette.warm[500], fontFamily: typography.fontFamily.mono },
                 ]}
               >
-                {`${lastNight.bedtime} — ${lastNight.wakeTime}`}
+                {`${lastNight?.bedtime ?? ""} — ${lastNight?.wakeTime ?? ""}`}
               </Text>
             </View>
           </GlassCard>
         </HeroCard>
+        )}
 
-        {/* Sleep stages */}
+        {/* Sleep stages — a hypnogram is a claim about measured sleep */}
+        {hasEntry ? (
         <GlassCard radius={20} style={styles.stagesCard} testID="sleep-stages-card">
           <View style={styles.stagesHeader}>
             <Text
@@ -308,10 +349,10 @@ export function SleepDashboardScreen({
           <SleepStagesBar
             testID="sleep-stages-bar"
             stages={[
-              { type: "deep", durationMinutes: lastNight.stages.deep },
-              { type: "light", durationMinutes: lastNight.stages.core, label: "Core" },
-              { type: "rem", durationMinutes: lastNight.stages.rem },
-              { type: "awake", durationMinutes: lastNight.stages.awake },
+              { type: "deep", durationMinutes: stages?.deep ?? 0 },
+              { type: "light", durationMinutes: stages?.core ?? 0, label: "Core" },
+              { type: "rem", durationMinutes: stages?.rem ?? 0 },
+              { type: "awake", durationMinutes: stages?.awake ?? 0 },
             ]}
             showLabels={false}
           />
@@ -337,8 +378,10 @@ export function SleepDashboardScreen({
             ))}
           </View>
         </GlassCard>
+        ) : null}
 
-        {/* Insight */}
+        {/* Insight — an observation about the user's sleep; needs real data */}
+        {hasEntry ? (
         <GlassAuroraCard radius={20} style={styles.insightCard}>
           <View style={styles.insightRow}>
             <View
@@ -372,8 +415,10 @@ export function SleepDashboardScreen({
             </View>
           </View>
         </GlassAuroraCard>
+        ) : null}
 
-        {/* Weekly history */}
+        {/* Weekly history — only render days we actually have */}
+        {hasHistory ? (
         <GlassCard radius={20} style={styles.historyCard} testID="weekly-history-card">
           <View style={styles.stagesHeader}>
             <Text
@@ -397,9 +442,10 @@ export function SleepDashboardScreen({
             </Text>
           </View>
           <View style={styles.historyBarsWrap}>
-            <HistoryBars days={weekHistory} goalHours={8} height={120} />
+            <HistoryBars days={history} goalHours={8} height={120} />
           </View>
         </GlassCard>
+        ) : null}
 
         {/* CTA */}
         <Button

@@ -92,20 +92,20 @@ describe("ThemePickerScreen", () => {
     expect(onContinue).toHaveBeenCalledTimes(1);
   });
 
-  // 7. Selected card has accessibilityState.selected=true
-  it("selected card has accessibilityState.selected=true", () => {
+  // 7. Chosen card has accessibilityState.checked=true
+  it("chosen card has accessibilityState.checked=true", () => {
     const { getByTestId } = renderScreen({ selectedThemeId: "oceanCalm" });
     const card = getByTestId("theme-card-oceanCalm");
-    expect(card.props.accessibilityState?.selected).toBe(true);
+    expect(card.props.accessibilityState?.checked).toBe(true);
   });
 
-  // 8. Other cards have accessibilityState.selected=false
-  it("non-selected cards have accessibilityState.selected=false", () => {
+  // 8. Other cards have accessibilityState.checked=false
+  it("unchosen cards have accessibilityState.checked=false", () => {
     const { getByTestId } = renderScreen({ selectedThemeId: "cosmic" });
     const nonSelectedIds = ALL_THEME_IDS.filter((id) => id !== "cosmic");
     nonSelectedIds.forEach((id) => {
       const card = getByTestId(`theme-card-${id}`);
-      expect(card.props.accessibilityState?.selected).toBe(false);
+      expect(card.props.accessibilityState?.checked).toBe(false);
     });
   });
 
@@ -204,5 +204,16 @@ describe("ThemePickerScreen", () => {
   it("renders default step label when stepLabel prop is omitted", () => {
     const { getByText } = renderScreen({ stepLabel: undefined });
     expect(getByText(/STEP 4 OF 4/i)).toBeTruthy();
+  });
+
+  // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+  // is for tabs and list rows and announces nothing about the chosen theme.
+  describe("radio semantics", () => {
+    it("does not use the tab-only `selected` state on a radio", () => {
+      const { getByTestId } = renderScreen({ selectedThemeId: "oceanCalm" });
+      expect(
+        getByTestId("theme-card-oceanCalm").props.accessibilityState?.selected,
+      ).toBeUndefined();
+    });
   });
 });

@@ -23,6 +23,49 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1, 2026-07-27)
+//
+// This screen defaulted to `DEFAULT_NOTIFICATIONS` — six invented items
+// including "Your Solace Score went up · +5 points since last week" and
+// "Streak milestone: 23 days · This is your longest streak yet" — plus
+// `unreadCount = 3`. There is no notifications table and no producer anywhere
+// in the app, so every user saw these as real. The 23-day claim directly
+// contradicted Home and Profile, which both showed a 0-day streak.
+//
+// Rule: a screen must never invent user data.
+// ---------------------------------------------------------------------------
+
+describe("NotificationsDashboardScreen — truthfulness with no data", () => {
+  it("renders an empty inbox rather than fabricated notifications", () => {
+    const { getByTestId, queryByText } = render(
+      <NotificationsDashboardScreen {...makeProps()} />,
+    );
+    expect(getByTestId("inbox-empty-state")).toBeTruthy();
+    expect(queryByText("Streak milestone: 23 days")).toBeNull();
+    expect(queryByText("Your Solace Score went up")).toBeNull();
+  });
+
+  it("does not claim unread notifications when there are none", () => {
+    // The subtitle nests `${unreadCount} new` in a child <Text>, so asserting
+    // on `children` is a false pass — query the rendered string instead.
+    const { queryByText } = render(
+      <NotificationsDashboardScreen {...makeProps()} />,
+    );
+    expect(queryByText("3 new")).toBeNull();
+  });
+
+  it("renders no notification groups when the inbox is empty", () => {
+    // Group labels render through BracketLabel, which uppercases and wraps
+    // them as "[ TODAY ]" — matching the raw label is a false pass.
+    const { queryByText } = render(
+      <NotificationsDashboardScreen {...makeProps()} />,
+    );
+    expect(queryByText(/TODAY/)).toBeNull();
+    expect(queryByText(/YESTERDAY/)).toBeNull();
+  });
+});
+
 describe("NotificationsDashboardScreen", () => {
   // 1. Root container
   it("renders the screen container", () => {
@@ -41,9 +84,9 @@ describe("NotificationsDashboardScreen", () => {
   });
 
   // 3. Default unread count
-  it("renders the default unread count subtitle (3 new)", () => {
+  it("renders the unread count subtitle from the supplied count", () => {
     const { getByText } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByText("3 new")).toBeTruthy();
     expect(getByText(/this week/)).toBeTruthy();
@@ -125,7 +168,7 @@ describe("NotificationsDashboardScreen", () => {
   // 12. Three groups render
   it("renders Today, Yesterday, and Earlier this week groups", () => {
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByTestId("notification-group-today")).toBeTruthy();
     expect(getByTestId("notification-group-yesterday")).toBeTruthy();
@@ -135,16 +178,16 @@ describe("NotificationsDashboardScreen", () => {
   // 13. Today notifications render
   it("renders Today notification rows", () => {
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByTestId("notification-row-score-up")).toBeTruthy();
     expect(getByTestId("notification-row-streak-23")).toBeTruthy();
   });
 
   // 14. Yesterday + earlier rows render
-  it("renders all default notification rows", () => {
+  it("renders all supplied notification rows", () => {
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByTestId("notification-row-evening-checkin")).toBeTruthy();
     expect(getByTestId("notification-row-weekly-summary")).toBeTruthy();
@@ -154,7 +197,7 @@ describe("NotificationsDashboardScreen", () => {
   // 15. Notification row content
   it("renders notification titles and descriptions", () => {
     const { getByText } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByText("Your Solace Score went up")).toBeTruthy();
     expect(getByText("+5 points since last week. Keep going!")).toBeTruthy();
@@ -164,7 +207,7 @@ describe("NotificationsDashboardScreen", () => {
   // 16. Today timestamps include "ago" suffix
   it("renders today timestamps with 'ago' suffix", () => {
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(getByTestId("notification-time-score-up").props.children).toBe(
       "3m ago",
@@ -175,7 +218,7 @@ describe("NotificationsDashboardScreen", () => {
   it("calls onNotificationPress with id when row pressed", () => {
     const onNotificationPress = jest.fn();
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps({ onNotificationPress })} />,
+      <NotificationsDashboardScreen {...makeProps({ onNotificationPress })} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     fireEvent.press(getByTestId("notification-row-score-up"));
     expect(onNotificationPress).toHaveBeenCalledWith("score-up");
@@ -184,7 +227,7 @@ describe("NotificationsDashboardScreen", () => {
   // 18. Unread state shows in row a11y label
   it("marks unread rows as unread in their accessibility label", () => {
     const { getByTestId } = render(
-      <NotificationsDashboardScreen {...makeProps()} />,
+      <NotificationsDashboardScreen {...makeProps()} notifications={DEFAULT_NOTIFICATIONS} unreadCount={3} />,
     );
     expect(
       getByTestId("notification-row-score-up").props.accessibilityLabel,

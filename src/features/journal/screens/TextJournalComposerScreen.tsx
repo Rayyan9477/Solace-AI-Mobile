@@ -222,7 +222,7 @@ export function TextJournalComposerScreen({
                   onPress={() => handleMoodPress(level)}
                   accessibilityRole="radio"
                   accessibilityLabel={`Mood level ${level}`}
-                  accessibilityState={{ selected: isSelected }}
+                  accessibilityState={{ checked: isSelected }}
                   style={[
                     styles.moodButton,
                     isSelected && styles.moodButtonSelected,

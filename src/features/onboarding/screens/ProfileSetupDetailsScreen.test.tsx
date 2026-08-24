@@ -6,7 +6,9 @@
 
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
+import { Alert } from "react-native";
 import { ProfileSetupDetailsScreen } from "./ProfileSetupDetailsScreen";
+import { palette } from "@/shared/theme";
 
 describe("ProfileSetupDetailsScreen", () => {
   const mockOnBack = jest.fn();
@@ -255,7 +257,8 @@ describe("ProfileSetupDetailsScreen", () => {
       ? container.props.style
       : [container.props.style];
     const hasBackgroundColor = styles.some(
-      (s: Record<string, unknown> | null | undefined) => s?.backgroundColor === "#040818"
+      (s: Record<string, unknown> | null | undefined) =>
+        s?.backgroundColor === palette.midnight[950]
     );
     expect(hasBackgroundColor).toBe(true);
   });
@@ -290,5 +293,152 @@ describe("ProfileSetupDetailsScreen", () => {
       {} as Record<string, unknown>,
     );
     expect(buttonStyles.minHeight).toBeGreaterThanOrEqual(44);
+  });
+
+  // Full Name validation (Phase 1 item 1.5) ───────────────────────────────────
+  //
+  // Continue used to be gated behind Alert.alert, which is a no-op on
+  // react-native-web (so the button read as silently dead) and a modal
+  // interrupt on native where an inline message belongs.
+  describe("Full Name validation", () => {
+    const FULL_NAME_ERROR = "Enter your full name";
+
+    it("never uses Alert.alert to report a validation problem", () => {
+      const alertSpy = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      fireEvent.press(getByTestId("continue-button"));
+      fireEvent.changeText(getByTestId("full-name-input"), "  ");
+      fireEvent.press(getByTestId("continue-button"));
+      expect(alertSpy).not.toHaveBeenCalled();
+      alertSpy.mockRestore();
+    });
+
+    it("disables Continue while the full name is blank and enables it once entered", () => {
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      const button = getByTestId("continue-button");
+      expect(button.props.accessibilityState?.disabled).toBe(true);
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie Rivers");
+      expect(
+        getByTestId("continue-button").props.accessibilityState?.disabled
+      ).toBe(false);
+    });
+
+    it("treats a whitespace-only full name as blank", () => {
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      fireEvent.changeText(getByTestId("full-name-input"), "     ");
+      expect(
+        getByTestId("continue-button").props.accessibilityState?.disabled
+      ).toBe(true);
+      fireEvent.press(getByTestId("continue-button"));
+      expect(mockOnContinue).not.toHaveBeenCalled();
+    });
+
+    it("stays quiet until the field is touched, then reports it inline", () => {
+      const { getByTestId, queryByTestId, getByText } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      expect(queryByTestId("full-name-error")).toBeNull();
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie");
+      fireEvent.changeText(getByTestId("full-name-input"), "");
+      expect(queryByTestId("full-name-error")).not.toBeNull();
+      expect(getByText(FULL_NAME_ERROR)).toBeTruthy();
+    });
+
+    it("clears the inline error once a name is entered", () => {
+      const { getByTestId, queryByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie");
+      fireEvent.changeText(getByTestId("full-name-input"), "");
+      expect(queryByTestId("full-name-error")).not.toBeNull();
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie Rivers");
+      expect(queryByTestId("full-name-error")).toBeNull();
+    });
+
+    it("announces the inline error as an alert with a polite live region", () => {
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie");
+      fireEvent.changeText(getByTestId("full-name-input"), "");
+      const error = getByTestId("full-name-error");
+      expect(error.props.accessibilityRole).toBe("alert");
+      expect(error.props.accessibilityLiveRegion).toBe("polite");
+    });
+
+    it("associates the error with the Full Name input via its label", () => {
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      const input = getByTestId("full-name-input");
+      expect(input.props.accessibilityLabel).toBe("Full name input");
+      fireEvent.changeText(input, "Jamie");
+      fireEvent.changeText(input, "");
+      expect(getByTestId("full-name-input").props.accessibilityLabel).toBe(
+        `Full name input, ${FULL_NAME_ERROR}`
+      );
+    });
+
+    it("explains via accessibilityHint why Continue is disabled, and drops the hint once it is not", () => {
+      const { getByTestId } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      expect(getByTestId("continue-button").props.accessibilityHint).toBe(
+        "Enter your full name to continue"
+      );
+      fireEvent.changeText(getByTestId("full-name-input"), "Jamie Rivers");
+      expect(
+        getByTestId("continue-button").props.accessibilityHint
+      ).toBeUndefined();
+    });
+  });
+
+  // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+  // is for tabs and list rows and announces nothing about the chosen account
+  // type. The pills carry no testID, so they are queried by role.
+  describe("radio semantics", () => {
+    it("announces the chosen account type via accessibilityState.checked", () => {
+      const { getAllByRole } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      // accountTypes order is psychiatrist, patient, professional; "patient" is
+      // the default state.
+      const pills = getAllByRole("radio");
+      expect(pills[1].props.accessibilityState?.checked).toBe(true);
+    });
+
+    it("announces unchosen account types via accessibilityState.checked=false", () => {
+      const { getAllByRole } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      const pills = getAllByRole("radio");
+      expect(pills[0].props.accessibilityState?.checked).toBe(false);
+      expect(pills[2].props.accessibilityState?.checked).toBe(false);
+    });
+
+    it("moves checked to the pill that was tapped", () => {
+      const { getAllByRole } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      fireEvent.press(getAllByRole("radio")[2]);
+      const pills = getAllByRole("radio");
+      expect(pills[2].props.accessibilityState?.checked).toBe(true);
+      expect(pills[1].props.accessibilityState?.checked).toBe(false);
+    });
+
+    it("does not use the tab-only `selected` state on a radio", () => {
+      const { getAllByRole } = render(
+        <ProfileSetupDetailsScreen {...defaultProps} />
+      );
+      expect(
+        getAllByRole("radio")[1].props.accessibilityState?.selected
+      ).toBeUndefined();
+    });
   });
 });

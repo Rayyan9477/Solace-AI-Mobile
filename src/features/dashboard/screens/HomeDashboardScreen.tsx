@@ -276,7 +276,7 @@ export function HomeDashboardScreen({
                   onPress={() => onMoodChange(level)}
                   accessibilityRole="radio"
                   accessibilityLabel={`Mood level ${level}`}
-                  accessibilityState={{ selected: isSelected }}
+                  accessibilityState={{ checked: isSelected }}
                   style={[
                     styles.moodTouchable,
                     { borderColor: isSelected ? palette.aurora[300] : palette.midnight[950] },

@@ -96,13 +96,13 @@ describe("TextJournalComposerScreen", () => {
     expect(onMoodLevelChange).toHaveBeenCalledWith(null);
   });
 
-  // 7. Selected mood circle has accessibilityState.selected = true
-  it("selected mood circle has accessibilityState.selected = true", () => {
+  // 7. Chosen mood circle has accessibilityState.checked = true
+  it("chosen mood circle has accessibilityState.checked = true", () => {
     const { getByTestId } = render(
       <TextJournalComposerScreen {...defaultProps} moodLevel={4} />,
     );
     const btn = getByTestId("mood-level-4");
-    expect(btn.props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
+    expect(btn.props.accessibilityState).toEqual(expect.objectContaining({ checked: true }));
   });
 
   // 8. Hashtag chips render
@@ -267,5 +267,27 @@ describe("TextJournalComposerScreen", () => {
       : fab.props.style;
     expect(style.width).toBeGreaterThanOrEqual(44);
     expect(style.height).toBeGreaterThanOrEqual(44);
+  });
+
+  // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+  // is for tabs and list rows and announces nothing about the chosen mood.
+  describe("radio semantics", () => {
+    it("announces unchosen mood levels via accessibilityState.checked=false", () => {
+      const { getByTestId } = render(
+        <TextJournalComposerScreen {...defaultProps} moodLevel={4} />,
+      );
+      expect(
+        getByTestId("mood-level-1").props.accessibilityState?.checked,
+      ).toBe(false);
+    });
+
+    it("does not use the tab-only `selected` state on a radio", () => {
+      const { getByTestId } = render(
+        <TextJournalComposerScreen {...defaultProps} moodLevel={4} />,
+      );
+      expect(
+        getByTestId("mood-level-4").props.accessibilityState?.selected,
+      ).toBeUndefined();
+    });
   });
 });

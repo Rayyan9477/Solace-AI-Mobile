@@ -13,12 +13,24 @@ import {
   TextInput,
   StyleSheet,
   ScrollView,
-  Alert,
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { palette, applyShadow } from "../../../shared/theme";
+
+/**
+ * Inline message shown under Full Name.
+ *
+ * Phase 1 item 1.5 replaced an `Alert.alert` gate here. `Alert.alert` is a
+ * no-op on react-native-web, so Continue read as a silently dead button in
+ * the dev preview, and on native it is a modal interrupt where a quiet
+ * message beside the field is both kinder and more accessible.
+ */
+const FULL_NAME_ERROR = "Enter your full name";
+
+/** Read out when Continue is disabled, so the block is never unexplained. */
+const DISABLED_CONTINUE_HINT = "Enter your full name to continue";
 
 interface ProfileSetupDetailsScreenProps {
   onBack: () => void;
@@ -38,6 +50,10 @@ export function ProfileSetupDetailsScreen({
   onLocationPress,
 }: ProfileSetupDetailsScreenProps): React.ReactElement {
   const [fullName, setFullName] = useState("");
+  // Withhold the error until the field has been typed into once: an untouched
+  // empty form is invalid, but the disabled CTA and its hint say so without
+  // opening with a complaint.
+  const [fullNameTouched, setFullNameTouched] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -51,6 +67,14 @@ export function ProfileSetupDetailsScreen({
     { id: "patient", label: "Patient" },
     { id: "professional", label: "Professional" },
   ];
+
+  const isFullNameValid = fullName.trim().length > 0;
+  const fullNameError = fullNameTouched && !isFullNameValid ? FULL_NAME_ERROR : undefined;
+
+  const handleFullNameChange = (text: string): void => {
+    setFullNameTouched(true);
+    setFullName(text);
+  };
 
   return (
     <View testID="profile-setup-details-screen" style={styles.container}>
@@ -103,18 +127,40 @@ export function ProfileSetupDetailsScreen({
           {/* Full Name */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Full Name</Text>
-            <View style={styles.inputContainer}>
+            <View
+              style={[
+                styles.inputContainer,
+                fullNameError ? styles.inputContainerError : null,
+              ]}
+            >
               <Icon name="person-outline" size={20} color={palette.warm[400]} style={styles.inputIcon} />
               <TextInput
                 testID="full-name-input"
                 style={styles.textInput}
                 value={fullName}
-                onChangeText={setFullName}
+                onChangeText={handleFullNameChange}
                 placeholder="Enter your full name"
                 placeholderTextColor={palette.warm[400]}
-                accessibilityLabel="Full name input"
+                // Folding the message into the label is what makes the error
+                // reachable when a screen reader focuses the field itself —
+                // the alert below only fires as it appears.
+                accessibilityLabel={
+                  fullNameError
+                    ? `Full name input, ${fullNameError}`
+                    : "Full name input"
+                }
               />
             </View>
+            {fullNameError ? (
+              <Text
+                testID="full-name-error"
+                style={styles.errorText}
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+              >
+                {fullNameError}
+              </Text>
+            ) : null}
           </View>
 
           {/* Email Address */}
@@ -176,7 +222,7 @@ export function ProfileSetupDetailsScreen({
                   ]}
                   onPress={() => setAccountType(type.id)}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: accountType === type.id }}
+                  accessibilityState={{ checked: accountType === type.id }}
                 >
                   <Text
                     style={[
@@ -251,16 +297,24 @@ export function ProfileSetupDetailsScreen({
         {/* Continue Button */}
         <TouchableOpacity
           testID="continue-button"
-          style={styles.continueButton}
+          style={[
+            styles.continueButton,
+            isFullNameValid ? null : styles.continueButtonDisabled,
+          ]}
+          disabled={!isFullNameValid}
           onPress={() => {
-            if (!fullName.trim()) {
-              Alert.alert("Validation Error", "Please enter your full name before continuing.");
+            // Belt and braces: `disabled` already blocks the press, but the
+            // guard keeps the contract true if that ever stops holding.
+            if (!isFullNameValid) {
+              setFullNameTouched(true);
               return;
             }
             onContinue();
           }}
           accessibilityRole="button"
           accessibilityLabel="Continue to next step"
+          accessibilityHint={isFullNameValid ? undefined : DISABLED_CONTINUE_HINT}
+          accessibilityState={{ disabled: !isFullNameValid }}
         >
           <Text style={styles.continueButtonText}>Continue</Text>
           <Text style={styles.continueButtonIcon}>→</Text>
@@ -303,6 +357,12 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: 32,
     paddingVertical: 16,
+  },
+  // Dimmed as a whole so the label keeps its contrast against the fill; the
+  // inline error and the accessibilityHint carry the reason, because colour
+  // must never be the only signal.
+  continueButtonDisabled: {
+    opacity: 0.6,
   },
   continueButtonIcon: {
     color: palette.midnight[950],
@@ -363,6 +423,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  // Peach, not red: cosmic treats warning as warm rather than alarming, and
+  // this matches the inline error GlassInput already renders on Sign In.
+  errorText: {
+    color: palette.peach[300],
+    fontSize: 13,
+    marginTop: 6,
+  },
   fieldGroup: {
     marginBottom: 20,
   },
@@ -387,6 +454,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     height: 56,
     paddingHorizontal: 16,
+  },
+  inputContainerError: {
+    borderColor: palette.peach[500],
+    borderWidth: 1,
   },
   inputIcon: {
     marginRight: 12,

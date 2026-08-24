@@ -17,6 +17,19 @@ function renderScreen(overrides: Record<string, unknown> = {}) {
   return render(<SoundscapesScreen {...baseProps} {...overrides} />);
 }
 
+/**
+ * A soundscape that really is playing.
+ *
+ * Declared in the test, not shipped as a screen default: production code must
+ * never claim audio is running when no audio engine exists.
+ */
+const PLAYING = { id: "rain", title: "Gentle rain", minutes: 24 };
+
+/** Render with playback genuinely in progress. */
+function renderPlaying(overrides: Record<string, unknown> = {}) {
+  return renderScreen({ nowPlaying: PLAYING, ...overrides });
+}
+
 describe("SoundscapesScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -51,14 +64,14 @@ describe("SoundscapesScreen", () => {
     expect(getByText("Drift off gently")).toBeTruthy();
   });
 
-  it("renders the now playing card by default", () => {
-    const { getByTestId } = renderScreen();
+  it("renders the now playing card when a sound is playing", () => {
+    const { getByTestId } = renderPlaying();
     expect(getByTestId("now-playing-card")).toBeTruthy();
     expect(getByTestId("now-playing-title").props.children).toBe("Gentle rain");
   });
 
   it("renders the playing meta text", () => {
-    const { getByTestId } = renderScreen();
+    const { getByTestId } = renderPlaying();
     expect(getByTestId("now-playing-meta").props.children).toBe(
       "Playing · 24 min",
     );
@@ -66,7 +79,7 @@ describe("SoundscapesScreen", () => {
 
   it("invokes onTogglePlayback when toggle pressed", () => {
     const onTogglePlayback = jest.fn();
-    const { getByTestId } = renderScreen({ onTogglePlayback });
+    const { getByTestId } = renderPlaying({ onTogglePlayback });
     fireEvent.press(getByTestId("now-playing-toggle"));
     expect(onTogglePlayback).toHaveBeenCalledTimes(1);
   });
@@ -85,7 +98,7 @@ describe("SoundscapesScreen", () => {
   });
 
   it("marks the active sound with selected state", () => {
-    const { getByTestId } = renderScreen();
+    const { getByTestId } = renderPlaying();
     expect(getByTestId("sound-rain").props.accessibilityState).toEqual(
       expect.objectContaining({ selected: true }),
     );
@@ -95,7 +108,7 @@ describe("SoundscapesScreen", () => {
   });
 
   it("renders the volume indicator on the active sound", () => {
-    const { UNSAFE_root } = renderScreen();
+    const { UNSAFE_root } = renderPlaying();
     const found = UNSAFE_root.findAll(
       (n: { props: { testID?: string } }) => n.props.testID === "sound-active-indicator-rain",
     );
@@ -135,7 +148,9 @@ describe("SoundscapesScreen", () => {
   });
 
   it("touch targets meet 44pt", () => {
-    const { getByTestId } = renderScreen();
+    // Rendered with playback in progress: the now-playing toggle only exists
+    // when something is actually playing.
+    const { getByTestId } = renderPlaying();
     for (const id of ["back-button", "now-playing-toggle"]) {
       const flat = Object.assign({}, ...[].concat(getByTestId(id).props.style));
       expect(flat.minHeight).toBeGreaterThanOrEqual(44);
@@ -155,5 +170,44 @@ describe("SoundscapesScreen", () => {
     expect(getByTestId("now-playing-toggle").props.accessibilityLabel).toBe(
       "Pause Crackling fire",
     );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1 follow-up, 2026-07-28)
+//
+// `nowPlaying` defaulted to DEFAULT_NOW_PLAYING — "Gentle rain", 24 minutes —
+// so the screen showed a now-playing card with a Pause button claiming audio
+// had been running for 24 minutes. No audio engine exists anywhere in the app
+// (expo-audio arrives in Phase 2) and `MindfulStack` passes nothing, so this
+// was shown to every user on every visit.
+//
+// The prop was already typed `NowPlayingState | null` and the render already
+// guards on it. Only the fabricated default had to go.
+// ---------------------------------------------------------------------------
+
+describe("SoundscapesScreen — truthfulness with nothing playing", () => {
+  it("does not claim a soundscape is playing", () => {
+    const { queryByTestId } = renderScreen();
+    expect(queryByTestId("now-playing-card")).toBeNull();
+  });
+
+  it("does not invent a playback duration", () => {
+    const { queryByText } = renderScreen();
+    expect(queryByText(/24 min/)).toBeNull();
+    expect(queryByText(/Playing/)).toBeNull();
+  });
+
+  it("does not offer a Pause button for audio that is not playing", () => {
+    const { queryByTestId } = renderScreen();
+    expect(queryByTestId("now-playing-toggle")).toBeNull();
+  });
+
+  it("still shows the card when something really is playing", () => {
+    const { getByTestId } = renderScreen({
+      nowPlaying: { id: "ocean", title: "Ocean waves", minutes: 3 },
+    });
+    expect(getByTestId("now-playing-card")).toBeTruthy();
+    expect(getByTestId("now-playing-title").props.children).toBe("Ocean waves");
   });
 });

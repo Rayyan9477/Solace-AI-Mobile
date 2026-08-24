@@ -7,7 +7,11 @@
 
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
-import { MoodDashboardScreen } from "./MoodDashboardScreen";
+import {
+  MoodDashboardScreen,
+  DEFAULT_WEEKLY_DATA,
+  DEFAULT_INSIGHTS,
+} from "./MoodDashboardScreen";
 
 // ---------------------------------------------------------------------------
 // Primitive mocks — keep test deps minimal and stable
@@ -103,6 +107,64 @@ beforeEach(() => {
 // Suite
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1, 2026-07-27)
+//
+// The screen used to default `currentMoodLevel = 4`, `currentMoodLabel =
+// "Content"`, `timestampLabel = "Today · 2:45 PM"`, `averageScore = "3.8/5"`
+// and a hardcoded DEFAULT_INSIGHTS array presenting three fabricated
+// "AI-analyzed" claims ("Mood improved 18% this week"). A user with zero
+// logged entries saw all of it as if it were their own data.
+//
+// Rule: a screen must never invent user data. Absent data renders an empty
+// state. These tests are the executable form of that rule.
+// ---------------------------------------------------------------------------
+
+describe("MoodDashboardScreen — truthfulness with no data", () => {
+  it("shows an empty state instead of a fabricated mood when none is logged", () => {
+    const { getByTestId, queryByTestId } = render(
+      <MoodDashboardScreen {...baseProps} />,
+    );
+    expect(getByTestId("mood-hero-empty")).toBeTruthy();
+    expect(queryByTestId("mood-hero-label")).toBeNull();
+  });
+
+  it("does not claim a mood delta when there is nothing to compare", () => {
+    const { queryByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+    expect(queryByTestId("mood-delta-text")).toBeNull();
+  });
+
+  it("renders no AI insight cards when no insights are supplied", () => {
+    const { queryByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+    expect(queryByTestId("insights-section")).toBeNull();
+    expect(queryByTestId("insight-trending-up")).toBeNull();
+  });
+
+  it("does not fabricate an average score with no entries", () => {
+    // The pill renders `Avg ${averageScore}` as one interpolated string, so
+    // querying the bare score is a false pass — assert on the rendered text.
+    const { queryByText } = render(<MoodDashboardScreen {...baseProps} />);
+    expect(queryByText("Avg 3.8/5")).toBeNull();
+  });
+
+  it("renders an empty weekly chart rather than seven invented bars", () => {
+    const { getByTestId, queryByTestId } = render(
+      <MoodDashboardScreen {...baseProps} />,
+    );
+    expect(getByTestId("weekly-chart-empty")).toBeTruthy();
+    expect(queryByTestId("weekly-bar-chart")).toBeNull();
+  });
+
+  it("still offers the log-mood action so the empty state is actionable", () => {
+    const onLogMood = jest.fn();
+    const { getByTestId } = render(
+      <MoodDashboardScreen {...baseProps} onLogMood={onLogMood} />,
+    );
+    fireEvent.press(getByTestId("log-mood-fab"));
+    expect(onLogMood).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("MoodDashboardScreen", () => {
   it("renders without crashing", () => {
     const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
@@ -132,8 +194,14 @@ describe("MoodDashboardScreen", () => {
     expect(onCalendarPress).toHaveBeenCalledTimes(1);
   });
 
-  it("renders the current-mood hero card with default 'Content' label", () => {
-    const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+  it("renders the current-mood hero card from supplied data", () => {
+    const { getByTestId } = render(
+      <MoodDashboardScreen
+        {...baseProps}
+        currentMoodLevel={4}
+        currentMoodLabel="Content"
+      />,
+    );
     expect(getByTestId("mood-hero-card")).toBeTruthy();
     expect(getByTestId("mood-hero-label").props.children).toBe("Content");
   });
@@ -149,33 +217,45 @@ describe("MoodDashboardScreen", () => {
     expect(getByTestId("mood-hero-label").props.children).toBe("Overjoyed");
   });
 
-  it("renders the hero MoodFace face", () => {
-    const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+  it("renders the hero MoodFace face when a mood is supplied", () => {
+    const { getByTestId } = render(
+      <MoodDashboardScreen {...baseProps} currentMoodLevel={4} />,
+    );
     expect(getByTestId("mood-hero-face")).toBeTruthy();
   });
 
-  it("renders the delta line with default 'Up from neutral'", () => {
-    const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+  it("renders the delta line when a delta is supplied", () => {
+    const { getByTestId } = render(
+      <MoodDashboardScreen
+        {...baseProps}
+        currentMoodLevel={4}
+        deltaLabel="Up from neutral"
+      />,
+    );
     expect(getByTestId("mood-delta-text").props.children).toBe("Up from neutral");
   });
 
-  it("renders the weekly chart card with avg pill", () => {
-    const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+  it("renders the weekly chart card with the supplied average", () => {
+    const { getByTestId } = render(
+      <MoodDashboardScreen {...baseProps} averageScore="3.8/5" />,
+    );
     expect(getByTestId("weekly-chart-card")).toBeTruthy();
     expect(getByTestId("avg-score-text").props.children).toBe("Avg 3.8/5");
   });
 
-  it("renders a BarChart with 7 bars by default", () => {
+  it("renders a BarChart with one bar per supplied day", () => {
     const { getByTestId, getAllByTestId } = render(
-      <MoodDashboardScreen {...baseProps} />,
+      <MoodDashboardScreen {...baseProps} weeklyData={DEFAULT_WEEKLY_DATA} />,
     );
     expect(getByTestId("weekly-bar-chart")).toBeTruthy();
     const bars = getAllByTestId(/^bar-/);
-    expect(bars.length).toBe(7);
+    expect(bars.length).toBe(DEFAULT_WEEKLY_DATA.length);
   });
 
-  it("renders 3 default insight cards", () => {
-    const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
+  it("renders insight cards for every supplied insight", () => {
+    const { getByTestId } = render(
+      <MoodDashboardScreen {...baseProps} insights={DEFAULT_INSIGHTS} />,
+    );
     expect(getByTestId("insights-list")).toBeTruthy();
     expect(getByTestId("insight-trending-up")).toBeTruthy();
     expect(getByTestId("insight-sleep")).toBeTruthy();
@@ -241,7 +321,11 @@ describe("MoodDashboardScreen", () => {
 
   it("supports a custom timestamp label", () => {
     const { getByText } = render(
-      <MoodDashboardScreen {...baseProps} timestampLabel="Today · 9:00 AM" />,
+      <MoodDashboardScreen
+        {...baseProps}
+        currentMoodLevel={4}
+        timestampLabel="Today · 9:00 AM"
+      />,
     );
     expect(getByText(/TODAY · 9:00 AM/)).toBeTruthy();
   });
@@ -250,6 +334,7 @@ describe("MoodDashboardScreen", () => {
     const { getByTestId } = render(
       <MoodDashboardScreen
         {...baseProps}
+        currentMoodLevel={2}
         deltaPositive={false}
         deltaLabel="Down from content"
       />,

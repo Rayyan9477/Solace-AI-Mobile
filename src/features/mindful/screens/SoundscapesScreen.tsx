@@ -78,7 +78,7 @@ const DEFAULT_NOW_PLAYING: NowPlayingState = {
   minutes: 24,
 };
 
-const DEFAULT_SOUNDS: Soundscape[] = [
+export const DEFAULT_SOUNDS: Soundscape[] = [
   { id: "rain", title: "Gentle rain", duration: "∞", iconName: "cloud-rain", gradient: "lavender" },
   { id: "ocean", title: "Ocean waves", duration: "∞", iconName: "waves", gradient: "sage" },
   { id: "forest", title: "Forest night", duration: "60m", iconName: "trees", gradient: "forest" },
@@ -92,7 +92,11 @@ const DEFAULT_SOUNDS: Soundscape[] = [
 // ---------------------------------------------------------------------------
 
 export function SoundscapesScreen({
-  nowPlaying = DEFAULT_NOW_PLAYING,
+  // Truthfulness contract (Phase 1): this defaulted to DEFAULT_NOW_PLAYING
+  // ("Gentle rain", 24 minutes), so the screen claimed audio had been playing
+  // for 24 minutes. There is no audio engine — expo-audio lands in Phase 2 —
+  // and the adapter passes nothing. Absence is the honest state.
+  nowPlaying = null,
   sounds = DEFAULT_SOUNDS,
   onBack,
   onSelectSound,

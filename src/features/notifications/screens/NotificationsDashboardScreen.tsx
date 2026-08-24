@@ -69,12 +69,12 @@ export interface NotificationsDashboardScreenProps {
   onMarkAllRead?: () => void;
   onFilterChange?: (filter: NotificationFilter) => void;
   onNotificationPress?: (id: string) => void;
-  /** @deprecated kept for legacy stack; no-op in v4.2 reskin. */
-  onSettings?: () => void;
-  /** @deprecated kept for legacy stack; no-op in v4.2 reskin. */
-  onOptionsPress?: (sectionId: string) => void;
-  /** @deprecated legacy section list. Ignored — use `notifications`. */
-  sections?: unknown;
+  // Phase 0/1 standing rule: no prop may be declared and unused. The
+  // `onSettings`, `onOptionsPress` and `sections` props were declared here,
+  // marked deprecated, and never read — the screen ignored them entirely.
+  // They have been removed. NOTE: `onSettings` was the only (already no-op)
+  // reference to the NotificationSettings route, so that screen currently has
+  // no entry point; giving it one is Phase 2 dead-control work.
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -245,9 +245,13 @@ function NotificationRow({
 // ---------------------------------------------------------------------------
 
 export function NotificationsDashboardScreen({
-  notifications = DEFAULT_NOTIFICATIONS,
+  // Truthfulness contract (Phase 1): these defaulted to DEFAULT_NOTIFICATIONS
+  // (six invented items, incl. "Streak milestone: 23 days" — which contradicted
+  // the 0-day streak on Home and Profile) and `unreadCount = 3`. There is no
+  // notifications table and no producer, so every user saw them as real.
+  notifications,
   selectedFilter = "all",
-  unreadCount = 3,
+  unreadCount,
   onBack,
   onMarkAllRead,
   onFilterChange,
@@ -256,6 +260,7 @@ export function NotificationsDashboardScreen({
   style,
 }: NotificationsDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const groups = notifications ?? [];
 
   const filterPills = useMemo(
     () => [
@@ -356,9 +361,9 @@ export function NotificationsDashboardScreen({
               },
             ]}
           >
-            {`${unreadCount} new`}
+            {unreadCount ? `${unreadCount} new` : "All caught up"}
           </Text>
-          {" · this week"}
+          {unreadCount ? " · this week" : ""}
         </Text>
 
         {/* Filter pills */}
@@ -371,8 +376,17 @@ export function NotificationsDashboardScreen({
           />
         </View>
 
-        {/* Sections */}
-        {notifications.map((group) => (
+        {/* Sections — nothing is rendered until real notifications exist */}
+        {groups.length === 0 ? (
+          <View testID="inbox-empty-state" style={styles.section}>
+            <BracketLabel variant="muted">Nothing yet</BracketLabel>
+            <Text style={[styles.subtitle, { color: palette.warm[400] }]}>
+              Reminders and insights will appear here as you use Solace.
+            </Text>
+          </View>
+        ) : null}
+
+        {groups.map((group) => (
           <View
             key={group.id}
             testID={`notification-group-${group.id}`}

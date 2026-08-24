@@ -154,14 +154,14 @@ function InsightCard({ insight }: InsightCardProps): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 export function MoodDashboardScreen({
-  currentMoodLevel = 4,
-  currentMoodLabel = "Content",
-  timestampLabel = "Today · 2:45 PM",
-  deltaLabel = "Up from neutral",
+  currentMoodLevel,
+  currentMoodLabel,
+  timestampLabel,
+  deltaLabel,
   deltaPositive = true,
-  weeklyData = DEFAULT_WEEKLY_DATA,
-  averageScore = "3.8/5",
-  insights = DEFAULT_INSIGHTS,
+  weeklyData,
+  averageScore,
+  insights,
   onCalendarPress,
   onLogMood,
   testID = "mood-dashboard-screen",
@@ -170,11 +170,20 @@ export function MoodDashboardScreen({
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
 
-  const bars: BarChartBar[] = weeklyData.map((entry) => ({
+  // Truthfulness contract (Phase 1): every one of these props used to carry a
+  // fabricated default — mood 4 "Content", "Today · 2:45 PM", "Avg 3.8/5",
+  // seven invented bars and three "AI-analyzed" insights. A user with zero
+  // entries saw all of it as their own data. Absent data now renders an empty
+  // state; nothing here invents a value.
+  const hasMood = currentMoodLevel !== undefined && currentMoodLevel !== null;
+  const bars: BarChartBar[] = (weeklyData ?? []).map((entry) => ({
     label: entry.day,
     value: entry.value,
     highlighted: entry.today === true,
   }));
+  const hasChartData = bars.length > 0;
+  const insightList = insights ?? [];
+  const hasInsights = insightList.length > 0;
 
   const deltaColor = deltaPositive ? palette.sage[300] : palette.peach[300];
 
@@ -231,48 +240,75 @@ export function MoodDashboardScreen({
             />
           </View>
 
-          <View style={styles.heroRow}>
-            <View style={styles.heroTextCol}>
-              <BracketLabel variant="sage">{timestampLabel}</BracketLabel>
+          {hasMood ? (
+            <View style={styles.heroRow}>
+              <View style={styles.heroTextCol}>
+                {timestampLabel ? (
+                  <BracketLabel variant="sage">{timestampLabel}</BracketLabel>
+                ) : null}
+                <Text
+                  testID="mood-hero-label"
+                  accessibilityRole="header"
+                  style={[
+                    styles.heroLabel,
+                    { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
+                  ]}
+                >
+                  {currentMoodLabel}
+                </Text>
+                {deltaLabel ? (
+                  <View style={styles.deltaRow}>
+                    <AppIcon
+                      name={deltaPositive ? "arrow-up" : "arrow-down"}
+                      size={12}
+                      color={deltaColor}
+                    />
+                    <Text
+                      testID="mood-delta-text"
+                      style={[
+                        styles.deltaText,
+                        { color: deltaColor, fontFamily: typography.fontFamily.sansMedium },
+                      ]}
+                    >
+                      {deltaLabel}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+
+              <View
+                testID="mood-hero-face"
+                style={[styles.heroFaceCircle, { backgroundColor: palette.sage[700] }]}
+              >
+                <MoodFace
+                  level={currentMoodLevel}
+                  size={62}
+                  accessibilityLabel={`${currentMoodLabel ?? "Current"} mood illustration`}
+                />
+              </View>
+            </View>
+          ) : (
+            <View testID="mood-hero-empty" style={styles.heroTextCol}>
+              <BracketLabel variant="muted">No entries yet</BracketLabel>
               <Text
-                testID="mood-hero-label"
                 accessibilityRole="header"
                 style={[
                   styles.heroLabel,
                   { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
                 ]}
               >
-                {currentMoodLabel}
+                How are you?
               </Text>
-              <View style={styles.deltaRow}>
-                <AppIcon
-                  name={deltaPositive ? "arrow-up" : "arrow-down"}
-                  size={12}
-                  color={deltaColor}
-                />
-                <Text
-                  testID="mood-delta-text"
-                  style={[
-                    styles.deltaText,
-                    { color: deltaColor, fontFamily: typography.fontFamily.sansMedium },
-                  ]}
-                >
-                  {deltaLabel}
-                </Text>
-              </View>
+              <Text
+                style={[
+                  styles.deltaText,
+                  { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
+                ]}
+              >
+                Log your first mood to start seeing your week here.
+              </Text>
             </View>
-
-            <View
-              testID="mood-hero-face"
-              style={[styles.heroFaceCircle, { backgroundColor: palette.sage[700] }]}
-            >
-              <MoodFace
-                level={currentMoodLevel}
-                size={62}
-                accessibilityLabel={`${currentMoodLabel} mood illustration`}
-              />
-            </View>
-          </View>
+          )}
         </GlassCard>
 
         {/* 7-day trend */}
@@ -303,40 +339,60 @@ export function MoodDashboardScreen({
                   { color: palette.warm[50], fontFamily: typography.fontFamily.mono },
                 ]}
               >
-                {`Avg ${averageScore}`}
+                {averageScore ? `Avg ${averageScore}` : "No data"}
               </Text>
             </View>
           </View>
 
-          <BarChart
-            testID="weekly-bar-chart"
-            bars={bars}
-            width={300}
-            height={140}
-            variant="sage"
-            accessibilityLabel="7-day mood trend"
-          />
+          {hasChartData ? (
+            <BarChart
+              testID="weekly-bar-chart"
+              bars={bars}
+              width={300}
+              height={140}
+              variant="sage"
+              accessibilityLabel="7-day mood trend"
+            />
+          ) : (
+            <View testID="weekly-chart-empty" style={styles.chartEmpty}>
+              <Text
+                style={[
+                  styles.deltaText,
+                  { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
+                ]}
+              >
+                Your 7-day trend appears once you’ve logged a mood.
+              </Text>
+            </View>
+          )}
         </GlassCard>
 
-        {/* Insights */}
-        <View style={styles.insightsHeader}>
-          <Text
-            accessibilityRole="header"
-            style={[
-              styles.insightsTitle,
-              { color: palette.warm[50], fontFamily: typography.fontFamily.display },
-            ]}
-          >
-            Insights
-          </Text>
-          <BracketLabel variant="muted">AI-analyzed</BracketLabel>
-        </View>
+        {/* Insights — rendered ONLY when real insights are supplied. The
+            `[ AI-ANALYZED ]` kicker is a claim about the user's data; showing
+            it above hardcoded copy (as this screen previously did) presents
+            fabricated analysis as clinical insight. */}
+        {hasInsights ? (
+          <View testID="insights-section">
+            <View style={styles.insightsHeader}>
+              <Text
+                accessibilityRole="header"
+                style={[
+                  styles.insightsTitle,
+                  { color: palette.warm[50], fontFamily: typography.fontFamily.display },
+                ]}
+              >
+                Insights
+              </Text>
+              <BracketLabel variant="muted">AI-analyzed</BracketLabel>
+            </View>
 
-        <View testID="insights-list" style={styles.insightsList}>
-          {insights.map((insight) => (
-            <InsightCard key={insight.id} insight={insight} />
-          ))}
-        </View>
+            <View testID="insights-list" style={styles.insightsList}>
+              {insightList.map((insight) => (
+                <InsightCard key={insight.id} insight={insight} />
+              ))}
+            </View>
+          </View>
+        ) : null}
       </ScrollView>
 
       {/* FAB — log mood */}
@@ -370,6 +426,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   avgText: { fontSize: 10 },
+  chartEmpty: { alignItems: "center", justifyContent: "center", minHeight: 140, paddingHorizontal: 8 },
   deltaRow: { alignItems: "center", flexDirection: "row", gap: 6, marginTop: 8 },
   deltaText: { fontSize: 11 },
   fab: {

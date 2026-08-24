@@ -78,7 +78,7 @@ const CATEGORIES: CategoryOption[] = [
   { id: "loving-kindness", label: "Loving-kindness" },
 ];
 
-const DEFAULT_FEATURED: FeaturedSession = {
+export const DEFAULT_FEATURED: FeaturedSession = {
   id: "monday-reset",
   title: "Monday reset",
   italicLine: "meditation",
@@ -86,7 +86,7 @@ const DEFAULT_FEATURED: FeaturedSession = {
   category: "Featured",
 };
 
-const DEFAULT_SESSIONS: SessionItem[] = [
+export const DEFAULT_SESSIONS: SessionItem[] = [
   { id: "breath-478", title: "4-7-8 breath", durationMinutes: 4, hue: "sage", iconName: "wind" },
   { id: "body-scan", title: "Body scan", durationMinutes: 10, hue: "lavender", iconName: "user-round" },
   { id: "loving-kindness", title: "Loving kindness", durationMinutes: 12, hue: "peach", iconName: "heart" },
