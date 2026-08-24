@@ -3,11 +3,15 @@
  *
  * Cosmic search surface. Top row: back IconButton + glass-strong rounded search
  * input with aurora search icon and X clear. Bracket "N results for "{query}""
- * with `accessibilityLiveRegion="polite"`. Horizontal FilterPills (All / Chats /
+ * with `accessibilityLiveRegion="polite"`. Horizontal FilterPills (All /
  * Journal / Practices / Articles) with counts. Then three category sections
  * each with bracket label + "All N" link aurora and glass result rows.
  *
  * Maps to `prototypes/screens/36-search.js`.
+ *
+ * Phase 1 (truthfulness): the "Chats" pill was removed. This screen has no
+ * chat-result renderer, so the pill could only ever report a count it could not
+ * show. Chat search is Phase 2 work, alongside the chat-result row.
  */
 
 import React, { useMemo } from "react";
@@ -21,6 +25,8 @@ import {
   type ViewStyle,
 } from "react-native";
 
+import { sectionStyles, styles } from "./SearchResultsScreen.styles";
+
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
@@ -32,18 +38,11 @@ import {
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
 
-import { sectionStyles, styles } from "./SearchResultsScreen.styles";
-
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
 
-export type SearchCategory =
-  | "all"
-  | "chats"
-  | "journal"
-  | "practices"
-  | "articles";
+export type SearchCategory = "all" | "journal" | "practices" | "articles";
 
 export type SearchResultType = "practice" | "journal" | "article";
 
@@ -75,22 +74,31 @@ export interface ArticleResult {
 
 export type SearchResult = PracticeResult | JournalResult | ArticleResult;
 
+/**
+ * A search result set.
+ *
+ * Truthfulness contract (Phase 1): this type deliberately carries **no**
+ * `totalCount` or `categoryCounts`. Both are derived from the arrays below, so
+ * it is structurally impossible to hand this screen a count that disagrees with
+ * the rows it renders — which is exactly the bug this replaced.
+ */
 export interface SearchResults {
-  totalCount: number;
   practices: PracticeResult[];
   journal: JournalResult[];
   articles: ArticleResult[];
-  categoryCounts: {
-    all: number;
-    chats: number;
-    journal: number;
-    practices: number;
-    articles: number;
-  };
 }
 
+/** An empty result set. Shared so callers never hand-roll a partial literal. */
+export const EMPTY_SEARCH_RESULTS: SearchResults = {
+  practices: [],
+  journal: [],
+  articles: [],
+};
+
 export interface SearchResultsScreenProps {
+  /** The live query. Empty string means nothing has been searched yet. */
   query?: string;
+  /** Results for `query`. Absent is treated the same as empty. */
   results?: SearchResults;
   selectedCategory?: SearchCategory;
   onBack: () => void;
@@ -107,59 +115,6 @@ export interface SearchResultsScreenProps {
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
-
-// ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_SEARCH_RESULTS: SearchResults = {
-  totalCount: 24,
-  categoryCounts: {
-    all: 24,
-    chats: 8,
-    journal: 5,
-    practices: 7,
-    articles: 4,
-  },
-  practices: [
-    {
-      id: "practice-478",
-      type: "practice",
-      iconName: "wind",
-      hue: "sage",
-      title: "4-7-8 breathing",
-      caption: "Calms anxiety in 4 min",
-    },
-    {
-      id: "practice-body-scan",
-      type: "practice",
-      iconName: "user-round",
-      hue: "lavender",
-      title: "Body scan for anxious minds",
-      caption: "10 min guided meditation",
-    },
-  ],
-  journal: [
-    {
-      id: "journal-apr-3",
-      type: "journal",
-      date: "Apr 3",
-      mood: "Stressed",
-      title: "Handling work anxiety",
-      preview:
-        "I’ve been feeling more on-edge than usual about the new project…",
-    },
-  ],
-  articles: [
-    {
-      id: "article-triggers",
-      type: "article",
-      iconName: "book-open",
-      title: "Understanding your anxiety triggers",
-      readMinutes: 6,
-    },
-  ],
-};
 
 // ---------------------------------------------------------------------------
 // Sections
@@ -241,8 +196,8 @@ function ResultRow({
 // ---------------------------------------------------------------------------
 
 export function SearchResultsScreen({
-  query = "anxiety",
-  results = DEFAULT_SEARCH_RESULTS,
+  query = "",
+  results = EMPTY_SEARCH_RESULTS,
   selectedCategory = "all",
   onBack,
   onClear,
@@ -254,28 +209,35 @@ export function SearchResultsScreen({
 }: SearchResultsScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
+  // Counts are derived, never supplied — see the note on `SearchResults`.
+  const counts = useMemo(
+    () => ({
+      practices: results.practices.length,
+      journal: results.journal.length,
+      articles: results.articles.length,
+      all:
+        results.practices.length +
+        results.journal.length +
+        results.articles.length,
+    }),
+    [results],
+  );
+
+  const hasQuery = query.trim().length > 0;
+  const hasResults = counts.all > 0;
+
   const filterPills = useMemo(
     () => [
-      { id: "all", label: "All", count: results.categoryCounts.all },
-      { id: "chats", label: "Chats", count: results.categoryCounts.chats },
-      {
-        id: "journal",
-        label: "Journal",
-        count: results.categoryCounts.journal,
-      },
-      {
-        id: "practices",
-        label: "Practices",
-        count: results.categoryCounts.practices,
-      },
-      {
-        id: "articles",
-        label: "Articles",
-        count: results.categoryCounts.articles,
-      },
+      { id: "all", label: "All", count: counts.all },
+      { id: "journal", label: "Journal", count: counts.journal },
+      { id: "practices", label: "Practices", count: counts.practices },
+      { id: "articles", label: "Articles", count: counts.articles },
     ],
-    [results.categoryCounts],
+    [counts],
   );
+
+  const showsCategory = (category: Exclude<SearchCategory, "all">): boolean =>
+    selectedCategory === "all" || selectedCategory === category;
 
   const handleCategoryChange = (id: string): void => {
     onCategoryChange?.(id as SearchCategory);
@@ -358,16 +320,18 @@ export function SearchResultsScreen({
           </View>
         </View>
 
-        {/* Result count line */}
-        <View
-          testID="results-count"
-          accessibilityLiveRegion="polite"
-          style={styles.countLine}
-        >
-          <BracketLabel variant="muted">
-            {`${results.totalCount} results for "${query}"`}
-          </BracketLabel>
-        </View>
+        {/* Result count line — only once a query exists to count against */}
+        {hasQuery ? (
+          <View
+            testID="results-count"
+            accessibilityLiveRegion="polite"
+            style={styles.countLine}
+          >
+            <BracketLabel variant="muted">
+              {`${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`}
+            </BracketLabel>
+          </View>
+        ) : null}
 
         {/* Category tabs */}
         <View style={styles.filterRow}>
@@ -379,12 +343,72 @@ export function SearchResultsScreen({
           />
         </View>
 
+        {/* Nothing searched yet */}
+        {!hasQuery ? (
+          <View testID="search-idle-state" style={styles.stateBlock}>
+            <BracketLabel variant="muted">Search</BracketLabel>
+            <Text
+              accessibilityRole="header"
+              style={[
+                styles.stateHeadline,
+                {
+                  color: palette.warm[50],
+                  fontFamily: typography.fontFamily.displayItalic,
+                },
+              ]}
+            >
+              What are you looking for?
+            </Text>
+            <Text
+              style={[
+                styles.stateBody,
+                {
+                  color: palette.warm[400],
+                  fontFamily: typography.fontFamily.sans,
+                },
+              ]}
+            >
+              Search your journal entries, practices and articles.
+            </Text>
+          </View>
+        ) : null}
+
+        {/* Searched, found nothing */}
+        {hasQuery && !hasResults ? (
+          <View testID="search-empty-state" style={styles.stateBlock}>
+            <BracketLabel variant="muted">No matches</BracketLabel>
+            <Text
+              accessibilityRole="header"
+              style={[
+                styles.stateHeadline,
+                {
+                  color: palette.warm[50],
+                  fontFamily: typography.fontFamily.displayItalic,
+                },
+              ]}
+            >
+              Nothing found
+            </Text>
+            <Text
+              style={[
+                styles.stateBody,
+                {
+                  color: palette.warm[400],
+                  fontFamily: typography.fontFamily.sans,
+                },
+              ]}
+            >
+              {`No journal entries, practices or articles match "${query}". Try a different word.`}
+            </Text>
+          </View>
+        ) : null}
+
         {/* Practices section */}
-        {results.practices.length > 0 ? (
+        {showsCategory("practices") && results.practices.length > 0 ? (
           <View testID="practices-section" style={styles.section}>
             <SectionHeader
               title="Practices"
-              link={`All ${results.categoryCounts.practices}`}
+              link={`All ${counts.practices}`}
               testID="practices-all-link"
               onPress={() => handleCategoryChange("practices")}
             />
@@ -440,11 +464,11 @@ export function SearchResultsScreen({
         ) : null}
 
         {/* Journal section */}
-        {results.journal.length > 0 ? (
+        {showsCategory("journal") && results.journal.length > 0 ? (
           <View testID="journal-section" style={styles.section}>
             <SectionHeader
               title="Journal"
-              link={`All ${results.categoryCounts.journal}`}
+              link={`All ${counts.journal}`}
               testID="journal-all-link"
               onPress={() => handleCategoryChange("journal")}
             />
@@ -518,11 +542,11 @@ export function SearchResultsScreen({
         ) : null}
 
         {/* Articles section */}
-        {results.articles.length > 0 ? (
+        {showsCategory("articles") && results.articles.length > 0 ? (
           <View testID="articles-section" style={styles.section}>
             <SectionHeader
               title="Articles"
-              link={`All ${results.categoryCounts.articles}`}
+              link={`All ${counts.articles}`}
               testID="articles-all-link"
               onPress={() => handleCategoryChange("articles")}
             />
@@ -577,6 +601,5 @@ export function SearchResultsScreen({
     </ScreenContainer>
   );
 }
-
 
 export default SearchResultsScreen;

@@ -17,6 +17,87 @@ function renderScreen(overrides: Record<string, unknown> = {}) {
   return render(<SleepDashboardScreen {...baseProps} {...overrides} />);
 }
 
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1, 2026-07-27)
+//
+// This screen shipped a complete fabricated night: `DEFAULT_ENTRY` claimed
+// 7h 48m, 86% quality, an 11:14 PM → 7:02 AM schedule and a full stage
+// breakdown (deep 112 / core 225 / REM 66 / awake 65), plus `DEFAULT_HISTORY`
+// with seven days of invented hours. Nothing in the app can write a sleep
+// entry — `sleep.create()` has zero call sites — so EVERY user saw exactly
+// this as their own sleep data.
+//
+// Rule: a screen must never invent user data.
+// ---------------------------------------------------------------------------
+
+describe("SleepDashboardScreen — truthfulness with no data", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it("shows an empty state instead of a fabricated night", () => {
+    const { getByTestId, queryByTestId } = renderScreen();
+    expect(getByTestId("sleep-empty-state")).toBeTruthy();
+    expect(queryByTestId("duration-display")).toBeNull();
+  });
+
+  it("does not claim a sleep-quality percentage", () => {
+    const { queryByTestId } = renderScreen();
+    expect(queryByTestId("quality-text")).toBeNull();
+  });
+
+  it("does not render a fabricated hypnogram", () => {
+    const { queryByTestId } = renderScreen();
+    expect(queryByTestId("sleep-stages-card")).toBeNull();
+    expect(queryByTestId("sleep-stages-bar")).toBeNull();
+  });
+
+  it("does not render seven invented days of history", () => {
+    const { queryByTestId } = renderScreen();
+    expect(queryByTestId("weekly-history-card")).toBeNull();
+  });
+
+  it("keeps the log-sleep CTA so the empty state is actionable", () => {
+    const onLogSleep = jest.fn();
+    const { getByTestId } = renderScreen({ onLogSleep });
+    fireEvent.press(getByTestId("log-sleep-button"));
+    expect(onLogSleep).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+// A night the test supplies explicitly. Nothing in these tests may depend on
+// the screen inventing data — that is the Phase 1 truthfulness contract.
+const LOGGED_NIGHT = {
+  durationMinutes: 7 * 60 + 48,
+  qualityPercent: 86,
+  bedtime: "11:14 PM",
+  wakeTime: "7:02 AM",
+  stages: { deep: 112, core: 225, rem: 66, awake: 65 },
+};
+
+const LOGGED_HISTORY = [
+  { label: "M", hours: 5.2 },
+  { label: "T", hours: 6.8 },
+  { label: "W", hours: 7.4 },
+  { label: "T", hours: 6.5 },
+  { label: "F", hours: 7.8 },
+  { label: "S", hours: 8.1 },
+  { label: "S", hours: 7.8, isToday: true },
+];
+
+/** Render with a real logged night + history supplied. */
+function renderWithNight(overrides: Record<string, unknown> = {}) {
+  return render(
+    <SleepDashboardScreen
+      {...baseProps}
+      lastNight={LOGGED_NIGHT}
+      weekHistory={LOGGED_HISTORY}
+      {...overrides}
+    />,
+  );
+}
+
 describe("SleepDashboardScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -66,8 +147,8 @@ describe("SleepDashboardScreen", () => {
     expect(onMore).toHaveBeenCalledTimes(1);
   });
 
-  it("renders default duration display", () => {
-    const { getByTestId } = renderScreen();
+  it("renders the duration display from supplied data", () => {
+    const { getByTestId } = renderWithNight();
     expect(getByTestId("duration-display").props.accessibilityLabel).toBe(
       "7 hours 48 minutes",
     );
@@ -88,19 +169,19 @@ describe("SleepDashboardScreen", () => {
     );
   });
 
-  it("renders the quality text", () => {
-    const { getByTestId } = renderScreen();
+  it("renders the quality text when a night is supplied", () => {
+    const { getByTestId } = renderWithNight();
     expect(getByTestId("quality-text")).toBeTruthy();
   });
 
-  it("renders the Sleep stages card", () => {
-    const { getByTestId } = renderScreen();
+  it("renders the Sleep stages card when a night is supplied", () => {
+    const { getByTestId } = renderWithNight();
     expect(getByTestId("sleep-stages-card")).toBeTruthy();
     expect(getByTestId("sleep-stages-bar")).toBeTruthy();
   });
 
-  it("renders the weekly history card", () => {
-    const { getByTestId } = renderScreen();
+  it("renders the weekly history card when history is supplied", () => {
+    const { getByTestId } = renderWithNight();
     expect(getByTestId("weekly-history-card")).toBeTruthy();
   });
 
@@ -117,22 +198,22 @@ describe("SleepDashboardScreen", () => {
   });
 
   it("displays the section title 'Sleep stages'", () => {
-    const { getByText } = renderScreen();
+    const { getByText } = renderWithNight();
     expect(getByText("Sleep stages")).toBeTruthy();
   });
 
   it("displays the section title '7-day history'", () => {
-    const { getByText } = renderScreen();
+    const { getByText } = renderWithNight();
     expect(getByText("7-day history")).toBeTruthy();
   });
 
   it("displays the insight title", () => {
-    const { getByText } = renderScreen();
+    const { getByText } = renderWithNight();
     expect(getByText("Your best sleep this week")).toBeTruthy();
   });
 
   it("renders the bedtime / wake schedule mono caption", () => {
-    const { getByText } = renderScreen();
+    const { getByText } = renderWithNight();
     expect(getByText("11:14 PM — 7:02 AM")).toBeTruthy();
   });
 

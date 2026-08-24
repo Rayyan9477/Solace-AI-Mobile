@@ -63,13 +63,6 @@ export interface AccountSettingsScreenProps {
   onDeleteAccount?: () => void;
   onSignOut?: () => void;
 
-  /** @deprecated legacy stack — ignored. */
-  sections?: unknown;
-  /** @deprecated legacy stack — ignored. */
-  onItemPress?: (id: string) => void;
-  /** @deprecated legacy stack — ignored. */
-  onToggle?: (id: string, value: boolean) => void;
-
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -79,15 +72,22 @@ export interface AccountSettingsScreenProps {
 // ---------------------------------------------------------------------------
 
 export function AccountSettingsScreen({
-  userName = "Rayyan Ahmed",
-  userEmail = "rayyan@solace.ai",
+  // Truthfulness contract (Phase 1): these defaulted to "Rayyan Ahmed",
+  // "rayyan@solace.ai", "Plus Annual", a 9:00 AM check-in and Face ID *on* —
+  // none of it supplied by the stack, none of it backed by anything real.
+  //
+  // `faceIdEnabled` is the one that mattered most: `expo-local-authentication`
+  // is not installed and no biometric gate exists, so the screen promised a
+  // protection the app cannot provide. It now defaults off.
+  userName,
+  userEmail,
   userInitial,
-  subscriptionLabel = "Plus Annual",
+  subscriptionLabel,
   notificationsEnabled = true,
   themeLabel = "Dark",
   languageLabel = "English",
-  checkInTime = "9:00 AM",
-  faceIdEnabled = true,
+  checkInTime,
+  faceIdEnabled = false,
 
   onBack,
   onPersonalInfo,
@@ -109,7 +109,8 @@ export function AccountSettingsScreen({
 }: AccountSettingsScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
-  const initial = userInitial ?? userName.charAt(0).toUpperCase();
+  const initial =
+    userInitial ?? (userName ? userName.charAt(0).toUpperCase() : null);
 
   const handleFaceIdToggle = (value: boolean): void => {
     onFaceIdToggle?.(value);
@@ -184,19 +185,33 @@ export function AccountSettingsScreen({
                   { backgroundColor: palette.midnight[800] },
                 ]}
               >
-                <Text
-                  testID="profile-avatar-initial"
-                  style={[
-                    styles.avatarInitial,
-                    {
-                      color: palette.warm[50],
-                      fontFamily: typography.fontFamily.displayRegular,
-                    },
-                  ]}
-                  accessibilityRole="text"
-                >
-                  {initial}
-                </Text>
+                {initial ? (
+                  <Text
+                    testID="profile-avatar-initial"
+                    style={[
+                      styles.avatarInitial,
+                      {
+                        color: palette.warm[50],
+                        fontFamily: typography.fontFamily.displayRegular,
+                      },
+                    ]}
+                    accessibilityRole="text"
+                  >
+                    {initial}
+                  </Text>
+                ) : (
+                  <View
+                    testID="profile-avatar-placeholder"
+                    accessibilityRole="image"
+                    accessibilityLabel="No profile photo"
+                  >
+                    <AppIcon
+                      name="user-round"
+                      size={22}
+                      color={palette.warm[400]}
+                    />
+                  </View>
+                )}
               </View>
             </AvatarRing>
 
@@ -212,7 +227,7 @@ export function AccountSettingsScreen({
                 ]}
                 numberOfLines={1}
               >
-                {userName}
+                {userName ?? "Add your name"}
               </Text>
               <Text
                 testID="profile-email"
@@ -225,35 +240,38 @@ export function AccountSettingsScreen({
                 ]}
                 numberOfLines={1}
               >
-                {userEmail}
+                {userEmail ?? "No email added"}
               </Text>
             </View>
 
-            <View
-              testID="plus-chip"
-              style={[
-                styles.plusChip,
-                {
-                  backgroundColor: palette.opacity.white08,
-                  borderColor: palette.sage[300],
-                },
-              ]}
-              accessibilityRole="text"
-              accessibilityLabel="Plus subscriber"
-            >
-              <AppIcon name="plus" size={11} color={palette.sage[300]} />
-              <Text
+            {/* Only badge a subscription the account actually has. */}
+            {subscriptionLabel ? (
+              <View
+                testID="plus-chip"
                 style={[
-                  styles.plusChipText,
+                  styles.plusChip,
                   {
-                    color: palette.sage[300],
-                    fontFamily: typography.fontFamily.sansMedium,
+                    backgroundColor: palette.opacity.white08,
+                    borderColor: palette.sage[300],
                   },
                 ]}
+                accessibilityRole="text"
+                accessibilityLabel="Plus subscriber"
               >
-                Plus
-              </Text>
-            </View>
+                <AppIcon name="plus" size={11} color={palette.sage[300]} />
+                <Text
+                  style={[
+                    styles.plusChipText,
+                    {
+                      color: palette.sage[300],
+                      fontFamily: typography.fontFamily.sansMedium,
+                    },
+                  ]}
+                >
+                  Plus
+                </Text>
+              </View>
+            ) : null}
           </View>
         </HeroCard>
 
@@ -272,7 +290,7 @@ export function AccountSettingsScreen({
             iconName="mail"
             iconHue="sage"
             label="Email address"
-            value={userEmail}
+            value={userEmail ?? "Not set"}
             onPress={onEmail}
           />
           <SettingsRow
@@ -287,7 +305,7 @@ export function AccountSettingsScreen({
             iconName="credit-card"
             iconHue="sage"
             label="Subscription"
-            value={subscriptionLabel}
+            value={subscriptionLabel ?? "Free"}
             onPress={onSubscription}
           />
         </SettingsSection>
@@ -324,7 +342,7 @@ export function AccountSettingsScreen({
             iconName="clock"
             iconHue="sage"
             label="Daily check-in"
-            value={checkInTime}
+            value={checkInTime ?? "Not set"}
             onPress={onCheckInTime}
           />
         </SettingsSection>

@@ -79,20 +79,20 @@ describe("PaywallScreen", () => {
     expect(getByTestId("plan-card-monthly")).toBeTruthy();
   });
 
-  // 7. Annual plan is selected by default
-  it("annual plan card has accessibilityState selected=true when selectedPlanId='annual'", () => {
+  // 7. Annual plan is chosen by default
+  it("annual plan card has accessibilityState checked=true when selectedPlanId='annual'", () => {
     const { getByTestId } = renderScreen({ selectedPlanId: "annual" });
     const annualCard = getByTestId("plan-card-annual");
     expect(annualCard.props.accessibilityState).toEqual(
-      expect.objectContaining({ selected: true }),
+      expect.objectContaining({ checked: true }),
     );
   });
 
-  it("monthly plan card has accessibilityState selected=false when selectedPlanId='annual'", () => {
+  it("monthly plan card has accessibilityState checked=false when selectedPlanId='annual'", () => {
     const { getByTestId } = renderScreen({ selectedPlanId: "annual" });
     const monthlyCard = getByTestId("plan-card-monthly");
     expect(monthlyCard.props.accessibilityState).toEqual(
-      expect.objectContaining({ selected: false }),
+      expect.objectContaining({ checked: false }),
     );
   });
 
@@ -105,12 +105,12 @@ describe("PaywallScreen", () => {
     expect(onPlanChange).toHaveBeenCalledTimes(1);
   });
 
-  // 9. Selected plan shows accessibilityState={{ selected: true }}
-  it("selected plan (monthly) shows accessibilityState selected=true", () => {
+  // 9. Chosen plan shows accessibilityState={{ checked: true }}
+  it("chosen plan (monthly) shows accessibilityState checked=true", () => {
     const { getByTestId } = renderScreen({ selectedPlanId: "monthly" });
     const monthlyCard = getByTestId("plan-card-monthly");
     expect(monthlyCard.props.accessibilityState).toEqual(
-      expect.objectContaining({ selected: true }),
+      expect.objectContaining({ checked: true }),
     );
   });
 
@@ -224,5 +224,23 @@ describe("PaywallScreen", () => {
     const { getByText, queryByTestId } = renderScreen({ plans: customPlans });
     expect(getByText("[ YEARLY ]")).toBeTruthy();
     expect(queryByTestId("plan-card-monthly")).toBeNull();
+  });
+
+  // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+  // is for tabs and list rows and announces nothing about the chosen plan.
+  describe("radio semantics", () => {
+    it("announces the unchosen plan via accessibilityState.checked=false", () => {
+      const { getByTestId } = renderScreen({ selectedPlanId: "monthly" });
+      expect(
+        getByTestId("plan-card-annual").props.accessibilityState?.checked,
+      ).toBe(false);
+    });
+
+    it("does not use the tab-only `selected` state on a radio", () => {
+      const { getByTestId } = renderScreen({ selectedPlanId: "annual" });
+      expect(
+        getByTestId("plan-card-annual").props.accessibilityState?.selected,
+      ).toBeUndefined();
+    });
   });
 });

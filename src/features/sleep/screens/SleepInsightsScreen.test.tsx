@@ -8,6 +8,7 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { SleepInsightsScreen } from "./SleepInsightsScreen";
+import { palette } from "@/shared/theme";
 
 describe("SleepInsightsScreen", () => {
   const mockOnBack = jest.fn();
@@ -74,13 +75,13 @@ describe("SleepInsightsScreen", () => {
     expect(getByTestId("sleep-insights-screen")).toBeTruthy();
   });
 
-  it("uses dark background color #1C1410", () => {
+  it("uses the cosmic page background token", () => {
     const { getByTestId } = render(
       <SleepInsightsScreen {...defaultProps} />
     );
     const screen = getByTestId("sleep-insights-screen");
     expect(screen.props.style).toEqual(
-      expect.objectContaining({ backgroundColor: "#1C1410" })
+      expect.objectContaining({ backgroundColor: palette.midnight[950] })
     );
   });
 

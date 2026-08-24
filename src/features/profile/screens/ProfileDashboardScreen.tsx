@@ -60,13 +60,17 @@ export interface ProfileDashboardScreenProps {
 // ---------------------------------------------------------------------------
 
 export function ProfileDashboardScreen({
-  userName = "Rayyan Ahmed",
+  // Truthfulness contract (Phase 1): every field below used to carry an
+  // invented default — "Rayyan Ahmed", premium, a 23-day streak, 142 sessions,
+  // 3 unread. Nothing in the app captures a name and there is no subscription
+  // system, so absence is the honest state, not a stand-in identity.
+  userName,
   userInitial,
-  isPremium = true,
-  streakDays = 23,
-  sessionCount = 142,
-  mindfulHours = 12,
-  unreadNotifications = 3,
+  isPremium = false,
+  streakDays = 0,
+  sessionCount = 0,
+  mindfulHours = 0,
+  unreadNotifications = 0,
   language = "English",
   onChangePhoto,
   onPersonalInfo,
@@ -82,7 +86,8 @@ export function ProfileDashboardScreen({
   const { palette } = useTheme();
   const { signOut } = useAuth();
 
-  const initial = userInitial ?? userName.charAt(0).toUpperCase();
+  const initial =
+    userInitial ?? (userName ? userName.charAt(0).toUpperCase() : null);
 
   const handleSignOut = (): void => {
     if (onSignOut) {
@@ -114,13 +119,27 @@ export function ProfileDashboardScreen({
                   { backgroundColor: palette.midnight[800] },
                 ]}
               >
-                <Text
-                  testID="avatar-initial"
-                  style={[styles.avatarInitial, { color: palette.warm[50] }]}
-                  accessibilityRole="text"
-                >
-                  {initial}
-                </Text>
+                {initial ? (
+                  <Text
+                    testID="avatar-initial"
+                    style={[styles.avatarInitial, { color: palette.warm[50] }]}
+                    accessibilityRole="text"
+                  >
+                    {initial}
+                  </Text>
+                ) : (
+                  <View
+                    testID="avatar-placeholder"
+                    accessibilityRole="image"
+                    accessibilityLabel="No profile photo"
+                  >
+                    <AppIcon
+                      name="user-round"
+                      size={40}
+                      color={palette.warm[400]}
+                    />
+                  </View>
+                )}
               </View>
             </AvatarRing>
 
@@ -147,7 +166,7 @@ export function ProfileDashboardScreen({
             accessibilityRole="header"
             style={[styles.name, { color: palette.warm[50] }]}
           >
-            {userName}
+            {userName ?? "Your profile"}
           </Text>
 
           {isPremium ? (

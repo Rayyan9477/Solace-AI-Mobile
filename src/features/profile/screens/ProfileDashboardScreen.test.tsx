@@ -24,6 +24,61 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1, 2026-07-28)
+//
+// This screen defaulted to `userName = "Rayyan Ahmed"`, `isPremium = true`,
+// `streakDays = 23`, `sessionCount = 142` and `unreadNotifications = 3`. The
+// stack supplies the three aggregates from the repositories, so those were
+// dead defaults — but the identity fields were not: nothing in the app has
+// ever captured a user's name, and there is no subscription system at all, so
+// every install greeted its owner by someone else's name and told them they
+// were a paying premium member.
+//
+// That `23` is also where the Notifications inbox got its "Streak milestone:
+// 23 days" claim, which contradicted the 0-day streak Home actually rendered.
+//
+// Rule: a screen must never invent user data.
+// ---------------------------------------------------------------------------
+
+describe("ProfileDashboardScreen — truthfulness with no account data", () => {
+  it("does not greet the user by an invented name", () => {
+    const { queryByText } = render(<ProfileDashboardScreen {...makeProps()} />);
+    expect(queryByText("Rayyan Ahmed")).toBeNull();
+  });
+
+  it("shows a neutral header instead of a name it does not have", () => {
+    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+    expect(getByTestId("profile-name").props.children).toBe("Your profile");
+  });
+
+  it("shows a placeholder avatar rather than someone else's initial", () => {
+    const { getByTestId, queryByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} />,
+    );
+    expect(getByTestId("avatar-placeholder")).toBeTruthy();
+    expect(queryByTestId("avatar-initial")).toBeNull();
+  });
+
+  it("does not claim a premium subscription that does not exist", () => {
+    const { queryByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+    expect(queryByTestId("premium-chip")).toBeNull();
+  });
+
+  it("does not claim unread notifications", () => {
+    const { queryByText } = render(<ProfileDashboardScreen {...makeProps()} />);
+    expect(queryByText("3")).toBeNull();
+  });
+
+  it("still renders a supplied name and initial", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} userName="Sam Okonkwo" />,
+    );
+    expect(getByTestId("profile-name").props.children).toBe("Sam Okonkwo");
+    expect(getByTestId("avatar-initial").props.children).toBe("S");
+  });
+});
+
 describe("ProfileDashboardScreen", () => {
   // 1. Render
   it("renders the screen container", () => {
@@ -31,10 +86,10 @@ describe("ProfileDashboardScreen", () => {
     expect(getByTestId("profile-dashboard-screen")).toBeTruthy();
   });
 
-  // 2. Default user name
-  it("renders default user name", () => {
+  // 2. Neutral header when no name is known
+  it("renders a neutral header when no user name is supplied", () => {
     const { getByText } = render(<ProfileDashboardScreen {...makeProps()} />);
-    expect(getByText("Rayyan Ahmed")).toBeTruthy();
+    expect(getByText("Your profile")).toBeTruthy();
   });
 
   // 3. Custom user name
@@ -65,9 +120,11 @@ describe("ProfileDashboardScreen", () => {
     expect(getByTestId("avatar-initial").props.children).toBe("X");
   });
 
-  // 6. Premium chip renders by default
-  it("renders premium chip when isPremium is true (default)", () => {
-    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+  // 6. Premium chip renders when the account really is premium
+  it("renders premium chip when isPremium is true", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} isPremium />,
+    );
     expect(getByTestId("premium-chip")).toBeTruthy();
   });
 
@@ -98,24 +155,30 @@ describe("ProfileDashboardScreen", () => {
   });
 
   // 10. Streak value shows
-  it("displays default streak value", () => {
-    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+  it("displays the supplied streak value", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} streakDays={23} />,
+    );
     expect(getByTestId("stat-streak").props.accessibilityLabel).toBe(
       "Streak: 23d",
     );
   });
 
   // 11. Sessions value shows
-  it("displays default sessions value", () => {
-    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+  it("displays the supplied sessions value", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} sessionCount={142} />,
+    );
     expect(getByTestId("stat-sessions").props.accessibilityLabel).toBe(
       "Sessions: 142",
     );
   });
 
   // 12. Mindful value shows
-  it("displays default mindful hours value", () => {
-    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
+  it("displays the supplied mindful hours value", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} mindfulHours={12} />,
+    );
     expect(getByTestId("stat-mindful").props.accessibilityLabel).toBe(
       "Mindful: 12h",
     );

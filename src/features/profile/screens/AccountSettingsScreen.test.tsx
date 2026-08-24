@@ -31,6 +31,81 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1, 2026-07-28)
+//
+// This screen defaulted to `userName = "Rayyan Ahmed"`, `userEmail =
+// "rayyan@solace.ai"`, `subscriptionLabel = "Plus Annual"`, `checkInTime =
+// "9:00 AM"` and `faceIdEnabled = true`, and its stack passed none of them.
+//
+// The last one is the serious one. `expo-local-authentication` is not
+// installed and no biometric gate exists anywhere in the app, so this screen
+// told every user their account was protected by Face ID when it was not. A
+// false security claim is worse than a missing feature: it invites the user to
+// rely on protection they do not have.
+//
+// Rule: a screen must never invent user data — least of all a safety promise.
+// ---------------------------------------------------------------------------
+
+describe("AccountSettingsScreen — truthfulness with no account data", () => {
+  it("does not display an invented name or email", () => {
+    const { queryByText } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(queryByText("Rayyan Ahmed")).toBeNull();
+    expect(queryByText("rayyan@solace.ai")).toBeNull();
+  });
+
+  it("prompts for the details it does not have", () => {
+    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(getByTestId("profile-name").props.children).toBe("Add your name");
+    expect(getByTestId("profile-email").props.children).toBe("No email added");
+  });
+
+  it("does not claim a paid plan when no subscription system exists", () => {
+    const { queryByText, queryByTestId } = render(
+      <AccountSettingsScreen {...makeProps()} />,
+    );
+    expect(queryByText("Plus Annual")).toBeNull();
+    expect(queryByTestId("plus-chip")).toBeNull();
+  });
+
+  it("reports the free plan on the subscription row", () => {
+    const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(getByText("Free")).toBeTruthy();
+  });
+
+  it("does not claim Face ID protects an account with no biometric gate", () => {
+    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(getByTestId("face-id-switch").props.value).toBe(false);
+  });
+
+  it("does not invent a daily check-in time", () => {
+    const { queryByText } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(queryByText("9:00 AM")).toBeNull();
+  });
+
+  it("shows the same placeholder avatar the dashboard uses, not a '?'", () => {
+    const { getByTestId, queryByTestId, queryByText } = render(
+      <AccountSettingsScreen {...makeProps()} />,
+    );
+    expect(getByTestId("profile-avatar-placeholder")).toBeTruthy();
+    expect(queryByTestId("profile-avatar-initial")).toBeNull();
+    expect(queryByText("?")).toBeNull();
+  });
+
+  it("still renders supplied account details", () => {
+    const { getByTestId } = render(
+      <AccountSettingsScreen
+        {...makeProps()}
+        userName="Sam Okonkwo"
+        userEmail="sam@example.com"
+      />,
+    );
+    expect(getByTestId("profile-name").props.children).toBe("Sam Okonkwo");
+    expect(getByTestId("profile-email").props.children).toBe("sam@example.com");
+    expect(getByTestId("profile-avatar-initial").props.children).toBe("S");
+  });
+});
+
 describe("AccountSettingsScreen", () => {
   // 1. Root container
   it("renders the screen container", () => {
@@ -61,13 +136,17 @@ describe("AccountSettingsScreen", () => {
   });
 
   // 5. Default profile name
-  it("renders the default user name and email", () => {
+  it("renders the supplied user name and email", () => {
     const { getByText, getAllByText } = render(
-      <AccountSettingsScreen {...makeProps()} />,
+      <AccountSettingsScreen
+        {...makeProps()}
+        userName="Alex Smith"
+        userEmail="alex@example.com"
+      />,
     );
-    expect(getByText("Rayyan Ahmed")).toBeTruthy();
+    expect(getByText("Alex Smith")).toBeTruthy();
     // Email shows in profile card AND in Email address row's value cell
-    expect(getAllByText("rayyan@solace.ai").length).toBeGreaterThanOrEqual(1);
+    expect(getAllByText("alex@example.com").length).toBeGreaterThanOrEqual(1);
   });
 
   // 6. Custom user override
@@ -104,8 +183,10 @@ describe("AccountSettingsScreen", () => {
   });
 
   // 9. Plus chip renders
-  it("renders the Plus chip", () => {
-    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
+  it("renders the Plus chip for a subscribed account", () => {
+    const { getByTestId } = render(
+      <AccountSettingsScreen {...makeProps()} subscriptionLabel="Plus Annual" />,
+    );
     expect(getByTestId("plus-chip")).toBeTruthy();
   });
 
@@ -148,7 +229,9 @@ describe("AccountSettingsScreen", () => {
 
   // 14. Subscription value renders
   it("renders the subscription value label", () => {
-    const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
+    const { getByText } = render(
+      <AccountSettingsScreen {...makeProps()} subscriptionLabel="Plus Annual" />,
+    );
     expect(getByText("Plus Annual")).toBeTruthy();
   });
 

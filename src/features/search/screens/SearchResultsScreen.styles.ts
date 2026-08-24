@@ -62,6 +62,18 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
     marginTop: 8,
   },
+  stateBlock: {
+    gap: 8,
+    paddingTop: 32,
+  },
+  stateBody: {
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  stateHeadline: {
+    fontSize: 28,
+    lineHeight: 34,
+  },
 });
 
 export const sectionStyles = StyleSheet.create({

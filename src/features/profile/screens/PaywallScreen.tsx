@@ -225,7 +225,7 @@ export function PaywallScreen({
                 onPress={() => onPlanChange(plan.id)}
                 accessibilityRole="radio"
                 accessibilityLabel={`${plan.bracket} plan, ${plan.price}${plan.subPrice ? `, ${plan.subPrice}` : ""}`}
-                accessibilityState={{ selected: isSelected }}
+                accessibilityState={{ checked: isSelected }}
               >
                 <View style={styles.planLeft}>
                   <BracketLabel
