@@ -25,6 +25,7 @@ import { useNavigation } from "@react-navigation/native";
 import { palette } from "../../../shared/theme";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
 import { useRepositories } from "../../../app/providers/RepositoryProvider";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 
 const STORAGE_KEY = "emergencyContact";
 
@@ -52,6 +53,7 @@ const RELATIONSHIP_PRESETS = [
 export function EmergencyContactScreen(): React.ReactElement {
   const navigation = useNavigation();
   const { settings, isReady } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
 
   const [contact, setContact] = useState<EmergencyContact>(DEFAULT_CONTACT);
   const [saving, setSaving] = useState(false);
@@ -85,12 +87,20 @@ export function EmergencyContactScreen(): React.ReactElement {
     try {
       await settings.set({ key: STORAGE_KEY, value: JSON.stringify(contact) });
       setSavedAt(Date.now());
-    } catch {
-      // Persistence failure is silent — banner UX comes in a future sprint.
+    } catch (error) {
+      // This used to be a bare `catch {}` commented "Persistence failure is
+      // silent". On a crisis plan that is the worst place in the app to drop a
+      // write quietly: the user believes their contact is recorded and it is
+      // not. `savedAt` deliberately stays null so no confirmation appears.
+      reportWriteFailure({
+        operation: "settings.set(emergencyContact)",
+        error,
+        message: "We couldn't save your contact. Please try again.",
+      });
     } finally {
       setSaving(false);
     }
-  }, [contact, isReady, saving, settings]);
+  }, [contact, isReady, reportWriteFailure, saving, settings]);
 
   const canSave =
     contact.name.trim().length > 0 && contact.phone.trim().length > 0;
@@ -125,9 +135,27 @@ export function EmergencyContactScreen(): React.ReactElement {
         >
           <Text style={styles.title}>Who can we call</Text>
           <Text style={styles.italicTitle}>for you?</Text>
+          {/*
+            Truthfulness contract (Phase 1): this previously read "one trusted
+            person we can reach if our AI detects you may be in distress.
+            Stored locally, encrypted on this device."
+
+            Both halves were false. Nothing reads this contact — there is no
+            automatic outreach of any kind — and it is written as plaintext
+            JSON into the settings table, not encrypted. Someone in crisis
+            could have been relying on either claim.
+
+            The copy now describes what the app actually does: it keeps the
+            number to hand so the *user* can reach them in one tap from the
+            crisis screen. Encryption at rest is Phase 7.
+          */}
           <Text style={styles.body}>
-            Pick one trusted person we can reach if our AI detects you may be
-            in distress. Stored locally, encrypted on this device.
+            Pick one trusted person you may want to reach quickly. We&apos;ll
+            keep them one tap away on the crisis screen.
+          </Text>
+          <Text testID="storage-disclosure" style={styles.disclosure}>
+            Saved only on this device. Solace never calls or messages anyone on
+            your behalf.
           </Text>
 
           <View style={styles.fieldGroup}>
@@ -218,6 +246,8 @@ export function EmergencyContactScreen(): React.ReactElement {
             {saving ? "Saving…" : "Save contact"}
           </Text>
         </TouchableOpacity>
+
+        {failureToast}
       </ScreenContainer>
     </KeyboardAvoidingView>
   );
@@ -277,6 +307,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 24,
+  },
+  disclosure: {
+    color: palette.warm[500],
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 8,
   },
   fieldGroup: {
     marginTop: 20,

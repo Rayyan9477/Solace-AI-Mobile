@@ -16,6 +16,7 @@
 
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
+import { AccessibilityInfo } from "react-native";
 import { CrisisSupportAlertScreen } from "./CrisisSupportAlertScreen";
 
 const Linking = require("react-native/Libraries/Linking/Linking");
@@ -282,5 +283,46 @@ describe("CrisisSupportAlertScreen", () => {
       <CrisisSupportAlertScreen {...defaultProps} />
     );
     expect(queryByText(/Freud/)).toBeNull();
+  });
+
+  // --- Screen-reader announcement (DESIGN.md §9) ---
+  //
+  // The container already carries accessibilityLiveRegion="assertive", but that
+  // prop is Android-only in RN 0.81. iOS VoiceOver users hear nothing unless
+  // the screen announces explicitly, so both channels are required.
+  describe("announces itself when it becomes visible", () => {
+    let announce: jest.SpyInstance;
+
+    beforeEach(() => {
+      announce = jest
+        .spyOn(AccessibilityInfo, "announceForAccessibility")
+        .mockImplementation(() => undefined);
+    });
+
+    afterEach(() => {
+      announce.mockRestore();
+    });
+
+    it("announces the alert, leading with the title, when shown", () => {
+      render(<CrisisSupportAlertScreen {...defaultProps} />);
+      expect(announce).toHaveBeenCalledTimes(1);
+      const spoken = announce.mock.calls[0]?.[0] as string;
+      expect(spoken.startsWith("Crisis Pattern Detected.")).toBe(true);
+      expect(spoken).toMatch(/Crisis support is now active/);
+    });
+
+    it("stays silent while it is not visible", () => {
+      render(<CrisisSupportAlertScreen {...defaultProps} visible={false} />);
+      expect(announce).not.toHaveBeenCalled();
+    });
+
+    it("announces once when visibility flips on, not on every re-render", () => {
+      const { rerender } = render(
+        <CrisisSupportAlertScreen {...defaultProps} visible={false} />
+      );
+      rerender(<CrisisSupportAlertScreen {...defaultProps} visible={true} />);
+      rerender(<CrisisSupportAlertScreen {...defaultProps} visible={true} />);
+      expect(announce).toHaveBeenCalledTimes(1);
+    });
   });
 });

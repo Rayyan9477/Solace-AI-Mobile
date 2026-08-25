@@ -10,8 +10,9 @@
  */
 
 import { LinearGradient } from "expo-linear-gradient";
-import React from "react";
+import React, { useEffect } from "react";
 import {
+  AccessibilityInfo,
   ScrollView,
   StyleSheet,
   Text,
@@ -33,12 +34,47 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
+// Copy
+// ---------------------------------------------------------------------------
+
+/**
+ * Hero copy, hoisted verbatim so the spoken announcement and the rendered
+ * headline can never drift apart. The wording itself is unchanged from the
+ * prototype and still awaits clinician sign-off (DESIGN.md §13) — do not edit.
+ */
+const HEADLINE_LEAD = "We’re here";
+const HEADLINE_EMPHASIS = "for you.";
+const SUBTITLE =
+  "Talk to someone right now — completely confidential, available 24/7.";
+
+/**
+ * What a screen reader speaks when the surface opens. Assembled from the two
+ * strings above — the heading leads, so a user in crisis hears what this screen
+ * is before any supporting detail.
+ */
+const CRISIS_ANNOUNCEMENT = `${HEADLINE_LEAD} ${HEADLINE_EMPHASIS} ${SUBTITLE}`;
+
+// ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
+
+/** The trusted person the user recorded on `EmergencyContactScreen`. */
+export interface CrisisEmergencyContact {
+  readonly name: string;
+  readonly relationship: string;
+  readonly phone: string;
+}
 
 export interface CrisisSupportScreenProps {
   onClose: () => void;
   onCallHotline: () => void;
+  /**
+   * The user's saved emergency contact, if they recorded one. Absent means
+   * they have not — render nothing rather than a prompt, so the crisis screen
+   * stays focused on resources that are available right now.
+   */
+  emergencyContact?: CrisisEmergencyContact;
+  onCallEmergencyContact?: () => void;
   onTextLine: () => void;
   onInternational: () => void;
   onStartChat: () => void;
@@ -54,6 +90,8 @@ export interface CrisisSupportScreenProps {
 export function CrisisSupportScreen({
   onClose,
   onCallHotline,
+  emergencyContact,
+  onCallEmergencyContact,
   onTextLine,
   onInternational,
   onStartChat,
@@ -62,6 +100,20 @@ export function CrisisSupportScreen({
   style,
 }: CrisisSupportScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+
+  /**
+   * Announce the crisis message the moment the surface opens.
+   *
+   * The `accessibilityLiveRegion` on the hero block covers Android only — RN
+   * 0.81 ignores that prop on iOS, where VoiceOver says nothing at all when a
+   * modal screen mounts. Announcing on every platform is deliberate: a
+   * duplicated announcement is a far smaller harm than a user in crisis never
+   * being told the surface opened. Mount-only (empty dep array) so a re-render
+   * cannot interrupt the reader mid-sentence.
+   */
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(CRISIS_ANNOUNCEMENT);
+  }, []);
 
   return (
     <ScreenContainer
@@ -125,37 +177,49 @@ export function CrisisSupportScreen({
         <View style={styles.heroBlock}>
           <BracketLabel variant="peach">You are not alone</BracketLabel>
 
-          <Text
-            testID="crisis-headline"
-            accessibilityRole="header"
-            style={[
-              styles.headline,
-              {
-                color: palette.warm[50],
-                fontFamily: typography.fontFamily.displayRegular,
-              },
-            ]}
+          {/*
+            The alert region deliberately starts BELOW the kicker: a live region
+            reads its subtree in order, and the heading — not the "You are not
+            alone" label — has to be the first thing a screen reader speaks.
+          */}
+          <View
+            testID="crisis-alert-region"
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+            style={styles.alertRegion}
           >
-            {"We’re here\n"}
             <Text
+              testID="crisis-headline"
+              accessibilityRole="header"
               style={[
-                styles.headlineItalic,
+                styles.headline,
                 {
                   color: palette.warm[50],
-                  fontFamily: typography.fontFamily.displayItalic,
+                  fontFamily: typography.fontFamily.displayRegular,
                 },
               ]}
             >
-              for you.
+              {`${HEADLINE_LEAD}\n`}
+              <Text
+                style={[
+                  styles.headlineItalic,
+                  {
+                    color: palette.warm[50],
+                    fontFamily: typography.fontFamily.displayItalic,
+                  },
+                ]}
+              >
+                {HEADLINE_EMPHASIS}
+              </Text>
             </Text>
-          </Text>
 
-          <Text
-            testID="crisis-subtitle"
-            style={[styles.subtitle, { color: palette.warm[400] }]}
-          >
-            Talk to someone right now — completely confidential, available 24/7.
-          </Text>
+            <Text
+              testID="crisis-subtitle"
+              style={[styles.subtitle, { color: palette.warm[400] }]}
+            >
+              {SUBTITLE}
+            </Text>
+          </View>
         </View>
 
         {/* Resource cards */}
@@ -323,6 +387,68 @@ export function CrisisSupportScreen({
               </View>
             </GlassCard>
           </TouchableOpacity>
+
+          {/*
+            The user's own trusted person.
+
+            Deliberately LAST in this list. 988 is staffed by trained crisis
+            counsellors; a personal contact is not, and must never displace it
+            visually. This entry exists so the contact the user recorded is
+            actually reachable — before this, nothing in the app ever read it.
+
+            The user taps it themselves. Solace does not dial anyone
+            automatically, and `EmergencyContactScreen` now says so.
+          */}
+          {emergencyContact ? (
+            <TouchableOpacity
+              testID="emergency-contact-button"
+              onPress={onCallEmergencyContact}
+              accessibilityRole="button"
+              accessibilityLabel={`Call ${emergencyContact.name}, your emergency contact`}
+              activeOpacity={0.85}
+              style={styles.resourceTouchable}
+            >
+              <GlassCard radius={20} style={styles.glassResource}>
+                <View style={styles.resourceInner}>
+                  <IconTile
+                    iconName="user-round"
+                    hue="sage"
+                    size={48}
+                    iconSize={20}
+                    style={styles.resourceIcon}
+                  />
+                  <View style={styles.resourceBody}>
+                    <Text
+                      style={[
+                        styles.resourceTitle,
+                        {
+                          color: palette.warm[50],
+                          fontFamily: typography.fontFamily.sansMedium,
+                        },
+                      ]}
+                    >
+                      {emergencyContact.name}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.resourceCaption,
+                        { color: palette.warm[400] },
+                      ]}
+                    >
+                      {emergencyContact.relationship
+                        ? `${emergencyContact.relationship} · your emergency contact`
+                        : "Your emergency contact"}
+                    </Text>
+                  </View>
+                  <AppIcon
+                    name="phone"
+                    size={16}
+                    color={palette.warm[500]}
+                  />
+                </View>
+              </GlassCard>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* Talk to AI fallback */}
@@ -427,6 +553,10 @@ export function CrisisSupportScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
+  alertRegion: {
+    alignItems: "center",
+    alignSelf: "stretch",
+  },
   blobWrap: {
     alignItems: "center",
     left: 0,

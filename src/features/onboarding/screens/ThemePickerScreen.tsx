@@ -226,7 +226,7 @@ export function ThemePickerScreen({
                 onPress={() => handleCardPress(preset.id)}
                 accessibilityRole="radio"
                 accessibilityLabel={`${preset.label}: ${preset.description}`}
-                accessibilityState={{ selected: isSelected }}
+                accessibilityState={{ checked: isSelected }}
                 activeOpacity={0.8}
               >
                 {/* Selected checkmark badge — purely visual, card announces selected state */}

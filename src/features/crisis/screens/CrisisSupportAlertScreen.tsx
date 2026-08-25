@@ -20,8 +20,9 @@
  * supportive, non-triggering language per clinical best practices.
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
+  AccessibilityInfo,
   View,
   Text,
   TouchableOpacity,
@@ -30,6 +31,19 @@ import {
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { palette } from "../../../shared/theme";
+
+/**
+ * Alert copy, hoisted verbatim so the spoken announcement can never drift from
+ * what is on screen. The wording is the audit-approved safe language (fix
+ * #86-1) and still awaits clinician sign-off — do not edit.
+ */
+const ALERT_TITLE = "Crisis Pattern Detected";
+const ALERT_BODY =
+  "Our AI noticed patterns in your journal that suggest you may be going " +
+  "through a difficult time. Crisis support is now active.";
+
+/** Spoken on open — title first, so the user hears what this is immediately. */
+const ALERT_ANNOUNCEMENT = `${ALERT_TITLE}. ${ALERT_BODY}`;
 
 interface CrisisSupportAlertScreenProps {
   visible: boolean;
@@ -47,6 +61,20 @@ export function CrisisSupportAlertScreen({
   onClose,
 }: CrisisSupportAlertScreenProps): React.ReactElement | null {
   const [hasAcknowledged, setHasAcknowledged] = useState(false);
+
+  /**
+   * Announce the alert every time it is shown.
+   *
+   * `accessibilityLiveRegion` on the container below is Android-only in RN
+   * 0.81 — on iOS VoiceOver stays silent when this mounts. This runs on the
+   * `visible` edge rather than on mount because the screen is kept mounted and
+   * toggled, so mount-only would miss every re-open.
+   */
+  useEffect(() => {
+    if (visible) {
+      AccessibilityInfo.announceForAccessibility(ALERT_ANNOUNCEMENT);
+    }
+  }, [visible]);
 
   if (!visible) {
     return null;
@@ -89,15 +117,10 @@ export function CrisisSupportAlertScreen({
         </View>
 
         {/* Title — SAFE language per audit fix #86-1 */}
-        <Text style={styles.title}>
-          Crisis Pattern Detected
-        </Text>
+        <Text style={styles.title}>{ALERT_TITLE}</Text>
 
         {/* Description — empathetic, no triggering language */}
-        <Text style={styles.body}>
-          Our AI noticed patterns in your journal that suggest you may be going
-          through a difficult time. Crisis support is now active.
-        </Text>
+        <Text style={styles.body}>{ALERT_BODY}</Text>
 
         {/* Crisis Support Button */}
         <TouchableOpacity
