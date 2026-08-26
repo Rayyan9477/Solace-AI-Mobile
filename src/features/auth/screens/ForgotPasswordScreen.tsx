@@ -52,7 +52,9 @@ export function ForgotPasswordScreen({
         style={[styles.methodOption, isSelected && styles.methodOptionSelected]}
         onPress={() => setSelectedMethod(method)}
         accessibilityRole="radio"
-        accessibilityState={{ selected: isSelected }}
+        // A radio carries its chosen-ness in `checked`; `selected` is the
+        // tab / list-row state and VoiceOver ignores it on this role.
+        accessibilityState={{ checked: isSelected }}
         accessibilityLabel={`${label} recovery method`}
       >
         <View style={styles.methodIconContainer}>
@@ -89,7 +91,12 @@ export function ForgotPasswordScreen({
       </Text>
 
       {/* Recovery Method Options */}
-      <View style={styles.methodsContainer}>
+      <View
+        testID="recovery-method-group"
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Recovery method"
+        style={styles.methodsContainer}
+      >
         {renderMethodOption("2fa", "Use 2FA", <Icon name="shield-checkmark-outline" size={28} color={palette.sage[100]} />)}
         {renderMethodOption("password", "Password", <Icon name="key-outline" size={28} color={palette.sage[100]} />)}
         {renderMethodOption("google", "Google Authenticator", <Icon name="lock-closed-outline" size={28} color={palette.sage[100]} />)}

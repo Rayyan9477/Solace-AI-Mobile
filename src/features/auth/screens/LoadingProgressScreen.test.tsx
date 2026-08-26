@@ -7,6 +7,7 @@
 import React from "react";
 import { render } from "@testing-library/react-native";
 import { LoadingProgressScreen } from "./LoadingProgressScreen";
+import { palette } from "@/shared/theme";
 
 describe("LoadingProgressScreen", () => {
   const mockOnComplete = jest.fn();
@@ -44,7 +45,7 @@ describe("LoadingProgressScreen", () => {
     const { getByTestId } = render(<LoadingProgressScreen progress={50} onComplete={mockOnComplete} />);
     const container = getByTestId("loading-progress-screen");
     const styles = Array.isArray(container.props.style) ? container.props.style : [container.props.style];
-    const hasBackgroundColor = styles.some((s: Record<string, unknown> | null | undefined) => s?.backgroundColor === "#1C1410");
+    const hasBackgroundColor = styles.some((s: Record<string, unknown> | null | undefined) => s?.backgroundColor === palette.midnight[950]);
     expect(hasBackgroundColor).toBe(true);
   });
 

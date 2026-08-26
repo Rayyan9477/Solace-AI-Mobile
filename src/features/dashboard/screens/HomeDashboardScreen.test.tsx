@@ -116,18 +116,18 @@ it("7. tapping mood face calls onMoodChange with correct level", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 8. Selected MoodFace shows accessibilityState.selected = true
+// 8. Chosen MoodFace shows accessibilityState.checked = true
 // ---------------------------------------------------------------------------
-it("8. selected mood face has accessibilityState.selected true", () => {
+it("8. chosen mood face has accessibilityState.checked true", () => {
   const { getByTestId } = render(
     <HomeDashboardScreen {...baseProps} todayMood={4} />,
   );
   const selectedBtn = getByTestId("mood-face-4");
-  expect(selectedBtn.props.accessibilityState?.selected).toBe(true);
+  expect(selectedBtn.props.accessibilityState?.checked).toBe(true);
 
-  // Non-selected should not be selected
+  // Unchosen faces must announce as unchecked, not merely omit the state
   const otherBtn = getByTestId("mood-face-2");
-  expect(otherBtn.props.accessibilityState?.selected).toBe(false);
+  expect(otherBtn.props.accessibilityState?.checked).toBe(false);
 });
 
 // ---------------------------------------------------------------------------
@@ -297,4 +297,19 @@ it("19. custom articles prop replaces DEFAULT_ARTICLES", () => {
   expect(getByTestId("article-card-custom-2")).toBeTruthy();
   // Default articles should not be present
   expect(queryByTestId(`article-card-${DEFAULT_ARTICLES[0].id}`)).toBeNull();
+});
+
+// ---------------------------------------------------------------------------
+// Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+// is for tabs and list rows and announces nothing about the chosen mood.
+// ---------------------------------------------------------------------------
+describe("radio semantics", () => {
+  it("does not use the tab-only `selected` state on a radio", () => {
+    const { getByTestId } = render(
+      <HomeDashboardScreen {...baseProps} todayMood={4} />,
+    );
+    expect(
+      getByTestId("mood-face-4").props.accessibilityState?.selected,
+    ).toBeUndefined();
+  });
 });

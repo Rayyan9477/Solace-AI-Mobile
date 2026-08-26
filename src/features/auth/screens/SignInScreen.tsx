@@ -8,7 +8,7 @@
  * Maps to `prototypes/screens/02-signin.js`.
  */
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -30,6 +30,15 @@ import {
 } from "@/shared/components/primitives";
 import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import { SocialButton } from "@/shared/components/molecules/auth";
+import { validateSignIn } from "./signInValidation";
+
+/**
+ * Hint read out when the CTA is disabled. A disabled control with no stated
+ * reason is the same accessibility failure as a button that silently does
+ * nothing, just in a different costume.
+ */
+const DISABLED_CTA_HINT =
+  "Enter your email address and password to enable sign in";
 
 export interface SignInScreenProps {
   onBack: () => void;
@@ -56,8 +65,41 @@ export function SignInScreen({
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
+  // A field is "touched" once the user has typed into it. Errors are withheld
+  // until then: an untouched empty form is invalid, but scolding someone who
+  // has not started typing is hostile, and the disabled CTA already carries
+  // the message via its hint.
+  const [emailTouched, setEmailTouched] = useState<boolean>(false);
+  const [passwordTouched, setPasswordTouched] = useState<boolean>(false);
+
+  const validation = useMemo(
+    () => validateSignIn(email, password),
+    [email, password],
+  );
+
+  const emailError = emailTouched ? validation.emailError : undefined;
+  const passwordError = passwordTouched ? validation.passwordError : undefined;
+
+  const handleEmailChange = (text: string): void => {
+    setEmailTouched(true);
+    setEmail(text);
+  };
+
+  const handlePasswordChange = (text: string): void => {
+    setPasswordTouched(true);
+    setPassword(text);
+  };
+
   const handleSignIn = (): void => {
-    onSignIn(email, password);
+    // The CTA is already disabled while invalid; this guard covers the case
+    // where a press still lands (platform quirks, automation) so the screen
+    // can never hand the adapter credentials it has itself rejected.
+    if (!validation.isValid) {
+      setEmailTouched(true);
+      setPasswordTouched(true);
+      return;
+    }
+    onSignIn(email.trim(), password);
   };
 
   return (
@@ -131,12 +173,18 @@ export function SignInScreen({
             <GlassInput
               testID="email"
               value={email}
-              onChangeText={setEmail}
+              onChangeText={handleEmailChange}
               placeholder="you@example.com"
               iconName="mail"
               keyboardType="email-address"
               autoComplete="email"
-              accessibilityLabel="Email address"
+              errorText={emailError}
+              // Folding the message into the label is what makes the error
+              // reachable when a screen reader focuses the field itself —
+              // the alert below only fires as it appears.
+              accessibilityLabel={
+                emailError ? `Email address, ${emailError}` : "Email address"
+              }
             />
           </View>
 
@@ -145,12 +193,15 @@ export function SignInScreen({
             <GlassInput
               testID="password"
               value={password}
-              onChangeText={setPassword}
+              onChangeText={handlePasswordChange}
               placeholder="Password"
               iconName="lock"
               secureTextEntry
               autoComplete="password"
-              accessibilityLabel="Password"
+              errorText={passwordError}
+              accessibilityLabel={
+                passwordError ? `Password, ${passwordError}` : "Password"
+              }
             />
             <TouchableOpacity
               testID="forgot-password-link"
@@ -186,9 +237,10 @@ export function SignInScreen({
             variant="primary"
             fullWidth
             loading={loading}
-            disabled={loading}
+            disabled={loading || !validation.isValid}
             onPress={handleSignIn}
             accessibilityLabel="Sign In"
+            accessibilityHint={validation.isValid ? undefined : DISABLED_CTA_HINT}
             style={{
               ...styles.signInButton,
               backgroundColor: palette.sage[500],

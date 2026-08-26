@@ -7,6 +7,7 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { ForgotPasswordScreen } from "./ForgotPasswordScreen";
+import { palette } from "@/shared/theme";
 
 describe("ForgotPasswordScreen", () => {
   const mockOnBack = jest.fn();
@@ -69,6 +70,45 @@ describe("ForgotPasswordScreen", () => {
     expect(method2fa).toBeTruthy();
   });
 
+  // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`
+  // is the tab / list-row state and announces nothing about the chosen option.
+  describe("radio semantics", () => {
+    it("announces the chosen method via accessibilityState.checked", () => {
+      const { getByTestId } = render(<ForgotPasswordScreen {...defaultProps} />);
+      expect(
+        getByTestId("method-password").props.accessibilityState?.checked,
+      ).toBe(true);
+      expect(getByTestId("method-2fa").props.accessibilityState?.checked).toBe(
+        false,
+      );
+    });
+
+    it("moves `checked` to the method the user picks", () => {
+      const { getByTestId } = render(<ForgotPasswordScreen {...defaultProps} />);
+      fireEvent.press(getByTestId("method-2fa"));
+      expect(getByTestId("method-2fa").props.accessibilityState?.checked).toBe(
+        true,
+      );
+      expect(
+        getByTestId("method-password").props.accessibilityState?.checked,
+      ).toBe(false);
+    });
+
+    it("does not use the tab-only `selected` state on a radio", () => {
+      const { getByTestId } = render(<ForgotPasswordScreen {...defaultProps} />);
+      expect(
+        getByTestId("method-password").props.accessibilityState?.selected,
+      ).toBeUndefined();
+    });
+
+    it("groups the methods in a radiogroup", () => {
+      const { getByTestId } = render(<ForgotPasswordScreen {...defaultProps} />);
+      expect(getByTestId("recovery-method-group").props.accessibilityRole).toBe(
+        "radiogroup",
+      );
+    });
+  });
+
   it("displays send password button", () => {
     const { getByTestId } = render(<ForgotPasswordScreen {...defaultProps} />);
     expect(getByTestId("send-password-button")).toBeTruthy();
@@ -92,7 +132,7 @@ describe("ForgotPasswordScreen", () => {
     const container = getByTestId("forgot-password-screen");
     const { StyleSheet } = require("react-native");
     const flatStyle = StyleSheet.flatten(container.props.style);
-    expect(flatStyle).toEqual(expect.objectContaining({ backgroundColor: "#1C1410" }));
+    expect(flatStyle).toEqual(expect.objectContaining({ backgroundColor: palette.midnight[950] }));
   });
 
   it("send password button has proper accessibility", () => {

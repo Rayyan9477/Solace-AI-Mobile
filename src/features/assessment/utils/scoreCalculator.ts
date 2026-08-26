@@ -1,3 +1,17 @@
+/**
+ * Solace score calculator — pure scoring for the onboarding assessment.
+ *
+ * This module is deliberately presentation-free. Until Phase 1 item 1.4 each
+ * breakdown row carried a raw `color` hex (the pre-cosmic olive / brown-orange
+ * / clinical-red trio) and `AssessmentResultsScreen` switched on those exact
+ * strings to pick a bar gradient. When the palette moved to cosmic the sentinel
+ * stopped matching, so every bar silently rendered one variant and a Mood of 20
+ * looked identical to a Stress of 95.
+ *
+ * The calculator now emits a semantic {@link ScoreBand} and the screen owns the
+ * band → cosmic-token mapping. No colour value may re-enter this file.
+ */
+
 export interface AssessmentAnswers {
   primaryConcern?: string;
   age?: number;
@@ -14,11 +28,48 @@ export interface AssessmentAnswers {
   otherSymptoms?: string[];
 }
 
+/**
+ * How a 0-100 sub-score reads, independent of how it renders.
+ *
+ * `good` = holding steady · `warn` = worth attention · `bad` = needs support.
+ * Consumers map this to their own design tokens; the calculator never does.
+ */
+export type ScoreBand = 'good' | 'warn' | 'bad';
+
+/** A single dimension of the assessment result (mood, stress, lifestyle). */
+export interface ScoreBreakdownRow {
+  label: string;
+  /** 0-100 for this dimension alone — not a share of the overall score. */
+  score: number;
+  band: ScoreBand;
+}
+
 export interface ScoreResult {
   score: number;
   category: 'healthy' | 'unstable' | 'critical';
-  breakdown: Array<{ label: string; score: number; color: string }>;
+  breakdown: ScoreBreakdownRow[];
   recommendations: string[];
+}
+
+/** At or above this a score reads as `good`. Shared with the overall category. */
+const GOOD_THRESHOLD = 70;
+
+/** At or above this (but below {@link GOOD_THRESHOLD}) a score reads as `warn`. */
+const WARN_THRESHOLD = 40;
+
+/**
+ * Classify a 0-100 score into a semantic band.
+ *
+ * Both boundaries are inclusive at their lower edge: 70 → `good`, 40 → `warn`,
+ * 39 → `bad`. The overall category uses the same cut points, so a row's band
+ * and the headline above it speak the same language. Rows are scored
+ * independently of the total, so a `good` row under a "needs attention"
+ * headline is legitimate — one strong dimension does not lift the whole.
+ */
+function bandForScore(score: number): ScoreBand {
+  if (score >= GOOD_THRESHOLD) return 'good';
+  if (score >= WARN_THRESHOLD) return 'warn';
+  return 'bad';
 }
 
 export function calculateSolaceScore(answers: AssessmentAnswers): ScoreResult {
@@ -55,17 +106,22 @@ export function calculateSolaceScore(answers: AssessmentAnswers): ScoreResult {
   totalScore = Math.max(0, Math.min(100, totalScore));
 
   // Determine category
-  const category = totalScore >= 70 ? 'healthy' : totalScore >= 40 ? 'unstable' : 'critical';
+  const category =
+    totalScore >= GOOD_THRESHOLD
+      ? 'healthy'
+      : totalScore >= WARN_THRESHOLD
+        ? 'unstable'
+        : 'critical';
 
   // Build breakdown
   const moodScore = Math.max(0, Math.min(100, 50 + (moodScores[answers.moodLevel ?? 'neutral'] ?? 0) * 2));
   const stressScore = Math.max(0, Math.min(100, 100 - ((answers.stressLevel ?? 3) - 1) * 20));
   const lifestyleScore = Math.max(0, Math.min(100, 50 + (exerciseScores[answers.exerciseFrequency ?? 'sometimes'] ?? 0) * 2 + (answers.hasTherapist ? 10 : 0)));
 
-  const breakdown = [
-    { label: 'Mood & Emotions', score: moodScore, color: moodScore >= 70 ? '#9AAD5C' : moodScore >= 40 ? '#E8853A' : '#EF4444' },
-    { label: 'Stress Management', score: stressScore, color: stressScore >= 70 ? '#9AAD5C' : stressScore >= 40 ? '#E8853A' : '#EF4444' },
-    { label: 'Lifestyle & Support', score: lifestyleScore, color: lifestyleScore >= 70 ? '#9AAD5C' : lifestyleScore >= 40 ? '#E8853A' : '#EF4444' },
+  const breakdown: ScoreBreakdownRow[] = [
+    { label: 'Mood & Emotions', score: moodScore, band: bandForScore(moodScore) },
+    { label: 'Stress Management', score: stressScore, band: bandForScore(stressScore) },
+    { label: 'Lifestyle & Support', score: lifestyleScore, band: bandForScore(lifestyleScore) },
   ];
 
   // Generate recommendations

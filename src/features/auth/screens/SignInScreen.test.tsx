@@ -7,6 +7,11 @@ import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 
 import { SignInScreen } from "./SignInScreen";
+import {
+  EMPTY_EMAIL_MESSAGE,
+  EMPTY_PASSWORD_MESSAGE,
+  INVALID_EMAIL_MESSAGE,
+} from "./signInValidation";
 
 // Helpers ─────────────────────────────────────────────────────────────────────
 
@@ -133,4 +138,171 @@ it("renders errorMessage when provided", () => {
   );
   expect(getByTestId("error-message")).toBeTruthy();
   expect(getByText("Invalid credentials")).toBeTruthy();
+});
+
+// 13+ ── form validation (Phase 1 item 1.5) ────────────────────────────────────
+//
+// Before this item the CTA was live on an empty form and the screen handed
+// blank credentials to the adapter, which authenticated unconditionally.
+
+describe("form validation", () => {
+  /** Fill both fields with a pair the validator accepts. */
+  function fillValidCredentials(getByTestId: (id: string) => { props: Record<string, unknown> }): void {
+    fireEvent.changeText(getByTestId("email-input"), "someone@example.com");
+    fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+  }
+
+  describe("CTA gating", () => {
+    it("disables the Sign In CTA while both fields are empty", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      expect(
+        getByTestId("sign-in-button").props.accessibilityState?.disabled,
+      ).toBe(true);
+    });
+
+    it("keeps the Sign In CTA disabled while the email is malformed", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      expect(
+        getByTestId("sign-in-button").props.accessibilityState?.disabled,
+      ).toBe(true);
+    });
+
+    it("keeps the Sign In CTA disabled while the password is blank", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "someone@example.com");
+      expect(
+        getByTestId("sign-in-button").props.accessibilityState?.disabled,
+      ).toBe(true);
+    });
+
+    it("enables the Sign In CTA only after both fields become valid", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      expect(
+        getByTestId("sign-in-button").props.accessibilityState?.disabled,
+      ).toBe(true);
+      fillValidCredentials(getByTestId);
+      expect(
+        getByTestId("sign-in-button").props.accessibilityState?.disabled,
+      ).toBe(false);
+    });
+
+    it("does not call onSignIn when the form is empty", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.press(getByTestId("sign-in-button"));
+      expect(mockOnSignIn).not.toHaveBeenCalled();
+    });
+
+    it("does not call onSignIn when the email is malformed", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      fireEvent.press(getByTestId("sign-in-button"));
+      expect(mockOnSignIn).not.toHaveBeenCalled();
+    });
+
+    it("trims the email before handing it to onSignIn", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "  someone@example.com  ");
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      fireEvent.press(getByTestId("sign-in-button"));
+      expect(mockOnSignIn).toHaveBeenCalledWith("someone@example.com", "s3cr3t!");
+    });
+  });
+
+  describe("inline field errors", () => {
+    it("stays quiet until a field is touched, then reports it", () => {
+      const { getByTestId, queryByTestId } = render(<SignInScreen {...defaultProps} />);
+      // An untouched empty form is invalid, but shouting at a user who has
+      // not started typing is hostile — the disabled CTA carries the message.
+      expect(queryByTestId("email-error")).toBeNull();
+      expect(queryByTestId("password-error")).toBeNull();
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(queryByTestId("email-error")).not.toBeNull();
+    });
+
+    it("shows an inline email error once an invalid address is typed", () => {
+      const { getByTestId, getByText } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(getByTestId("email-error")).toBeTruthy();
+      expect(getByText(INVALID_EMAIL_MESSAGE)).toBeTruthy();
+    });
+
+    it("shows an inline email error when the address is typed then cleared", () => {
+      const { getByTestId, getByText } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "a@b.com");
+      fireEvent.changeText(getByTestId("email-input"), "");
+      expect(getByText(EMPTY_EMAIL_MESSAGE)).toBeTruthy();
+    });
+
+    it("shows an inline password error when the password is typed then cleared", () => {
+      const { getByTestId, getByText } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      fireEvent.changeText(getByTestId("password-input"), "");
+      expect(getByTestId("password-error")).toBeTruthy();
+      expect(getByText(EMPTY_PASSWORD_MESSAGE)).toBeTruthy();
+    });
+
+    it("clears the inline email error once the address becomes valid", () => {
+      const { getByTestId, queryByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(queryByTestId("email-error")).not.toBeNull();
+      fireEvent.changeText(getByTestId("email-input"), "someone@example.com");
+      expect(queryByTestId("email-error")).toBeNull();
+    });
+
+    it("does not leak the password error onto the untouched email field", () => {
+      const { getByTestId, queryByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      fireEvent.changeText(getByTestId("password-input"), "");
+      expect(queryByTestId("password-error")).not.toBeNull();
+      expect(queryByTestId("email-error")).toBeNull();
+    });
+  });
+
+  describe("accessibility of the errors", () => {
+    it("announces the email error with an alert role", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(getByTestId("email-error").props.accessibilityRole).toBe("alert");
+    });
+
+    it("associates the email error with the email field via its label", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(getByTestId("email-input").props.accessibilityLabel).toBe(
+        `Email address, ${INVALID_EMAIL_MESSAGE}`,
+      );
+    });
+
+    it("associates the password error with the password field via its label", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("password-input"), "s3cr3t!");
+      fireEvent.changeText(getByTestId("password-input"), "");
+      expect(getByTestId("password-input").props.accessibilityLabel).toBe(
+        `Password, ${EMPTY_PASSWORD_MESSAGE}`,
+      );
+    });
+
+    it("restores the plain field label once the field becomes valid again", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      fireEvent.changeText(getByTestId("email-input"), "not-an-email");
+      expect(getByTestId("email-input").props.accessibilityLabel).toBe(
+        `Email address, ${INVALID_EMAIL_MESSAGE}`,
+      );
+      fillValidCredentials(getByTestId);
+      expect(getByTestId("email-input").props.accessibilityLabel).toBe("Email address");
+      expect(getByTestId("password-input").props.accessibilityLabel).toBe("Password");
+    });
+
+    it("explains via accessibilityHint why the disabled CTA cannot be used, and drops the hint once it can", () => {
+      const { getByTestId } = render(<SignInScreen {...defaultProps} />);
+      expect(getByTestId("sign-in-button").props.accessibilityHint).toBe(
+        "Enter your email address and password to enable sign in",
+      );
+      fillValidCredentials(getByTestId);
+      expect(getByTestId("sign-in-button").props.accessibilityHint).toBeUndefined();
+    });
+  });
 });

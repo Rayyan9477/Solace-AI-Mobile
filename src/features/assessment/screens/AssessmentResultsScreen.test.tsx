@@ -7,7 +7,23 @@
 
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
+import { LinearGradient } from "expo-linear-gradient";
+
+import { palette } from "@/shared/theme/colors";
 import { AssessmentResultsScreen } from "./AssessmentResultsScreen";
+
+/**
+ * Reads the gradient stops the StatBar resolved from the active theme.
+ *
+ * Asserting the stops (not the `variant` prop) proves the whole band →
+ * cosmic-token path, including `useTheme()` inside StatBar. Expectations
+ * compare against palette TOKENS, never hex, so a palette retune is churn-free.
+ */
+function gradientStopsOf(bar: {
+  findAllByType: (type: unknown) => Array<{ props: Record<string, unknown> }>;
+}): unknown {
+  return bar.findAllByType(LinearGradient)[0]?.props.colors;
+}
 
 describe("AssessmentResultsScreen (prototype v4.2)", () => {
   const onContinue = jest.fn();
@@ -18,10 +34,10 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
     score: 68,
     category: "unstable" as const,
     breakdown: [
-      { label: "Mood", score: 72, color: "#9BC4B0", note: "Feeling balanced" },
-      { label: "Stress", score: 58, color: "#F4A77E", note: "A bit elevated" },
-      { label: "Sleep", score: 81, color: "#A89AE0", note: "Sleeping well" },
-      { label: "Social", score: 62, color: "#8AA3FF", note: "Could connect more" },
+      { label: "Mood", score: 72, band: "good" as const, note: "Feeling balanced" },
+      { label: "Stress", score: 58, band: "warn" as const, note: "A bit elevated" },
+      { label: "Sleep", score: 81, band: "good" as const, note: "Sleeping well" },
+      { label: "Social", score: 62, band: "warn" as const, note: "Could connect more" },
     ],
     recommendations: [
       { iconName: "wind", label: "Try the 4-7-8 breathing exercise", duration: "4 min" },
@@ -99,6 +115,51 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
     const { getByText } = render(<AssessmentResultsScreen {...baseProps} />);
     expect(getByText("Feeling balanced")).toBeTruthy();
     expect(getByText("A bit elevated")).toBeTruthy();
+  });
+
+  describe("breakdown band → StatBar gradient", () => {
+    // One row per band so a regression collapsing them all onto one variant
+    // (the pre-1.4 hex-sentinel bug) cannot pass.
+    const bandProps = {
+      ...baseProps,
+      breakdown: [
+        { label: "Mood", score: 82, band: "good" as const },
+        { label: "Stress", score: 55, band: "warn" as const },
+        { label: "Sleep", score: 24, band: "bad" as const },
+      ],
+    };
+
+    it("renders a 'good' band with the sage gradient", () => {
+      const { getByTestId } = render(<AssessmentResultsScreen {...bandProps} />);
+      expect(gradientStopsOf(getByTestId("breakdown-bar-mood"))).toEqual([
+        palette.sage[300],
+        palette.aurora[300],
+      ]);
+    });
+
+    it("renders a 'warn' band with the peach gradient", () => {
+      const { getByTestId } = render(<AssessmentResultsScreen {...bandProps} />);
+      expect(gradientStopsOf(getByTestId("breakdown-bar-stress"))).toEqual([
+        palette.peach[300],
+        palette.peach[500],
+      ]);
+    });
+
+    it("renders a 'bad' band with the lavender gradient", () => {
+      const { getByTestId } = render(<AssessmentResultsScreen {...bandProps} />);
+      expect(gradientStopsOf(getByTestId("breakdown-bar-sleep"))).toEqual([
+        palette.lavender[300],
+        palette.lavender[500],
+      ]);
+    });
+
+    it("gives each band a distinct gradient", () => {
+      const { getByTestId } = render(<AssessmentResultsScreen {...bandProps} />);
+      const stops = ["mood", "stress", "sleep"].map((slug) =>
+        JSON.stringify(gradientStopsOf(getByTestId(`breakdown-bar-${slug}`))),
+      );
+      expect(new Set(stops).size).toBe(3);
+    });
   });
 
   it("renders recommendations section", () => {

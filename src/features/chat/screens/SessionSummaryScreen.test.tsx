@@ -15,6 +15,7 @@ import { fireEvent, render } from "@testing-library/react-native";
 
 import { ThemeProvider } from "@/shared/theme/useTheme";
 import {
+  DEFAULT_SMALL_ACTION,
   DEFAULT_TECHNIQUES,
   DEFAULT_TOPIC,
   SessionSummaryScreen,
@@ -30,6 +31,22 @@ const baseProps: SessionSummaryScreenProps = {
   onScheduleReminder: jest.fn(),
   onBackToHome: jest.fn(),
 };
+
+/**
+ * A complete session. Lives here, not in the screen: production code must never
+ * ship a fallback that invents a clinical record.
+ */
+const SESSION = {
+  firstName: "Rayyan",
+  sessionDate: "April 9",
+  sessionMinutes: 14,
+  topic: DEFAULT_TOPIC,
+  techniques: DEFAULT_TECHNIQUES,
+  smallAction: DEFAULT_SMALL_ACTION,
+};
+
+/** Props for a screen summarising a session that really happened. */
+const sessionProps = { ...baseProps, ...SESSION };
 
 describe("SessionSummaryScreen (v4.2 #26)", () => {
   beforeEach(() => {
@@ -95,16 +112,16 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
     expect(getByText("Alex.")).toBeTruthy();
   });
 
-  it("uses default first name 'Rayyan' when prop omitted", () => {
+  it("renders the supplied first name", () => {
     const { getByText } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByText("Rayyan.")).toBeTruthy();
   });
 
   it("renders the topic card summary", () => {
     const { getByTestId } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByTestId("topic-summary")).toBeTruthy();
     expect(getByTestId("topic-summary").props.children).toBe(
@@ -114,7 +131,7 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
 
   it("renders all default topic tags", () => {
     const { getByTestId } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     DEFAULT_TOPIC.tags.forEach((tag) => {
       expect(getByTestId(`topic-tag-${tag}`)).toBeTruthy();
@@ -123,7 +140,7 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
 
   it("renders the techniques card with all default techniques", () => {
     const { getByTestId } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByTestId("techniques-card")).toBeTruthy();
     DEFAULT_TECHNIQUES.forEach((t) => {
@@ -133,7 +150,7 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
 
   it("renders technique name and caption text", () => {
     const { getByText } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByText("Thought reframing")).toBeTruthy();
     expect(getByText("CBT technique")).toBeTruthy();
@@ -142,14 +159,14 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
 
   it("renders the small-action card", () => {
     const { getByTestId } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByTestId("small-action-card")).toBeTruthy();
   });
 
   it("renders the schedule-reminder CTA", () => {
     const { getByTestId, getByText } = renderWithTheme(
-      <SessionSummaryScreen {...baseProps} />,
+      <SessionSummaryScreen {...sessionProps} />,
     );
     expect(getByTestId("schedule-reminder-button")).toBeTruthy();
     expect(getByText("Schedule reminder")).toBeTruthy();
@@ -159,7 +176,7 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
     const onScheduleReminder = jest.fn();
     const { getByTestId } = renderWithTheme(
       <SessionSummaryScreen
-        {...baseProps}
+        {...sessionProps}
         onScheduleReminder={onScheduleReminder}
       />,
     );
@@ -208,5 +225,79 @@ describe("SessionSummaryScreen (v4.2 #26)", () => {
       <SessionSummaryScreen {...baseProps} />,
     );
     expect(queryByText(/freud/i)).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Truthfulness contract (Phase 1 follow-up, 2026-07-28)
+//
+// This screen fabricated an entire clinical record. Every field defaulted:
+// `firstName = "Rayyan"` (the developer's own name), `sessionDate = "April 9"`,
+// `sessionMinutes = 14`, plus a DEFAULT_TOPIC reading "You shared about work
+// stress and how anxiety shows up before meetings. We explored thought
+// patterns and practiced a grounding exercise together.", DEFAULT_TECHNIQUES
+// naming CBT techniques as though they had been used, and a DEFAULT_SMALL_ACTION
+// prescribing "the 5-minute breathing exercise before your 3pm meeting".
+//
+// `SessionSummaryScreenContainer` in ChatStack passes none of them, so the
+// screen would have presented an invented therapy session as the user's own.
+//
+// It happens to be unreachable today — nothing navigates to SessionSummary —
+// which is the only reason no user has seen it. That makes this a landmine
+// rather than a live defect, and the fix is the same either way: a screen that
+// summarises a session it was told nothing about must say so.
+// ---------------------------------------------------------------------------
+
+describe("SessionSummaryScreen — truthfulness with no session", () => {
+  const render_ = () => render(<SessionSummaryScreen {...baseProps} />);
+
+  it("does not greet the user by the developer's name", () => {
+    const { queryByText } = render_();
+    expect(queryByText(/Rayyan/)).toBeNull();
+  });
+
+  it("does not invent a session date or duration", () => {
+    const { queryByText } = render_();
+    expect(queryByText(/April 9/)).toBeNull();
+    expect(queryByText(/14 MIN/i)).toBeNull();
+  });
+
+  it("does not invent what was discussed", () => {
+    const { queryByText, queryByTestId } = render_();
+    expect(queryByText(/work stress and how anxiety shows up/i)).toBeNull();
+    expect(queryByTestId("topic-hero")).toBeNull();
+  });
+
+  it("does not claim therapeutic techniques were used", () => {
+    const { queryByTestId, queryByText } = render_();
+    expect(queryByTestId("techniques-card")).toBeNull();
+    expect(queryByText(/Thought reframing/i)).toBeNull();
+  });
+
+  it("does not prescribe an action for a session that did not happen", () => {
+    const { queryByTestId, queryByText } = render_();
+    expect(queryByTestId("small-action-card")).toBeNull();
+    expect(queryByText(/before your 3pm meeting/i)).toBeNull();
+  });
+
+  it("renders an honest empty state instead", () => {
+    const { getByTestId } = render_();
+    expect(getByTestId("session-summary-empty")).toBeTruthy();
+  });
+
+  it("renders the real session when it is given one", () => {
+    const { getByTestId, getByText } = render(
+      <SessionSummaryScreen
+        {...baseProps}
+        firstName="Sam"
+        sessionDate="July 28"
+        sessionMinutes={9}
+        topic={{ summary: "We talked about sleep.", tags: ["Sleep"] }}
+      />,
+    );
+    expect(getByText(/Sam\./)).toBeTruthy();
+    expect(getByTestId("topic-summary").props.children).toBe(
+      "We talked about sleep.",
+    );
   });
 });
