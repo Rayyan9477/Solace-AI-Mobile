@@ -12,6 +12,10 @@
  * Reads use `useEffect`-driven async hydration with a SkeletonShimmer
  * fallback while `isReady === false`; the writer route persists each new
  * entry via `mood.create()` before navigating back.
+ *
+ * Phase 1.6: the writer route no longer swallows a failed `mood.create()`.
+ * Dismissing the composer was itself the optimistic "it saved" signal, so a
+ * rejected write now keeps the user where they are and says so.
  */
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -28,6 +32,7 @@ import type {
 } from "../../../features/mood/screens/MoodCalendarScreen";
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import type {
   MoodCalendarCell,
@@ -59,7 +64,8 @@ const MOOD_LABELS: Record<MoodLevel, string> = {
 // ---------------------------------------------------------------------------
 
 function MoodSelectorRoute({ navigation }: any): React.ReactElement {
-  const { mood, isReady } = useRepositories();
+  const { mood } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [selectedIndex, setSelectedIndex] = React.useState(2);
   const [selectedInfluences, setSelectedInfluences] = React.useState<string[]>(
     [],
@@ -71,8 +77,11 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
       Math.max(selectedIndex + 1, 1),
       5,
     ) as MoodLevel);
-    const persist = async (): Promise<void> => {
-      if (!isReady) return;
+    // No `isReady` guard: the no-op bundle's `create` rejects with
+    // "Repositories not ready", which lands in the same catch and tells the
+    // user the truth. The old guard returned early and then navigated back
+    // anyway, which is how the web preview silently dropped every check-in.
+    void (async () => {
       try {
         await mood.create({
           level: moodLevel,
@@ -81,26 +90,43 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
             ? selectedInfluences
             : undefined,
         });
-      } catch {
-        // Persistence failure must not block navigation; the user-facing
-        // affordance for retry will land in a future sprint.
+        navigation.goBack();
+      } catch (error) {
+        // Staying put IS the rollback — dismissing the composer was the only
+        // signal the user had that the check-in had been recorded.
+        reportWriteFailure({
+          operation: "mood.create",
+          error,
+          message:
+            "We couldn't save this check-in. Your note is still here — try again.",
+          context: { level: moodLevel },
+        });
       }
-    };
-    void persist().finally(() => navigation.goBack());
-  }, [isReady, mood, navigation, note, selectedIndex, selectedInfluences]);
+    })();
+  }, [
+    mood,
+    navigation,
+    note,
+    reportWriteFailure,
+    selectedIndex,
+    selectedInfluences,
+  ]);
 
   return (
-    <MoodSelectorScreen
-      selectedMoodIndex={selectedIndex}
-      moodOptions={DEFAULT_MOOD_OPTIONS}
-      onBack={() => navigation.goBack()}
-      onMoodChange={setSelectedIndex}
-      onSetMood={handleSetMood}
-      selectedInfluences={selectedInfluences}
-      onInfluencesChange={setSelectedInfluences}
-      note={note}
-      onNoteChange={setNote}
-    />
+    <>
+      <MoodSelectorScreen
+        selectedMoodIndex={selectedIndex}
+        moodOptions={DEFAULT_MOOD_OPTIONS}
+        onBack={() => navigation.goBack()}
+        onMoodChange={setSelectedIndex}
+        onSetMood={handleSetMood}
+        selectedInfluences={selectedInfluences}
+        onInfluencesChange={setSelectedInfluences}
+        note={note}
+        onNoteChange={setNote}
+      />
+      {failureToast}
+    </>
   );
 }
 
@@ -142,10 +168,15 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
     );
   }
 
-  const weekly = buildWeeklyMoodEntries(data.recent);
+  // Truthfulness contract (Phase 1): with no entries there is nothing to
+  // average and no trend to draw. Passing `undefined` lets the screen render
+  // its empty state; previously this sent seven flat bars and "Avg 0/5",
+  // which read as real data the user had produced.
+  const hasEntries = data.recent.length > 0;
+  const weekly = hasEntries ? buildWeeklyMoodEntries(data.recent) : undefined;
   const latestLevel = data.latest?.level;
   const latestLabel = latestLevel ? MOOD_LABELS[latestLevel] : undefined;
-  const averageScore = computeAverageScore(data.recent);
+  const averageScore = hasEntries ? computeAverageScore(data.recent) : undefined;
 
   return (
     <MoodDashboardScreen

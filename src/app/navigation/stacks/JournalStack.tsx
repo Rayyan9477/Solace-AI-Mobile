@@ -11,6 +11,11 @@
  * fallback while `isReady === false`; the composer persists each new entry
  * via `journal.create()` (or `journal.update()` when editing) before
  * navigating back.
+ *
+ * Phase 1.6: the composer no longer closes on a failed save. It used to run
+ * `persist().finally(goBack)` around a bare `catch {}`, so a rejected write
+ * dismissed the screen and destroyed the draft — the most damaging of the ten
+ * swallowed writes, because the text was the user's own.
  */
 
 import React, { useState } from "react";
@@ -32,6 +37,8 @@ import type {
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import type { JournalEntry } from "../../../shared/data/types";
 
@@ -58,6 +65,7 @@ function TextJournalComposerScreenAdapter({
   "TextJournalComposer" | "CreateJournalEntry" | "EditJournalEntry"
 >): React.ReactElement {
   const { journal, isReady } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const editingId = (route.params as any)?.entryId as string | undefined;
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -85,30 +93,50 @@ function TextJournalComposerScreenAdapter({
   }, [editingId, isReady, journal]);
 
   const handleSave = React.useCallback(() => {
-    const persist = async (): Promise<void> => {
-      if (!isReady || body.trim().length === 0) return;
+    // An empty body is not a failed save — there is nothing to keep, so close
+    // as before. Anything the user typed, we either persist or hold on to.
+    if (body.trim().length === 0) {
+      navigation.goBack();
+      return;
+    }
+    const draft = {
+      title: title.trim().length > 0 ? title.trim() : undefined,
+      body: body.trim(),
+      moodLevel: moodLevel ?? undefined,
+      hashtags: hashtags.length > 0 ? hashtags : undefined,
+    };
+    void (async () => {
       try {
         if (editingId) {
-          await journal.update(editingId, {
-            title: title.trim().length > 0 ? title.trim() : undefined,
-            body: body.trim(),
-            moodLevel: moodLevel ?? undefined,
-            hashtags: hashtags.length > 0 ? hashtags : undefined,
-          });
+          await journal.update(editingId, draft);
         } else {
-          await journal.create({
-            title: title.trim().length > 0 ? title.trim() : undefined,
-            body: body.trim(),
-            moodLevel: moodLevel ?? undefined,
-            hashtags: hashtags.length > 0 ? hashtags : undefined,
-          });
+          await journal.create(draft);
         }
-      } catch {
-        // Persistence failure must not block navigation.
+        navigation.goBack();
+      } catch (error) {
+        // The draft only exists in this component's state. Closing the screen
+        // — which the old `.finally(goBack)` did unconditionally — is what
+        // actually lost the entry; the toast alone would not have saved it.
+        reportWriteFailure({
+          operation: editingId ? "journal.update" : "journal.create",
+          error,
+          message:
+            "We couldn't save this entry. It's still here — try again in a moment.",
+          // Never log the body: it is the most sensitive text in the app.
+          context: { editing: Boolean(editingId) },
+        });
       }
-    };
-    void persist().finally(() => navigation.goBack());
-  }, [body, editingId, hashtags, isReady, journal, moodLevel, navigation, title]);
+    })();
+  }, [
+    body,
+    editingId,
+    hashtags,
+    journal,
+    moodLevel,
+    navigation,
+    reportWriteFailure,
+    title,
+  ]);
 
   if (!hydrated) {
     return (
@@ -117,25 +145,28 @@ function TextJournalComposerScreenAdapter({
   }
 
   return (
-    <TextJournalComposerScreen
-      title={title}
-      onTitleChange={setTitle}
-      body={body}
-      onBodyChange={setBody}
-      moodLevel={moodLevel}
-      onMoodLevelChange={setMoodLevel}
-      hashtags={hashtags}
-      onHashtagsChange={setHashtags}
-      onClose={() => navigation.goBack()}
-      onSave={handleSave}
-      onCrisisDetected={() => {
-        // Classifier tripwire — open the root-mounted crisis modal.
-        // Save is not blocked; modal is additive overlay.
-        navigation
-          .getParent<NavigationProp<RootStackParamList>>()
-          ?.navigate("CrisisModal", { screen: "CrisisSupport" });
-      }}
-    />
+    <>
+      <TextJournalComposerScreen
+        title={title}
+        onTitleChange={setTitle}
+        body={body}
+        onBodyChange={setBody}
+        moodLevel={moodLevel}
+        onMoodLevelChange={setMoodLevel}
+        hashtags={hashtags}
+        onHashtagsChange={setHashtags}
+        onClose={() => navigation.goBack()}
+        onSave={handleSave}
+        onCrisisDetected={() => {
+          // Classifier tripwire — open the root-mounted crisis modal.
+          // Save is not blocked; modal is additive overlay.
+          navigation
+            .getParent<NavigationProp<RootStackParamList>>()
+            ?.navigate("CrisisModal", { screen: "CrisisSupport" });
+        }}
+      />
+      {failureToast}
+    </>
   );
 }
 
@@ -216,9 +247,12 @@ function JournalEntryDetailScreenAdapter({
         const found = await journal.byId(entryId);
         if (cancelled) return;
         setEntry(found);
-      } catch {
+      } catch (error) {
         // Repo failure must not strand the user on a skeleton — we still
-        // flip loaded so the screen renders the empty state.
+        // flip loaded so the screen renders the empty state. No toast: a
+        // failed READ already shows as "nothing here", and unlike a failed
+        // write it has destroyed nothing. It still deserves a breadcrumb.
+        logSilentFailure("journal.byId", error, { entryId });
       } finally {
         if (!cancelled) setLoaded(true);
       }

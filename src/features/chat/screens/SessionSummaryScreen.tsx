@@ -172,12 +172,19 @@ function CheckHero(): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 export function SessionSummaryScreen({
-  firstName = "Rayyan",
-  sessionDate = "April 9",
-  sessionMinutes = 14,
-  topic = DEFAULT_TOPIC,
-  techniques = DEFAULT_TECHNIQUES,
-  smallAction = DEFAULT_SMALL_ACTION,
+  // Truthfulness contract (Phase 1): every one of these defaulted, so the
+  // screen presented an invented therapy session — the developer's own first
+  // name, a date, a duration, a summary of "what we talked about", the CBT
+  // techniques supposedly used, and a prescribed follow-up action — as the
+  // user's own clinical record. `ChatStack` passes none of them.
+  //
+  // Nothing navigates here today, which is the only reason no user saw it.
+  firstName,
+  sessionDate,
+  sessionMinutes,
+  topic,
+  techniques,
+  smallAction,
   onShare,
   onScheduleReminder,
   onBackToHome,
@@ -186,6 +193,15 @@ export function SessionSummaryScreen({
 }: SessionSummaryScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   useReducedMotion();
+
+  const hasTechniques = (techniques?.length ?? 0) > 0;
+  const hasTiming = sessionDate !== undefined && sessionMinutes !== undefined;
+  /** "Session complete" is only true if we were told about a session at all. */
+  const hasSession =
+    hasTiming ||
+    topic !== undefined ||
+    hasTechniques ||
+    smallAction !== undefined;
 
   const peachBorder = `${palette.peach[300]}38`;
   const peachBg = `${palette.peach[300]}29`;
@@ -234,12 +250,14 @@ export function SessionSummaryScreen({
           <CheckHero />
         </View>
 
-        {/* Date bracket */}
-        <View style={styles.dateRow}>
-          <BracketLabel variant="sage">
-            {`${sessionDate} · ${sessionMinutes} MIN`}
-          </BracketLabel>
-        </View>
+        {/* Date bracket — only when we know when, and for how long */}
+        {hasTiming ? (
+          <View style={styles.dateRow}>
+            <BracketLabel variant="sage">
+              {`${sessionDate} · ${sessionMinutes} MIN`}
+            </BracketLabel>
+          </View>
+        ) : null}
 
         {/* Headline */}
         <Text
@@ -253,21 +271,34 @@ export function SessionSummaryScreen({
             },
           ]}
         >
-          {"Well done,\n"}
-          <Text
-            style={[
-              styles.headlineItalic,
-              {
-                color: palette.warm[50],
-                fontFamily: typography.fontFamily.displayItalic,
-              },
-            ]}
-          >
-            {`${firstName}.`}
-          </Text>
+          {firstName ? "Well done,\n" : "Well done."}
+          {firstName ? (
+            <Text
+              style={[
+                styles.headlineItalic,
+                {
+                  color: palette.warm[50],
+                  fontFamily: typography.fontFamily.displayItalic,
+                },
+              ]}
+            >
+              {`${firstName}.`}
+            </Text>
+          ) : null}
         </Text>
 
+        {/* Nothing to summarise */}
+        {!hasSession ? (
+          <View testID="session-summary-empty" style={styles.dateRow}>
+            <BracketLabel variant="muted">No session recorded</BracketLabel>
+            <Text style={[styles.sectionLabel, { color: palette.warm[400] }]}>
+              We don&apos;t have a summary for this one yet.
+            </Text>
+          </View>
+        ) : null}
+
         {/* Topic card */}
+        {topic ? (
         <HeroCard testID="topic-hero" radius={24} style={styles.topicHero}>
           <GlassCard variant="strong" radius={23} style={styles.topicCard}>
             <BracketLabel variant="muted">What we talked about</BracketLabel>
@@ -297,8 +328,10 @@ export function SessionSummaryScreen({
             </View>
           </GlassCard>
         </HeroCard>
+        ) : null}
 
         {/* Techniques used */}
+        {hasTechniques ? (
         <GlassCard
           testID="techniques-card"
           radius={20}
@@ -311,7 +344,7 @@ export function SessionSummaryScreen({
           </Text>
 
           <View style={styles.techniquesList}>
-            {techniques.map((t) => (
+            {(techniques ?? []).map((t) => (
               <View
                 key={t.id}
                 testID={`technique-${t.id}`}
@@ -346,8 +379,10 @@ export function SessionSummaryScreen({
             ))}
           </View>
         </GlassCard>
+        ) : null}
 
         {/* Small action card */}
+        {smallAction ? (
         <View
           testID="small-action-card"
           style={[
@@ -418,6 +453,7 @@ export function SessionSummaryScreen({
             importantForAccessibility="no-hide-descendants"
           />
         </View>
+        ) : null}
 
         {/* Bottom CTA */}
         <Button

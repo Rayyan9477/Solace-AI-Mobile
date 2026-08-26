@@ -18,6 +18,7 @@ import { MindfulPlayerScreen } from "../../../features/mindful/screens/MindfulPl
 import { BreathingExerciseActiveScreen } from "../../../features/mindful/screens/BreathingExerciseActiveScreen";
 import { SessionCompleteScreen } from "../../../features/mindful/screens/SessionCompleteScreen";
 import { SoundscapesScreen } from "../../../features/mindful/screens/SoundscapesScreen";
+import { findPractice } from "../../../shared/content/catalog";
 
 const Stack = createNativeStackNavigator<MindfulStackParamList>();
 
@@ -36,15 +37,29 @@ function MindfulnessLibraryRoute({ navigation }: any): React.ReactElement {
   );
 }
 
-function MindfulPlayerRoute({ navigation }: any): React.ReactElement {
+/** Fallback runtime for a soundscape, which has no fixed length. */
+const CONTINUOUS_PLACEHOLDER_MINUTES = 30;
+
+function MindfulPlayerRoute({ navigation, route }: any): React.ReactElement {
+  // Truthfulness contract (Phase 1): this route used to ignore `sessionId` and
+  // hardcode `title="Monday reset"` with `narrator="MAYA WONG"` — a name that
+  // exists nowhere else in the app. Every session opened the same player
+  // claiming to be a different one. Metadata now comes from the bundled
+  // catalogue; the narrator is gone because no such data exists.
+  //
+  // Playback is still inert (`isPlaying={false}`, no audio) — that is Phase 2,
+  // where `expo-audio` and the bundled tracks land.
+  const practice = findPractice(route.params?.sessionId ?? "");
+  const durationMinutes =
+    practice?.durationMinutes ?? CONTINUOUS_PLACEHOLDER_MINUTES;
+
   return (
     <MindfulPlayerScreen
-      title="Monday reset"
-      durationSeconds={600}
+      title={practice?.title ?? "Session"}
+      durationSeconds={durationMinutes * 60}
       positionSeconds={0}
       isPlaying={false}
-      category="MEDITATION"
-      narrator="MAYA WONG"
+      category={practice?.category}
       onClose={() => navigation.goBack()}
       onPlayPause={() => {}}
     />

@@ -19,6 +19,7 @@ import { LoadingProgressScreen } from "../../features/auth/screens/LoadingProgre
 import { QuoteSplashScreen } from "../../features/auth/screens/QuoteSplashScreen";
 import { WelcomeScreen } from "../../features/auth/screens/WelcomeScreen";
 import { SignInScreen } from "../../features/auth/screens/SignInScreen";
+import { validateSignIn } from "../../features/auth/screens/signInValidation";
 import { ForgotPasswordScreen } from "../../features/auth/screens/ForgotPasswordScreen";
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
@@ -87,9 +88,17 @@ function SignInRoute({
   return (
     <SignInScreen
       onBack={() => navigation.goBack()}
-      onSignIn={() => {
-        // Sprint 10 wires real Supabase magic-link auth.
-        // For S7, we mock the sign-in by flipping the auth state.
+      onSignIn={(email, password) => {
+        // The adapter owns the auth-state transition, so it re-checks the
+        // credentials rather than trusting the screen. Before Phase 1 this
+        // discarded both arguments and called signIn() unconditionally,
+        // which authenticated anyone who tapped the CTA on a blank form.
+        //
+        // Phase 4 replaces this with a Supabase magic-link call; the guard
+        // stays, because a rejected form must never reach the network either.
+        if (!validateSignIn(email, password).isValid) {
+          return;
+        }
         signIn();
       }}
       onForgotPassword={() => navigation.navigate("ForgotPassword")}

@@ -41,13 +41,13 @@ const DEFAULT_MISC_ITEMS = [
 
 function NotificationsInboxRoute({ navigation }: any): React.ReactElement {
   return (
+    // Truthfulness contract (Phase 1): this hardcoded `unreadCount={3}` with
+    // no notification source behind it. There is no notifications table and no
+    // producer, so the honest render is an empty inbox. `sections`/`onSettings`/
+    // `onOptionsPress` were deprecated no-op props and have been removed.
     <NotificationsDashboardScreen
-      unreadCount={3}
-      sections={[]}
       onBack={() => navigation.goBack()}
-      onSettings={() => navigation.navigate("NotificationSettings")}
       onNotificationPress={() => {}}
-      onOptionsPress={() => {}}
     />
   );
 }
@@ -104,15 +104,12 @@ function NotificationSettingsRoute({ navigation }: any): React.ReactElement {
 }
 
 function NotificationDetailRoute({ navigation }: any): React.ReactElement {
-  // Placeholder until S9 builds a proper notification detail surface.
+  // Placeholder: re-renders the inbox because no detail surface exists yet.
+  // Building a real one is Phase 2 dead-control work.
   return (
     <NotificationsDashboardScreen
-      unreadCount={0}
-      sections={[]}
       onBack={() => navigation.goBack()}
-      onSettings={() => navigation.navigate("NotificationSettings")}
       onNotificationPress={() => {}}
-      onOptionsPress={() => {}}
     />
   );
 }

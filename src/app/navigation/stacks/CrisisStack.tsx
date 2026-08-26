@@ -19,8 +19,83 @@ import type { CrisisStackParamList } from "../../../shared/types/navigation";
 import { CrisisSupportScreen } from "../../../features/crisis/screens/CrisisSupportScreen";
 import { CrisisSupportAlertScreen } from "../../../features/crisis/screens/CrisisSupportAlertScreen";
 import { EmergencyContactScreen } from "../../../features/crisis/screens/EmergencyContactScreen";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+import { useRepositories } from "../../providers/RepositoryProvider";
+import type { CrisisEmergencyContact } from "../../../features/crisis/screens/CrisisSupportScreen";
+
+/** Settings key written by `EmergencyContactScreen`. */
+const EMERGENCY_CONTACT_KEY = "emergencyContact";
+
+/**
+ * Read the user's saved emergency contact.
+ *
+ * Before this existed the key was write-only: `EmergencyContactScreen` stored
+ * a contact and nothing anywhere read it back, while the form promised the app
+ * could reach that person. Returns undefined when none is saved or the stored
+ * JSON is unusable — the crisis screen then simply omits the entry.
+ *
+ * @returns the contact, or undefined when there is nothing usable to show
+ */
+function useEmergencyContact(): CrisisEmergencyContact | undefined {
+  const { settings, isReady } = useRepositories();
+  const [contact, setContact] = React.useState<
+    CrisisEmergencyContact | undefined
+  >(undefined);
+
+  React.useEffect(() => {
+    if (!isReady) return;
+    let cancelled = false;
+    void (async () => {
+      let raw: string | null = null;
+      try {
+        raw = await settings.getValue(EMERGENCY_CONTACT_KEY);
+      } catch (error) {
+        // A failed read must never block the crisis screen from rendering.
+        logSilentFailure("settings.getValue(emergencyContact)", error);
+        return;
+      }
+      if (cancelled || typeof raw !== "string") return;
+      try {
+        const parsed = JSON.parse(raw) as Partial<CrisisEmergencyContact>;
+        // A contact with no number cannot be called, so it is not offered.
+        if (!parsed.name?.trim() || !parsed.phone?.trim()) return;
+        setContact({
+          name: parsed.name,
+          relationship: parsed.relationship ?? "",
+          phone: parsed.phone,
+        });
+      } catch (error) {
+        logSilentFailure("JSON.parse(emergencyContact)", error);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isReady, settings]);
+
+  return contact;
+}
 
 const Stack = createNativeStackNavigator<CrisisStackParamList>();
+
+/**
+ * Open a crisis resource, recording the failure if the OS refuses.
+ *
+ * Phase 1.6 adds the breadcrumb only. A resource that will not open is a
+ * safety gap, not a data-loss bug, and the right in-app fallback (show the
+ * number as selectable text? offer the next resource down?) is crisis copy
+ * that needs the line-by-line review DESIGN.md §13 requires — not something
+ * to improvise here. Flagged for that review; until then a failed open is at
+ * least no longer invisible.
+ *
+ * @param url - `tel:`, `sms:` or `https:` target
+ * @param resource - stable identifier for the log
+ */
+function openCrisisResource(url: string, resource: string): void {
+  Linking.openURL(url).catch((error: unknown) => {
+    logSilentFailure("Linking.openURL", error, { resource, url });
+  });
+}
 
 function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null {
   return (
@@ -28,7 +103,7 @@ function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null
       visible
       onCrisisSupport={() => navigation.navigate("CrisisSupport")}
       onCallForHelp={() => {
-        Linking.openURL("tel:988").catch(() => undefined);
+        openCrisisResource("tel:988", "lifeline-988");
       }}
       onDismiss={() => navigation.goBack()}
       onClose={() => navigation.goBack()}
@@ -37,17 +112,27 @@ function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null
 }
 
 function CrisisSupportRoute({ navigation }: any): React.ReactElement {
+  const emergencyContact = useEmergencyContact();
+
   return (
     <CrisisSupportScreen
+      emergencyContact={emergencyContact}
+      onCallEmergencyContact={() => {
+        if (!emergencyContact) return;
+        openCrisisResource(
+          `tel:${emergencyContact.phone}`,
+          "emergency-contact",
+        );
+      }}
       onClose={() => navigation.goBack()}
       onCallHotline={() => {
-        Linking.openURL("tel:988").catch(() => undefined);
+        openCrisisResource("tel:988", "lifeline-988");
       }}
       onTextLine={() => {
-        Linking.openURL("sms:741741?&body=HOME").catch(() => undefined);
+        openCrisisResource("sms:741741?&body=HOME", "crisis-text-line");
       }}
       onInternational={() => {
-        Linking.openURL("https://findahelpline.com").catch(() => undefined);
+        openCrisisResource("https://findahelpline.com", "findahelpline");
       }}
       onStartChat={() => navigation.goBack()}
       onDismiss={() => navigation.goBack()}
