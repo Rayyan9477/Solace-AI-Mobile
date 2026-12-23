@@ -1,0 +1,135 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`StreakIndicator renders snapshot — md size 1`] = `
+<View
+  accessibilityLabel="7 day streak"
+  accessibilityRole="text"
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 999,
+        "borderWidth": 1,
+        "flexDirection": "row",
+        "gap": 6,
+        "paddingHorizontal": 10,
+        "paddingVertical": 4,
+      },
+      {
+        "backgroundColor": "rgba(244, 167, 126, 0.15)",
+        "borderColor": "#F4A77E",
+      },
+      undefined,
+    ]
+  }
+  testID="streak"
+>
+  <Text
+    accessibilityElementsHidden={true}
+    accessibilityRole="none"
+    allowFontScaling={false}
+    importantForAccessibility="no-hide-descendants"
+    selectable={false}
+    style={
+      [
+        {
+          "color": "#F4A77E",
+          "fontSize": 16,
+        },
+        undefined,
+        {
+          "fontFamily": "ionicons",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+        },
+        {},
+      ]
+    }
+  >
+    
+  </Text>
+  <Text
+    style={
+      [
+        {
+          "lineHeight": 18,
+        },
+        {
+          "color": "#F4A77E",
+          "fontFamily": "Inter_600SemiBold",
+          "fontSize": 13,
+        },
+      ]
+    }
+  >
+    7
+  </Text>
+</View>
+`;
+
+exports[`StreakIndicator renders snapshot — sm size 1`] = `
+<View
+  accessibilityLabel="23 day streak"
+  accessibilityRole="text"
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 999,
+        "borderWidth": 1,
+        "flexDirection": "row",
+        "gap": 6,
+        "paddingHorizontal": 10,
+        "paddingVertical": 4,
+      },
+      {
+        "backgroundColor": "rgba(244, 167, 126, 0.15)",
+        "borderColor": "#F4A77E",
+      },
+      undefined,
+    ]
+  }
+  testID="streak"
+>
+  <Text
+    accessibilityElementsHidden={true}
+    accessibilityRole="none"
+    allowFontScaling={false}
+    importantForAccessibility="no-hide-descendants"
+    selectable={false}
+    style={
+      [
+        {
+          "color": "#F4A77E",
+          "fontSize": 14,
+        },
+        undefined,
+        {
+          "fontFamily": "ionicons",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+        },
+        {},
+      ]
+    }
+  >
+    
+  </Text>
+  <Text
+    style={
+      [
+        {
+          "lineHeight": 18,
+        },
+        {
+          "color": "#F4A77E",
+          "fontFamily": "Inter_600SemiBold",
+          "fontSize": 12,
+        },
+      ]
+    }
+  >
+    23
+  </Text>
+</View>
+`;

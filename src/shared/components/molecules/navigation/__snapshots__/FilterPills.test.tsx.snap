@@ -1,0 +1,227 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FilterPills matches snapshot 1`] = `
+<RCTScrollView
+  accessibilityRole="tablist"
+  contentContainerStyle={
+    {
+      "alignItems": "center",
+      "flexDirection": "row",
+      "gap": 8,
+      "paddingHorizontal": 4,
+    }
+  }
+  horizontal={true}
+  showsHorizontalScrollIndicator={false}
+>
+  <View>
+    <View
+      accessibilityLabel="All, 12 items"
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": true,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#8AA3FF",
+          "borderRadius": 999,
+          "height": 36,
+          "justifyContent": "center",
+          "opacity": 1,
+          "paddingHorizontal": 14,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#040818",
+            },
+          ]
+        }
+      >
+        All
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "FiraCode_400Regular",
+                "fontSize": 12,
+              },
+              {
+                "color": "#040818",
+              },
+            ]
+          }
+        >
+           (12)
+        </Text>
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="Unread, 3 items"
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": false,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#161D3D",
+          "borderRadius": 999,
+          "height": 36,
+          "justifyContent": "center",
+          "opacity": 1,
+          "paddingHorizontal": 14,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Unread
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "FiraCode_400Regular",
+                "fontSize": 12,
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ]
+          }
+        >
+           (3)
+        </Text>
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="Archived"
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": false,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#161D3D",
+          "borderRadius": 999,
+          "height": 36,
+          "justifyContent": "center",
+          "opacity": 1,
+          "paddingHorizontal": 14,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Archived
+      </Text>
+    </View>
+  </View>
+</RCTScrollView>
+`;

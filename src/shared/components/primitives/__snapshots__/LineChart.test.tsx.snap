@@ -1,0 +1,144 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`LineChart renders a stable snapshot 1`] = `
+<View
+  accessibilityLabel="Snapshot mood trend"
+  accessibilityRole="image"
+  style={
+    [
+      {
+        "height": 120,
+        "width": 300,
+      },
+      undefined,
+    ]
+  }
+>
+  <RNSVGSvgView
+    bbHeight={120}
+    bbWidth={300}
+    focusable={false}
+    height={120}
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "flex": 0,
+          "height": 120,
+          "width": 300,
+        },
+      ]
+    }
+    width={300}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGDefs>
+        <RNSVGLinearGradient
+          gradient={
+            [
+              0,
+              -6568784,
+              1,
+              -7691265,
+            ]
+          }
+          gradientTransform={null}
+          gradientUnits={0}
+          name="lineChart-stroke-sage-aurora"
+          x1="0"
+          x2="1"
+          y1="0"
+          y2="0"
+        />
+        <RNSVGLinearGradient
+          gradient={
+            [
+              0,
+              647742640,
+              1,
+              646620159,
+            ]
+          }
+          gradientTransform={null}
+          gradientUnits={0}
+          name="lineChart-fill-sage-aurora"
+          x1="0"
+          x2="1"
+          y1="0"
+          y2="0"
+        />
+      </RNSVGDefs>
+      <RNSVGPath
+        d="M0,96 C15,96 60,60 75,60 C90,60 135,72 150,72 C165,72 210,12 225,12 C240,12 285,36 300,36 L300,120 L0,120 Z"
+        fill={
+          {
+            "brushRef": "lineChart-fill-sage-aurora",
+            "type": 1,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+      />
+      <RNSVGPath
+        d="M0,96 C15,96 60,60 75,60 C90,60 135,72 150,72 C165,72 210,12 225,12 C240,12 285,36 300,36"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+            "strokeLinejoin",
+          ]
+        }
+        stroke={
+          {
+            "brushRef": "lineChart-stroke-sage-aurora",
+            "type": 1,
+          }
+        }
+        strokeLinecap={1}
+        strokeLinejoin={1}
+        strokeWidth={2}
+      />
+      <RNSVGCircle
+        cx={300}
+        cy={36}
+        fill={
+          {
+            "payload": 4287276031,
+            "type": 0,
+          }
+        }
+        opacity={0.9}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        r={0}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+</View>
+`;

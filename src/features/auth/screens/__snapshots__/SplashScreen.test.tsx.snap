@@ -1,0 +1,418 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SplashScreen matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "justifyContent": "center",
+      },
+    ]
+  }
+  testID="splash-screen"
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "justifyContent": "center",
+      }
+    }
+    testID="concentric-rings-wrapper"
+  >
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "height": 260,
+            "width": 260,
+          },
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+          },
+          undefined,
+        ]
+      }
+    >
+      <RNSVGSvgView
+        bbHeight={260}
+        bbWidth={260}
+        focusable={false}
+        height={260}
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            },
+            {
+              "flex": 0,
+              "height": 260,
+              "width": 260,
+            },
+          ]
+        }
+        width={260}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGCircle
+            cx={130}
+            cy={130}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+                "strokeOpacity",
+              ]
+            }
+            r={128.5}
+            stroke={
+              {
+                "payload": 4285239295,
+                "type": 0,
+              }
+            }
+            strokeOpacity={0.18}
+            strokeWidth={3}
+          />
+          <RNSVGCircle
+            cx={130}
+            cy={130}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+                "strokeOpacity",
+              ]
+            }
+            r={102.875}
+            stroke={
+              {
+                "payload": 4287276031,
+                "type": 0,
+              }
+            }
+            strokeOpacity={0.12}
+            strokeWidth={3}
+          />
+          <RNSVGCircle
+            cx={130}
+            cy={130}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+                "strokeOpacity",
+              ]
+            }
+            r={77.25}
+            stroke={
+              {
+                "payload": 4285239295,
+                "type": 0,
+              }
+            }
+            strokeOpacity={0.08}
+            strokeWidth={3}
+          />
+          <RNSVGCircle
+            cx={130}
+            cy={130}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+                "strokeOpacity",
+              ]
+            }
+            r={51.625}
+            stroke={
+              {
+                "payload": 4287276031,
+                "type": 0,
+              }
+            }
+            strokeOpacity={0.05}
+            strokeWidth={3}
+          />
+          <RNSVGCircle
+            cx={130}
+            cy={130}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+                "strokeOpacity",
+              ]
+            }
+            r={26}
+            stroke={
+              {
+                "payload": 4285239295,
+                "type": 0,
+              }
+            }
+            strokeOpacity={0.03}
+            strokeWidth={3}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "bottom": 0,
+            "justifyContent": "center",
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={
+            [
+              {
+                "height": 100,
+                "width": 100,
+              },
+              undefined,
+            ]
+          }
+          testID="breathing-orb"
+        >
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "opacity": 1,
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              bbHeight={100}
+              bbWidth={100}
+              focusable={false}
+              height={100}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 100,
+                    "width": 100,
+                  },
+                ]
+              }
+              width={100}
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGDefs>
+                  <RNSVGRadialGradient
+                    cx="30%"
+                    cy="30%"
+                    fx="30%"
+                    fy="30%"
+                    gradient={
+                      [
+                        0,
+                        -1801730896,
+                        0.35,
+                        1466667007,
+                        0.6,
+                        866687712,
+                        0.75,
+                        11049696,
+                      ]
+                    }
+                    gradientTransform={null}
+                    gradientUnits={0}
+                    name="breath-cool-100"
+                    rx="60%"
+                    ry="60%"
+                  />
+                </RNSVGDefs>
+                <RNSVGEllipse
+                  cx={50}
+                  cy={50}
+                  fill={
+                    {
+                      "brushRef": "breath-cool-100",
+                      "type": 1,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                  rx={50}
+                  ry={50}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignItems": "center",
+          "marginTop": 32,
+        },
+        {
+          "opacity": 0,
+          "transform": [
+            {
+              "translateY": 18,
+            },
+          ],
+        },
+      ]
+    }
+  >
+    <View
+      testID="bracket-solace-wrapper"
+    >
+      <Text
+        accessibilityLabel="SOLACE"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#F4A77E",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginBottom": 8,
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ SOLACE ]
+      </Text>
+    </View>
+    <Text
+      accessibilityLabel="Solace AI"
+      accessibilityRole="header"
+      style={
+        [
+          {
+            "fontFamily": "Fraunces_400Regular",
+            "fontSize": 48,
+            "letterSpacing": -1,
+            "lineHeight": 52,
+            "textAlign": "center",
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+      testID="wordmark-text"
+    >
+      Solace AI
+    </Text>
+    <View
+      testID="bracket-companion-wrapper"
+    >
+      <Text
+        accessibilityLabel="MENTAL HEALTH COMPANION"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#8AA3FF",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginTop": 8,
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ MENTAL HEALTH COMPANION ]
+      </Text>
+    </View>
+  </View>
+</View>
+`;

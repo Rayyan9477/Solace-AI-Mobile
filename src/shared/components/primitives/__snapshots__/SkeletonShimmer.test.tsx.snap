@@ -1,0 +1,81 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SkeletonShimmer renders a stable snapshot 1`] = `
+<View
+  accessibilityLabel="Loading"
+  accessibilityRole="progressbar"
+  accessibilityState={
+    {
+      "busy": true,
+    }
+  }
+  style={
+    [
+      {
+        "backgroundColor": "#161D3D",
+        "borderRadius": 4,
+        "height": 18,
+        "overflow": "hidden",
+        "width": 240,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "height": "100%",
+          "width": 800,
+        },
+        {
+          "transform": [
+            {
+              "translateX": -800,
+            },
+          ],
+        },
+      ]
+    }
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          0,
+          350938069,
+          0,
+        ]
+      }
+      endPoint={
+        [
+          1,
+          0.5,
+        ]
+      }
+      startPoint={
+        [
+          0,
+          0.5,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+</View>
+`;

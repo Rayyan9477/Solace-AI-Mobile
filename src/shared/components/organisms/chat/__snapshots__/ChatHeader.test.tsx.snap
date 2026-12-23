@@ -1,0 +1,750 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
+<View
+  accessibilityRole="header"
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderBottomWidth": 1,
+        "flexDirection": "row",
+        "height": 64,
+        "paddingHorizontal": 16,
+        "paddingVertical": 12,
+      },
+      {
+        "borderBottomColor": "#161D3D",
+      },
+      undefined,
+    ]
+  }
+  testID="header"
+>
+  <View
+    accessibilityLabel="Go back"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    hitSlop={
+      {
+        "bottom": 8,
+        "left": 8,
+        "right": 8,
+        "top": 8,
+      }
+    }
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "height": 44,
+        "justifyContent": "center",
+        "opacity": 1,
+        "width": 44,
+      }
+    }
+    testID="header-back"
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#F5F1EA",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "flexDirection": "row",
+        "gap": 10,
+        "marginLeft": 4,
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "height": 36,
+            "width": 36,
+          },
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      <RNSVGSvgView
+        bbHeight={36}
+        bbWidth={36}
+        focusable={false}
+        height={36}
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            },
+            {
+              "flex": 0,
+              "height": 36,
+              "width": 36,
+            },
+          ]
+        }
+        width={36}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGDefs>
+            <RNSVGLinearGradient
+              gradient={
+                [
+                  0,
+                  -6568784,
+                  0.5,
+                  -7691265,
+                  1,
+                  -743554,
+                ]
+              }
+              gradientTransform={null}
+              gradientUnits={0}
+              name="avatarRing-sage-aurora-peach-36"
+              x1="0.13"
+              x2="0.87"
+              y1="0"
+              y2="1"
+            />
+          </RNSVGDefs>
+          <RNSVGCircle
+            cx={18}
+            cy={18}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={17}
+            stroke={
+              {
+                "brushRef": "avatarRing-sage-aurora-peach-36",
+                "type": 1,
+              }
+            }
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 16,
+              "height": 32,
+              "width": 32,
+            },
+            {
+              "overflow": "hidden",
+            },
+          ]
+        }
+      >
+        <Image
+          accessibilityElementsHidden={true}
+          source={
+            {
+              "uri": "https://example.com/avatar.png",
+            }
+          }
+          style={
+            {
+              "borderRadius": 16,
+              "height": 32,
+              "width": 32,
+            }
+          }
+        />
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "flex": 1,
+          "justifyContent": "center",
+        }
+      }
+    >
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Fraunces_500Medium",
+              "fontSize": 16,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+      >
+        Solace
+      </Text>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 12,
+              "lineHeight": 16,
+            },
+            {
+              "color": "#9BC4B0",
+            },
+          ]
+        }
+      >
+        CBT mode · Online
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "marginLeft": "auto",
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Start phone call"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 4,
+          "right": 4,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "height": 44,
+          "justifyContent": "center",
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="header-phone"
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#EAE3D5",
+              "fontSize": 22,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="More options"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 4,
+          "right": 4,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "height": 44,
+          "justifyContent": "center",
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="header-more"
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#EAE3D5",
+              "fontSize": 22,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
+<View
+  accessibilityRole="header"
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderBottomWidth": 1,
+        "flexDirection": "row",
+        "height": 64,
+        "paddingHorizontal": 16,
+        "paddingVertical": 12,
+      },
+      {
+        "borderBottomColor": "#161D3D",
+      },
+      undefined,
+    ]
+  }
+  testID="header"
+>
+  <View
+    accessibilityLabel="Go back"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    hitSlop={
+      {
+        "bottom": 8,
+        "left": 8,
+        "right": 8,
+        "top": 8,
+      }
+    }
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "height": 44,
+        "justifyContent": "center",
+        "opacity": 1,
+        "width": 44,
+      }
+    }
+    testID="header-back"
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#F5F1EA",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "flexDirection": "row",
+        "gap": 10,
+        "marginLeft": 4,
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "height": 36,
+            "width": 36,
+          },
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      <RNSVGSvgView
+        bbHeight={36}
+        bbWidth={36}
+        focusable={false}
+        height={36}
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            },
+            {
+              "flex": 0,
+              "height": 36,
+              "width": 36,
+            },
+          ]
+        }
+        width={36}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGDefs>
+            <RNSVGLinearGradient
+              gradient={
+                [
+                  0,
+                  -6568784,
+                  0.5,
+                  -7691265,
+                  1,
+                  -743554,
+                ]
+              }
+              gradientTransform={null}
+              gradientUnits={0}
+              name="avatarRing-sage-aurora-peach-36"
+              x1="0.13"
+              x2="0.87"
+              y1="0"
+              y2="1"
+            />
+          </RNSVGDefs>
+          <RNSVGCircle
+            cx={18}
+            cy={18}
+            fill={null}
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={17}
+            stroke={
+              {
+                "brushRef": "avatarRing-sage-aurora-peach-36",
+                "type": 1,
+              }
+            }
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 16,
+              "height": 32,
+              "width": 32,
+            },
+            {
+              "overflow": "hidden",
+            },
+          ]
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 16,
+                "height": 32,
+                "justifyContent": "center",
+                "width": 32,
+              },
+              {
+                "backgroundColor": "#9BC4B0",
+              },
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#040818",
+                  "fontSize": 16,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "flex": 1,
+          "justifyContent": "center",
+        }
+      }
+    >
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Fraunces_500Medium",
+              "fontSize": 16,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+      >
+        Solace
+      </Text>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 12,
+              "lineHeight": 16,
+            },
+            {
+              "color": "#9BC4B0",
+            },
+          ]
+        }
+      >
+        CBT mode · Online
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "marginLeft": "auto",
+      }
+    }
+  />
+</View>
+`;

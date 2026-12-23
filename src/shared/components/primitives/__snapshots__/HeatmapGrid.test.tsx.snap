@@ -1,0 +1,205 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HeatmapGrid renders a stable snapshot 1`] = `
+<View
+  accessibilityLabel="Snapshot heatmap"
+  accessibilityRole="image"
+  style={
+    [
+      {
+        "alignItems": "flex-start",
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "flexDirection": "row",
+        "marginBottom": 4,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#9BC4B0",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#A89AE0",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#F4A77E",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#161D3D",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 0.4,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#C7BEA9",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            {
+              "borderColor": "#8AA3FF",
+              "borderWidth": 2,
+              "opacity": 1,
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#8B7CC8",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      style={
+        {
+          "margin": 2,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "overflow": "hidden",
+            },
+            {
+              "backgroundColor": "#9BC4B0",
+              "borderRadius": 6,
+              "height": 36,
+              "opacity": 1,
+              "width": 36,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+</View>
+`;

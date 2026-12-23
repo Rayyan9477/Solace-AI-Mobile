@@ -1,0 +1,1327 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PaywallScreen matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="paywall-screen"
+>
+  <View
+    style={
+      {
+        "alignItems": "flex-end",
+        "paddingHorizontal": 24,
+        "paddingTop": 8,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#0E1430",
+          "borderColor": "#202A55",
+          "borderRadius": 18,
+          "borderWidth": 1,
+          "height": 36,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+          "opacity": 1,
+          "width": 36,
+        }
+      }
+      testID="close-button"
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B95A8",
+              "fontSize": 16,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "paddingBottom": 0,
+        "paddingHorizontal": 24,
+      }
+    }
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "marginTop": 8,
+          }
+        }
+      >
+        <View
+          pointerEvents="none"
+          style={
+            {
+              "alignItems": "center",
+              "height": 160,
+              "justifyContent": "center",
+              "width": 160,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "height": 160,
+                  "width": 160,
+                },
+                undefined,
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "opacity": 1,
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <RNSVGSvgView
+                bbHeight={160}
+                bbWidth={160}
+                focusable={false}
+                height={160}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 160,
+                      "width": 160,
+                    },
+                  ]
+                }
+                width={160}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGRadialGradient
+                      cx="30%"
+                      cy="30%"
+                      fx="30%"
+                      fy="30%"
+                      gradient={
+                        [
+                          0,
+                          -1801730896,
+                          0.35,
+                          1466667007,
+                          0.6,
+                          866687712,
+                          0.75,
+                          11049696,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="breath-cool-160"
+                      rx="60%"
+                      ry="60%"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGEllipse
+                    cx={80}
+                    cy={80}
+                    fill={
+                      {
+                        "brushRef": "breath-cool-160",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    rx={80}
+                    ry={80}
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 20,
+                "bottom": 16,
+                "height": 56,
+                "justifyContent": "center",
+                "position": "absolute",
+                "width": 56,
+              },
+              {
+                "backgroundColor": "#8AA3FF",
+              },
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#040818",
+                  "fontSize": 28,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+      </View>
+      <Text
+        accessibilityLabel="SOLACE PLUS"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#8AA3FF",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginTop": 16,
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ SOLACE PLUS ]
+      </Text>
+      <Text
+        accessibilityRole="header"
+        style={
+          [
+            {
+              "fontFamily": "Fraunces_400Regular",
+              "fontSize": 30,
+              "lineHeight": 34,
+              "marginTop": 10,
+              "textAlign": "center",
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+      >
+        Your fullest
+        
+
+        <Text
+          style={
+            {
+              "fontFamily": "Fraunces_400Regular_Italic",
+              "fontStyle": "italic",
+            }
+          }
+        >
+          practice
+        </Text>
+      </Text>
+      <Text
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 13,
+              "lineHeight": 18,
+              "marginTop": 8,
+              "paddingHorizontal": 24,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Unlock everything Solace can offer
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 20,
+              "borderWidth": 1,
+              "marginTop": 20,
+              "paddingHorizontal": 16,
+              "paddingVertical": 12,
+            },
+            {
+              "backgroundColor": "#0E1430",
+              "borderColor": "#202A55",
+            },
+          ]
+        }
+        testID="features-list"
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "minHeight": 44,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#D8EADF",
+                  "borderRadius": 12,
+                  "height": 32,
+                  "justifyContent": "center",
+                  "width": 32,
+                },
+                undefined,
+              ]
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#9BC4B0",
+                    "fontSize": 15,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <Text
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                  "marginLeft": 12,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Unlimited AI conversations
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "minHeight": 44,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#D8EADF",
+                  "borderRadius": 12,
+                  "height": 32,
+                  "justifyContent": "center",
+                  "width": 32,
+                },
+                undefined,
+              ]
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#9BC4B0",
+                    "fontSize": 15,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <Text
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                  "marginLeft": 12,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Personalized CBT thought records
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "minHeight": 44,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#D8EADF",
+                  "borderRadius": 12,
+                  "height": 32,
+                  "justifyContent": "center",
+                  "width": 32,
+                },
+                undefined,
+              ]
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#9BC4B0",
+                    "fontSize": 15,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <Text
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                  "marginLeft": 12,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Advanced mood + sleep insights
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "minHeight": 44,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#D8EADF",
+                  "borderRadius": 12,
+                  "height": 32,
+                  "justifyContent": "center",
+                  "width": 32,
+                },
+                undefined,
+              ]
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#9BC4B0",
+                    "fontSize": 15,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <Text
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                  "marginLeft": 12,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Premium soundscapes & meditations
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "minHeight": 44,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#D8EADF",
+                  "borderRadius": 12,
+                  "height": 32,
+                  "justifyContent": "center",
+                  "width": 32,
+                },
+                undefined,
+              ]
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#9BC4B0",
+                    "fontSize": 15,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <Text
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                  "marginLeft": 12,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Priority crisis support
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "marginTop": 16,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="ANNUAL plan, $59.99/year, ≈ $5/month"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#0E1430",
+              "borderColor": "#9BC4B0",
+              "borderRadius": 20,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "justifyContent": "space-between",
+              "marginBottom": 10,
+              "minHeight": 80,
+              "opacity": 1,
+              "padding": 20,
+            }
+          }
+          testID="plan-card-annual"
+        >
+          <View
+            style={
+              {
+                "flex": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="ANNUAL"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#9BC4B0",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ ANNUAL ]
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_300Light",
+                    "fontSize": 28,
+                    "lineHeight": 32,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              $59.99/year
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "FiraCode_400Regular",
+                    "fontSize": 11,
+                    "marginTop": 2,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                  },
+                ]
+              }
+            >
+              ≈ $5/month
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 20,
+                    "marginBottom": 8,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 3,
+                  },
+                  {
+                    "backgroundColor": "#F4A77E",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_700Bold",
+                      "fontSize": 9,
+                      "letterSpacing": 0.6,
+                      "textTransform": "uppercase",
+                    },
+                    {
+                      "color": "#040818",
+                    },
+                  ]
+                }
+              >
+                SAVE 60%
+              </Text>
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "height": 24,
+                    "justifyContent": "center",
+                    "width": 24,
+                  },
+                  {
+                    "backgroundColor": "#9BC4B0",
+                    "borderColor": "#9BC4B0",
+                  },
+                ]
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#040818",
+                      "fontSize": 12,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="MONTHLY plan, $14.99/month"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#0E1430",
+              "borderColor": "#202A55",
+              "borderRadius": 20,
+              "borderWidth": 1,
+              "flexDirection": "row",
+              "justifyContent": "space-between",
+              "marginBottom": 10,
+              "minHeight": 80,
+              "opacity": 1,
+              "padding": 20,
+            }
+          }
+          testID="plan-card-monthly"
+        >
+          <View
+            style={
+              {
+                "flex": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="MONTHLY"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ MONTHLY ]
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_300Light",
+                    "fontSize": 28,
+                    "lineHeight": 32,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              $14.99/month
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "height": 24,
+                    "justifyContent": "center",
+                    "width": 24,
+                  },
+                  {
+                    "borderColor": "#7C8AA6",
+                  },
+                ]
+              }
+            />
+          </View>
+        </View>
+      </View>
+      <Text
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 11,
+              "marginTop": 10,
+              "textAlign": "center",
+            },
+            {
+              "color": "#7C8AA6",
+            },
+          ]
+        }
+      >
+        7-day free trial · Cancel anytime
+      </Text>
+      <View
+        style={
+          {
+            "height": 16,
+          }
+        }
+      />
+    </View>
+  </RCTScrollView>
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "paddingBottom": 32,
+          "paddingHorizontal": 24,
+          "paddingTop": 12,
+          "position": "absolute",
+          "right": 0,
+        },
+        {
+          "backgroundColor": "#040818",
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Start free trial"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#F4A77E",
+          "borderRadius": 14,
+          "justifyContent": "center",
+          "minHeight": 52,
+          "opacity": 1,
+          "paddingHorizontal": 24,
+          "paddingVertical": 14,
+          "width": "100%",
+        }
+      }
+      testID="start-trial-button"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_600SemiBold",
+              "fontSize": 17,
+              "letterSpacing": 0.2,
+            },
+            {
+              "color": "#040818",
+            },
+          ]
+        }
+      >
+        Start free trial
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "justifyContent": "center",
+          "marginTop": 12,
+          "paddingHorizontal": 16,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 11,
+            },
+            {
+              "color": "#7C8AA6",
+            },
+          ]
+        }
+      >
+        By starting, you agree to
+         
+      </Text>
+      <View
+        accessibilityLabel="Terms"
+        accessibilityRole="link"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 1,
+          }
+        }
+        testID="terms-link"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 11,
+                "textDecorationLine": "underline",
+              },
+              {
+                "color": "#8AA3FF",
+              },
+            ]
+          }
+        >
+          Terms
+        </Text>
+      </View>
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 11,
+            },
+            {
+              "color": "#7C8AA6",
+            },
+          ]
+        }
+      >
+         
+        &
+         
+      </Text>
+      <View
+        accessibilityLabel="Privacy"
+        accessibilityRole="link"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 1,
+          }
+        }
+        testID="privacy-link"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 11,
+                "textDecorationLine": "underline",
+              },
+              {
+                "color": "#8AA3FF",
+              },
+            ]
+          }
+        >
+          Privacy
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

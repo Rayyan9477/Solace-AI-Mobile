@@ -1,0 +1,24 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`BracketLabel snapshot renders a stable tree with defaults 1`] = `
+<Text
+  accessibilityLabel="Stable"
+  accessibilityRole="text"
+  style={
+    [
+      {
+        "fontSize": 10,
+        "lineHeight": 12,
+      },
+      {
+        "color": "#7C8AA6",
+        "fontFamily": "FiraCode_500Medium",
+        "letterSpacing": 1.5,
+      },
+      undefined,
+    ]
+  }
+>
+  [ STABLE ]
+</Text>
+`;

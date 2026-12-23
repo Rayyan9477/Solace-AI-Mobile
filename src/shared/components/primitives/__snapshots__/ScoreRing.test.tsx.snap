@@ -1,0 +1,145 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ScoreRing renders a stable snapshot 1`] = `
+<View
+  accessibilityRole="progressbar"
+  accessibilityValue={
+    {
+      "max": 100,
+      "min": 0,
+      "now": 72,
+    }
+  }
+  style={
+    [
+      {
+        "height": 200,
+        "width": 200,
+      },
+      {
+        "alignItems": "center",
+        "justifyContent": "center",
+      },
+      undefined,
+    ]
+  }
+>
+  <RNSVGSvgView
+    bbHeight={200}
+    bbWidth={200}
+    focusable={false}
+    height={200}
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "flex": 0,
+          "height": 200,
+          "width": 200,
+        },
+      ]
+    }
+    width={200}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGDefs>
+        <RNSVGLinearGradient
+          gradient={
+            [
+              0,
+              -6568784,
+              0.5,
+              -7691265,
+              1,
+              -5727520,
+            ]
+          }
+          gradientTransform={null}
+          gradientUnits={0}
+          name="scoreRing-200"
+          x1="0"
+          x2="1"
+          y1="0"
+          y2="1"
+        />
+      </RNSVGDefs>
+      <RNSVGCircle
+        cx={100}
+        cy={100}
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        r={93}
+        stroke={
+          {
+            "payload": 234881023,
+            "type": 0,
+          }
+        }
+        strokeWidth={14}
+      />
+      <RNSVGCircle
+        cx={100}
+        cy={100}
+        fill={null}
+        matrix={
+          [
+            6.123233995736766e-17,
+            -1,
+            1,
+            6.123233995736766e-17,
+            0,
+            200,
+          ]
+        }
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeDasharray",
+            "strokeLinecap",
+          ]
+        }
+        r={93}
+        stroke={
+          {
+            "brushRef": "scoreRing-200",
+            "type": 1,
+          }
+        }
+        strokeDasharray={
+          [
+            584.3362335677015,
+            584.3362335677015,
+          ]
+        }
+        strokeLinecap={1}
+        strokeWidth={14}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+</View>
+`;

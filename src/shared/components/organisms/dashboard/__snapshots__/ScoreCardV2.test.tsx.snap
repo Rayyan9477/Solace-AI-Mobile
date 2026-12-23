@@ -1,0 +1,625 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
+<View
+  accessibilityLabel="Solace Score, 50 out of 100"
+  testID="score-v2-static"
+>
+  <View
+    style={
+      [
+        {
+          "borderWidth": 1,
+          "overflow": "hidden",
+          "position": "relative",
+        },
+        {
+          "borderColor": "rgba(255,255,255,0.06)",
+          "borderRadius": 20,
+        },
+        [
+          {
+            "alignItems": "center",
+            "padding": 24,
+          },
+          undefined,
+        ],
+      ]
+    }
+    testID="score-v2"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+          },
+          [
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            },
+            {
+              "borderRadius": 20,
+            },
+          ],
+        ]
+      }
+    >
+      <ViewManagerAdapter_ExpoBlur
+        blurMethod="none"
+        blurReductionFactor={4}
+        intensity={20}
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+        tint="dark"
+      />
+    </View>
+    <View
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(22, 29, 61, 0.5)",
+            "borderRadius": 20,
+          },
+        ]
+      }
+    />
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "borderTopColor": "rgba(255,255,255,0.05)",
+            "borderTopWidth": 1,
+            "height": 1,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "borderRadius": 20,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        {
+          "position": "relative",
+          "zIndex": 1,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Solace Score, 50 out of 100"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 50,
+          }
+        }
+        style={
+          [
+            {
+              "height": 120,
+              "width": 120,
+            },
+            {
+              "alignItems": "center",
+              "justifyContent": "center",
+            },
+            {
+              "marginBottom": 8,
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          bbHeight={120}
+          bbWidth={120}
+          focusable={false}
+          height={120}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "flex": 0,
+                "height": 120,
+                "width": 120,
+              },
+            ]
+          }
+          width={120}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGLinearGradient
+                gradient={
+                  [
+                    0,
+                    -6568784,
+                    0.5,
+                    -7691265,
+                    1,
+                    -5727520,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="scoreRing-120"
+                x1="0"
+                x2="1"
+                y1="0"
+                y2="1"
+              />
+            </RNSVGDefs>
+            <RNSVGCircle
+              cx={60}
+              cy={60}
+              fill={null}
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                ]
+              }
+              r={53}
+              stroke={
+                {
+                  "payload": 234881023,
+                  "type": 0,
+                }
+              }
+              strokeWidth={14}
+            />
+            <RNSVGCircle
+              cx={60}
+              cy={60}
+              fill={null}
+              matrix={
+                [
+                  6.123233995736766e-17,
+                  -1,
+                  1,
+                  6.123233995736766e-17,
+                  -7.105427357601002e-15,
+                  120,
+                ]
+              }
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                  "strokeDasharray",
+                  "strokeLinecap",
+                ]
+              }
+              r={53}
+              stroke={
+                {
+                  "brushRef": "scoreRing-120",
+                  "type": 1,
+                }
+              }
+              strokeDasharray={
+                [
+                  333.0088212805181,
+                  333.0088212805181,
+                ]
+              }
+              strokeLinecap={1}
+              strokeWidth={14}
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "bottom": 0,
+              "justifyContent": "center",
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "lineHeight": undefined,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
+                    "fontSize": 40,
+                  },
+                ]
+              }
+            >
+              50
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 14,
+                    "marginTop": 2,
+                  },
+                  {
+                    "color": "#8B95A8",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              /100
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
+<View
+  accessibilityLabel="Solace Score, 72 out of 100"
+  testID="score-v2-static"
+>
+  <View
+    style={
+      [
+        {
+          "borderWidth": 1,
+          "overflow": "hidden",
+          "position": "relative",
+        },
+        {
+          "borderColor": "rgba(255,255,255,0.06)",
+          "borderRadius": 20,
+        },
+        [
+          {
+            "alignItems": "center",
+            "padding": 24,
+          },
+          undefined,
+        ],
+      ]
+    }
+    testID="score-v2"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+          },
+          [
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            },
+            {
+              "borderRadius": 20,
+            },
+          ],
+        ]
+      }
+    >
+      <ViewManagerAdapter_ExpoBlur
+        blurMethod="none"
+        blurReductionFactor={4}
+        intensity={20}
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+        tint="dark"
+      />
+    </View>
+    <View
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "backgroundColor": "rgba(22, 29, 61, 0.5)",
+            "borderRadius": 20,
+          },
+        ]
+      }
+    />
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "borderTopColor": "rgba(255,255,255,0.05)",
+            "borderTopWidth": 1,
+            "height": 1,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "borderRadius": 20,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        {
+          "position": "relative",
+          "zIndex": 1,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Solace Score, 72 out of 100"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 72,
+          }
+        }
+        style={
+          [
+            {
+              "height": 200,
+              "width": 200,
+            },
+            {
+              "alignItems": "center",
+              "justifyContent": "center",
+            },
+            {
+              "marginBottom": 8,
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          bbHeight={200}
+          bbWidth={200}
+          focusable={false}
+          height={200}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "flex": 0,
+                "height": 200,
+                "width": 200,
+              },
+            ]
+          }
+          width={200}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGLinearGradient
+                gradient={
+                  [
+                    0,
+                    -6568784,
+                    0.5,
+                    -7691265,
+                    1,
+                    -5727520,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="scoreRing-200"
+                x1="0"
+                x2="1"
+                y1="0"
+                y2="1"
+              />
+            </RNSVGDefs>
+            <RNSVGCircle
+              cx={100}
+              cy={100}
+              fill={null}
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                ]
+              }
+              r={93}
+              stroke={
+                {
+                  "payload": 234881023,
+                  "type": 0,
+                }
+              }
+              strokeWidth={14}
+            />
+            <RNSVGCircle
+              cx={100}
+              cy={100}
+              fill={null}
+              matrix={
+                [
+                  6.123233995736766e-17,
+                  -1,
+                  1,
+                  6.123233995736766e-17,
+                  0,
+                  200,
+                ]
+              }
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                  "strokeDasharray",
+                  "strokeLinecap",
+                ]
+              }
+              r={93}
+              stroke={
+                {
+                  "brushRef": "scoreRing-200",
+                  "type": 1,
+                }
+              }
+              strokeDasharray={
+                [
+                  584.3362335677015,
+                  584.3362335677015,
+                ]
+              }
+              strokeLinecap={1}
+              strokeWidth={14}
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "bottom": 0,
+              "justifyContent": "center",
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "lineHeight": undefined,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
+                    "fontSize": 64,
+                  },
+                ]
+              }
+            >
+              72
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 14,
+                    "marginTop": 2,
+                  },
+                  {
+                    "color": "#8B95A8",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              /100
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;

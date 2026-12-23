@@ -1,0 +1,847 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="onboarding-carousel-screen"
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "height": 44,
+          "width": 44,
+        }
+      }
+    />
+    <View
+      accessibilityLabel="Skip onboarding"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "flex-end",
+          "height": 44,
+          "justifyContent": "center",
+          "minWidth": 44,
+          "opacity": 1,
+          "paddingHorizontal": 4,
+        }
+      }
+      testID="skip-link"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Skip
+      </Text>
+    </View>
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+      }
+    }
+    scrollEnabled={false}
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          {
+            "alignItems": "center",
+            "height": 280,
+            "justifyContent": "center",
+            "overflow": "hidden",
+            "position": "relative",
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={
+            [
+              {
+                "height": 280,
+                "width": 280,
+              },
+              {
+                "left": -40,
+                "opacity": 0.6,
+                "position": "absolute",
+                "top": 0,
+              },
+            ]
+          }
+        >
+          <RNSVGSvgView
+            bbHeight={280}
+            bbWidth={280}
+            focusable={false}
+            height={280}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 280,
+                  "width": 280,
+                },
+              ]
+            }
+            width={280}
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGDefs>
+                <RNSVGRadialGradient
+                  cx="40%"
+                  cy="40%"
+                  fx="40%"
+                  fy="40%"
+                  gradient={
+                    [
+                      0,
+                      862687231,
+                      0.5,
+                      309039103,
+                      0.8,
+                      7049215,
+                    ]
+                  }
+                  gradientTransform={null}
+                  gradientUnits={0}
+                  name="smoke-aurora-280"
+                  rx="60%"
+                  ry="80%"
+                />
+              </RNSVGDefs>
+              <RNSVGEllipse
+                cx={140}
+                cy={140}
+                fill={
+                  {
+                    "brushRef": "smoke-aurora-280",
+                    "type": 1,
+                  }
+                }
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+                rx={140}
+                ry={140}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "height": 220,
+                "width": 220,
+              },
+              {
+                "alignItems": "center",
+                "justifyContent": "center",
+              },
+              undefined,
+            ]
+          }
+          testID="concentric-rings-step-0"
+        >
+          <RNSVGSvgView
+            bbHeight={220}
+            bbWidth={220}
+            focusable={false}
+            height={220}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 220,
+                  "width": 220,
+                },
+              ]
+            }
+            width={220}
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGCircle
+                cx={110}
+                cy={110}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={108.5}
+                stroke={
+                  {
+                    "payload": 4285239295,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.18}
+                strokeWidth={3}
+              />
+              <RNSVGCircle
+                cx={110}
+                cy={110}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={79.66666666666667}
+                stroke={
+                  {
+                    "payload": 4287276031,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.12}
+                strokeWidth={3}
+              />
+              <RNSVGCircle
+                cx={110}
+                cy={110}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={50.833333333333336}
+                stroke={
+                  {
+                    "payload": 4285239295,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.08}
+                strokeWidth={3}
+              />
+              <RNSVGCircle
+                cx={110}
+                cy={110}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={22}
+                stroke={
+                  {
+                    "payload": 4287276031,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.05}
+                strokeWidth={3}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "height": 100,
+                    "width": 100,
+                  },
+                  undefined,
+                ]
+              }
+              testID="breathing-orb-step-0"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  bbHeight={100}
+                  bbWidth={100}
+                  focusable={false}
+                  height={100}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 100,
+                        "width": 100,
+                      },
+                    ]
+                  }
+                  width={100}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGRadialGradient
+                        cx="30%"
+                        cy="30%"
+                        fx="30%"
+                        fy="30%"
+                        gradient={
+                          [
+                            0,
+                            -1801730896,
+                            0.35,
+                            1466667007,
+                            0.6,
+                            866687712,
+                            0.75,
+                            11049696,
+                          ]
+                        }
+                        gradientTransform={null}
+                        gradientUnits={0}
+                        name="breath-cool-100"
+                        rx="60%"
+                        ry="60%"
+                      />
+                    </RNSVGDefs>
+                    <RNSVGEllipse
+                      cx={50}
+                      cy={50}
+                      fill={
+                        {
+                          "brushRef": "breath-cool-100",
+                          "type": 1,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      rx={50}
+                      ry={50}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "bottom": 0,
+                  "justifyContent": "center",
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+            >
+              <View
+                accessibilityElementsHidden={true}
+                importantForAccessibility="no-hide-descendants"
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#9BC4B0",
+                      "borderRadius": 12,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "width": 44,
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                <Text />
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "paddingBottom": 8,
+            "paddingHorizontal": 28,
+            "paddingTop": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityLabel="WELCOME"
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontSize": 10,
+                "lineHeight": 12,
+              },
+              {
+                "color": "#F4A77E",
+                "fontFamily": "FiraCode_500Medium",
+                "letterSpacing": 1.5,
+              },
+              {
+                "marginBottom": 10,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          [ WELCOME ]
+        </Text>
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontFamily": "Fraunces_400Regular",
+                "fontSize": 30,
+                "lineHeight": 38,
+                "marginBottom": 12,
+                "textAlign": "center",
+              },
+              {
+                "color": "#F5F1EA",
+              },
+            ]
+          }
+          testID="step-title-0"
+        >
+          Meet Solace, your AI 
+          <Text
+            style={
+              {
+                "fontFamily": "Fraunces_400Regular_Italic",
+                "fontStyle": "italic",
+              }
+            }
+          >
+            companion
+          </Text>
+          .
+        </Text>
+        <Text
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 22,
+                "maxWidth": 320,
+                "textAlign": "center",
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ]
+          }
+        >
+          Always-on emotional support, grounded in CBT and mindfulness.
+        </Text>
+      </View>
+    </View>
+  </RCTScrollView>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "paddingBottom": 32,
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Step 1 of 4"
+      accessibilityRole="progressbar"
+      accessibilityValue={
+        {
+          "max": 3,
+          "min": 0,
+          "now": 0,
+        }
+      }
+      style={
+        {
+          "flexDirection": "row",
+          "gap": 8,
+          "justifyContent": "center",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "borderRadius": 4,
+              "borderWidth": 1.5,
+              "height": 8,
+              "width": 8,
+            },
+            [
+              {
+                "borderWidth": 0,
+              },
+              {
+                "backgroundColor": "#9BC4B0",
+              },
+            ],
+          ]
+        }
+        testID="pager-dot-0"
+      />
+      <View
+        style={
+          [
+            {
+              "borderRadius": 4,
+              "borderWidth": 1.5,
+              "height": 8,
+              "width": 8,
+            },
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              {
+                "borderColor": "#7C8AA6",
+              },
+            ],
+          ]
+        }
+        testID="pager-dot-1"
+      />
+      <View
+        style={
+          [
+            {
+              "borderRadius": 4,
+              "borderWidth": 1.5,
+              "height": 8,
+              "width": 8,
+            },
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              {
+                "borderColor": "#7C8AA6",
+              },
+            ],
+          ]
+        }
+        testID="pager-dot-2"
+      />
+      <View
+        style={
+          [
+            {
+              "borderRadius": 4,
+              "borderWidth": 1.5,
+              "height": 8,
+              "width": 8,
+            },
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              {
+                "borderColor": "#7C8AA6",
+              },
+            ],
+          ]
+        }
+        testID="pager-dot-3"
+      />
+    </View>
+    <Text
+      accessibilityLiveRegion="polite"
+      accessibilityRole="text"
+      style={
+        [
+          {
+            "fontFamily": "Inter_400Regular",
+            "fontSize": 12,
+            "marginBottom": 4,
+            "textAlign": "center",
+          },
+          {
+            "color": "#7C8AA6",
+          },
+        ]
+      }
+      testID="position-counter"
+    >
+      1 / 4
+    </Text>
+    <View
+      accessibilityLabel="Continue to next step"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": false,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#7C8AA6",
+            "borderColor": "transparent",
+            "borderRadius": 8,
+            "borderWidth": 0,
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingHorizontal": 16,
+            "width": "100%",
+          },
+          {},
+          {
+            "backgroundColor": "#7AAA94",
+            "borderRadius": 28,
+            "marginTop": 16,
+            "minHeight": 56,
+          },
+        ]
+      }
+      testID="continue-button"
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          numberOfLines={1}
+          style={
+            [
+              {
+                "color": "#F5F1EA",
+                "fontSize": 16,
+                "fontWeight": "600",
+                "textAlign": "center",
+              },
+              {
+                "color": "#040818",
+              },
+            ]
+          }
+        >
+          Continue
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

@@ -1,0 +1,105 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HashtagChip matches snapshot (default variant) 1`] = `
+<View
+  testID="chip"
+>
+  <View
+    accessibilityLabel="hashtag hopeful"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "selected": false,
+      }
+    }
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "alignSelf": "flex-start",
+          "borderRadius": 999,
+          "flexDirection": "row",
+          "gap": 8,
+          "height": 28,
+          "paddingHorizontal": 12,
+          "paddingVertical": 6,
+        },
+        {
+          "backgroundColor": "#161D3D",
+        },
+      ]
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "FiraCode_400Regular",
+            "fontSize": 13,
+            "lineHeight": 16,
+          },
+          {
+            "color": "#C7BEA9",
+          },
+        ]
+      }
+    >
+      #
+      hopeful
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`HashtagChip matches snapshot (selected) 1`] = `
+<View
+  testID="chip"
+>
+  <View
+    accessibilityLabel="hashtag hopeful"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "selected": true,
+      }
+    }
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "alignSelf": "flex-start",
+          "borderRadius": 999,
+          "flexDirection": "row",
+          "gap": 8,
+          "height": 28,
+          "paddingHorizontal": 12,
+          "paddingVertical": 6,
+        },
+        {
+          "backgroundColor": "#8AA3FF2E",
+        },
+      ]
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "FiraCode_400Regular",
+            "fontSize": 13,
+            "lineHeight": 16,
+          },
+          {
+            "color": "#8AA3FF",
+          },
+        ]
+      }
+    >
+      #
+      hopeful
+    </Text>
+  </View>
+</View>
+`;

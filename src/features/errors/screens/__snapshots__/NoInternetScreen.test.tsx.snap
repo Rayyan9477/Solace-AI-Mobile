@@ -1,0 +1,724 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NoInternetScreen renders + matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="no-internet-screen"
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    pointerEvents="none"
+    style={
+      [
+        {
+          "height": 320,
+          "width": 320,
+        },
+        {
+          "left": -40,
+          "position": "absolute",
+          "top": -40,
+        },
+      ]
+    }
+    testID="offline-smoke-blob"
+  >
+    <RNSVGSvgView
+      bbHeight={320}
+      bbWidth={320}
+      focusable={false}
+      height={320}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "borderWidth": 0,
+          },
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "flex": 0,
+            "height": 320,
+            "width": 320,
+          },
+        ]
+      }
+      width={320}
+    >
+      <RNSVGGroup
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+      >
+        <RNSVGDefs>
+          <RNSVGRadialGradient
+            cx="40%"
+            cy="40%"
+            fx="40%"
+            fy="40%"
+            gradient={
+              [
+                0,
+                1391765374,
+                0.5,
+                502572926,
+                0.8,
+                16033662,
+              ]
+            }
+            gradientTransform={null}
+            gradientUnits={0}
+            name="smoke-peach-320"
+            rx="60%"
+            ry="80%"
+          />
+        </RNSVGDefs>
+        <RNSVGEllipse
+          cx={160}
+          cy={160}
+          fill={
+            {
+              "brushRef": "smoke-peach-320",
+              "type": 1,
+            }
+          }
+          propList={
+            [
+              "fill",
+            ]
+          }
+          rx={160}
+          ry={160}
+        />
+      </RNSVGGroup>
+    </RNSVGSvgView>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "height": 44,
+          "width": 44,
+        }
+      }
+    />
+    <View
+      testID="offline-header-bracket"
+    >
+      <Text
+        accessibilityLabel="Connection"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#7C8AA6",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ CONNECTION ]
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "height": 44,
+          "width": 44,
+        }
+      }
+    />
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "alignItems": "center",
+        "flexGrow": 1,
+        "justifyContent": "center",
+        "paddingBottom": 40,
+        "paddingHorizontal": 24,
+        "paddingTop": 16,
+      }
+    }
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 64,
+              "borderStyle": "dashed",
+              "borderWidth": 2,
+              "height": 128,
+              "justifyContent": "center",
+              "marginBottom": 24,
+              "width": 128,
+            },
+            {
+              "borderColor": "#7C8AA6",
+            },
+          ]
+        }
+        testID="offline-dashed-ring"
+      >
+        <Text />
+      </View>
+      <View
+        testID="offline-bracket"
+      >
+        <Text
+          accessibilityLabel="No connection"
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontSize": 10,
+                "lineHeight": 12,
+              },
+              {
+                "color": "#7C8AA6",
+                "fontFamily": "FiraCode_500Medium",
+                "letterSpacing": 1.5,
+              },
+              {
+                "marginBottom": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          [ NO CONNECTION ]
+        </Text>
+      </View>
+      <Text
+        accessibilityRole="header"
+        style={
+          [
+            {
+              "fontFamily": "Fraunces_300Light",
+              "fontSize": 30,
+              "lineHeight": 32,
+              "marginBottom": 12,
+              "textAlign": "center",
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+        testID="offline-headline"
+      >
+        You're
+
+        <Text
+          style={
+            {
+              "fontFamily": "Fraunces_400Regular_Italic",
+              "fontStyle": "italic",
+            }
+          }
+        >
+          offline.
+        </Text>
+      </Text>
+      <Text
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 13,
+              "lineHeight": 19,
+              "marginBottom": 24,
+              "maxWidth": 260,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+        testID="offline-subtitle"
+      >
+        No worries — your journal and recent sessions are saved locally. They'll sync when you're back.
+      </Text>
+      <View
+        accessibilityLabel="Try again"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#7C8AA6",
+              "borderColor": "transparent",
+              "borderRadius": 8,
+              "borderWidth": 0,
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 44,
+              "paddingHorizontal": 16,
+              "width": "100%",
+            },
+            {},
+            {
+              "backgroundColor": "#6B8FFF",
+              "borderRadius": 28,
+              "marginTop": 8,
+              "maxWidth": 320,
+              "width": "100%",
+            },
+          ]
+        }
+        testID="offline-retry-button"
+      >
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              },
+              {
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              {
+                "marginRight": 8,
+              }
+            }
+          >
+            <Text />
+          </View>
+          <Text
+            numberOfLines={1}
+            style={
+              [
+                {
+                  "color": "#F5F1EA",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "textAlign": "center",
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Try again
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLabel="Continue offline"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        hitSlop={
+          {
+            "bottom": 8,
+            "left": 16,
+            "right": 16,
+            "top": 8,
+          }
+        }
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "marginTop": 12,
+            "minHeight": 44,
+            "opacity": 1,
+            "paddingVertical": 10,
+          }
+        }
+        testID="offline-continue-link"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 13,
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ]
+          }
+        >
+          Continue offline
+        </Text>
+      </View>
+      <View
+        style={
+          [
+            {
+              "borderWidth": 1,
+              "overflow": "hidden",
+              "position": "relative",
+            },
+            {
+              "borderColor": "rgba(255,255,255,0.06)",
+              "borderRadius": 20,
+            },
+            {
+              "marginTop": 24,
+              "maxWidth": 320,
+              "paddingHorizontal": 16,
+              "paddingVertical": 16,
+              "width": "100%",
+            },
+          ]
+        }
+        testID="offline-available-card"
+      >
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ],
+            ]
+          }
+        >
+          <ViewManagerAdapter_ExpoBlur
+            blurMethod="none"
+            blurReductionFactor={4}
+            intensity={20}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+            tint="dark"
+          />
+        </View>
+        <View
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          pointerEvents="none"
+          style={
+            [
+              {
+                "borderTopColor": "rgba(255,255,255,0.05)",
+                "borderTopWidth": 1,
+                "height": 1,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          style={
+            {
+              "position": "relative",
+              "zIndex": 1,
+            }
+          }
+        >
+          <View
+            testID="offline-available-header"
+          >
+            <Text
+              accessibilityLabel="Still available offline"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 10,
+                    "textAlign": "center",
+                  },
+                ]
+              }
+            >
+              [ STILL AVAILABLE OFFLINE ]
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "flexWrap": "wrap",
+                "gap": 8,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Journal"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 14,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 6,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                    "borderColor": "#202A55",
+                  },
+                ]
+              }
+              testID="offline-chip-journal"
+            >
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 12,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                Journal
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Breathing"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 14,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 6,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                    "borderColor": "#202A55",
+                  },
+                ]
+              }
+              testID="offline-chip-breathing"
+            >
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 12,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                Breathing
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Sounds"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 14,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 6,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                    "borderColor": "#202A55",
+                  },
+                ]
+              }
+              testID="offline-chip-sounds"
+            >
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 12,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                Sounds
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RCTScrollView>
+</View>
+`;

@@ -1,0 +1,299 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SettingsRow destructive variant matches snapshot in destructive mode 1`] = `
+<View
+  accessibilityLabel="Delete Account"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={false}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "flexDirection": "row",
+      "minHeight": 64,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+    }
+  }
+  testID="settings-row"
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "backgroundColor": "#FCE3D4",
+          "borderRadius": 12,
+          "height": 36,
+          "justifyContent": "center",
+          "width": 36,
+        },
+        {
+          "flexShrink": 0,
+          "marginRight": 14,
+        },
+      ]
+    }
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#F4A77E",
+            "fontSize": 18,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "flex": 1,
+        "justifyContent": "center",
+      }
+    }
+  >
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+            "fontWeight": "500",
+          },
+          {
+            "color": "#F4A77E",
+          },
+        ]
+      }
+    >
+      Delete Account
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      {
+        "marginLeft": 4,
+      }
+    }
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#8B95A8",
+            "fontSize": 20,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`SettingsRow matches snapshot 1`] = `
+<View
+  accessibilityLabel="Profile"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={false}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "flexDirection": "row",
+      "minHeight": 64,
+      "opacity": 1,
+      "paddingHorizontal": 16,
+    }
+  }
+  testID="settings-row"
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "alignItems": "center",
+          "backgroundColor": "#D8EADF",
+          "borderRadius": 12,
+          "height": 36,
+          "justifyContent": "center",
+          "width": 36,
+        },
+        {
+          "flexShrink": 0,
+          "marginRight": 14,
+        },
+      ]
+    }
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#9BC4B0",
+            "fontSize": 18,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "flex": 1,
+        "justifyContent": "center",
+      }
+    }
+  >
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+            "fontWeight": "500",
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+    >
+      Profile
+    </Text>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      {
+        "marginLeft": 4,
+      }
+    }
+  >
+    <Text
+      accessibilityElementsHidden={true}
+      accessibilityRole="none"
+      allowFontScaling={false}
+      importantForAccessibility="no-hide-descendants"
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#8B95A8",
+            "fontSize": 20,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+</View>
+`;

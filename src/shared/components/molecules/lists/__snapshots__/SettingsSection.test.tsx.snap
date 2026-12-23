@@ -1,0 +1,387 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SettingsSection matches snapshot 1`] = `
+<View
+  accessibilityLabel="Account"
+  accessibilityRole="list"
+  style={
+    [
+      {
+        "borderRadius": 16,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#0E1430",
+      },
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "paddingBottom": 10,
+        "paddingHorizontal": 16,
+        "paddingTop": 14,
+      }
+    }
+  >
+    <Text
+      accessibilityLabel="Account"
+      accessibilityRole="text"
+      style={
+        [
+          {
+            "fontSize": 10,
+            "lineHeight": 12,
+          },
+          {
+            "color": "#7C8AA6",
+            "fontFamily": "FiraCode_500Medium",
+            "letterSpacing": 1.5,
+          },
+          undefined,
+        ]
+      }
+    >
+      [ ACCOUNT ]
+    </Text>
+  </View>
+  <View
+    accessibilityLabel="Profile"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": true,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={false}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "minHeight": 64,
+        "opacity": 1,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#D8EADF",
+            "borderRadius": 12,
+            "height": 36,
+            "justifyContent": "center",
+            "width": 36,
+          },
+          {
+            "flexShrink": 0,
+            "marginRight": 14,
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#9BC4B0",
+              "fontSize": 18,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "flex": 1,
+          "justifyContent": "center",
+        }
+      }
+    >
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+      >
+        Profile
+      </Text>
+    </View>
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={
+        {
+          "marginLeft": 4,
+        }
+      }
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B95A8",
+              "fontSize": 20,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+  </View>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    style={
+      [
+        {
+          "width": "100%",
+        },
+        {
+          "height": 1,
+          "marginHorizontal": 16,
+        },
+        undefined,
+      ]
+    }
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          0,
+          1718325247,
+          0,
+        ]
+      }
+      endPoint={
+        [
+          1,
+          0.5,
+        ]
+      }
+      startPoint={
+        [
+          0,
+          0.5,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    accessibilityLabel="Security"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": true,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={false}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "minHeight": 64,
+        "opacity": 1,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#D8EADF",
+            "borderRadius": 12,
+            "height": 36,
+            "justifyContent": "center",
+            "width": 36,
+          },
+          {
+            "flexShrink": 0,
+            "marginRight": 14,
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#9BC4B0",
+              "fontSize": 18,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "flex": 1,
+          "justifyContent": "center",
+        }
+      }
+    >
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+      >
+        Security
+      </Text>
+    </View>
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={
+        {
+          "marginLeft": 4,
+        }
+      }
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B95A8",
+              "fontSize": 20,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+  </View>
+</View>
+`;

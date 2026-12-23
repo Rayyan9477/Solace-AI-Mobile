@@ -1,0 +1,199 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ReactionChip renders a stable snapshot (selected) 1`] = `
+<View
+  accessibilityLabel="This helped"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": true,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#9BC4B0",
+      "borderRadius": 999,
+      "borderWidth": 0,
+      "flexDirection": "row",
+      "gap": 6,
+      "height": 32,
+      "opacity": 1,
+      "paddingHorizontal": 12,
+    }
+  }
+  testID="chip"
+>
+  <Text
+    style={
+      [
+        {
+          "fontFamily": "Inter_500Medium",
+          "fontSize": 12,
+          "lineHeight": 16,
+        },
+        {
+          "color": "#040818",
+        },
+      ]
+    }
+  >
+    This helped
+  </Text>
+</View>
+`;
+
+exports[`ReactionChip renders a stable snapshot (unselected) 1`] = `
+<View
+  accessibilityLabel="This helped"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": false,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#0E1430",
+      "borderColor": "#202A55",
+      "borderRadius": 999,
+      "borderWidth": 1,
+      "flexDirection": "row",
+      "gap": 6,
+      "height": 32,
+      "opacity": 1,
+      "paddingHorizontal": 12,
+    }
+  }
+  testID="chip"
+>
+  <Text
+    style={
+      [
+        {
+          "fontFamily": "Inter_500Medium",
+          "fontSize": 12,
+          "lineHeight": 16,
+        },
+        {
+          "color": "#EAE3D5",
+        },
+      ]
+    }
+  >
+    This helped
+  </Text>
+</View>
+`;
+
+exports[`ReactionChip renders a stable snapshot (with icon) 1`] = `
+<View
+  accessibilityLabel="This helped"
+  accessibilityRole="button"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": false,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#0E1430",
+      "borderColor": "#202A55",
+      "borderRadius": 999,
+      "borderWidth": 1,
+      "flexDirection": "row",
+      "gap": 6,
+      "height": 32,
+      "opacity": 1,
+      "paddingHorizontal": 12,
+    }
+  }
+  testID="chip"
+>
+  <Text />
+  <Text
+    style={
+      [
+        {
+          "fontFamily": "Inter_500Medium",
+          "fontSize": 12,
+          "lineHeight": 16,
+        },
+        {
+          "color": "#EAE3D5",
+        },
+      ]
+    }
+  >
+    This helped
+  </Text>
+</View>
+`;

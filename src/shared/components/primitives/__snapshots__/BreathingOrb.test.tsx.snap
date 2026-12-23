@@ -1,0 +1,113 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`BreathingOrb renders a stable snapshot 1`] = `
+<View
+  accessibilityElementsHidden={true}
+  importantForAccessibility="no-hide-descendants"
+  pointerEvents="none"
+  style={
+    [
+      {
+        "height": 120,
+        "width": 120,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "opacity": 1,
+          "transform": [
+            {
+              "scale": 1,
+            },
+          ],
+        },
+      ]
+    }
+  >
+    <RNSVGSvgView
+      bbHeight={120}
+      bbWidth={120}
+      focusable={false}
+      height={120}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "borderWidth": 0,
+          },
+          {
+            "flex": 0,
+            "height": 120,
+            "width": 120,
+          },
+        ]
+      }
+      width={120}
+    >
+      <RNSVGGroup
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+      >
+        <RNSVGDefs>
+          <RNSVGRadialGradient
+            cx="30%"
+            cy="30%"
+            fx="30%"
+            fy="30%"
+            gradient={
+              [
+                0,
+                -1801730896,
+                0.35,
+                1466667007,
+                0.6,
+                866687712,
+                0.75,
+                11049696,
+              ]
+            }
+            gradientTransform={null}
+            gradientUnits={0}
+            name="breath-cool-120"
+            rx="60%"
+            ry="60%"
+          />
+        </RNSVGDefs>
+        <RNSVGEllipse
+          cx={60}
+          cy={60}
+          fill={
+            {
+              "brushRef": "breath-cool-120",
+              "type": 1,
+            }
+          }
+          propList={
+            [
+              "fill",
+            ]
+          }
+          rx={60}
+          ry={60}
+        />
+      </RNSVGGroup>
+    </RNSVGSvgView>
+  </View>
+</View>
+`;

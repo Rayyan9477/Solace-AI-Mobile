@@ -1,0 +1,1446 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="mood-selector-screen"
+>
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    pointerEvents="none"
+    style={
+      {
+        "alignItems": "center",
+        "left": 0,
+        "opacity": 0.4,
+        "position": "absolute",
+        "right": 0,
+        "top": 80,
+      }
+    }
+  >
+    <View
+      data-pulsing="true"
+      testID="breathing-orb"
+    />
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Close daily check-in"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#0E1430",
+          "borderColor": "#202A55",
+          "borderRadius": 22,
+          "borderWidth": 1,
+          "height": 44,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="close-button"
+    >
+      <Text
+        accessibilityElementsHidden={true}
+        accessibilityRole="none"
+        allowFontScaling={false}
+        importantForAccessibility="no-hide-descendants"
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B95A8",
+              "fontSize": 16,
+            },
+            undefined,
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <Text>
+      [ DAILY CHECK-IN ]
+    </Text>
+    <View
+      style={
+        {
+          "height": 44,
+          "width": 44,
+        }
+      }
+    />
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "paddingBottom": 8,
+        "paddingTop": 8,
+      }
+    }
+    keyboardShouldPersistTaps="handled"
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <Text
+        style={
+          {
+            "marginBottom": 8,
+            "marginTop": 16,
+            "textAlign": "center",
+          }
+        }
+      >
+        [ RIGHT NOW ]
+      </Text>
+      <Text
+        accessibilityRole="header"
+        style={
+          [
+            {
+              "fontSize": 30,
+              "lineHeight": 34,
+              "marginBottom": 4,
+              "paddingHorizontal": 24,
+              "textAlign": "center",
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_400Regular",
+            },
+          ]
+        }
+      >
+        How are you
+
+        <Text
+          style={
+            [
+              {
+                "fontStyle": "italic",
+              },
+              {
+                "fontFamily": "Fraunces_400Regular_Italic",
+              },
+            ]
+          }
+        >
+          right now?
+        </Text>
+      </Text>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "height": 220,
+            "justifyContent": "center",
+            "marginBottom": 8,
+            "marginTop": 8,
+          }
+        }
+      >
+        <View
+          data-pulsing="true"
+          style={
+            {
+              "position": "absolute",
+            }
+          }
+          testID="breathing-orb"
+        />
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "bottom": 0,
+              "justifyContent": "center",
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+          testID="hero-mood-face"
+        >
+          <View
+            accessibilityLabel="Current mood: Happy"
+            accessibilityRole="image"
+            accessible={true}
+          >
+            <Text>
+              4
+            </Text>
+          </View>
+        </View>
+      </View>
+      <Text
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 24,
+              "fontStyle": "italic",
+              "marginBottom": 20,
+              "textAlign": "center",
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_400Regular_Italic",
+            },
+          ]
+        }
+        testID="mood-display-label"
+      >
+        Happy
+      </Text>
+      <View
+        accessibilityLabel="Mood intensity"
+        accessibilityRole="radiogroup"
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "marginBottom": 28,
+            "paddingHorizontal": 24,
+          }
+        }
+        testID="mood-intensity-radiogroup"
+      >
+        <View
+          accessibilityLabel="Struggling"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "borderColor": "rgba(0,0,0,0)",
+              "borderRadius": 32,
+              "borderWidth": 2,
+              "justifyContent": "center",
+              "minHeight": 44,
+              "minWidth": 44,
+              "opacity": 1,
+              "padding": 2,
+            }
+          }
+          testID="mood-radio-1"
+        >
+          <View
+            accessibilityLabel="Struggling"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "selected": false,
+              }
+            }
+            accessible={true}
+          >
+            <Text>
+              1
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Down"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "borderColor": "rgba(0,0,0,0)",
+              "borderRadius": 32,
+              "borderWidth": 2,
+              "justifyContent": "center",
+              "minHeight": 44,
+              "minWidth": 44,
+              "opacity": 1,
+              "padding": 2,
+            }
+          }
+          testID="mood-radio-2"
+        >
+          <View
+            accessibilityLabel="Down"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "selected": false,
+              }
+            }
+            accessible={true}
+          >
+            <Text>
+              2
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Neutral"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "borderColor": "rgba(0,0,0,0)",
+              "borderRadius": 32,
+              "borderWidth": 2,
+              "justifyContent": "center",
+              "minHeight": 44,
+              "minWidth": 44,
+              "opacity": 1,
+              "padding": 2,
+            }
+          }
+          testID="mood-radio-3"
+        >
+          <View
+            accessibilityLabel="Neutral"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "selected": false,
+              }
+            }
+            accessible={true}
+          >
+            <Text>
+              3
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Content"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "borderColor": "#8AA3FF",
+              "borderRadius": 32,
+              "borderWidth": 2,
+              "justifyContent": "center",
+              "minHeight": 44,
+              "minWidth": 44,
+              "opacity": 1,
+              "padding": 2,
+            }
+          }
+          testID="mood-radio-4"
+        >
+          <View
+            accessibilityLabel="Content"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "selected": true,
+              }
+            }
+            accessible={true}
+          >
+            <Text>
+              4
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Overjoyed"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "borderColor": "rgba(0,0,0,0)",
+              "borderRadius": 32,
+              "borderWidth": 2,
+              "justifyContent": "center",
+              "minHeight": 44,
+              "minWidth": 44,
+              "opacity": 1,
+              "padding": 2,
+            }
+          }
+          testID="mood-radio-5"
+        >
+          <View
+            accessibilityLabel="Overjoyed"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "selected": false,
+              }
+            }
+            accessible={true}
+          >
+            <Text>
+              5
+            </Text>
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 16,
+            "paddingHorizontal": 24,
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "marginBottom": 10,
+            }
+          }
+        >
+          [ INFLUENCES ]
+        </Text>
+        <View
+          accessibilityLabel="What's influencing you? Select all that apply."
+          accessible={true}
+          style={
+            {
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 8,
+            }
+          }
+          testID="influence-chips-grid"
+        >
+          <View
+            accessibilityLabel="hashtag Sleep"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-sleep"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Sleep
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Work"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-work"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Work
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Family"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-family"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Family
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Exercise"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-exercise"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Exercise
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Food"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-food"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Food
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Weather"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-weather"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Weather
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Friends"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-friends"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Friends
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="hashtag Health"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={
+              {
+                "bottom": 8,
+                "left": 4,
+                "right": 4,
+                "top": 8,
+              }
+            }
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "opacity": 1,
+              }
+            }
+            testID="influence-chip-health"
+          >
+            <View
+              accessible={false}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "height": 28,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
+                  },
+                  {
+                    "backgroundColor": "#161D3D",
+                  },
+                ]
+              }
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "FiraCode_400Regular",
+                      "fontSize": 13,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                    },
+                  ]
+                }
+              >
+                #
+                Health
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+      <View
+        testID="mood-note-input"
+      >
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "minHeight": 52,
+                "paddingHorizontal": 14,
+              },
+              {
+                "backgroundColor": "#161D3D",
+                "borderColor": "rgba(255,255,255,0.08)",
+              },
+            ]
+          }
+        >
+          <TextInput
+            accessibilityLabel="Add a note about how you're feeling"
+            accessibilityState={
+              {
+                "selected": false,
+              }
+            }
+            keyboardType="default"
+            onChangeText={[Function]}
+            placeholder="What's on your mind?"
+            placeholderTextColor="#7C8AA6"
+            secureTextEntry={false}
+            style={
+              [
+                {
+                  "flex": 1,
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 16,
+                  "paddingVertical": 14,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+            testID="mood-note-input-input"
+            value=""
+          />
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "height": 100,
+          }
+        }
+      />
+    </View>
+  </RCTScrollView>
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "paddingBottom": 32,
+          "paddingHorizontal": 24,
+          "paddingTop": 12,
+          "position": "absolute",
+          "right": 0,
+        },
+        {
+          "backgroundColor": "#040818",
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityLabel="Log this mood"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": false,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#7C8AA6",
+            "borderColor": "transparent",
+            "borderRadius": 8,
+            "borderWidth": 0,
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "minHeight": 52,
+            "paddingHorizontal": 24,
+            "width": "100%",
+          },
+          {},
+          undefined,
+        ]
+      }
+      testID="log-mood-button"
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          numberOfLines={1}
+          style={
+            [
+              {
+                "color": "#F5F1EA",
+                "fontSize": 18,
+                "fontWeight": "600",
+                "textAlign": "center",
+              },
+              undefined,
+            ]
+          }
+        >
+          Log this mood
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

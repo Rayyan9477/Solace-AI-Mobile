@@ -1,0 +1,176 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SleepStagesBar matches snapshot 1`] = `
+<View
+  testID="stages-bar"
+>
+  <View
+    accessibilityLabel="Sleep stages: 30 min Awake, 90 min Light, 60 min REM, 120 min Deep"
+    accessibilityRole="progressbar"
+    style={
+      [
+        {
+          "flexDirection": "row",
+          "overflow": "hidden",
+          "width": "100%",
+        },
+        {
+          "backgroundColor": "#161D3D",
+          "borderRadius": 999,
+          "height": 12,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "height": "100%",
+          },
+          {
+            "backgroundColor": "#F4A77E",
+            "borderBottomLeftRadius": 999,
+            "borderBottomRightRadius": 0,
+            "borderTopLeftRadius": 999,
+            "borderTopRightRadius": 0,
+            "flex": 0.1,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "height": "100%",
+          },
+          {
+            "backgroundColor": "#8AA3FF",
+            "borderBottomLeftRadius": 0,
+            "borderBottomRightRadius": 0,
+            "borderTopLeftRadius": 0,
+            "borderTopRightRadius": 0,
+            "flex": 0.3,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "height": "100%",
+          },
+          {
+            "backgroundColor": "#A89AE0",
+            "borderBottomLeftRadius": 0,
+            "borderBottomRightRadius": 0,
+            "borderTopLeftRadius": 0,
+            "borderTopRightRadius": 0,
+            "flex": 0.2,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "height": "100%",
+          },
+          {
+            "backgroundColor": "#7AAA94",
+            "borderBottomLeftRadius": 0,
+            "borderBottomRightRadius": 999,
+            "borderTopLeftRadius": 0,
+            "borderTopRightRadius": 999,
+            "flex": 0.4,
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    style={
+      {
+        "flexDirection": "row",
+        "marginTop": 6,
+      }
+    }
+  >
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 11,
+            "textAlign": "center",
+          },
+          {
+            "color": "#F4A77E",
+            "flex": 0.1,
+          },
+        ]
+      }
+    >
+      Awake
+    </Text>
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 11,
+            "textAlign": "center",
+          },
+          {
+            "color": "#8AA3FF",
+            "flex": 0.3,
+          },
+        ]
+      }
+    >
+      Light
+    </Text>
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 11,
+            "textAlign": "center",
+          },
+          {
+            "color": "#A89AE0",
+            "flex": 0.2,
+          },
+        ]
+      }
+    >
+      REM
+    </Text>
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 11,
+            "textAlign": "center",
+          },
+          {
+            "color": "#7AAA94",
+            "flex": 0.4,
+          },
+        ]
+      }
+    >
+      Deep
+    </Text>
+  </View>
+</View>
+`;

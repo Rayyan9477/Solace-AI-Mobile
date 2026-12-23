@@ -1,0 +1,46 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`IconTile renders a stable snapshot with defaults 1`] = `
+<View
+  accessibilityElementsHidden={true}
+  importantForAccessibility="no-hide-descendants"
+  style={
+    [
+      {
+        "alignItems": "center",
+        "backgroundColor": "#D8EADF",
+        "borderRadius": 12,
+        "height": 44,
+        "justifyContent": "center",
+        "width": 44,
+      },
+      undefined,
+    ]
+  }
+>
+  <Text
+    accessibilityElementsHidden={true}
+    accessibilityRole="none"
+    allowFontScaling={false}
+    importantForAccessibility="no-hide-descendants"
+    selectable={false}
+    style={
+      [
+        {
+          "color": "#9BC4B0",
+          "fontSize": 22,
+        },
+        undefined,
+        {
+          "fontFamily": "ionicons",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+        },
+        {},
+      ]
+    }
+  >
+    
+  </Text>
+</View>
+`;

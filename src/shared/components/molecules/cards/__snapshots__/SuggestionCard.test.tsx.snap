@@ -1,0 +1,378 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
+<View
+  accessibilityLabel="Try writing about your day. Describe one moment that stood out to you."
+  accessibilityRole="alert"
+  accessible={true}
+  style={
+    {
+      "borderRadius": 20,
+      "overflow": "hidden",
+      "padding": 1,
+    }
+  }
+  testID="suggestion-card"
+>
+  <ViewManagerAdapter_ExpoLinearGradient
+    colors={
+      [
+        4294223742,
+        4293430106,
+      ]
+    }
+    endPoint={
+      [
+        1,
+        1,
+      ]
+    }
+    startPoint={
+      [
+        0,
+        0,
+      ]
+    }
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      [
+        {
+          "borderRadius": 19,
+          "overflow": "hidden",
+        },
+        {
+          "backgroundColor": "rgba(14, 20, 48, 0.92)",
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        {
+          "padding": 16,
+          "position": "relative",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "flex-start",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingRight": 32,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FCE3D4",
+                "borderRadius": 12,
+                "height": 36,
+                "justifyContent": "center",
+                "width": 36,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#F4A77E",
+                  "fontSize": 18,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Fraunces_700Italic",
+                  "fontSize": 17,
+                  "lineHeight": 22,
+                  "marginBottom": 4,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Try writing about your day
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                },
+                {
+                  "color": "#8B95A8",
+                },
+              ]
+            }
+          >
+            Describe one moment that stood out to you.
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
+<View
+  accessibilityLabel="Try writing about your day. Describe one moment that stood out to you."
+  accessibilityRole="alert"
+  accessible={true}
+  style={
+    [
+      {
+        "borderWidth": 1,
+        "overflow": "hidden",
+        "position": "relative",
+      },
+      {
+        "borderColor": "rgba(255,255,255,0.06)",
+        "borderRadius": 20,
+      },
+      undefined,
+    ]
+  }
+  testID="suggestion-card"
+>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+        },
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "borderRadius": 20,
+          },
+        ],
+      ]
+    }
+  >
+    <ViewManagerAdapter_ExpoBlur
+      blurMethod="none"
+      blurReductionFactor={4}
+      intensity={20}
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+      tint="dark"
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "backgroundColor": "rgba(22, 29, 61, 0.5)",
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "borderTopColor": "rgba(255,255,255,0.05)",
+          "borderTopWidth": 1,
+          "height": 1,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      {
+        "position": "relative",
+        "zIndex": 1,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "padding": 16,
+          "position": "relative",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "flex-start",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingRight": 32,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FCE3D4",
+                "borderRadius": 12,
+                "height": 36,
+                "justifyContent": "center",
+                "width": 36,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#F4A77E",
+                  "fontSize": 18,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Fraunces_700Italic",
+                  "fontSize": 17,
+                  "lineHeight": 22,
+                  "marginBottom": 4,
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+          >
+            Try writing about your day
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                },
+                {
+                  "color": "#8B95A8",
+                },
+              ]
+            }
+          >
+            Describe one moment that stood out to you.
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;

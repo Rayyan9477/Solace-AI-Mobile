@@ -1,0 +1,202 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`QuoteSplashScreen matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "alignItems": "center",
+        "flex": 1,
+        "justifyContent": "center",
+        "paddingHorizontal": 40,
+      },
+    ]
+  }
+  testID="quote-splash-screen"
+>
+  <View
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flex": 1,
+          "justifyContent": "center",
+          "paddingBottom": 80,
+          "paddingTop": 40,
+          "width": "100%",
+        },
+        {
+          "opacity": 0,
+        },
+      ]
+    }
+  >
+    <View
+      testID="bracket-reminder-wrapper"
+    >
+      <Text
+        accessibilityLabel="A REMINDER"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#F4A77E",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginBottom": 28,
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ A REMINDER ]
+      </Text>
+    </View>
+    <Text
+      accessibilityLabel="Quote: You are not the thoughts you have at 3am."
+      accessibilityRole="text"
+      style={
+        [
+          {
+            "fontFamily": "Fraunces_400Regular_Italic",
+            "fontSize": 28,
+            "fontStyle": "italic",
+            "lineHeight": 36,
+            "textAlign": "center",
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+      testID="quote-text"
+    >
+      You are not the thoughts you have at 3am.
+    </Text>
+    <Text
+      accessibilityRole="text"
+      style={
+        [
+          {
+            "fontFamily": "FiraCode_400Regular",
+            "fontSize": 13,
+            "letterSpacing": 0.4,
+            "marginTop": 20,
+            "textAlign": "center",
+          },
+          {
+            "color": "#8AA3FF",
+          },
+        ]
+      }
+      testID="author-text"
+    >
+      — Anne Lamott
+    </Text>
+  </View>
+  <View
+    accessibilityLabel="Loading progress"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 0,
+      }
+    }
+    style={
+      [
+        {
+          "borderRadius": 2,
+          "height": 2,
+          "marginBottom": 12,
+          "overflow": "hidden",
+          "width": 200,
+        },
+        {
+          "backgroundColor": "#F5F1EA0D",
+        },
+      ]
+    }
+    testID="progress-bar-track"
+  >
+    <View
+      style={
+        [
+          {
+            "height": "100%",
+            "overflow": "hidden",
+          },
+          {
+            "width": "0%",
+          },
+        ]
+      }
+    >
+      <View
+        colors={
+          [
+            "#9BC4B0",
+            "#8AA3FF",
+          ]
+        }
+        end={
+          {
+            "x": 1,
+            "y": 0,
+          }
+        }
+        start={
+          {
+            "x": 0,
+            "y": 0,
+          }
+        }
+        style={
+          {
+            "flex": 1,
+          }
+        }
+        testID="progress-bar"
+      />
+    </View>
+  </View>
+  <Text
+    accessibilityLabel="Preparing your space"
+    accessibilityRole="text"
+    style={
+      [
+        {
+          "fontSize": 10,
+          "lineHeight": 12,
+        },
+        {
+          "color": "#7C8AA6",
+          "fontFamily": "FiraCode_500Medium",
+          "letterSpacing": 1.5,
+        },
+        {
+          "marginBottom": 48,
+          "textAlign": "center",
+        },
+      ]
+    }
+  >
+    [ PREPARING YOUR SPACE ]
+  </Text>
+</View>
+`;

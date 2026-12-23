@@ -1,0 +1,1438 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="theme-picker-screen"
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Go back"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#0E1430",
+          "borderColor": "#202A55",
+          "borderRadius": 22,
+          "borderWidth": 1,
+          "height": 44,
+          "justifyContent": "center",
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="back-button"
+    >
+      <Text />
+    </View>
+    <View
+      testID="step-label-wrapper"
+    >
+      <Text
+        accessibilityLabel="STEP 4 OF 4"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#7C8AA6",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ STEP 4 OF 4 ]
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="Skip theme selection"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "flex-end",
+          "height": 44,
+          "justifyContent": "center",
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="skip-link"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Skip
+      </Text>
+    </View>
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+      }
+    }
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "paddingBottom": 20,
+            "paddingHorizontal": 24,
+            "paddingTop": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityLabel="THEME"
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontSize": 10,
+                "lineHeight": 12,
+              },
+              {
+                "color": "#F4A77E",
+                "fontFamily": "FiraCode_500Medium",
+                "letterSpacing": 1.5,
+              },
+              {
+                "marginBottom": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          [ THEME ]
+        </Text>
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontFamily": "Fraunces_400Regular",
+                "fontSize": 30,
+                "lineHeight": 36,
+                "marginBottom": 8,
+                "textAlign": "center",
+              },
+              {
+                "color": "#F5F1EA",
+              },
+            ]
+          }
+          testID="headline"
+        >
+          Your 
+          <Text
+            style={
+              {
+                "fontFamily": "Fraunces_400Regular_Italic",
+                "fontStyle": "italic",
+              }
+            }
+          >
+            cosmic mood.
+          </Text>
+        </Text>
+        <Text
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+                "maxWidth": 300,
+                "textAlign": "center",
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ]
+          }
+        >
+          Pick a vibe. You can change it any time in Settings.
+        </Text>
+      </View>
+      <View
+        accessibilityRole="none"
+        style={
+          {
+            "paddingBottom": 8,
+            "paddingHorizontal": 24,
+          }
+        }
+        testID="theme-card-list"
+      >
+        <View
+          accessibilityLabel="Cosmic Night: Deep midnight, aurora glow"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#0E1430",
+              "borderColor": "#8AA3FF",
+              "borderRadius": 16,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "gap": 12,
+              "marginBottom": 12,
+              "minHeight": 44,
+              "opacity": 1,
+              "padding": 16,
+            }
+          }
+          testID="theme-card-cosmic"
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 8,
+                  "height": 18,
+                  "justifyContent": "center",
+                  "position": "absolute",
+                  "right": 10,
+                  "top": 10,
+                  "width": 18,
+                  "zIndex": 2,
+                },
+                {
+                  "backgroundColor": "#9BC4B0",
+                },
+              ]
+            }
+            testID="card-check-cosmic"
+          >
+            <Text />
+          </View>
+          <View
+            accessibilityElementsHidden={true}
+            style={
+              {
+                "borderRadius": 8,
+                "height": 60,
+                "overflow": "hidden",
+                "width": 60,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#040818",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#8AA3FF",
+                    },
+                  ]
+                }
+              />
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#9BC4B0",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#F4A77E",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="COSMIC NIGHT"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#8AA3FF",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ COSMIC NIGHT ]
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_400Regular",
+                    "fontSize": 18,
+                    "lineHeight": 22,
+                    "marginBottom": 2,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              Cosmic Night
+            </Text>
+            <Text
+              numberOfLines={2}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8B95A8",
+                  },
+                ]
+              }
+            >
+              Deep midnight, aurora glow
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Warm Earth: Walnut brown, terracotta, olive"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2A1F15",
+              "borderColor": "transparent",
+              "borderRadius": 16,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "gap": 12,
+              "marginBottom": 12,
+              "minHeight": 44,
+              "opacity": 1,
+              "padding": 16,
+            }
+          }
+          testID="theme-card-warmEarth"
+        >
+          <View
+            accessibilityElementsHidden={true}
+            style={
+              {
+                "borderRadius": 8,
+                "height": 60,
+                "overflow": "hidden",
+                "width": 60,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#0F0B08",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#E5B089",
+                    },
+                  ]
+                }
+              />
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#8BA67A",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#F4A77E",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="WARM EARTH"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#F4A77E",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ WARM EARTH ]
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_400Regular",
+                    "fontSize": 18,
+                    "lineHeight": 22,
+                    "marginBottom": 2,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              Warm Earth
+            </Text>
+            <Text
+              numberOfLines={2}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8B95A8",
+                  },
+                ]
+              }
+            >
+              Walnut brown, terracotta, olive
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Ocean Calm: Deep sea, teal, seafoam"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#0A2333",
+              "borderColor": "transparent",
+              "borderRadius": 16,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "gap": 12,
+              "marginBottom": 12,
+              "minHeight": 44,
+              "opacity": 1,
+              "padding": 16,
+            }
+          }
+          testID="theme-card-oceanCalm"
+        >
+          <View
+            accessibilityElementsHidden={true}
+            style={
+              {
+                "borderRadius": 8,
+                "height": 60,
+                "overflow": "hidden",
+                "width": 60,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#030D14",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#7FCAD8",
+                    },
+                  ]
+                }
+              />
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#6EC5A8",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#F4A77E",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="OCEAN CALM"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#8AA3FF",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ OCEAN CALM ]
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_400Regular",
+                    "fontSize": 18,
+                    "lineHeight": 22,
+                    "marginBottom": 2,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              Ocean Calm
+            </Text>
+            <Text
+              numberOfLines={2}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8B95A8",
+                  },
+                ]
+              }
+            >
+              Deep sea, teal, seafoam
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Deep Forest: Emerald, warm amber"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#0D2B1B",
+              "borderColor": "transparent",
+              "borderRadius": 16,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "gap": 12,
+              "marginBottom": 12,
+              "minHeight": 44,
+              "opacity": 1,
+              "padding": 16,
+            }
+          }
+          testID="theme-card-deepForest"
+        >
+          <View
+            accessibilityElementsHidden={true}
+            style={
+              {
+                "borderRadius": 8,
+                "height": 60,
+                "overflow": "hidden",
+                "width": 60,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#040E08",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#DFB771",
+                    },
+                  ]
+                }
+              />
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#68B088",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#F4A77E",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="DEEP FOREST"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#9BC4B0",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ DEEP FOREST ]
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_400Regular",
+                    "fontSize": 18,
+                    "lineHeight": 22,
+                    "marginBottom": 2,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              Deep Forest
+            </Text>
+            <Text
+              numberOfLines={2}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8B95A8",
+                  },
+                ]
+              }
+            >
+              Emerald, warm amber
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Soft Rose: Plum, dusty rose, gold"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2A1226",
+              "borderColor": "transparent",
+              "borderRadius": 16,
+              "borderWidth": 2,
+              "flexDirection": "row",
+              "gap": 12,
+              "marginBottom": 12,
+              "minHeight": 44,
+              "opacity": 1,
+              "padding": 16,
+            }
+          }
+          testID="theme-card-softRose"
+        >
+          <View
+            accessibilityElementsHidden={true}
+            style={
+              {
+                "borderRadius": 8,
+                "height": 60,
+                "overflow": "hidden",
+                "width": 60,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#0E0610",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#E39CB2",
+                    },
+                  ]
+                }
+              />
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#B8909A",
+                    },
+                  ]
+                }
+              />
+              <View
+                style={
+                  [
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "backgroundColor": "#F4A77E",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              accessibilityLabel="SOFT ROSE"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#F4A77E",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginBottom": 4,
+                  },
+                ]
+              }
+            >
+              [ SOFT ROSE ]
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "fontFamily": "Fraunces_400Regular",
+                    "fontSize": 18,
+                    "lineHeight": 22,
+                    "marginBottom": 2,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                  },
+                ]
+              }
+            >
+              Soft Rose
+            </Text>
+            <Text
+              numberOfLines={2}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#8B95A8",
+                  },
+                ]
+              }
+            >
+              Plum, dusty rose, gold
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RCTScrollView>
+  <View
+    style={
+      {
+        "paddingBottom": 28,
+        "paddingHorizontal": 24,
+        "paddingTop": 8,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Continue with Cosmic Night"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": false,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#7C8AA6",
+            "borderColor": "transparent",
+            "borderRadius": 8,
+            "borderWidth": 0,
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingHorizontal": 16,
+            "width": "100%",
+          },
+          {},
+          {
+            "backgroundColor": "#7AAA94",
+            "borderRadius": 28,
+            "minHeight": 44,
+          },
+        ]
+      }
+      testID="continue-button"
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          numberOfLines={1}
+          style={
+            [
+              {
+                "color": "#F5F1EA",
+                "fontSize": 16,
+                "fontWeight": "600",
+                "textAlign": "center",
+              },
+              {
+                "color": "#040818",
+              },
+            ]
+          }
+        >
+          Continue with Cosmic Night
+        </Text>
+      </View>
+    </View>
+    <View
+      accessibilityLabel="Use system default theme"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "marginTop": 12,
+          "minHeight": 44,
+          "opacity": 1,
+        }
+      }
+      testID="system-default-link"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Use system default
+      </Text>
+    </View>
+  </View>
+</View>
+`;

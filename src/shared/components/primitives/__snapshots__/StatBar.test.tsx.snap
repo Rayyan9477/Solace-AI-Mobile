@@ -1,0 +1,75 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`StatBar renders a stable snapshot 1`] = `
+<View
+  accessibilityRole="progressbar"
+  accessibilityValue={
+    {
+      "max": 100,
+      "min": 0,
+      "now": 72,
+    }
+  }
+  style={
+    [
+      {
+        "backgroundColor": "rgba(255,255,255,0.04)",
+        "overflow": "hidden",
+        "width": "100%",
+      },
+      {
+        "borderRadius": 2,
+        "height": 4,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "height": "100%",
+          "overflow": "hidden",
+        },
+        {
+          "borderRadius": 2,
+        },
+        {
+          "width": "72%",
+        },
+      ]
+    }
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+        ]
+      }
+      endPoint={
+        [
+          1,
+          0.5,
+        ]
+      }
+      startPoint={
+        [
+          0,
+          0.5,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+</View>
+`;

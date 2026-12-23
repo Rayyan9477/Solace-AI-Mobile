@@ -1,0 +1,674 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`MetricGrid renders snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flexDirection": "row",
+        "flexWrap": "wrap",
+        "gap": 12,
+      },
+      undefined,
+    ]
+  }
+  testID="metric-grid"
+>
+  <View
+    accessibilityLabel="Sleep, 7.8 h"
+    accessibilityRole="text"
+    style={
+      [
+        {
+          "borderRadius": 16,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#0E1430",
+          "width": 149.5,
+        },
+      ]
+    }
+    testID="metric-grid-tile-0"
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#D6E0FF",
+              "borderRadius": 12,
+              "height": 32,
+              "justifyContent": "center",
+              "width": 32,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          accessibilityElementsHidden={true}
+          accessibilityRole="none"
+          allowFontScaling={false}
+          importantForAccessibility="no-hide-descendants"
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#8AA3FF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 13,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+              "marginLeft": 8,
+            },
+          ]
+        }
+      >
+        Sleep
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 4,
+          "marginTop": 4,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 28,
+              "lineHeight": 32,
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_500Medium",
+            },
+          ]
+        }
+      >
+        7.8
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "paddingBottom": 4,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+            },
+          ]
+        }
+      >
+        h
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="Sleep progress"
+      accessibilityRole="progressbar"
+      accessibilityValue={
+        {
+          "max": 100,
+          "min": 0,
+          "now": 78,
+        }
+      }
+      style={
+        [
+          {
+            "backgroundColor": "rgba(255,255,255,0.04)",
+            "overflow": "hidden",
+            "width": "100%",
+          },
+          {
+            "borderRadius": 2,
+            "height": 4,
+          },
+          {
+            "marginTop": 10,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "height": "100%",
+              "overflow": "hidden",
+            },
+            {
+              "borderRadius": 2,
+            },
+            {
+              "width": "78%",
+            },
+          ]
+        }
+      >
+        <ViewManagerAdapter_ExpoLinearGradient
+          colors={
+            [
+              4288398512,
+              4287276031,
+            ]
+          }
+          endPoint={
+            [
+              1,
+              0.5,
+            ]
+          }
+          startPoint={
+            [
+              0,
+              0.5,
+            ]
+          }
+          style={
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Mood, 7.2 / 10"
+    accessibilityRole="text"
+    style={
+      [
+        {
+          "borderRadius": 16,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#0E1430",
+          "width": 149.5,
+        },
+      ]
+    }
+    testID="metric-grid-tile-1"
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FCE3D4",
+              "borderRadius": 12,
+              "height": 32,
+              "justifyContent": "center",
+              "width": 32,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          accessibilityElementsHidden={true}
+          accessibilityRole="none"
+          allowFontScaling={false}
+          importantForAccessibility="no-hide-descendants"
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#F4A77E",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 13,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+              "marginLeft": 8,
+            },
+          ]
+        }
+      >
+        Mood
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 4,
+          "marginTop": 4,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 28,
+              "lineHeight": 32,
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_500Medium",
+            },
+          ]
+        }
+      >
+        7.2
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "paddingBottom": 4,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+            },
+          ]
+        }
+      >
+        / 10
+      </Text>
+    </View>
+    <View
+      accessibilityLabel="Mood progress"
+      accessibilityRole="progressbar"
+      accessibilityValue={
+        {
+          "max": 100,
+          "min": 0,
+          "now": 72,
+        }
+      }
+      style={
+        [
+          {
+            "backgroundColor": "rgba(255,255,255,0.04)",
+            "overflow": "hidden",
+            "width": "100%",
+          },
+          {
+            "borderRadius": 2,
+            "height": 4,
+          },
+          {
+            "marginTop": 10,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "height": "100%",
+              "overflow": "hidden",
+            },
+            {
+              "borderRadius": 2,
+            },
+            {
+              "width": "72%",
+            },
+          ]
+        }
+      >
+        <ViewManagerAdapter_ExpoLinearGradient
+          colors={
+            [
+              4288398512,
+              4287276031,
+            ]
+          }
+          endPoint={
+            [
+              1,
+              0.5,
+            ]
+          }
+          startPoint={
+            [
+              0,
+              0.5,
+            ]
+          }
+          style={
+            {
+              "bottom": 0,
+              "left": 0,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        />
+      </View>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Mindful, 18 min"
+    accessibilityRole="text"
+    style={
+      [
+        {
+          "borderRadius": 16,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#0E1430",
+          "width": 149.5,
+        },
+      ]
+    }
+    testID="metric-grid-tile-2"
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#D8EADF",
+              "borderRadius": 12,
+              "height": 32,
+              "justifyContent": "center",
+              "width": 32,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          accessibilityElementsHidden={true}
+          accessibilityRole="none"
+          allowFontScaling={false}
+          importantForAccessibility="no-hide-descendants"
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#9BC4B0",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 13,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+              "marginLeft": 8,
+            },
+          ]
+        }
+      >
+        Mindful
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 4,
+          "marginTop": 4,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 28,
+              "lineHeight": 32,
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_500Medium",
+            },
+          ]
+        }
+      >
+        18
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "paddingBottom": 4,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+            },
+          ]
+        }
+      >
+        min
+      </Text>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Stress, Low"
+    accessibilityRole="text"
+    style={
+      [
+        {
+          "borderRadius": 16,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#0E1430",
+          "width": 149.5,
+        },
+      ]
+    }
+    testID="metric-grid-tile-3"
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#E0DAF3",
+              "borderRadius": 12,
+              "height": 32,
+              "justifyContent": "center",
+              "width": 32,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text
+          accessibilityElementsHidden={true}
+          accessibilityRole="none"
+          allowFontScaling={false}
+          importantForAccessibility="no-hide-descendants"
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#A89AE0",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 13,
+            },
+            {
+              "color": "#8B95A8",
+              "fontFamily": "Inter_400Regular",
+              "marginLeft": 8,
+            },
+          ]
+        }
+      >
+        Stress
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "gap": 4,
+          "marginTop": 4,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 28,
+              "lineHeight": 32,
+            },
+            {
+              "color": "#F5F1EA",
+              "fontFamily": "Fraunces_500Medium",
+            },
+          ]
+        }
+      >
+        Low
+      </Text>
+    </View>
+  </View>
+</View>
+`;

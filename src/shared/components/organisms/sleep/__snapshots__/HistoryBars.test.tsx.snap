@@ -1,0 +1,401 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HistoryBars matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "alignItems": "center",
+      },
+      undefined,
+    ]
+  }
+  testID="history-bars"
+>
+  <View
+    accessibilityLabel="Sleep history for the last 7 days, goal 8 hours"
+    accessibilityRole="image"
+    style={
+      [
+        {
+          "height": 140,
+          "width": 280,
+        },
+        {
+          "alignItems": "flex-end",
+          "flexDirection": "row",
+          "justifyContent": "space-evenly",
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Mon
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Tue
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Wed
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Thu
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Fri
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE066",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Sat
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flex": 1,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "height": 122,
+            "justifyContent": "flex-end",
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "height": 0,
+              },
+              {
+                "backgroundColor": "#A89AE0",
+                "borderRadius": 4,
+                "width": 32,
+              },
+            ]
+          }
+        />
+      </View>
+      <Text
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 11,
+              "marginTop": 4,
+              "textAlign": "center",
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Sun
+      </Text>
+    </View>
+  </View>
+  <Text
+    style={
+      [
+        {
+          "fontFamily": "Inter_400Regular",
+          "fontSize": 11,
+          "marginTop": 6,
+        },
+        {
+          "color": "#7C8AA6",
+        },
+      ]
+    }
+  >
+    Goal: 8h
+  </Text>
+</View>
+`;

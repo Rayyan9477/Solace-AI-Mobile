@@ -1,0 +1,225 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ToggleRow matches snapshot (value=false) 1`] = `
+<View
+  accessibilityLabel="Push Notifications"
+  accessibilityRole="switch"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": false,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "borderBottomColor": "#161D3D",
+      "borderBottomWidth": 1,
+      "flexDirection": "row",
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 12,
+    }
+  }
+  testID="toggle-row"
+>
+  <View
+    style={
+      {
+        "flex": 1,
+        "marginRight": 12,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 16,
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+    >
+      Push Notifications
+    </Text>
+  </View>
+  <View
+    pointerEvents="none"
+  >
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+          },
+          undefined,
+        ]
+      }
+    >
+      <RCTSwitch
+        accessibilityLabel="Push Notifications"
+        accessibilityRole="switch"
+        accessibilityState={
+          {
+            "checked": false,
+            "disabled": false,
+          }
+        }
+        disabled={false}
+        onChange={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        onTintColor="#A89AE0"
+        style={
+          {
+            "alignSelf": "flex-start",
+          }
+        }
+        thumbTintColor="#8B95A8"
+        tintColor="#202A55"
+        value={false}
+      />
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ToggleRow matches snapshot (value=true) 1`] = `
+<View
+  accessibilityLabel="Push Notifications"
+  accessibilityRole="switch"
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": true,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "alignItems": "center",
+      "borderBottomColor": "#161D3D",
+      "borderBottomWidth": 1,
+      "flexDirection": "row",
+      "opacity": 1,
+      "paddingHorizontal": 16,
+      "paddingVertical": 12,
+    }
+  }
+  testID="toggle-row"
+>
+  <View
+    style={
+      {
+        "flex": 1,
+        "marginRight": 12,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 16,
+            "lineHeight": 22,
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+    >
+      Push Notifications
+    </Text>
+  </View>
+  <View
+    pointerEvents="none"
+  >
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+          },
+          undefined,
+        ]
+      }
+    >
+      <RCTSwitch
+        accessibilityLabel="Push Notifications"
+        accessibilityRole="switch"
+        accessibilityState={
+          {
+            "checked": true,
+            "disabled": false,
+          }
+        }
+        disabled={false}
+        onChange={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        onTintColor="#A89AE0"
+        style={
+          {
+            "alignSelf": "flex-start",
+          }
+        }
+        thumbTintColor="#F5F1EA"
+        tintColor="#202A55"
+        value={true}
+      />
+    </View>
+  </View>
+</View>
+`;

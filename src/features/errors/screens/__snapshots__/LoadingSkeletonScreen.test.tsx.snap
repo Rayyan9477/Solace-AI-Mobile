@@ -1,0 +1,3114 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`LoadingSkeletonScreen matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="loading-skeleton-screen"
+>
+  <View
+    accessibilityLabel="Loading your space"
+    accessibilityRole="progressbar"
+    accessibilityState={
+      {
+        "busy": true,
+      }
+    }
+    style={
+      {
+        "height": 0,
+        "width": 0,
+      }
+    }
+    testID="loading-progress-flag"
+  />
+  <View
+    accessibilityElementsHidden={true}
+    importantForAccessibility="no-hide-descendants"
+    pointerEvents="none"
+    style={
+      [
+        {
+          "height": 320,
+          "width": 320,
+        },
+        {
+          "left": -40,
+          "position": "absolute",
+          "top": -40,
+        },
+      ]
+    }
+    testID="loading-smoke-blob"
+  >
+    <RNSVGSvgView
+      bbHeight={320}
+      bbWidth={320}
+      focusable={false}
+      height={320}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "borderWidth": 0,
+          },
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "flex": 0,
+            "height": 320,
+            "width": 320,
+          },
+        ]
+      }
+      width={320}
+    >
+      <RNSVGGroup
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+      >
+        <RNSVGDefs>
+          <RNSVGRadialGradient
+            cx="40%"
+            cy="40%"
+            fx="40%"
+            fy="40%"
+            gradient={
+              [
+                0,
+                778801151,
+                0.5,
+                275484671,
+                0.8,
+                7049215,
+              ]
+            }
+            gradientTransform={null}
+            gradientUnits={0}
+            name="smoke-aurora-320"
+            rx="60%"
+            ry="80%"
+          />
+        </RNSVGDefs>
+        <RNSVGEllipse
+          cx={160}
+          cy={160}
+          fill={
+            {
+              "brushRef": "smoke-aurora-320",
+              "type": 1,
+            }
+          }
+          propList={
+            [
+              "fill",
+            ]
+          }
+          rx={160}
+          ry={160}
+        />
+      </RNSVGGroup>
+    </RNSVGSvgView>
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "paddingBottom": 40,
+        "paddingHorizontal": 24,
+        "paddingTop": 24,
+      }
+    }
+    scrollEnabled={false}
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "marginBottom": 12,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="Loading"
+          accessibilityRole="progressbar"
+          accessibilityState={
+            {
+              "busy": true,
+            }
+          }
+          style={
+            [
+              {
+                "backgroundColor": "#161D3D",
+                "borderRadius": 4,
+                "height": 12,
+                "overflow": "hidden",
+                "width": 128,
+              },
+              undefined,
+            ]
+          }
+          testID="skel-header-bracket"
+        >
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "height": "100%",
+                  "width": 800,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateX": -800,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              colors={
+                [
+                  "transparent",
+                  "#EAE3D514",
+                  "transparent",
+                ]
+              }
+              end={
+                {
+                  "x": 1,
+                  "y": 0.5,
+                }
+              }
+              start={
+                {
+                  "x": 0,
+                  "y": 0.5,
+                }
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+            />
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Loading"
+          accessibilityRole="progressbar"
+          accessibilityState={
+            {
+              "busy": true,
+            }
+          }
+          style={
+            [
+              {
+                "backgroundColor": "#161D3D",
+                "borderRadius": 22,
+                "height": 44,
+                "overflow": "hidden",
+                "width": 44,
+              },
+              undefined,
+            ]
+          }
+          testID="skel-header-bell"
+        >
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "height": "100%",
+                  "width": 800,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateX": -800,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              colors={
+                [
+                  "transparent",
+                  "#EAE3D514",
+                  "transparent",
+                ]
+              }
+              end={
+                {
+                  "x": 1,
+                  "y": 0.5,
+                }
+              }
+              start={
+                {
+                  "x": 0,
+                  "y": 0.5,
+                }
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "marginBottom": 24,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="Loading"
+          accessibilityRole="progressbar"
+          accessibilityState={
+            {
+              "busy": true,
+            }
+          }
+          style={
+            [
+              {
+                "backgroundColor": "#161D3D",
+                "borderRadius": 6,
+                "height": 36,
+                "overflow": "hidden",
+                "width": 192,
+              },
+              undefined,
+            ]
+          }
+          testID="skel-headline-line-1"
+        >
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "height": "100%",
+                  "width": 800,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateX": -800,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              colors={
+                [
+                  "transparent",
+                  "#EAE3D514",
+                  "transparent",
+                ]
+              }
+              end={
+                {
+                  "x": 1,
+                  "y": 0.5,
+                }
+              }
+              start={
+                {
+                  "x": 0,
+                  "y": 0.5,
+                }
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+            />
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Loading"
+          accessibilityRole="progressbar"
+          accessibilityState={
+            {
+              "busy": true,
+            }
+          }
+          style={
+            [
+              {
+                "backgroundColor": "#161D3D",
+                "borderRadius": 6,
+                "height": 36,
+                "overflow": "hidden",
+                "width": 160,
+              },
+              {
+                "marginTop": 8,
+              },
+            ]
+          }
+          testID="skel-headline-line-2"
+        >
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "height": "100%",
+                  "width": 800,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateX": -800,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              colors={
+                [
+                  "transparent",
+                  "#EAE3D514",
+                  "transparent",
+                ]
+              }
+              end={
+                {
+                  "x": 1,
+                  "y": 0.5,
+                }
+              }
+              start={
+                {
+                  "x": 0,
+                  "y": 0.5,
+                }
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          [
+            {
+              "borderWidth": 1,
+              "overflow": "hidden",
+              "position": "relative",
+            },
+            {
+              "borderColor": "rgba(255,255,255,0.06)",
+              "borderRadius": 20,
+            },
+            {
+              "marginBottom": 16,
+              "padding": 20,
+            },
+          ]
+        }
+        testID="skel-hero-card"
+      >
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ],
+            ]
+          }
+        >
+          <ViewManagerAdapter_ExpoBlur
+            blurMethod="none"
+            blurReductionFactor={4}
+            intensity={20}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+            tint="dark"
+          />
+        </View>
+        <View
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          pointerEvents="none"
+          style={
+            [
+              {
+                "borderTopColor": "rgba(255,255,255,0.05)",
+                "borderTopWidth": 1,
+                "height": 1,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          style={
+            {
+              "position": "relative",
+              "zIndex": 1,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "flex-start",
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Loading"
+                accessibilityRole="progressbar"
+                accessibilityState={
+                  {
+                    "busy": true,
+                  }
+                }
+                style={
+                  [
+                    {
+                      "backgroundColor": "#161D3D",
+                      "borderRadius": 4,
+                      "height": 12,
+                      "overflow": "hidden",
+                      "width": 80,
+                    },
+                    undefined,
+                  ]
+                }
+                testID="skel-hero-label"
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      },
+                      {
+                        "height": "100%",
+                        "width": 800,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateX": -800,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    colors={
+                      [
+                        "transparent",
+                        "#EAE3D514",
+                        "transparent",
+                      ]
+                    }
+                    end={
+                      {
+                        "x": 1,
+                        "y": 0.5,
+                      }
+                    }
+                    start={
+                      {
+                        "x": 0,
+                        "y": 0.5,
+                      }
+                    }
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  />
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Loading"
+                accessibilityRole="progressbar"
+                accessibilityState={
+                  {
+                    "busy": true,
+                  }
+                }
+                style={
+                  [
+                    {
+                      "backgroundColor": "#161D3D",
+                      "borderRadius": 6,
+                      "height": 36,
+                      "overflow": "hidden",
+                      "width": 112,
+                    },
+                    {
+                      "marginTop": 10,
+                    },
+                  ]
+                }
+                testID="skel-hero-value"
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      },
+                      {
+                        "height": "100%",
+                        "width": 800,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateX": -800,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    colors={
+                      [
+                        "transparent",
+                        "#EAE3D514",
+                        "transparent",
+                      ]
+                    }
+                    end={
+                      {
+                        "x": 1,
+                        "y": 0.5,
+                      }
+                    }
+                    start={
+                      {
+                        "x": 0,
+                        "y": 0.5,
+                      }
+                    }
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  />
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Loading"
+                accessibilityRole="progressbar"
+                accessibilityState={
+                  {
+                    "busy": true,
+                  }
+                }
+                style={
+                  [
+                    {
+                      "backgroundColor": "#161D3D",
+                      "borderRadius": 4,
+                      "height": 8,
+                      "overflow": "hidden",
+                      "width": 96,
+                    },
+                    {
+                      "marginTop": 10,
+                    },
+                  ]
+                }
+                testID="skel-hero-meta"
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      },
+                      {
+                        "height": "100%",
+                        "width": 800,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateX": -800,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    colors={
+                      [
+                        "transparent",
+                        "#EAE3D514",
+                        "transparent",
+                      ]
+                    }
+                    end={
+                      {
+                        "x": 1,
+                        "y": 0.5,
+                      }
+                    }
+                    start={
+                      {
+                        "x": 0,
+                        "y": 0.5,
+                      }
+                    }
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  />
+                </View>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 40,
+                    "height": 80,
+                    "overflow": "hidden",
+                    "width": 80,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-hero-orb"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Loading"
+            accessibilityRole="progressbar"
+            accessibilityState={
+              {
+                "busy": true,
+              }
+            }
+            style={
+              [
+                {
+                  "backgroundColor": "#161D3D",
+                  "borderRadius": 4,
+                  "height": 8,
+                  "overflow": "hidden",
+                  "width": "100%",
+                },
+                {
+                  "marginTop": 16,
+                },
+              ]
+            }
+            testID="skel-hero-bar-1"
+          >
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "height": "100%",
+                    "width": 800,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateX": -800,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                colors={
+                  [
+                    "transparent",
+                    "#EAE3D514",
+                    "transparent",
+                  ]
+                }
+                end={
+                  {
+                    "x": 1,
+                    "y": 0.5,
+                  }
+                }
+                start={
+                  {
+                    "x": 0,
+                    "y": 0.5,
+                  }
+                }
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+              />
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Loading"
+            accessibilityRole="progressbar"
+            accessibilityState={
+              {
+                "busy": true,
+              }
+            }
+            style={
+              [
+                {
+                  "backgroundColor": "#161D3D",
+                  "borderRadius": 4,
+                  "height": 8,
+                  "overflow": "hidden",
+                  "width": 220,
+                },
+                {
+                  "marginTop": 8,
+                },
+              ]
+            }
+            testID="skel-hero-bar-2"
+          >
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "height": "100%",
+                    "width": 800,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateX": -800,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <View
+                colors={
+                  [
+                    "transparent",
+                    "#EAE3D514",
+                    "transparent",
+                  ]
+                }
+                end={
+                  {
+                    "x": 1,
+                    "y": 0.5,
+                  }
+                }
+                start={
+                  {
+                    "x": 0,
+                    "y": 0.5,
+                  }
+                }
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": 12,
+            "marginBottom": 16,
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "borderWidth": 1,
+                "overflow": "hidden",
+                "position": "relative",
+              },
+              {
+                "borderColor": "rgba(255,255,255,0.06)",
+                "borderRadius": 20,
+              },
+              {
+                "flexBasis": "48%",
+                "flexGrow": 1,
+                "padding": 16,
+              },
+            ]
+          }
+          testID="skel-stat-a"
+        >
+          <View
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                },
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 20,
+                  },
+                ],
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoBlur
+              blurMethod="none"
+              blurReductionFactor={4}
+              intensity={20}
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              tint="dark"
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "borderTopColor": "rgba(255,255,255,0.05)",
+                  "borderTopWidth": 1,
+                  "height": 1,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              {
+                "position": "relative",
+                "zIndex": 1,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 8,
+                    "height": 16,
+                    "overflow": "hidden",
+                    "width": 16,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-stat-icon-a"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 6,
+                    "height": 28,
+                    "overflow": "hidden",
+                    "width": 64,
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-number-a"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 2,
+                    "height": 4,
+                    "overflow": "hidden",
+                    "width": "100%",
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-bar-a"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderWidth": 1,
+                "overflow": "hidden",
+                "position": "relative",
+              },
+              {
+                "borderColor": "rgba(255,255,255,0.06)",
+                "borderRadius": 20,
+              },
+              {
+                "flexBasis": "48%",
+                "flexGrow": 1,
+                "padding": 16,
+              },
+            ]
+          }
+          testID="skel-stat-b"
+        >
+          <View
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                },
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 20,
+                  },
+                ],
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoBlur
+              blurMethod="none"
+              blurReductionFactor={4}
+              intensity={20}
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              tint="dark"
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "borderTopColor": "rgba(255,255,255,0.05)",
+                  "borderTopWidth": 1,
+                  "height": 1,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              {
+                "position": "relative",
+                "zIndex": 1,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 8,
+                    "height": 16,
+                    "overflow": "hidden",
+                    "width": 16,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-stat-icon-b"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 6,
+                    "height": 28,
+                    "overflow": "hidden",
+                    "width": 64,
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-number-b"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 2,
+                    "height": 4,
+                    "overflow": "hidden",
+                    "width": "100%",
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-bar-b"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderWidth": 1,
+                "overflow": "hidden",
+                "position": "relative",
+              },
+              {
+                "borderColor": "rgba(255,255,255,0.06)",
+                "borderRadius": 20,
+              },
+              {
+                "flexBasis": "48%",
+                "flexGrow": 1,
+                "padding": 16,
+              },
+            ]
+          }
+          testID="skel-stat-c"
+        >
+          <View
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                },
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 20,
+                  },
+                ],
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoBlur
+              blurMethod="none"
+              blurReductionFactor={4}
+              intensity={20}
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              tint="dark"
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "borderTopColor": "rgba(255,255,255,0.05)",
+                  "borderTopWidth": 1,
+                  "height": 1,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              {
+                "position": "relative",
+                "zIndex": 1,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 8,
+                    "height": 16,
+                    "overflow": "hidden",
+                    "width": 16,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-stat-icon-c"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 6,
+                    "height": 28,
+                    "overflow": "hidden",
+                    "width": 64,
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-number-c"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 2,
+                    "height": 4,
+                    "overflow": "hidden",
+                    "width": "100%",
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-bar-c"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderWidth": 1,
+                "overflow": "hidden",
+                "position": "relative",
+              },
+              {
+                "borderColor": "rgba(255,255,255,0.06)",
+                "borderRadius": 20,
+              },
+              {
+                "flexBasis": "48%",
+                "flexGrow": 1,
+                "padding": 16,
+              },
+            ]
+          }
+          testID="skel-stat-d"
+        >
+          <View
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                },
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 20,
+                  },
+                ],
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoBlur
+              blurMethod="none"
+              blurReductionFactor={4}
+              intensity={20}
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              tint="dark"
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "borderTopColor": "rgba(255,255,255,0.05)",
+                  "borderTopWidth": 1,
+                  "height": 1,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              {
+                "position": "relative",
+                "zIndex": 1,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 8,
+                    "height": 16,
+                    "overflow": "hidden",
+                    "width": 16,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-stat-icon-d"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 6,
+                    "height": 28,
+                    "overflow": "hidden",
+                    "width": 64,
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-number-d"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 2,
+                    "height": 4,
+                    "overflow": "hidden",
+                    "width": "100%",
+                  },
+                  {
+                    "marginTop": 12,
+                  },
+                ]
+              }
+              testID="skel-stat-bar-d"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          [
+            {
+              "borderWidth": 1,
+              "overflow": "hidden",
+              "position": "relative",
+            },
+            {
+              "borderColor": "rgba(255,255,255,0.06)",
+              "borderRadius": 20,
+            },
+            {
+              "marginBottom": 16,
+              "padding": 20,
+            },
+          ]
+        }
+        testID="skel-list-card"
+      >
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+              },
+              [
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "borderRadius": 20,
+                },
+              ],
+            ]
+          }
+        >
+          <ViewManagerAdapter_ExpoBlur
+            blurMethod="none"
+            blurReductionFactor={4}
+            intensity={20}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+            tint="dark"
+          />
+        </View>
+        <View
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          pointerEvents="none"
+          style={
+            [
+              {
+                "borderTopColor": "rgba(255,255,255,0.05)",
+                "borderTopWidth": 1,
+                "height": 1,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "borderRadius": 20,
+              },
+            ]
+          }
+        />
+        <View
+          style={
+            {
+              "position": "relative",
+              "zIndex": 1,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 12,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Loading"
+              accessibilityRole="progressbar"
+              accessibilityState={
+                {
+                  "busy": true,
+                }
+              }
+              style={
+                [
+                  {
+                    "backgroundColor": "#161D3D",
+                    "borderRadius": 12,
+                    "height": 48,
+                    "overflow": "hidden",
+                    "width": 48,
+                  },
+                  undefined,
+                ]
+              }
+              testID="skel-list-thumb"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "height": "100%",
+                      "width": 800,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "translateX": -800,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  colors={
+                    [
+                      "transparent",
+                      "#EAE3D514",
+                      "transparent",
+                    ]
+                  }
+                  end={
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                    }
+                  }
+                  start={
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                    }
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Loading"
+                accessibilityRole="progressbar"
+                accessibilityState={
+                  {
+                    "busy": true,
+                  }
+                }
+                style={
+                  [
+                    {
+                      "backgroundColor": "#161D3D",
+                      "borderRadius": 4,
+                      "height": 12,
+                      "overflow": "hidden",
+                      "width": 180,
+                    },
+                    undefined,
+                  ]
+                }
+                testID="skel-list-title"
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      },
+                      {
+                        "height": "100%",
+                        "width": 800,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateX": -800,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    colors={
+                      [
+                        "transparent",
+                        "#EAE3D514",
+                        "transparent",
+                      ]
+                    }
+                    end={
+                      {
+                        "x": 1,
+                        "y": 0.5,
+                      }
+                    }
+                    start={
+                      {
+                        "x": 0,
+                        "y": 0.5,
+                      }
+                    }
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  />
+                </View>
+              </View>
+              <View
+                accessibilityLabel="Loading"
+                accessibilityRole="progressbar"
+                accessibilityState={
+                  {
+                    "busy": true,
+                  }
+                }
+                style={
+                  [
+                    {
+                      "backgroundColor": "#161D3D",
+                      "borderRadius": 4,
+                      "height": 8,
+                      "overflow": "hidden",
+                      "width": 120,
+                    },
+                    {
+                      "marginTop": 8,
+                    },
+                  ]
+                }
+                testID="skel-list-meta"
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      },
+                      {
+                        "height": "100%",
+                        "width": 800,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateX": -800,
+                          },
+                        ],
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    colors={
+                      [
+                        "transparent",
+                        "#EAE3D514",
+                        "transparent",
+                      ]
+                    }
+                    end={
+                      {
+                        "x": 1,
+                        "y": 0.5,
+                      }
+                    }
+                    start={
+                      {
+                        "x": 0,
+                        "y": 0.5,
+                      }
+                    }
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  />
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "marginTop": 32,
+          }
+        }
+        testID="loading-orb-wrap"
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "height": 64,
+                "width": 64,
+              },
+              {
+                "alignItems": "center",
+                "justifyContent": "center",
+              },
+              undefined,
+            ]
+          }
+          testID="loading-rings"
+        >
+          <RNSVGSvgView
+            bbHeight={64}
+            bbWidth={64}
+            focusable={false}
+            height={64}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 64,
+                  "width": 64,
+                },
+              ]
+            }
+            width={64}
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGCircle
+                cx={32}
+                cy={32}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={31.5}
+                stroke={
+                  {
+                    "payload": 4285239295,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.18}
+                strokeWidth={1}
+              />
+              <RNSVGCircle
+                cx={32}
+                cy={32}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={18.95}
+                stroke={
+                  {
+                    "payload": 4287276031,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.12}
+                strokeWidth={1}
+              />
+              <RNSVGCircle
+                cx={32}
+                cy={32}
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                    "stroke",
+                    "strokeWidth",
+                    "strokeOpacity",
+                  ]
+                }
+                r={6.399999999999999}
+                stroke={
+                  {
+                    "payload": 4285239295,
+                    "type": 0,
+                  }
+                }
+                strokeOpacity={0.08}
+                strokeWidth={1}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "height": 32,
+                    "width": 32,
+                  },
+                  undefined,
+                ]
+              }
+              testID="loading-orb"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  bbHeight={32}
+                  bbWidth={32}
+                  focusable={false}
+                  height={32}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 32,
+                        "width": 32,
+                      },
+                    ]
+                  }
+                  width={32}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGRadialGradient
+                        cx="30%"
+                        cy="30%"
+                        fx="30%"
+                        fy="30%"
+                        gradient={
+                          [
+                            0,
+                            -1801730896,
+                            0.35,
+                            1466667007,
+                            0.6,
+                            866687712,
+                            0.75,
+                            11049696,
+                          ]
+                        }
+                        gradientTransform={null}
+                        gradientUnits={0}
+                        name="breath-cool-32"
+                        rx="60%"
+                        ry="60%"
+                      />
+                    </RNSVGDefs>
+                    <RNSVGEllipse
+                      cx={16}
+                      cy={16}
+                      fill={
+                        {
+                          "brushRef": "breath-cool-32",
+                          "type": 1,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      rx={16}
+                      ry={16}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+      <Text
+        accessibilityLabel="Preparing your space..."
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#7C8AA6",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginTop": 16,
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        [ PREPARING YOUR SPACE... ]
+      </Text>
+      <Text
+        accessibilityLiveRegion="polite"
+        style={
+          [
+            {
+              "height": 0,
+              "opacity": 0,
+              "width": 0,
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+        testID="loading-live-region"
+      >
+        Preparing your space...
+      </Text>
+    </View>
+  </RCTScrollView>
+</View>
+`;

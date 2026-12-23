@@ -1,0 +1,397 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`WaveformBars renders a stable snapshot 1`] = `
+<View
+  accessibilityElementsHidden={true}
+  importantForAccessibility="no"
+  style={
+    [
+      {
+        "alignItems": "flex-end",
+        "flexDirection": "row",
+        "gap": 2,
+        "height": 64,
+        "width": 320,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-0"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-1"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-2"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-3"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-4"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-5"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-6"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+  <View
+    style={
+      [
+        {
+          "alignSelf": "flex-end",
+          "borderRadius": 1,
+          "overflow": "hidden",
+          "width": 38.25,
+        },
+        {
+          "height": 12.8,
+        },
+      ]
+    }
+    testID="bar-7"
+  >
+    <ViewManagerAdapter_ExpoLinearGradient
+      colors={
+        [
+          4288398512,
+          4287276031,
+          4289239776,
+        ]
+      }
+      endPoint={
+        [
+          0.5,
+          1,
+        ]
+      }
+      startPoint={
+        [
+          0.5,
+          0,
+        ]
+      }
+      style={
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+  </View>
+</View>
+`;

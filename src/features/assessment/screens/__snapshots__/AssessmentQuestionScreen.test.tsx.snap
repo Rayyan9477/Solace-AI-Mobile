@@ -1,0 +1,1308 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#040818",
+        "paddingBottom": 0,
+        "paddingTop": 0,
+      },
+      {
+        "flex": 1,
+      },
+    ]
+  }
+  testID="assessment-question-screen"
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingHorizontal": 24,
+        "paddingTop": 12,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Go back"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#0E1430",
+          "borderColor": "#202A55",
+          "borderRadius": 22,
+          "borderWidth": 1,
+          "height": 44,
+          "justifyContent": "center",
+          "opacity": 1,
+          "width": 44,
+        }
+      }
+      testID="back-button"
+    >
+      <Text />
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+        }
+      }
+      testID="progress-indicator"
+    >
+      <View
+        accessibilityLabel="Step 3 of 12"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 25,
+          }
+        }
+        style={
+          [
+            {
+              "height": 36,
+              "width": 36,
+            },
+            {
+              "alignItems": "center",
+              "justifyContent": "center",
+            },
+            undefined,
+          ]
+        }
+      >
+        <RNSVGSvgView
+          bbHeight={36}
+          bbWidth={36}
+          focusable={false}
+          height={36}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "flex": 0,
+                "height": 36,
+                "width": 36,
+              },
+            ]
+          }
+          width={36}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+          >
+            <RNSVGDefs>
+              <RNSVGLinearGradient
+                gradient={
+                  [
+                    0,
+                    -6568784,
+                    1,
+                    -7691265,
+                  ]
+                }
+                gradientTransform={null}
+                gradientUnits={0}
+                name="ringProgress-sage-36"
+                x1="0"
+                x2="1"
+                y1="0"
+                y2="1"
+              />
+            </RNSVGDefs>
+            <RNSVGCircle
+              cx={18}
+              cy={18}
+              fill={null}
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                ]
+              }
+              r={16}
+              stroke={
+                {
+                  "payload": 234881023,
+                  "type": 0,
+                }
+              }
+              strokeWidth={4}
+            />
+            <RNSVGCircle
+              cx={18}
+              cy={18}
+              fill={null}
+              matrix={
+                [
+                  6.123233995736766e-17,
+                  -1,
+                  1,
+                  6.123233995736766e-17,
+                  0,
+                  36,
+                ]
+              }
+              propList={
+                [
+                  "fill",
+                  "stroke",
+                  "strokeWidth",
+                  "strokeDasharray",
+                  "strokeLinecap",
+                ]
+              }
+              r={16}
+              stroke={
+                {
+                  "brushRef": "ringProgress-sage-36",
+                  "type": 1,
+                }
+              }
+              strokeDasharray={
+                [
+                  100.53096491487338,
+                  100.53096491487338,
+                ]
+              }
+              strokeLinecap={1}
+              strokeWidth={4}
+            />
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+    </View>
+    <View
+      accessibilityLabel="Skip this question"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 8,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "flex-end",
+          "height": 44,
+          "justifyContent": "center",
+          "minWidth": 44,
+          "opacity": 1,
+          "paddingHorizontal": 4,
+        }
+      }
+      testID="skip-link"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
+            },
+            {
+              "color": "#8B95A8",
+            },
+          ]
+        }
+      >
+        Skip
+      </Text>
+    </View>
+  </View>
+  <RCTScrollView
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+        "paddingHorizontal": 24,
+        "paddingTop": 24,
+      }
+    }
+    showsVerticalScrollIndicator={false}
+  >
+    <View>
+      <Text
+        accessibilityLabel="STEP 3 OF 12"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 10,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#7C8AA6",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            {
+              "marginBottom": 4,
+            },
+          ]
+        }
+      >
+        [ STEP 3 OF 12 ]
+      </Text>
+      <Text
+        accessibilityRole="header"
+        style={
+          [
+            {
+              "fontFamily": "Fraunces_400Regular",
+              "fontSize": 24,
+              "lineHeight": 32,
+              "marginBottom": 16,
+              "marginTop": 20,
+            },
+            {
+              "color": "#F5F1EA",
+            },
+          ]
+        }
+        testID="question-text"
+      >
+        How often do you feel overwhelmed?
+      </Text>
+      <View
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "paddingTop": 8,
+          }
+        }
+        testID="options-list"
+      >
+        <View
+          accessibilityLabel="Never"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 4,
+              "left": 0,
+              "right": 0,
+              "top": 4,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "marginBottom": 10,
+              "minHeight": 56,
+              "opacity": 1,
+            }
+          }
+          testID="option-never"
+        >
+          <View
+            style={
+              [
+                {
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                  "position": "relative",
+                },
+                {
+                  "borderColor": "rgba(255,255,255,0.06)",
+                  "borderRadius": 14,
+                },
+                [
+                  {
+                    "minHeight": 56,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  false,
+                ],
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                  },
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "borderRadius": 14,
+                    },
+                  ],
+                ]
+              }
+            >
+              <ViewManagerAdapter_ExpoBlur
+                blurMethod="none"
+                blurReductionFactor={4}
+                intensity={20}
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+                tint="dark"
+              />
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "borderTopColor": "rgba(255,255,255,0.05)",
+                    "borderTopWidth": 1,
+                    "height": 1,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              style={
+                {
+                  "position": "relative",
+                  "zIndex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "borderWidth": 1.5,
+                        "flexShrink": 0,
+                        "height": 24,
+                        "justifyContent": "center",
+                        "width": 24,
+                      },
+                      {
+                        "backgroundColor": "transparent",
+                        "borderColor": "#7C8AA6",
+                      },
+                    ]
+                  }
+                  testID="radio-circle-never"
+                />
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_400Regular",
+                          "fontSize": 15,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Never
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Sometimes"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 4,
+              "left": 0,
+              "right": 0,
+              "top": 4,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "marginBottom": 10,
+              "minHeight": 56,
+              "opacity": 1,
+            }
+          }
+          testID="option-sometimes"
+        >
+          <View
+            style={
+              [
+                {
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                  "position": "relative",
+                },
+                {
+                  "borderColor": "rgba(255,255,255,0.06)",
+                  "borderRadius": 14,
+                },
+                [
+                  {
+                    "minHeight": 56,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  false,
+                ],
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                  },
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "borderRadius": 14,
+                    },
+                  ],
+                ]
+              }
+            >
+              <ViewManagerAdapter_ExpoBlur
+                blurMethod="none"
+                blurReductionFactor={4}
+                intensity={20}
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+                tint="dark"
+              />
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "borderTopColor": "rgba(255,255,255,0.05)",
+                    "borderTopWidth": 1,
+                    "height": 1,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              style={
+                {
+                  "position": "relative",
+                  "zIndex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "borderWidth": 1.5,
+                        "flexShrink": 0,
+                        "height": 24,
+                        "justifyContent": "center",
+                        "width": 24,
+                      },
+                      {
+                        "backgroundColor": "transparent",
+                        "borderColor": "#7C8AA6",
+                      },
+                    ]
+                  }
+                  testID="radio-circle-sometimes"
+                />
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_400Regular",
+                          "fontSize": 15,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Sometimes
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Often"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 4,
+              "left": 0,
+              "right": 0,
+              "top": 4,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "marginBottom": 10,
+              "minHeight": 56,
+              "opacity": 1,
+            }
+          }
+          testID="option-often"
+        >
+          <View
+            style={
+              [
+                {
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                  "position": "relative",
+                },
+                {
+                  "borderColor": "rgba(255,255,255,0.06)",
+                  "borderRadius": 14,
+                },
+                [
+                  {
+                    "minHeight": 56,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  false,
+                ],
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                  },
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "borderRadius": 14,
+                    },
+                  ],
+                ]
+              }
+            >
+              <ViewManagerAdapter_ExpoBlur
+                blurMethod="none"
+                blurReductionFactor={4}
+                intensity={20}
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+                tint="dark"
+              />
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "borderTopColor": "rgba(255,255,255,0.05)",
+                    "borderTopWidth": 1,
+                    "height": 1,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              style={
+                {
+                  "position": "relative",
+                  "zIndex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "borderWidth": 1.5,
+                        "flexShrink": 0,
+                        "height": 24,
+                        "justifyContent": "center",
+                        "width": 24,
+                      },
+                      {
+                        "backgroundColor": "transparent",
+                        "borderColor": "#7C8AA6",
+                      },
+                    ]
+                  }
+                  testID="radio-circle-often"
+                />
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_400Regular",
+                          "fontSize": 15,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Often
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Almost always"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 4,
+              "left": 0,
+              "right": 0,
+              "top": 4,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "marginBottom": 10,
+              "minHeight": 56,
+              "opacity": 1,
+            }
+          }
+          testID="option-almost-always"
+        >
+          <View
+            style={
+              [
+                {
+                  "borderWidth": 1,
+                  "overflow": "hidden",
+                  "position": "relative",
+                },
+                {
+                  "borderColor": "rgba(255,255,255,0.06)",
+                  "borderRadius": 14,
+                },
+                [
+                  {
+                    "minHeight": 56,
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  false,
+                ],
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                  },
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "borderRadius": 14,
+                    },
+                  ],
+                ]
+              }
+            >
+              <ViewManagerAdapter_ExpoBlur
+                blurMethod="none"
+                blurReductionFactor={4}
+                intensity={20}
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+                tint="dark"
+              />
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "backgroundColor": "rgba(22, 29, 61, 0.5)",
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "borderTopColor": "rgba(255,255,255,0.05)",
+                    "borderTopWidth": 1,
+                    "height": 1,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "borderRadius": 14,
+                  },
+                ]
+              }
+            />
+            <View
+              style={
+                {
+                  "position": "relative",
+                  "zIndex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "alignItems": "center",
+                        "borderRadius": 12,
+                        "borderWidth": 1.5,
+                        "flexShrink": 0,
+                        "height": 24,
+                        "justifyContent": "center",
+                        "width": 24,
+                      },
+                      {
+                        "backgroundColor": "transparent",
+                        "borderColor": "#7C8AA6",
+                      },
+                    ]
+                  }
+                  testID="radio-circle-almost-always"
+                />
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_400Regular",
+                          "fontSize": 15,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Almost always
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RCTScrollView>
+  <View
+    style={
+      {
+        "paddingBottom": 32,
+        "paddingHorizontal": 24,
+        "paddingTop": 8,
+      }
+    }
+  >
+    <View
+      accessibilityLabel="Continue to next question"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": false,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#161D3D",
+            "borderColor": "transparent",
+            "borderRadius": 8,
+            "borderWidth": 0,
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 0.6,
+            "paddingHorizontal": 16,
+            "width": "100%",
+          },
+          {},
+          {
+            "backgroundColor": "#161D3D",
+            "borderRadius": 28,
+            "minHeight": 56,
+          },
+        ]
+      }
+      testID="continue-button"
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+            },
+            {
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            },
+          ]
+        }
+      >
+        <Text
+          numberOfLines={1}
+          style={
+            [
+              {
+                "color": "#7C8AA6",
+                "fontSize": 16,
+                "fontWeight": "600",
+                "textAlign": "center",
+              },
+              {
+                "color": "#040818",
+              },
+            ]
+          }
+        >
+          Continue
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

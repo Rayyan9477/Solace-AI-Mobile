@@ -1,0 +1,821 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+        "overflow": "hidden",
+        "position": "relative",
+      },
+      {
+        "borderColor": "rgba(255,255,255,0.06)",
+        "borderRadius": 20,
+      },
+      [
+        {
+          "padding": 20,
+        },
+        undefined,
+      ],
+    ]
+  }
+  testID="card"
+>
+  <View
+    intensity={20}
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+    tint="dark"
+  />
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "backgroundColor": "rgba(22, 29, 61, 0.5)",
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "borderTopColor": "rgba(255,255,255,0.05)",
+          "borderTopWidth": 1,
+          "height": 1,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      {
+        "position": "relative",
+        "zIndex": 1,
+      }
+    }
+  >
+    <Text
+      accessibilityLabel="INSIGHT"
+      accessibilityRole="text"
+      style={
+        [
+          {
+            "fontSize": 10,
+            "lineHeight": 12,
+          },
+          {
+            "color": "#9BC4B0",
+            "fontFamily": "FiraCode_500Medium",
+            "letterSpacing": 1.5,
+          },
+          {
+            "marginBottom": 8,
+          },
+        ]
+      }
+    >
+      [ INSIGHT ]
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Fraunces_500Medium",
+            "fontSize": 18,
+            "lineHeight": 24,
+            "marginBottom": 12,
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+    >
+      What we explored
+    </Text>
+    <View
+      style={
+        {
+          "gap": 0,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="You identified a distorted thought pattern."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You identified a distorted thought pattern.
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="You challenged the evidence for your belief."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You challenged the evidence for your belief.
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="You found a more balanced perspective."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You found a more balanced perspective.
+        </Text>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "gap": 8,
+          "marginTop": 16,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Save insights"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "#9BC4B0",
+            "borderRadius": 12,
+            "flex": 1,
+            "height": 44,
+            "justifyContent": "center",
+            "opacity": 1,
+          }
+        }
+        testID="card-primary"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_600SemiBold",
+                "fontSize": 14,
+                "lineHeight": 18,
+              },
+              {
+                "color": "#040818",
+              },
+            ]
+          }
+        >
+          Save insights
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Share"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "transparent",
+            "borderColor": "#202A55",
+            "borderRadius": 12,
+            "borderWidth": 1,
+            "flex": 1,
+            "height": 44,
+            "justifyContent": "center",
+            "opacity": 1,
+          }
+        }
+        testID="card-secondary"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_600SemiBold",
+                "fontSize": 14,
+                "lineHeight": 18,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          Share
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
+<View
+  style={
+    [
+      {
+        "borderWidth": 1,
+        "overflow": "hidden",
+        "position": "relative",
+      },
+      {
+        "borderColor": "rgba(255,255,255,0.06)",
+        "borderRadius": 20,
+      },
+      [
+        {
+          "padding": 20,
+        },
+        undefined,
+      ],
+    ]
+  }
+  testID="card"
+>
+  <View
+    intensity={20}
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+    tint="dark"
+  />
+  <View
+    style={
+      [
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "backgroundColor": "rgba(22, 29, 61, 0.5)",
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "borderTopColor": "rgba(255,255,255,0.05)",
+          "borderTopWidth": 1,
+          "height": 1,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        },
+        {
+          "borderRadius": 20,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      {
+        "position": "relative",
+        "zIndex": 1,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Fraunces_500Medium",
+            "fontSize": 18,
+            "lineHeight": 24,
+            "marginBottom": 12,
+          },
+          {
+            "color": "#F5F1EA",
+          },
+        ]
+      }
+    >
+      What we explored
+    </Text>
+    <View
+      style={
+        {
+          "gap": 0,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="You identified a distorted thought pattern."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You identified a distorted thought pattern.
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="You challenged the evidence for your belief."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You challenged the evidence for your belief.
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="You found a more balanced perspective."
+        accessible={true}
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 12,
+            "paddingVertical": 8,
+          }
+        }
+      >
+        <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#D8EADF",
+                "borderRadius": 12,
+                "height": 28,
+                "justifyContent": "center",
+                "width": 28,
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#9BC4B0",
+                  "fontSize": 14,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <Text
+          numberOfLines={4}
+          style={
+            [
+              {
+                "flex": 1,
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 14,
+                "lineHeight": 20,
+              },
+              {
+                "color": "#EAE3D5",
+              },
+            ]
+          }
+        >
+          You found a more balanced perspective.
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

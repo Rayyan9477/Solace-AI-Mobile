@@ -322,7 +322,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "marginTop": 2,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -515,6 +515,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   undefined,
                 ]
               }
+              testID="breakdown-bar-mood"
             >
               <View
                 style={
@@ -572,7 +573,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "marginTop": 6,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -657,6 +658,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   undefined,
                 ]
               }
+              testID="breakdown-bar-stress"
             >
               <View
                 style={
@@ -714,7 +716,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "marginTop": 6,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -799,6 +801,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   undefined,
                 ]
               }
+              testID="breakdown-bar-sleep"
             >
               <View
                 style={
@@ -819,8 +822,8 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                 <ViewManagerAdapter_ExpoLinearGradient
                   colors={
                     [
-                      4289239776,
-                      4287331528,
+                      4288398512,
+                      4287276031,
                     ]
                   }
                   endPoint={
@@ -856,7 +859,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "marginTop": 6,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -941,6 +944,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   undefined,
                 ]
               }
+              testID="breakdown-bar-social"
             >
               <View
                 style={
@@ -961,8 +965,8 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                 <ViewManagerAdapter_ExpoLinearGradient
                   colors={
                     [
-                      4287276031,
-                      4285239295,
+                      4294223742,
+                      4293430106,
                     ]
                   }
                   endPoint={
@@ -998,7 +1002,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "marginTop": 6,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -1235,7 +1239,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "fontSize": 11,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -1251,7 +1255,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               style={
                 [
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                     "fontSize": 14,
                   },
                   undefined,
@@ -1377,7 +1381,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "fontSize": 11,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -1393,7 +1397,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               style={
                 [
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                     "fontSize": 14,
                   },
                   undefined,
@@ -1519,7 +1523,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                     "fontSize": 11,
                   },
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                   },
                 ]
               }
@@ -1535,7 +1539,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               style={
                 [
                   {
-                    "color": "#5A6478",
+                    "color": "#7C8AA6",
                     "fontSize": 14,
                   },
                   undefined,
@@ -1566,7 +1570,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#5A6478",
+              "color": "#7C8AA6",
             },
           ]
         }
@@ -1686,7 +1690,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
         [
           {
             "alignItems": "center",
-            "backgroundColor": "#5A6478",
+            "backgroundColor": "#7C8AA6",
             "borderColor": "transparent",
             "borderRadius": 8,
             "borderWidth": 0,
