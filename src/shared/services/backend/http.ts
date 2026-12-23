@@ -3,7 +3,8 @@
  *
  * @description Errors carry a kind and a status, never a request or response
  *   body: bodies here hold passwords, tokens and chat text, and errors end up
- *   in logs.
+ *   in logs. The one thing kept from a failed response is whether the server
+ *   saw a crisis in the message it refused.
  *
  * @module shared/services/backend
  */
@@ -21,12 +22,15 @@ export type ApiErrorKind =
 export class ApiError extends Error {
   readonly kind: ApiErrorKind;
   readonly status?: number;
+  /** The server refused the message but recognised a crisis in it. */
+  readonly crisis: boolean;
 
-  constructor(kind: ApiErrorKind, status?: number) {
+  constructor(kind: ApiErrorKind, status?: number, crisis = false) {
     super(status === undefined ? kind : `${kind} (${status})`);
     this.name = "ApiError";
     this.kind = kind;
     this.status = status;
+    this.crisis = crisis;
   }
 }
 
@@ -72,7 +76,11 @@ export async function requestJson(
       signal: controller.signal,
     });
     if (!response.ok) {
-      throw new ApiError(kindForStatus(response.status), response.status);
+      throw new ApiError(
+        kindForStatus(response.status),
+        response.status,
+        await refusedInCrisis(response),
+      );
     }
     if (response.status === 204) return undefined;
     const text = await response.text();
@@ -87,6 +95,22 @@ export async function requestJson(
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Never throws: an unreadable body must not hide the status. */
+async function refusedInCrisis(response: Response): Promise<boolean> {
+  try {
+    const body: unknown = JSON.parse(await response.text());
+    return typeof body === "object" && body !== null && hasCrisisObject(body);
+  } catch {
+    return false;
+  }
+}
+
+/** The server sends a `crisis` object only when it wants resources shown. */
+export function hasCrisisObject(body: object): boolean {
+  const { crisis } = body as { crisis?: unknown };
+  return typeof crisis === "object" && crisis !== null;
 }
 
 function kindForStatus(status: number): ApiErrorKind {

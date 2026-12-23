@@ -10,7 +10,7 @@
  */
 
 import type { AuthSession } from "./authSession";
-import { ApiError, asRecord, stringField } from "./http";
+import { ApiError, asRecord, hasCrisisObject, stringField } from "./http";
 
 /** The two ids the server issues for a conversation. Both are needed. */
 export interface ConversationRef {
@@ -34,8 +34,8 @@ export interface RemoteMessage {
 export interface ChatReply {
   readonly text: string;
   /**
-   * The server considers this conversation to be in crisis. The flag is sticky
-   * for the thread: once set, every later reply carries it.
+   * The server wants crisis support shown. Today's backend keeps this set for
+   * the rest of the thread; its next contract reports it per message.
    */
   readonly crisis: boolean;
 }
@@ -104,7 +104,7 @@ export function createChatApi(
       }
       return {
         text: toPlainText(stringField(body, "response")),
-        crisis: isCrisis(body.safety_flags),
+        crisis: hasCrisisObject(body) || flagsCrisis(body.safety_flags),
       };
     },
 
@@ -140,8 +140,11 @@ export function createChatApi(
   };
 }
 
-/** Any one signal is enough: a missed crisis costs more than a false one. */
-function isCrisis(flags: unknown): boolean {
+/**
+ * Today's contract; the next one replaces `safety_flags` with `crisis`. Any one
+ * signal is enough: a missed crisis costs more than a false one.
+ */
+function flagsCrisis(flags: unknown): boolean {
   if (typeof flags !== "object" || flags === null) return false;
   const { crisis_detected, requires_escalation, risk_level } =
     flags as Record<string, unknown>;

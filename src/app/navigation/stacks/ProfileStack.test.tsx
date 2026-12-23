@@ -16,6 +16,7 @@
 import React from "react";
 import { fireEvent, waitFor } from "@testing-library/react-native";
 
+import { useAuth } from "../../AuthContext";
 import { ProfileStack } from "./ProfileStack";
 import { closeDatabase } from "@/shared/data/db";
 import { renderWithRepos } from "@/test/renderWithRepos";
@@ -165,5 +166,31 @@ describe("ProfileStack — a failed settings write is surfaced and rolled back",
       false,
     );
     expect(queryByTestId("write-failure-toast")).toBeNull();
+  });
+});
+
+describe("ProfileStack — account settings", () => {
+  afterEach(async () => {
+    await closeDatabase();
+  });
+
+  it("signs out from the settings screen", async () => {
+    const signOut = jest.fn();
+    const mockUseAuth = useAuth as unknown as jest.Mock;
+    const original = mockUseAuth.getMockImplementation();
+    mockUseAuth.mockImplementation(() => ({ ...original?.(), signOut }));
+    try {
+      const { findByTestId } = await renderWithRepos(<ProfileStack />, {
+        databaseName: "profilestack_signout.db",
+        navigationState: {
+          index: 1,
+          routes: [{ name: "ProfileDashboard" }, { name: "AccountSettings" }],
+        },
+      });
+      fireEvent.press(await findByTestId("sign-out-button"));
+      expect(signOut).toHaveBeenCalledTimes(1);
+    } finally {
+      mockUseAuth.mockImplementation(original);
+    }
   });
 });

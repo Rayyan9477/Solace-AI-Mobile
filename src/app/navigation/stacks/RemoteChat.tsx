@@ -16,6 +16,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import {
   ActiveChatScreen,
+  SendMessageError,
   type ChatMessage,
   type SendMessage,
 } from "../../../features/chat/screens/ActiveChatScreen";
@@ -317,7 +318,10 @@ function toScreenSend(send: RemoteConversation["send"]): SendMessage {
     } catch (error) {
       // `ApiError` carries a kind and a status, never the message text.
       logSilentFailure("chat.sendMessage", error);
-      throw new Error(describeFailure(error, "your message didn't send"));
+      throw new SendMessageError(
+        describeFailure(error, "your message didn't send"),
+        error instanceof ApiError && error.crisis,
+      );
     }
   };
 }

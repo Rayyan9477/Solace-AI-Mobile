@@ -168,6 +168,7 @@ function ProfileDashboardRoute({
 }
 
 function AccountSettingsRoute({ navigation }: any): React.ReactElement {
+  const { signOut } = useAuth();
   const { settings, isReady } = useRepositories();
   const profile = useAccountProfile();
   const [notificationsEnabled, setNotificationsEnabled] = React.useState<
@@ -198,6 +199,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
       notificationsEnabled={notificationsEnabled}
       onBack={() => navigation.goBack()}
       onNotifications={() => navigation.navigate("ProfileNotificationSettings")}
+      onSignOut={signOut}
     />
   );
 }

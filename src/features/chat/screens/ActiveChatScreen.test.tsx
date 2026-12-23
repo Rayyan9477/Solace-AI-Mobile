@@ -394,12 +394,25 @@ describe("ActiveChatScreen", () => {
     );
     expect(onCrisisDetected).toHaveBeenCalledTimes(1);
 
-    // The on-device classifier is not subject to that limit.
-    send("I want to end it all");
-    expect(onCrisisDetected).toHaveBeenCalledTimes(2);
+    // Once the service reports the crisis has passed, a new one counts again.
+    onSendMessage.mockResolvedValueOnce({ reply: "Glad to hear it" });
+    send("third");
+    await findAllByText("Glad to hear it");
+    send("fourth");
+    await waitFor(() => expect(onCrisisDetected).toHaveBeenCalledTimes(2), {
+      timeout: 3000,
+    });
     await waitFor(
       () => expect(getAllByText("Call or text 988").length).toBe(3),
       { timeout: 3000 },
     );
-  });
+
+    // The on-device classifier is not subject to that limit.
+    send("I want to end it all");
+    expect(onCrisisDetected).toHaveBeenCalledTimes(3);
+    await waitFor(
+      () => expect(getAllByText("Call or text 988").length).toBe(4),
+      { timeout: 3000 },
+    );
+  }, 15000);
 });

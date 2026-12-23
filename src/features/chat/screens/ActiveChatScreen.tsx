@@ -61,6 +61,18 @@ export interface ChatMessage {
   }[];
 }
 
+/** A failed send. The message is shown to the user as it is. */
+export class SendMessageError extends Error {
+  /** The service refused the message but recognised a crisis in it. */
+  readonly crisis: boolean;
+
+  constructor(message: string, crisis = false) {
+    super(message);
+    this.name = "SendMessageError";
+    this.crisis = crisis;
+  }
+}
+
 export type SendMessage = (text: string) => Promise<{
   reply: string;
   action?: ChatMessage["action"];
@@ -83,7 +95,7 @@ export interface ActiveChatScreenProps {
   onCrisisSupport?: () => void;
   /**
    * Override the mock send. Defaults to mockChatService.sendMessage. Reject
-   * with an `Error` whose message can be shown to the user.
+   * with a {@link SendMessageError} to say what went wrong.
    */
   onSendMessage?: SendMessage;
   /** Resend a failed message. Defaults to `onSendMessage`. */
@@ -292,10 +304,10 @@ export function ActiveChatScreen({
     readonly reason: string;
   } | null>(null);
   const flatListRef = useRef<FlatList<ChatMessage>>(null);
-  // The service keeps flagging a conversation once it has seen a crisis.
+  // The service may keep flagging a conversation once it has seen a crisis.
   // Reopening the modal over every later reply would trap the user behind it,
-  // so its flag opens it once; the on-device classifier still opens it for
-  // every message that matches.
+  // so a run of flagged replies opens it once. An unflagged reply ends the run.
+  // The on-device classifier still opens it for every message that matches.
   const crisisShownRef = useRef<boolean>(false);
   // Open on the latest message and keep up with new ones, including a reply
   // that arrives while the crisis modal covers this screen. Stops once the
@@ -361,6 +373,11 @@ export function ActiveChatScreen({
     await deliver(trimmed, userMsg.id, onSendMessage);
   };
 
+  const reportServiceCrisis = (text: string, crisis: boolean): void => {
+    if (crisis && !crisisShownRef.current) onCrisisDetected?.(text);
+    crisisShownRef.current = crisis;
+  };
+
   const deliver = async (
     trimmed: string,
     messageId: string,
@@ -378,10 +395,7 @@ export function ActiveChatScreen({
         const result = await send(trimmed);
         reply = result.reply;
         action = result.action;
-        if (result.crisis && !crisisShownRef.current) {
-          crisisShownRef.current = true;
-          onCrisisDetected?.(trimmed);
-        }
+        reportServiceCrisis(trimmed, result.crisis === true);
       } else {
         const result = await sendMessage({ input: trimmed, mode: "cbt" });
         reply = result.text;
@@ -408,6 +422,10 @@ export function ActiveChatScreen({
       ]);
 
     } catch (error) {
+      // Only a positive counts here: an outage says nothing about the user.
+      if (error instanceof SendMessageError && error.crisis) {
+        reportServiceCrisis(trimmed, true);
+      }
       setIsTyping(false);
       setMessages((prev) =>
         prev.map((msg) =>
@@ -418,7 +436,7 @@ export function ActiveChatScreen({
         messageId,
         text: trimmed,
         reason:
-          error instanceof Error && error.message
+          error instanceof SendMessageError
             ? error.message
             : "Your message didn't send.",
       });

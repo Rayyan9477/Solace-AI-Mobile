@@ -151,6 +151,13 @@ it("opens crisis support when only the server recognises a crisis", async () => 
   expect(await view.findByTestId("crisis-open")).toBeTruthy();
 });
 
+it("opens crisis support when the server refuses a message but sees a crisis", async () => {
+  chat.sendMessage.mockRejectedValue(new ApiError("rate_limited", 429, true));
+  const view = await openSaved();
+  await send(view, "something the device does not match");
+  expect(await view.findByTestId("crisis-open")).toBeTruthy();
+});
+
 it("starts no second conversation while one is being created", async () => {
   chat.createConversation.mockReturnValue(new Promise(() => undefined));
   const view = renderChat();

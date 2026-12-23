@@ -106,6 +106,69 @@ describe("chat API", () => {
     });
   });
 
+  // The backend's next contract (its IF-12) drops `safety_flags` and sends
+  // `crisis` instead, from ELEVATED upwards. Both must work: the app and the
+  // backend are not released together.
+  const NEXT_REPLY = {
+    response: "I'm here with you.",
+    thread_id: "thread-1",
+    session_id: "session-1",
+    turn_id: "turn-1",
+    degraded: [],
+    agents: ["chat"],
+    request_id: "r",
+  };
+  const CRISIS = {
+    level: "ELEVATED",
+    categories: ["hopelessness"],
+    resources: [{ name: "988 Lifeline", contact: "988", kind: "phone" }],
+    resources_version: "1",
+  };
+
+  it.each([
+    ["a crisis object", CRISIS, true],
+    ["no crisis", null, false],
+  ])("understands the next contract with %s", async (_name, crisis, expected) => {
+    const { chat } = setup({
+      [CHAT]: () => ({ json: { ...NEXT_REPLY, crisis } }),
+    });
+    await expect(chat.sendMessage(REF, "x")).resolves.toEqual({
+      text: "I'm here with you.",
+      crisis: expected,
+    });
+  });
+
+  it.each([
+    ["consent is missing", 403, CRISIS, true],
+    ["it is rate limited", 429, CRISIS, true],
+    ["there is no crisis", 429, null, false],
+  ])("keeps the crisis signal on a message refused because %s", async (
+    _name,
+    status,
+    crisis,
+    expected,
+  ) => {
+    const { chat } = setup({
+      [CHAT]: () => ({
+        status,
+        json: { error: { code: "X", message: "m", request_id: "r" }, crisis },
+      }),
+    });
+    await expect(chat.sendMessage(REF, "x")).rejects.toMatchObject({
+      crisis: expected,
+    });
+  });
+
+  it("copes with a failure whose body is not JSON", async () => {
+    const { chat } = setup({
+      [CHAT]: () => ({ status: 502, text: "<html>Bad gateway</html>" }),
+    });
+    await expect(chat.sendMessage(REF, "x")).rejects.toMatchObject({
+      kind: "server",
+      crisis: false,
+    });
+  });
+
   it("shows crisis numbers without Markdown markers", async () => {
     const { chat } = setup({
       [CHAT]: () => ({
