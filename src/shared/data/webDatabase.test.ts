@@ -11,6 +11,8 @@ import { runMigrations } from "./db";
 import { createSqliteJournalRepository } from "./repositories/JournalRepository";
 import { createSqliteMoodRepository } from "./repositories/MoodRepository";
 import { createSqliteSettingsRepository } from "./repositories/SettingsRepository";
+import { createSqliteThoughtRecordRepository } from "./repositories/ThoughtRecordRepository";
+import { erasePersonalData, exportPersonalData } from "./personalData";
 import { openWebDatabase, type SqlJsModule } from "./webDatabase";
 
 let sql: SqlJsModule;
@@ -106,5 +108,53 @@ describe("browser database", () => {
     await expect(
       createSqliteSettingsRepository(db).getValue("a"),
     ).resolves.toBeNull();
+  });
+
+  it("saves a thought record, and changes it in place", async () => {
+    const thoughts = createSqliteThoughtRecordRepository(await open(uniqueName()));
+    const content = {
+      action: "Ask for one more day",
+      distortions: ["Catastrophizing"],
+      emotion: "Dread",
+      reframe: "I have done this before",
+      situation: "Deadline moved up",
+      thought: "I'll never finish",
+    };
+    const { id, createdAt } = await thoughts.save(content);
+    await thoughts.save({ ...content, emotion: "Calmer" }, id);
+    expect(await thoughts.list()).toEqual([
+      { ...content, createdAt, emotion: "Calmer", id },
+    ]);
+    await thoughts.delete(id);
+    expect(await thoughts.byId(id)).toBeNull();
+  });
+
+  it("exports everything a person saved, and erases all of it", async () => {
+    const db = await open(uniqueName());
+    await createSqliteMoodRepository(db).create({ level: 4, note: "walked home" });
+    await createSqliteJournalRepository(db).create({ body: "private words" });
+    await createSqliteSettingsRepository(db).set({ key: "profile.name", value: "Sam" });
+
+    const exported = await exportPersonalData(db);
+    for (const text of ["walked home", "private words", "Sam"]) {
+      expect(exported).toContain(text);
+    }
+    expect(exported).not.toContain("sync_status");
+
+    await erasePersonalData(db);
+    const rest = JSON.parse(await exportPersonalData(db)) as Record<string, unknown>;
+    expect(Object.values(rest).filter(Array.isArray).flat()).toEqual([]);
+  });
+
+  it("exports every table that holds what people wrote", async () => {
+    // A new table that is forgotten in the export should fail here.
+    const db = await open(uniqueName());
+    const tables = await db.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type = 'table'",
+    );
+    const exported = JSON.parse(await exportPersonalData(db)) as Record<string, unknown>;
+    expect(tables.map(({ name }) => name).filter((name) => !(name in exported))).toEqual([
+      "sync_queue",
+    ]);
   });
 });

@@ -24,11 +24,12 @@ export function SettingsSection({
   title,
   children,
   testID,
-}: SettingsSectionProps): React.ReactElement {
+}: SettingsSectionProps): React.ReactElement | null {
   const { palette } = useTheme();
 
   // Intersperse hairlines between child rows
   const childArray = React.Children.toArray(children);
+  if (childArray.length === 0) return null;
   const childrenWithDividers = childArray.reduce<React.ReactNode[]>(
     (acc, child, idx) => {
       acc.push(child);

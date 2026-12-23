@@ -43,14 +43,17 @@ export interface ProfileDashboardScreenProps {
   mindfulHours?: number;
   unreadNotifications?: number;
   language?: string;
-  onChangePhoto: () => void;
-  onPersonalInfo: () => void;
-  onNotifications: () => void;
-  onPrivacy: () => void;
-  onLanguage: () => void;
-  onHelp: () => void;
-  onFeedback: () => void;
-  onInvite: () => void;
+  onChangePhoto?: () => void;
+  onPersonalInfo?: () => void;
+  onNotifications?: () => void;
+  onPrivacy?: () => void;
+  onLanguage?: () => void;
+  onHelp?: () => void;
+  onFeedback?: () => void;
+  onInvite?: () => void;
+  onSettings?: () => void;
+  onThoughtRecords?: () => void;
+  onCrisisSupport?: () => void;
   onSignOut?: () => void;
   testID?: string;
 }
@@ -80,6 +83,9 @@ export function ProfileDashboardScreen({
   onHelp,
   onFeedback,
   onInvite,
+  onSettings,
+  onThoughtRecords,
+  onCrisisSupport,
   onSignOut,
   testID = "profile-dashboard-screen",
 }: ProfileDashboardScreenProps): React.ReactElement {
@@ -143,6 +149,7 @@ export function ProfileDashboardScreen({
               </View>
             </AvatarRing>
 
+            {onChangePhoto ? (
             <TouchableOpacity
               testID="change-photo-button"
               onPress={onChangePhoto}
@@ -159,6 +166,7 @@ export function ProfileDashboardScreen({
             >
               <AppIcon name="camera" size={16} color={palette.midnight[950]} />
             </TouchableOpacity>
+            ) : null}
           </View>
 
           <Text
@@ -229,6 +237,25 @@ export function ProfileDashboardScreen({
         {/* Account section                                                    */}
         {/* ---------------------------------------------------------------- */}
         <SettingsSection title="Account" testID="account-section">
+          {onSettings ? (
+          <SettingsRow
+            testID="row-settings"
+            iconName="settings-2"
+            iconHue="sage"
+            label="Settings"
+            onPress={onSettings}
+          />
+          ) : null}
+          {onThoughtRecords ? (
+          <SettingsRow
+            testID="row-thought-records"
+            iconName="brain"
+            iconHue="sage"
+            label="Thought records"
+            onPress={onThoughtRecords}
+          />
+          ) : null}
+          {onPersonalInfo ? (
           <SettingsRow
             testID="row-personal-info"
             iconName="user"
@@ -236,6 +263,8 @@ export function ProfileDashboardScreen({
             label="Personal information"
             onPress={onPersonalInfo}
           />
+          ) : null}
+          {onNotifications ? (
           <SettingsRow
             testID="row-notifications"
             iconName="bell"
@@ -244,6 +273,8 @@ export function ProfileDashboardScreen({
             badgeCount={unreadNotifications}
             onPress={onNotifications}
           />
+          ) : null}
+          {onPrivacy ? (
           <SettingsRow
             testID="row-privacy"
             iconName="shield"
@@ -251,6 +282,8 @@ export function ProfileDashboardScreen({
             label="Privacy & security"
             onPress={onPrivacy}
           />
+          ) : null}
+          {onLanguage ? (
           <SettingsRow
             testID="row-language"
             iconName="globe"
@@ -259,6 +292,7 @@ export function ProfileDashboardScreen({
             value={language}
             onPress={onLanguage}
           />
+          ) : null}
         </SettingsSection>
 
         {/* ---------------------------------------------------------------- */}
@@ -266,6 +300,16 @@ export function ProfileDashboardScreen({
         {/* ---------------------------------------------------------------- */}
         <View style={styles.supportSpacer} />
         <SettingsSection title="Support" testID="support-section">
+          {onCrisisSupport ? (
+          <SettingsRow
+            testID="row-crisis"
+            iconName="phone"
+            iconHue="peach"
+            label="Get help now"
+            onPress={onCrisisSupport}
+          />
+          ) : null}
+          {onHelp ? (
           <SettingsRow
             testID="row-help"
             iconName="life-buoy"
@@ -273,6 +317,8 @@ export function ProfileDashboardScreen({
             label="Help center"
             onPress={onHelp}
           />
+          ) : null}
+          {onFeedback ? (
           <SettingsRow
             testID="row-feedback"
             iconName="message-square"
@@ -280,6 +326,8 @@ export function ProfileDashboardScreen({
             label="Send feedback"
             onPress={onFeedback}
           />
+          ) : null}
+          {onInvite ? (
           <SettingsRow
             testID="row-invite"
             iconName="gift"
@@ -287,6 +335,7 @@ export function ProfileDashboardScreen({
             label="Invite friends"
             onPress={onInvite}
           />
+          ) : null}
         </SettingsSection>
 
         {/* ---------------------------------------------------------------- */}

@@ -121,7 +121,8 @@ export interface HomeDashboardScreenProps {
   articles: HomeArticle[];
   onArticlePress: (_id: string) => void;
   onAllPracticesPress: () => void;
-  onNotificationsPress: () => void;
+  /** Left out while there is nothing that sends notifications. */
+  onNotificationsPress?: () => void;
   /** Ways into the parts of the app that have no tab. */
   shortcuts?: readonly HomeShortcut[];
   hasUnreadNotifications?: boolean;
@@ -277,6 +278,7 @@ export function HomeDashboardScreen({
             {resolvedDateLabel}
           </BracketLabel>
 
+          {onNotificationsPress ? (
           <TouchableOpacity
             testID="notifications-button"
             style={[
@@ -303,6 +305,7 @@ export function HomeDashboardScreen({
             />
             ) : null}
           </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* ---------------------------------------------------------------- */}

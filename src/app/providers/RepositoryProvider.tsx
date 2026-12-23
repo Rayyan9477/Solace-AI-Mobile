@@ -47,6 +47,11 @@ import {
   type SleepRepository,
 } from "../../shared/data/repositories/SleepRepository";
 import {
+  createSqliteThoughtRecordRepository,
+  type ThoughtRecordRepository,
+} from "../../shared/data/repositories/ThoughtRecordRepository";
+import { erasePersonalData, exportPersonalData } from "../../shared/data/personalData";
+import {
   createNoopSyncQueue,
   createSyncQueue,
   type SyncQueue,
@@ -60,6 +65,10 @@ export interface Repositories {
   readonly chat: ChatRepository;
   readonly settings: SettingsRepository;
   readonly mindful: MindfulRepository;
+  readonly thoughts: ThoughtRecordRepository;
+  /** Everything saved on this device for this account, as JSON. */
+  readonly exportData: () => Promise<string>;
+  readonly eraseData: () => Promise<void>;
   readonly syncQueue: SyncQueue;
   /** True once the SQLite migration has finished. */
   readonly isReady: boolean;
@@ -112,6 +121,9 @@ export function RepositoryProvider(
           chat: createSqliteChatRepository(db),
           settings: createSqliteSettingsRepository(db),
           mindful: createSqliteMindfulRepository(db),
+          thoughts: createSqliteThoughtRecordRepository(db),
+          exportData: () => exportPersonalData(db),
+          eraseData: () => erasePersonalData(db),
           syncQueue,
           isReady: true,
         });
@@ -152,6 +164,9 @@ export function getNoopRepositories(): Repositories {
 }
 
 function buildNoopRepositories(): Repositories {
+  const notReady = async (): Promise<never> => {
+    throw new Error("Repositories not ready");
+  };
   const noopMood: MoodRepository = {
     list: async () => [],
     byId: async () => null,
@@ -228,6 +243,14 @@ function buildNoopRepositories(): Repositories {
     chat: noopChat,
     settings: noopSettings,
     mindful: noopMindful,
+    thoughts: {
+      byId: async () => null,
+      delete: notReady,
+      list: async () => [],
+      save: notReady,
+    },
+    exportData: notReady,
+    eraseData: notReady,
     syncQueue: createNoopSyncQueue(),
     isReady: false,
   };

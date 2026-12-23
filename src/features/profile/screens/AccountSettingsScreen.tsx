@@ -59,6 +59,7 @@ export interface AccountSettingsScreenProps {
   onCheckInTime?: () => void;
   onPrivacy?: () => void;
   onFaceIdToggle?: (enabled: boolean) => void;
+  onEmergencyContact?: () => void;
   onExportData?: () => void;
   onDeleteAccount?: () => void;
   onSignOut?: () => void;
@@ -100,6 +101,7 @@ export function AccountSettingsScreen({
   onCheckInTime,
   onPrivacy,
   onFaceIdToggle,
+  onEmergencyContact,
   onExportData,
   onDeleteAccount,
   onSignOut,
@@ -278,6 +280,7 @@ export function AccountSettingsScreen({
         {/* Account section */}
         <View style={styles.sectionSpacer} />
         <SettingsSection title="Account" testID="account-section">
+          {onPersonalInfo ? (
           <SettingsRow
             testID="row-personal-info"
             iconName="user"
@@ -285,14 +288,18 @@ export function AccountSettingsScreen({
             label="Personal information"
             onPress={onPersonalInfo}
           />
+          ) : null}
+          {userEmail ? (
           <SettingsRow
             testID="row-email"
             iconName="mail"
             iconHue="sage"
             label="Email address"
-            value={userEmail ?? "Not set"}
+            value={userEmail}
             onPress={onEmail}
           />
+          ) : null}
+          {onChangePassword ? (
           <SettingsRow
             testID="row-change-password"
             iconName="lock"
@@ -300,6 +307,8 @@ export function AccountSettingsScreen({
             label="Change password"
             onPress={onChangePassword}
           />
+          ) : null}
+          {onSubscription ? (
           <SettingsRow
             testID="row-subscription"
             iconName="credit-card"
@@ -308,11 +317,13 @@ export function AccountSettingsScreen({
             value={subscriptionLabel ?? "Free"}
             onPress={onSubscription}
           />
+          ) : null}
         </SettingsSection>
 
         {/* Preferences section */}
         <View style={styles.sectionSpacer} />
         <SettingsSection title="Preferences" testID="preferences-section">
+          {onNotifications ? (
           <SettingsRow
             testID="row-notifications"
             iconName="bell"
@@ -321,6 +332,8 @@ export function AccountSettingsScreen({
             value={notificationsEnabled ? "On" : "Off"}
             onPress={onNotifications}
           />
+          ) : null}
+          {onAppearance ? (
           <SettingsRow
             testID="row-appearance"
             iconName="moon"
@@ -329,6 +342,8 @@ export function AccountSettingsScreen({
             value={themeLabel}
             onPress={onAppearance}
           />
+          ) : null}
+          {onLanguage ? (
           <SettingsRow
             testID="row-language"
             iconName="globe"
@@ -337,6 +352,8 @@ export function AccountSettingsScreen({
             value={languageLabel}
             onPress={onLanguage}
           />
+          ) : null}
+          {onCheckInTime ? (
           <SettingsRow
             testID="row-checkin-time"
             iconName="clock"
@@ -345,11 +362,13 @@ export function AccountSettingsScreen({
             value={checkInTime ?? "Not set"}
             onPress={onCheckInTime}
           />
+          ) : null}
         </SettingsSection>
 
         {/* Privacy & safety section */}
         <View style={styles.sectionSpacer} />
         <SettingsSection title="Privacy & safety" testID="privacy-section">
+          {onPrivacy ? (
           <SettingsRow
             testID="row-privacy"
             iconName="shield"
@@ -357,6 +376,8 @@ export function AccountSettingsScreen({
             label="Privacy & security"
             onPress={onPrivacy}
           />
+          ) : null}
+          {onFaceIdToggle ? (
           <SettingsRow
             testID="row-face-id"
             iconName="scan-face"
@@ -378,6 +399,17 @@ export function AccountSettingsScreen({
               />
             }
           />
+          ) : null}
+          {onEmergencyContact ? (
+          <SettingsRow
+            testID="row-emergency-contact"
+            iconName="phone"
+            iconHue="peach"
+            label="Emergency contact"
+            onPress={onEmergencyContact}
+          />
+          ) : null}
+          {onExportData ? (
           <SettingsRow
             testID="row-export-data"
             iconName="download"
@@ -385,13 +417,16 @@ export function AccountSettingsScreen({
             label="Export my data"
             onPress={onExportData}
           />
+          ) : null}
+          {onDeleteAccount ? (
           <SettingsRow
             testID="row-delete-account"
             iconName="trash-2"
-            label="Delete account"
+            label="Delete my data"
             destructive
             onPress={onDeleteAccount}
           />
+          ) : null}
         </SettingsSection>
 
         {/* Sign out card */}

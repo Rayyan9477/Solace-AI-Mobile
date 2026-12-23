@@ -31,17 +31,20 @@
 
 ## 3. Everything reachable
 - [x] Home links to sleep, breathing, mindfulness, search, notifications
-- [ ] Emergency contact from the crisis screen and settings
-- [ ] CBT record and session summary from chat
+- [x] Emergency contact from settings
+- [ ] Emergency contact from the crisis screen
+- [x] CBT record from chat and profile
+- [ ] Session summary (needs the backend; no link to the mock-up)
 
 ## 4. Features that are only screens today
 - [x] Sleep logging
 - [x] Breathing and meditation timers that record sessions
 - [x] Soundscapes that play
-- [ ] CBT thought records saved and listed
-- [ ] Notifications inbox and reminders
-- [ ] Voice session
-- [ ] Settings: appearance, export, delete, change password, biometrics
+- [x] CBT thought records saved and listed
+- [ ] Notifications inbox and reminders (hidden: nothing sends any yet)
+- [ ] Voice session (hidden: a mock-up)
+- [x] Settings: name, appearance, export, delete
+- [ ] Settings: change password, biometrics (hidden)
 - [ ] Error, offline and not-found screens in use; plans screen (without paid crisis support)
 
 ## 5. Accounts

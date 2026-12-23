@@ -2,6 +2,7 @@
 const TITLES: Record<string, string> = {
   AccountSettings: "Account",
   ActiveChat: "Conversation",
+  Appearance: "Appearance",
   BreathingExerciseActive: "Breathing",
   CbtThoughtRecord: "Thought record",
   ChatsList: "Conversations",
@@ -32,6 +33,7 @@ const TITLES: Record<string, string> = {
   SleepInsights: "Sleep insights",
   SleepLogEntry: "Log sleep",
   Soundscapes: "Sounds",
+  ThoughtRecords: "Thought records",
   VoiceSession: "Voice session",
 };
 

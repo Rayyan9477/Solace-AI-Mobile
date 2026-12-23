@@ -172,6 +172,8 @@ export type ChatStackParamList = {
   };
 
   /** CBT 5-step thought record (S8 #27) */
+  ThoughtRecords: undefined;
+
   CbtThoughtRecord: {
     /** Optional in-progress record id to resume */
     recordId?: string;
@@ -301,6 +303,8 @@ export type ProfileStackParamList = {
 
   /** Notification settings (mounted under profile too) */
   ProfileNotificationSettings: undefined;
+
+  Appearance: undefined;
 };
 
 // ============================================================================

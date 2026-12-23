@@ -191,8 +191,16 @@ describe("AccountSettingsScreen", () => {
   });
 
   // 10. Account section rows
+  it("shows no row for something that cannot be done yet", () => {
+    const { queryByTestId } = render(<AccountSettingsScreen onBack={jest.fn()} />);
+    for (const row of ["email", "change-password", "subscription", "face-id", "language"]) {
+      expect(queryByTestId(`row-${row}`)).toBeNull();
+    }
+    expect(queryByTestId("account-section")).toBeNull();
+  });
+
   it("renders all Account section rows", () => {
-    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
+    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} userEmail="sam@example.com" />);
     expect(getByTestId("row-personal-info")).toBeTruthy();
     expect(getByTestId("row-email")).toBeTruthy();
     expect(getByTestId("row-change-password")).toBeTruthy();

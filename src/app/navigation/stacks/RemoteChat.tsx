@@ -152,6 +152,7 @@ export function RemoteChatsList({
           navigation.navigate("ActiveChat", { conversationId: id })
         }
         onFilterChange={setFilter}
+        onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
       {failure ? (
         <ServiceNotice

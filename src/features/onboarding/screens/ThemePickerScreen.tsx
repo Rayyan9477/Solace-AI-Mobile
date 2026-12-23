@@ -35,6 +35,8 @@ export interface ThemePickerScreenProps {
   onBack?: () => void;
   onSkip?: () => void;
   onSystemDefault?: () => void;
+  /** Defaults to "Continue with <theme>". */
+  ctaLabel?: string;
   /** Step indicator e.g. "Step 4 of 4" */
   stepLabel?: string;
   testID?: string;
@@ -94,6 +96,7 @@ export function ThemePickerScreen({
   onBack,
   onSkip,
   onSystemDefault,
+  ctaLabel,
   stepLabel,
   testID = "theme-picker-screen",
 }: ThemePickerScreenProps): React.ReactElement {
@@ -288,7 +291,7 @@ export function ThemePickerScreen({
       <View style={styles.bottomActions}>
         <Button
           testID="continue-button"
-          label={`Continue with ${selectedLabel}`}
+          label={ctaLabel ?? `Continue with ${selectedLabel}`}
           variant="primary"
           fullWidth
           onPress={onContinue}

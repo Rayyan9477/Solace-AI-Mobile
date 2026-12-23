@@ -60,6 +60,10 @@ export interface CbtThoughtRecordScreenProps {
   onToggleDistortion: (label: string) => void;
   onBack: () => void;
   onNext: () => void;
+  /** False while the current step is still empty. */
+  canContinue?: boolean;
+  /** Only for a record that was saved before. */
+  onDelete?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -184,6 +188,8 @@ export function CbtThoughtRecordScreen({
   onToggleDistortion,
   onBack,
   onNext,
+  canContinue = true,
+  onDelete,
   testID = "cbt-thought-record-screen",
   style,
 }: CbtThoughtRecordScreenProps): React.ReactElement {
@@ -415,7 +421,8 @@ export function CbtThoughtRecordScreen({
         {/* Bottom CTA */}
         <Button
           testID="next-step-button"
-          label="Next step"
+          label={currentStep === 5 ? "Save record" : "Next step"}
+          disabled={!canContinue}
           variant="primary"
           fullWidth
           onPress={onNext}
@@ -429,12 +436,17 @@ export function CbtThoughtRecordScreen({
               color={palette.midnight[950]}
             />
           }
-          style={{
-            ...styles.primaryButton,
-            backgroundColor: palette.sage[300],
-          }}
-          labelStyle={{ color: palette.midnight[950] }}
+          style={styles.primaryButton}
         />
+        {onDelete ? (
+          <Button
+            testID="delete-record-button"
+            label="Delete this record"
+            variant="ghost"
+            fullWidth
+            onPress={onDelete}
+          />
+        ) : null}
       </ScrollView>
     </ScreenContainer>
   );

@@ -147,9 +147,6 @@ function HomeDashboardScreenContainer(): React.ReactElement {
           navigation.navigate("MindfulModal", practiceRoute(id))
         }
         onAllPracticesPress={openLibrary}
-        onNotificationsPress={() =>
-          navigation.navigate("NotificationsModal", { screen: "NotificationsInbox" })
-        }
       />
       {failureToast}
     </>

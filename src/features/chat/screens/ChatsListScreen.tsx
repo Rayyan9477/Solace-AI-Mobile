@@ -67,6 +67,7 @@ export interface ChatsListScreenProps {
   onNewConversation: () => void;
   onConversationPress: (id: string) => void;
   onFilterChange: (filter: ConversationFilter) => void;
+  onThoughtRecords?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -200,6 +201,7 @@ export function ChatsListScreen({
   onNewConversation,
   onConversationPress,
   onFilterChange,
+  onThoughtRecords,
   testID = "chats-list-screen",
   style,
 }: ChatsListScreenProps): React.ReactElement {
@@ -323,6 +325,22 @@ export function ChatsListScreen({
           />
         </View>
 
+        {onThoughtRecords ? (
+          <TouchableOpacity
+            testID="thought-records-link"
+            onPress={onThoughtRecords}
+            accessibilityRole="button"
+            accessibilityLabel="Thought records"
+            style={styles.thoughtRecords}
+          >
+            <AppIcon name="brain" size={18} color={palette.aurora[300]} />
+            <Text style={{ color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }}>
+              Thought records
+            </Text>
+            <AppIcon name="chevron-right" size={16} color={palette.warm[400]} />
+          </TouchableOpacity>
+        ) : null}
+
         {/* Conversation list */}
         <View
           testID="conversation-list"
@@ -444,6 +462,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     paddingHorizontal: 20,
   },
+  thoughtRecords: { alignItems: "center", flexDirection: "row", gap: 10, marginBottom: 12, minHeight: 44 },
   title: {
     fontSize: 30,
     fontWeight: "300",

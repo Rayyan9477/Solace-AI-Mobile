@@ -22,7 +22,11 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import type { ProfileStackParamList } from "../../../shared/types/navigation";
+import type { NavigationProp } from "@react-navigation/native";
+import type {
+  ProfileStackParamList,
+  RootStackParamList,
+} from "../../../shared/types/navigation";
 
 import { ProfileDashboardScreen } from "../../../features/profile/screens/ProfileDashboardScreen";
 import { AccountSettingsScreen } from "../../../features/profile/screens/AccountSettingsScreen";
@@ -30,8 +34,13 @@ import { NotificationSettingsScreen } from "../../../features/profile/screens/No
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
-import { useAccountProfile } from "../useAccountProfile";
+import { TextInput } from "react-native";
+import { Modal } from "../../../shared/components/molecules/overlays/Modal";
+import { PROFILE_KEYS, useAccountProfile } from "../useAccountProfile";
 import { useStoredData } from "../useStoredData";
+import { ThemePickerScreen } from "../../../features/onboarding/screens/ThemePickerScreen";
+import { useTheme } from "../../../shared/theme/useTheme";
+import { useDataSettings } from "./DataSettings";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -61,6 +70,7 @@ function ProfileDashboardRoute({
   "ProfileDashboard"
 >): React.ReactElement {
   const profile = useAccountProfile();
+  const root = navigation.getParent<NavigationProp<RootStackParamList>>();
   const data = useStoredData<ProfileAggregates>(
     async ({ mood, journal, chat, mindful }) => {
       const since = Date.now() - MINDFUL_WINDOW_MS;
@@ -92,16 +102,11 @@ function ProfileDashboardRoute({
       streakDays={data.streakDays}
       sessionCount={data.sessionCount}
       mindfulHours={data.mindfulHours}
-      onChangePhoto={() => undefined}
-      onPersonalInfo={() => navigation.navigate("AccountSettings")}
-      onNotifications={() =>
-        navigation.navigate("ProfileNotificationSettings")
+      onSettings={() => navigation.navigate("AccountSettings")}
+      onThoughtRecords={() =>
+        root?.navigate("MainFlow", { params: { screen: "ThoughtRecords" }, screen: "ChatTab" })
       }
-      onPrivacy={() => navigation.navigate("AccountSettings")}
-      onLanguage={() => navigation.navigate("AccountSettings")}
-      onHelp={() => undefined}
-      onFeedback={() => undefined}
-      onInvite={() => undefined}
+      onCrisisSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
     />
   );
 }
@@ -109,22 +114,125 @@ function ProfileDashboardRoute({
 function AccountSettingsRoute({ navigation }: any): React.ReactElement {
   const { signOut } = useAuth();
   const profile = useAccountProfile();
-  const notificationsEnabled = useStoredData(async ({ settings }) =>
-    parseBool(await settings.getValue(NOTIFICATION_KEYS.dailyCheckin), true),
-  );
+  const { preset } = useTheme();
+  const { exportData, askToErase, dialogs } = useDataSettings();
+  const { user } = useAuth();
+  const [newName, setNewName] = React.useState<string>();
+  const [editing, setEditing] = React.useState(false);
 
-  if (!profile || notificationsEnabled === null) {
-    return <ScreenSkeleton testID="account-settings-skeleton" />;
-  }
+  if (!profile) return <ScreenSkeleton testID="account-settings-skeleton" />;
 
   return (
-    <AccountSettingsScreen
-      userName={profile.name}
-      userEmail={profile.email}
-      notificationsEnabled={notificationsEnabled}
+    <>
+      <AccountSettingsScreen
+        userName={newName ?? profile.name}
+        userEmail={profile.email}
+        themeLabel={preset.label}
+        onBack={() => navigation.goBack()}
+        // A signed-in name comes from the server, which cannot change it yet.
+        onPersonalInfo={user ? undefined : () => setEditing(true)}
+        onAppearance={() => navigation.navigate("Appearance")}
+        onEmergencyContact={() =>
+          navigation
+            .getParent()
+            ?.navigate("CrisisModal", { screen: "EmergencyContact" })
+        }
+        onExportData={exportData}
+        onDeleteAccount={askToErase}
+        onSignOut={signOut}
+      />
+      <NameDialog
+        visible={editing}
+        name={newName ?? profile.name ?? ""}
+        onClose={() => setEditing(false)}
+        onSaved={setNewName}
+      />
+      {dialogs}
+    </>
+  );
+}
+
+function NameDialog({
+  visible,
+  name,
+  onClose,
+  onSaved,
+}: {
+  visible: boolean;
+  name: string;
+  onClose: () => void;
+  onSaved: (name: string) => void;
+}): React.ReactElement {
+  const { settings } = useRepositories();
+  const { palette } = useTheme();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [draft, setDraft] = React.useState(name);
+  React.useEffect(() => {
+    if (visible) setDraft(name);
+  }, [name, visible]);
+
+  const save = async (): Promise<void> => {
+    try {
+      await settings.set({ key: PROFILE_KEYS.name, value: draft.trim() });
+      onSaved(draft.trim());
+      onClose();
+    } catch (error) {
+      reportWriteFailure({
+        operation: "settings.set",
+        error,
+        message: "We couldn't save your name. Please try again.",
+      });
+    }
+  };
+
+  return (
+    <>
+      <Modal
+        visible={visible}
+        title="What should we call you?"
+        onDismiss={onClose}
+        actions={[
+          {
+            disabled: draft.trim().length === 0,
+            label: "Save",
+            onPress: () => void save(),
+          },
+        ]}
+      >
+        <TextInput
+          testID="name-input"
+          autoFocus
+          value={draft}
+          onChangeText={setDraft}
+          maxLength={60}
+          accessibilityLabel="Your name"
+          onSubmitEditing={() => void save()}
+          style={{
+            backgroundColor: palette.midnight[800],
+            borderRadius: 16,
+            color: palette.warm[50],
+            fontSize: 16,
+            minHeight: 48,
+            paddingHorizontal: 16,
+          }}
+        />
+      </Modal>
+      {failureToast}
+    </>
+  );
+}
+
+/** Applies at once and is remembered by the theme provider itself. */
+function AppearanceRoute({ navigation }: any): React.ReactElement {
+  const { id, setTheme } = useTheme();
+  return (
+    <ThemePickerScreen
+      selectedThemeId={id}
+      onThemeChange={(next) => void setTheme(next)}
       onBack={() => navigation.goBack()}
-      onNotifications={() => navigation.navigate("ProfileNotificationSettings")}
-      onSignOut={signOut}
+      onContinue={() => navigation.goBack()}
+      ctaLabel="Done"
+      stepLabel="APPEARANCE"
     />
   );
 }
@@ -305,6 +413,7 @@ export function ProfileStack(): React.ReactElement {
     >
       <Stack.Screen name="ProfileDashboard" component={ProfileDashboardRoute} />
       <Stack.Screen name="AccountSettings" component={AccountSettingsRoute} />
+      <Stack.Screen name="Appearance" component={AppearanceRoute} />
       <Stack.Screen
         name="ProfileNotificationSettings"
         component={ProfileNotificationSettingsRoute}

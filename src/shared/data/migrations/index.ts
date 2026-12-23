@@ -27,6 +27,7 @@ import {
   MIGRATION_002_SQL,
   runMigration002,
 } from "./002_mindful_and_stages";
+import { MIGRATION_003_SQL } from "./003_thought_records";
 
 /** A single schema migration step. */
 export interface Migration {
@@ -53,6 +54,7 @@ export const MIGRATIONS: readonly Migration[] = [
     up: MIGRATION_002_SQL,
     apply: runMigration002,
   },
+  { version: 3, up: MIGRATION_003_SQL },
 ];
 
 /** Highest version present in {@link MIGRATIONS}. */

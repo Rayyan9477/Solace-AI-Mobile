@@ -86,8 +86,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
             screens: {
               ChatsList: "",
               ActiveChat: ":conversationId",
-              VoiceSession: "voice",
-              SessionSummary: "summary",
+              ThoughtRecords: "thoughts",
               CbtThoughtRecord: "cbt",
             },
           },
@@ -111,6 +110,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
               ProfileDashboard: "",
               AccountSettings: "account",
               ProfileNotificationSettings: "notifications",
+              Appearance: "appearance",
             },
           },
         },
@@ -123,16 +123,6 @@ export const linking: LinkingOptions<RootStackParamList> = {
           SleepDashboard: "",
           SleepLogEntry: "log",
           SleepInsights: "insights",
-        },
-      },
-
-      NotificationsModal: {
-        path: "notifications",
-        initialRouteName: "NotificationsInbox",
-        screens: {
-          NotificationsInbox: "",
-          NotificationSettings: "settings",
-          NotificationDetail: ":notificationId",
         },
       },
 

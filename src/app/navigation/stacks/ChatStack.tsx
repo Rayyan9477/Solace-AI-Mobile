@@ -45,6 +45,7 @@ import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast
 import { getBackend } from "../../../shared/services/backend";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
+import { ThoughtRecordRoute, ThoughtRecordsRoute } from "./ThoughtRecords";
 import {
   createChatRoutes,
   type ActiveChatProps,
@@ -129,6 +130,7 @@ function ChatsListScreenContainer({
           navigation.navigate("ActiveChat", { conversationId: id })
         }
         onFilterChange={setFilter}
+        onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
       {failureToast}
     </>
@@ -281,55 +283,6 @@ function SessionSummaryScreenContainer(): React.ReactElement {
   );
 }
 
-function CbtThoughtRecordScreenContainer(): React.ReactElement {
-  const [step, setStep] = useState<CbtStepIndex>(1);
-  const [values, setValues] = useState<Record<CbtField, string>>({
-    situation: "",
-    thought: "",
-    emotion: "",
-    reframe: "",
-    action: "",
-  });
-  const [distortions, setDistortions] = useState<string[]>([]);
-
-  const handleTextChange = useCallback(
-    (field: CbtField, value: string) => {
-      setValues((prev) => ({ ...prev, [field]: value }));
-    },
-    [],
-  );
-
-  const handleToggleDistortion = useCallback((label: string) => {
-    setDistortions((prev) =>
-      prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label],
-    );
-  }, []);
-
-  const handleNext = useCallback(() => {
-    setStep((s) => (s < 5 ? ((s + 1) as CbtStepIndex) : s));
-  }, []);
-
-  const handleBack = useCallback(() => {
-    setStep((s) => (s > 1 ? ((s - 1) as CbtStepIndex) : s));
-  }, []);
-
-  return (
-    <CbtThoughtRecordScreen
-      currentStep={step}
-      situation={values.situation}
-      thought={values.thought}
-      emotion={values.emotion}
-      reframe={values.reframe}
-      action={values.action}
-      selectedDistortions={distortions}
-      onTextChange={handleTextChange}
-      onToggleDistortion={handleToggleDistortion}
-      onBack={handleBack}
-      onNext={handleNext}
-    />
-  );
-}
-
 // ---------------------------------------------------------------------------
 // Mappers
 // ---------------------------------------------------------------------------
@@ -412,9 +365,10 @@ export function ChatStack(): React.ReactElement {
         name="SessionSummary"
         component={SessionSummaryScreenContainer}
       />
+      <Stack.Screen name="ThoughtRecords" component={ThoughtRecordsRoute} />
       <Stack.Screen
         name="CbtThoughtRecord"
-        component={CbtThoughtRecordScreenContainer}
+        component={ThoughtRecordRoute}
       />
     </Stack.Navigator>
   );
