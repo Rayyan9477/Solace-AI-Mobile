@@ -27,7 +27,7 @@ import {
 } from "@expo-google-fonts/fira-code";
 
 import RootNavigatorContainer from "./src/app/navigation/RootNavigator";
-import { AuthProvider } from "./src/app/AuthContext";
+import { AuthProvider, useAuth } from "./src/app/AuthContext";
 import { RepositoryProvider } from "./src/app/providers/RepositoryProvider";
 import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
@@ -45,6 +45,24 @@ function ErrorFallback({ resetErrorBoundary }: { error: Error; resetErrorBoundar
       <Text style={styles.errorTitle}>Something went wrong</Text>
       <Text style={styles.errorAction} onPress={resetErrorBoundary}>Tap to retry</Text>
     </View>
+  );
+}
+
+/**
+ * Gives each account its own on-device database, so a shared browser or phone
+ * never shows one person another's journal.
+ */
+function AccountRepositories({ children }: { children: React.ReactNode }): React.ReactElement {
+  const { user, sessionExpired } = useAuth();
+  const lastUserId = React.useRef<string | undefined>(undefined);
+  if (user) lastUserId.current = user.id;
+  // When a session merely expires, the same person is most likely still here,
+  // and may be on the crisis screen looking at their emergency contact.
+  const userId = user?.id ?? (sessionExpired ? lastUserId.current : undefined);
+  return (
+    <RepositoryProvider databaseName={userId ? `solace_${userId}.db` : undefined}>
+      {children}
+    </RepositoryProvider>
   );
 }
 
@@ -81,7 +99,7 @@ function App(): React.ReactElement | null {
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
       <AuthProvider>
-        <RepositoryProvider>
+        <AccountRepositories>
           <ThemeProvider>
             <SafeAreaView style={styles.container}>
               <StatusBar barStyle="light-content" backgroundColor={palette.midnight[950]} />
@@ -90,7 +108,7 @@ function App(): React.ReactElement | null {
               </NavigationContainer>
             </SafeAreaView>
           </ThemeProvider>
-        </RepositoryProvider>
+        </AccountRepositories>
       </AuthProvider>
     </ErrorBoundary>
   );

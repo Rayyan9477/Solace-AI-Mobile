@@ -20,7 +20,6 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { Platform } from "react-native";
 
 import { openDatabase } from "../../shared/data/db";
 import {
@@ -73,7 +72,7 @@ const RepositoryContext = createContext<Repositories>(NOOP_REPOSITORIES);
 /** Props accepted by {@link RepositoryProvider}. */
 export interface RepositoryProviderProps {
   readonly children: React.ReactNode;
-  /** Override database name (used by tests). */
+  /** Which database to use; changing it switches to that one. */
   readonly databaseName?: string;
 }
 
@@ -90,19 +89,8 @@ export function RepositoryProvider(
   useEffect(() => {
     let cancelled = false;
 
-    // Web bypass: Expo SDK 54 ships `expo-sqlite` with a Web Worker on web,
-    // but our Metro config uses `output: "single"` (app.json) which cannot
-    // bundle the worker URL. The bootstrap would hang forever inside the
-    // Worker constructor. Web is not a production persistence target — we
-    // flip `isReady: true` immediately with the no-op repos so screens
-    // render their empty-state placeholders instead of a permanent skeleton.
-    // Native iOS/Android still go through the real SQLite path below.
-    if (Platform.OS === "web") {
-      setRepos({ ...NOOP_REPOSITORIES, isReady: true });
-      return () => {
-        cancelled = true;
-      };
-    }
+    // Drop the previous account's data at once, not when the next one is ready.
+    setRepos(NOOP_REPOSITORIES);
 
     (async () => {
       try {

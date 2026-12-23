@@ -5,55 +5,63 @@
  *   process-wide singleton handle to `solace.db` and runs versioned migrations
  *   on first open.
  *
- *   On `web` (Expo Router web build) `expo-sqlite` ships an in-memory shim;
- *   we still use it so consumers can boot without crashes. The shim is just
- *   slower — same async API.
+ *   Browsers get the same SQL and migrations through sql.js and IndexedDB; see
+ *   `openSqlite.web.ts`.
  *
  * @module shared/data
  */
 
 import { Platform } from "react-native";
-import {
-  openDatabaseAsync,
-  type SQLiteDatabase,
-} from "expo-sqlite";
+import type { SQLiteDatabase } from "expo-sqlite";
 
 import { LATEST_VERSION, MIGRATIONS } from "./migrations";
+import { openSqlite } from "./openSqlite";
 
 /** Default database filename. Exported for tests that want to override. */
 export const DEFAULT_DB_NAME = "solace.db";
 
 /** Cached singleton. `null` until {@link openDatabase} succeeds. */
 let cached: SQLiteDatabase | null = null;
+let cachedName: string | null = null;
 let inflight: Promise<SQLiteDatabase> | null = null;
+let inflightName: string | null = null;
 
 /**
  * Open (or return the cached) SQLite database handle. Idempotent: concurrent
  * callers share the same in-flight promise.
  *
- * @param name - Optional override for the database filename. Tests use this
- *   to point at a fresh DB without disturbing the production singleton.
+ * Asking for a different name closes the current database first. Each account
+ * has its own, so handing back a cached handle regardless of the name would
+ * show one person another's journal.
+ *
+ * @param name - database filename
  */
 export async function openDatabase(
   name: string = DEFAULT_DB_NAME,
 ): Promise<SQLiteDatabase> {
-  if (cached) {
-    return cached;
-  }
   if (inflight) {
-    return inflight;
+    if (inflightName === name) return inflight;
+    await inflight.catch(() => undefined);
+    return openDatabase(name);
   }
-  inflight = (async () => {
-    const db = await openDatabaseAsync(name);
+  if (cached) {
+    if (cachedName === name) return cached;
+    await closeDatabase();
+    return openDatabase(name);
+  }
+  const opening = (async () => {
+    const db = await openSqlite(name);
     await runMigrations(db);
     cached = db;
+    cachedName = name;
     return db;
   })();
+  inflight = opening;
+  inflightName = name;
   try {
-    const db = await inflight;
-    return db;
+    return await opening;
   } finally {
-    inflight = null;
+    if (inflight === opening) inflight = null;
   }
 }
 
@@ -78,6 +86,7 @@ export function getDatabase(): SQLiteDatabase {
 export async function closeDatabase(): Promise<void> {
   const db = cached;
   cached = null;
+  cachedName = null;
   inflight = null;
   if (db && typeof db.closeAsync === "function") {
     try {

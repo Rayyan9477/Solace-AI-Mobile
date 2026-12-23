@@ -1,0 +1,54 @@
+# Front-end completion plan (pilot)
+
+**Goal:** a complete, responsive web app that also runs as a phone app, ready to connect to the Solace backend.
+
+**Owner decisions (2026-12-23):**
+- This is a pilot / beta launch. Finish the front end first, connect the backend after.
+- Main target is a responsive web app; the phone app follows the same code.
+- Mood, journal, sleep and similar data stay on the device.
+- Unfinished features stay hidden until they work, but every one of them is to be finished.
+- "Quiet Constellations" and the screen book are not in either repository or their history.
+  Design baseline is therefore `DESIGN.md`, `prototypes/` (v4.2, 42 screens) and `ui-designs/`.
+  Desktop follows `ui-designs/Dashboard/Dashboard.png` (rail, list, detail) in the v4.2 palette.
+
+**Rules for every task**
+- Never show data the user did not create. No invented streaks, insights or counts.
+- Never show a control that does nothing.
+- Crisis support is reachable from everywhere and is never a paid feature.
+- Check at 390, 768 and 1440 px in a real browser, plus tests, before calling it done.
+
+## 1. Real storage and honest data
+- [ ] Web saves mood, journal, sleep, settings (today every web write fails)
+- [ ] One database per signed-in user, so a shared browser never shows someone else's journal
+- [ ] Remove invented data: mood calendar, mood insights, journal header and chart, Home bell dot
+- [ ] Mood faces draw on web; primary buttons match the design
+
+## 2. Responsive shell
+- [ ] Rail navigation on wide screens, tab bar on phones
+- [ ] Content column widths; dialogs instead of full-screen modals on wide screens
+- [ ] Chat: list and conversation side by side on wide screens
+- [ ] Keyboard focus, page titles, back button
+
+## 3. Everything reachable
+- [ ] Home links to sleep, breathing, mindfulness, search, notifications
+- [ ] Emergency contact from the crisis screen and settings
+- [ ] CBT record and session summary from chat
+
+## 4. Features that are only screens today
+- [ ] Sleep logging
+- [ ] Breathing and meditation timers that record sessions
+- [ ] Soundscapes that play
+- [ ] CBT thought records saved and listed
+- [ ] Notifications inbox and reminders
+- [ ] Voice session
+- [ ] Settings: appearance, export, delete, change password, biometrics
+- [ ] Error, offline and not-found screens in use; plans screen (without paid crisis support)
+
+## 5. Accounts
+- [ ] Sign up, verify email, forgot password, consent
+- [ ] Onboarding answers saved; no second request for email and password
+
+## 6. Ready to connect
+- [ ] Production web build, installable, offline shell
+- [ ] End-to-end suite at three widths; accessibility pass
+- [ ] Backend slice re-verified against the then-current contract

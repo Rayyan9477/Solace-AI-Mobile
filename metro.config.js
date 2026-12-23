@@ -21,6 +21,9 @@ config.transformer.getTransformOptions = async () => ({
 // did not exist, so nothing was being stripped. `console.error`/`console.warn`
 // are intentionally preserved as production diagnostics.
 
+// SQLite for browsers ships as WebAssembly (see src/shared/data/openSqlite.web.ts).
+config.resolver.assetExts.push('wasm');
+
 // Web-specific optimizations
 if (process.env.EXPO_PLATFORM === 'web') {
   config.resolver.alias = config.resolver.alias || {};
