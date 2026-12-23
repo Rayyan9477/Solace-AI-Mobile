@@ -27,7 +27,7 @@ A React Native mental wellness app (iOS, Android, Web-later) built with Expo. Th
 | Animations | `react-native-reanimated` + `react-native-worklets` | `~4.1.1` / `^0.7.2` |
 | State | **React Context + AsyncStorage** — no Redux | — |
 | Storage | `@react-native-async-storage/async-storage`, `expo-sqlite` (installed, wired Sprint 8), `expo-secure-store` | — |
-| Auth | AsyncStorage-only today → **Supabase** in Sprint 8 | — |
+| Auth | Solace user-service when configured, otherwise a labelled local demo (see [Backend](#backend)) | — |
 | Tests | Jest + `jest-expo` + `@testing-library/react-native` | — |
 | E2E | Playwright (web target) | `^1.54.1` |
 | Lint | ESLint + `eslint-plugin-react-native-a11y` (errors), Prettier | — |
@@ -56,6 +56,26 @@ Flow gating is driven by two persisted flags in `AuthContext`:
 - `hasCompletedOnboarding`
 
 See [`src/app/AuthContext.tsx`](./src/app/AuthContext.tsx) and [`src/app/navigation/RootNavigator.tsx`](./src/app/navigation/RootNavigator.tsx).
+
+---
+
+## Backend
+
+Set both URLs in `.env.local` (see [`.env.example`](./.env.example)) to use the [Solace-AI](https://github.com/Rayyan9477/Solace-AI) services. The mode is fixed at build time:
+
+| Mode | When | Sign-in | Chat |
+|---|---|---|---|
+| `demo` | neither URL set | any credentials; labelled on screen | scripted replies, SQLite |
+| `remote` | both URLs valid | user-service (`8001`) | orchestrator (`8000`), history on the server |
+| `misconfigured` | one missing or malformed, or plain HTTP in a release build | refused | — |
+
+The client is in [`src/shared/services/backend/`](./src/shared/services/backend/). Things to know before changing it:
+
+- **Refresh is single-flight on purpose.** The backend revokes every session if a refresh token is used twice.
+- **The device is the only record of which conversations exist.** The backend cannot list them. `session_id` + `thread_id` are stored per user, without message text.
+- **`thread_id` is sensitive.** Keep it out of URLs and logs.
+- **Crisis detection runs on the device first**, before any request, and crisis support needs neither an account nor a network.
+- Mood, journal, sleep and settings are still local only. Chat uses REST; streaming is not wired.
 
 ---
 
@@ -123,7 +143,7 @@ See [`src/shared/types/navigation.ts`](./src/shared/types/navigation.ts) for the
 ```bash
 # Prerequisites: Node 18+, npm, Xcode (iOS), Android Studio (Android)
 npm install --legacy-peer-deps
-cp .env.example .env          # fill in Supabase URL + anon key when Sprint 8 lands
+cp .env.example .env.local    # optional: backend URLs; without them the app runs in demo mode
 npm start                      # Expo dev server — then press `i` / `a` / `w`
 ```
 

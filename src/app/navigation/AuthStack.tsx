@@ -10,7 +10,12 @@
 
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import type { AuthScreenProps, AuthStackParamList } from "../../shared/types/navigation";
+import type { NavigationProp } from "@react-navigation/native";
+import type {
+  AuthScreenProps,
+  AuthStackParamList,
+  RootStackParamList,
+} from "../../shared/types/navigation";
 import { colors } from "../../shared/theme";
 import { useAuth } from "../AuthContext";
 
@@ -30,6 +35,12 @@ const DEFAULT_QUOTE = {
 };
 
 const DEFAULT_SPLASH_DELAY = 2000;
+
+const DEMO_NOTICE =
+  "Demo mode. There are no accounts here: any email and password will work, and replies are scripted.";
+
+const SESSION_EXPIRED_NOTICE =
+  "You've been signed out because your session ended. Please sign in again.";
 
 function SplashRoute({ navigation }: AuthScreenProps<"Splash">): React.ReactElement {
   return (
@@ -84,22 +95,48 @@ function ForgotPasswordRoute({
 function SignInRoute({
   navigation,
 }: AuthScreenProps<"SignIn">): React.ReactElement {
-  const { signIn } = useAuth();
+  const { signIn, mode, sessionExpired } = useAuth();
+  const [submitting, setSubmitting] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string>();
+  const notice =
+    mode === "demo"
+      ? DEMO_NOTICE
+      : sessionExpired
+        ? SESSION_EXPIRED_NOTICE
+        : undefined;
+
   return (
     <SignInScreen
-      onBack={() => navigation.goBack()}
-      onSignIn={(email, password) => {
+      loading={submitting}
+      errorMessage={errorMessage}
+      notice={notice}
+      onCrisisSupport={() =>
+        navigation
+          .getParent<NavigationProp<RootStackParamList>>()
+          ?.navigate("CrisisModal", { screen: "CrisisSupport" })
+      }
+      onBack={() => {
+        // First route after an expired session, so there may be no history.
+        if (navigation.canGoBack()) navigation.goBack();
+        else navigation.replace("WelcomeIntro");
+      }}
+      onSignIn={async (email, password) => {
         // The adapter owns the auth-state transition, so it re-checks the
         // credentials rather than trusting the screen. Before Phase 1 this
         // discarded both arguments and called signIn() unconditionally,
         // which authenticated anyone who tapped the CTA on a blank form.
         //
-        // Phase 4 replaces this with a Supabase magic-link call; the guard
-        // stays, because a rejected form must never reach the network either.
+        // The guard also keeps a rejected form from ever reaching the network.
         if (!validateSignIn(email, password).isValid) {
           return;
         }
-        signIn();
+        setErrorMessage(undefined);
+        setSubmitting(true);
+        const result = await signIn({ email, password });
+        // On success this route is unmounted by RootNavigator.
+        if (result.ok) return;
+        setSubmitting(false);
+        setErrorMessage(result.message);
       }}
       onForgotPassword={() => navigation.navigate("ForgotPassword")}
       onSignUp={() => navigation.navigate("ForgotPassword")}
@@ -111,9 +148,10 @@ function SignInRoute({
  * AuthStack Navigator Component
  */
 export function AuthStack(): React.ReactElement {
+  const { sessionExpired } = useAuth();
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName={sessionExpired ? "SignIn" : "Splash"}
       screenOptions={{
         headerShown: false,
         animation: "fade",

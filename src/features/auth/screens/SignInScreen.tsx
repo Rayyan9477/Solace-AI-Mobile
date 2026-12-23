@@ -47,6 +47,10 @@ export interface SignInScreenProps {
   onSignUp: () => void;
   loading?: boolean;
   errorMessage?: string;
+  /** Context shown above the form, e.g. the demo label or an expired session. */
+  notice?: string;
+  /** When given, offers crisis support without signing in. */
+  onCrisisSupport?: () => void;
   testID?: string;
 }
 
@@ -57,6 +61,8 @@ export function SignInScreen({
   onSignUp,
   loading = false,
   errorMessage,
+  notice,
+  onCrisisSupport,
   testID = "sign-in-screen",
 }: SignInScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -167,6 +173,18 @@ export function SignInScreen({
           >
             Sign in to continue your journey
           </Text>
+
+          {notice ? (
+            <Text
+              testID="sign-in-notice"
+              style={[
+                styles.notice,
+                { borderColor: palette.warm[500], color: palette.warm[100] },
+              ]}
+            >
+              {notice}
+            </Text>
+          ) : null}
 
           {/* Email input — testID="email" so inner TextInput exposes "email-input" with accessibilityLabel */}
           <View style={styles.inputWrap}>
@@ -312,6 +330,22 @@ export function SignInScreen({
               </Text>
             </Text>
           </TouchableOpacity>
+
+          {/* Reachable whatever happens to sign-in: help must not need an account */}
+          {onCrisisSupport ? (
+            <TouchableOpacity
+              testID="sign-in-crisis-support"
+              style={styles.crisisLink}
+              onPress={onCrisisSupport}
+              accessibilityRole="button"
+              accessibilityLabel="Need help now? Crisis support"
+              accessibilityHint="Opens phone and text lines. No account needed"
+            >
+              <Text style={[styles.crisisText, { color: palette.peach[300] }]}>
+                Need help now? Crisis support
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
     </ScreenContainer>
@@ -326,6 +360,16 @@ const styles = StyleSheet.create({
     height: 44,
     justifyContent: "center",
     width: 44,
+  },
+  crisisLink: {
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 12,
+    minHeight: 44,
+  },
+  crisisText: {
+    fontFamily: "Inter_600SemiBold",
+    fontSize: 15,
   },
   dividerLine: {
     flex: 1,
@@ -387,6 +431,15 @@ const styles = StyleSheet.create({
   },
   keyboardAvoid: {
     flex: 1,
+  },
+  notice: {
+    borderRadius: 12,
+    borderWidth: 1,
+    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    lineHeight: 20,
+    marginBottom: 20,
+    padding: 12,
   },
   screen: {
     flex: 1,

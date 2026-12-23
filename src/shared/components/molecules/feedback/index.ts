@@ -21,3 +21,6 @@ export type {
   StackedNotificationCardsProps,
   StackedNotification,
 } from "./StackedNotificationCards";
+
+export { ServiceNotice } from "./ServiceNotice";
+export type { ServiceNoticeProps } from "./ServiceNotice";

@@ -204,7 +204,10 @@ describe("ActiveChatScreen", () => {
     // Wait for it to disappear (screen has 600ms internal pause; give 3s).
     await waitFor(
       () => {
-        expect(queryByTestId("typing-indicator")).toBeNull();
+        // Compare to null outside `expect`: a failed poll would otherwise
+        // print the element's whole fiber tree, which takes long enough to
+        // use up the timeout.
+        expect(queryByTestId("typing-indicator") === null).toBe(true);
       },
       { timeout: 3000 },
     );
@@ -362,5 +365,41 @@ describe("ActiveChatScreen", () => {
       <ActiveChatScreen {...baseProps} initialMessages={initialMessages} />,
     );
     expect(getByTestId("message-list")).toBeTruthy();
+  });
+
+  it("opens crisis support once for a flag the service keeps repeating", async () => {
+    const onCrisisDetected = jest.fn();
+    const onSendMessage = jest
+      .fn()
+      .mockResolvedValue({ reply: "Call or text 988", crisis: true });
+    const { getByTestId, getAllByText, findAllByText } = renderWithTheme(
+      <ActiveChatScreen
+        {...baseProps}
+        initialMessages={[]}
+        onSendMessage={onSendMessage}
+        onCrisisDetected={onCrisisDetected}
+      />,
+    );
+    const send = (text: string): void => {
+      fireEvent.changeText(getByTestId("message-input-field"), text);
+      fireEvent.press(getByTestId("message-input-send-button"));
+    };
+
+    send("first");
+    await findAllByText("Call or text 988");
+    send("second");
+    await waitFor(
+      () => expect(getAllByText("Call or text 988").length).toBe(2),
+      { timeout: 3000 },
+    );
+    expect(onCrisisDetected).toHaveBeenCalledTimes(1);
+
+    // The on-device classifier is not subject to that limit.
+    send("I want to end it all");
+    expect(onCrisisDetected).toHaveBeenCalledTimes(2);
+    await waitFor(
+      () => expect(getAllByText("Call or text 988").length).toBe(3),
+      { timeout: 3000 },
+    );
   });
 });

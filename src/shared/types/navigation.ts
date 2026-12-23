@@ -57,7 +57,7 @@ export type AuthStackParamList = {
   /** Welcome intro screen */
   WelcomeIntro: undefined;
 
-  /** Sign in (Supabase magic-link in S10; mock in S7) */
+  /** Sign in (user-service, or the local demo) */
   SignIn: undefined;
 
   /** Forgot password */

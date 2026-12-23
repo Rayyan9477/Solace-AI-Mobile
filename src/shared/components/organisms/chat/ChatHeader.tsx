@@ -37,6 +37,8 @@ export interface ChatHeaderProps {
   status?: string;
   onBack: () => void;
   onPhonePress?: () => void;
+  /** Defaults to "Start phone call". */
+  phoneAccessibilityLabel?: string;
   onMorePress?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
@@ -52,6 +54,7 @@ export function ChatHeader({
   status = "CBT mode · Online",
   onBack,
   onPhonePress,
+  phoneAccessibilityLabel = "Start phone call",
   onMorePress,
   testID,
   style,
@@ -134,7 +137,7 @@ export function ChatHeader({
             style={styles.iconButton}
             onPress={onPhonePress}
             accessibilityRole="button"
-            accessibilityLabel="Start phone call"
+            accessibilityLabel={phoneAccessibilityLabel}
             hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
           >
             <AppIcon name="phone" size={22} color={palette.warm[100]} />

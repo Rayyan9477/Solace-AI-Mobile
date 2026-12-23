@@ -1,0 +1,332 @@
+/**
+ * Chat routes backed by the Solace orchestrator.
+ *
+ * @description Used by `ChatStack` when the build is configured with a backend.
+ *   The server owns the transcript, so nothing is copied into SQLite and this
+ *   works on web, where the local repositories are no-ops.
+ *
+ *   The route's `conversationId` is the server's `session_id`. The matching
+ *   `thread_id` is looked up on the device and never put in the route, because
+ *   on web the route is the URL.
+ */
+
+import React from "react";
+import type { NavigationProp } from "@react-navigation/native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+
+import {
+  ActiveChatScreen,
+  type ChatMessage,
+  type SendMessage,
+} from "../../../features/chat/screens/ActiveChatScreen";
+import {
+  ChatsListScreen,
+  type Conversation,
+  type ConversationFilter,
+} from "../../../features/chat/screens/ChatsListScreen";
+import { ServiceNotice } from "../../../shared/components/molecules/feedback/ServiceNotice";
+import { ScreenContainer } from "../../../shared/components/atoms/layout";
+import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import {
+  ApiError,
+  createRemoteConversation,
+  getBackend,
+  type BackendUser,
+  type IndexedConversation,
+  type RemoteBackend,
+  type RemoteConversation,
+  type RemoteMessage,
+} from "../../../shared/services/backend";
+import type {
+  ChatStackParamList,
+  RootStackParamList,
+} from "../../../shared/types/navigation";
+import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+
+const noop = (): void => undefined;
+
+function useRemote(): { backend: RemoteBackend; user: BackendUser | null } {
+  const backend = getBackend();
+  if (backend.mode !== "remote") {
+    throw new Error("RemoteChat rendered without a backend");
+  }
+  return { backend, user: backend.auth.currentUser() };
+}
+
+function openCrisisSupport(
+  navigation: Pick<NavigationProp<ChatStackParamList>, "getParent">,
+): void {
+  navigation
+    .getParent<NavigationProp<RootStackParamList>>()
+    ?.navigate("CrisisModal", { screen: "CrisisSupport" });
+}
+
+function describeFailure(error: unknown, action: string): string {
+  switch (error instanceof ApiError ? error.kind : undefined) {
+    case "network":
+      return `We can't reach Solace right now, so ${action}. Check your connection and try again.`;
+    case "timeout":
+      return `Solace is taking too long to answer, so ${action}. Please try again.`;
+    case "rate_limited":
+      return `That's a lot of messages at once, so ${action}. Please wait a minute and try again.`;
+    default:
+      return `Something went wrong on our side, so ${action}. Please try again.`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Conversation list
+// ---------------------------------------------------------------------------
+
+export function RemoteChatsList({
+  navigation,
+}: NativeStackScreenProps<
+  ChatStackParamList,
+  "ChatsList"
+>): React.ReactElement {
+  const { backend, user } = useRemote();
+  const userId = user?.id;
+  const [filter, setFilter] = React.useState<ConversationFilter>("all");
+  const [conversations, setConversations] = React.useState<
+    readonly IndexedConversation[] | null
+  >(null);
+  const [failure, setFailure] = React.useState<string | null>(null);
+  const creatingRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    const load = async (): Promise<void> => {
+      try {
+        const list = await backend.conversations.list(userId);
+        if (!cancelled) setConversations(list);
+      } catch (error) {
+        logSilentFailure("conversationIndex.list", error);
+        if (cancelled) return;
+        setConversations([]);
+        setFailure("We couldn't load your conversations on this device.");
+      }
+    };
+    void load();
+    // Coming back from a conversation changes its count and position.
+    const unsubscribe = navigation.addListener("focus", () => void load());
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [backend, navigation, userId]);
+
+  const startConversation = async (): Promise<void> => {
+    if (!userId || creatingRef.current) return;
+    creatingRef.current = true;
+    setFailure(null);
+    try {
+      const created = await backend.chat.createConversation();
+      // Saved before opening: without its ids the conversation is unreachable.
+      await backend.conversations.put(userId, {
+        ...created,
+        lastActivityAt: created.createdAt,
+        messageCount: 0,
+      });
+      navigation.navigate("ActiveChat", { conversationId: created.sessionId });
+    } catch (error) {
+      logSilentFailure("chat.createConversation", error);
+      setFailure(describeFailure(error, "a new conversation didn't start"));
+    } finally {
+      creatingRef.current = false;
+    }
+  };
+
+  if (!conversations) return <ScreenSkeleton testID="chats-list-skeleton" />;
+
+  return (
+    <>
+      <ChatsListScreen
+        conversations={conversations.map(toListItem)}
+        selectedFilter={filter}
+        onSearch={noop}
+        onNewConversation={() => void startConversation()}
+        onConversationPress={(id) =>
+          navigation.navigate("ActiveChat", { conversationId: id })
+        }
+        onFilterChange={setFilter}
+      />
+      {failure ? (
+        <ServiceNotice
+          testID="chats-failure"
+          message={failure}
+          onRetry={() => void startConversation()}
+          onCrisisSupport={() => openCrisisSupport(navigation)}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function toListItem(conversation: IndexedConversation): Conversation {
+  const started = new Date(conversation.createdAt).toLocaleDateString(
+    undefined,
+    { day: "numeric", month: "short" },
+  );
+  return {
+    id: conversation.sessionId,
+    title: `Conversation from ${started}`,
+    // No message text is kept on the device, so there is nothing to preview.
+    preview:
+      conversation.messageCount > 0
+        ? "Open to read this conversation"
+        : "No messages yet",
+    hue: "sage",
+    tag: "Support",
+    msgs: conversation.messageCount,
+    time: formatTimeAgo(conversation.lastActivityAt),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Conversation
+// ---------------------------------------------------------------------------
+
+type ChatState =
+  | { readonly status: "loading" }
+  | {
+      readonly status: "failed";
+      readonly message: string;
+      readonly canRetry: boolean;
+    }
+  | {
+      readonly status: "ready";
+      readonly remote: RemoteConversation;
+      readonly messages: ChatMessage[];
+      readonly historyMissing: boolean;
+    };
+
+export function RemoteActiveChat({
+  navigation,
+  route,
+}: NativeStackScreenProps<
+  ChatStackParamList,
+  "ActiveChat"
+>): React.ReactElement {
+  const { backend, user } = useRemote();
+  const userId = user?.id;
+  const conversationId = route.params?.conversationId;
+  const [attempt, setAttempt] = React.useState(0);
+  const [state, setState] = React.useState<ChatState>({ status: "loading" });
+
+  React.useEffect(() => {
+    let cancelled = false;
+    const finish = (next: ChatState): void => {
+      if (!cancelled) setState(next);
+    };
+    setState({ status: "loading" });
+    void (async () => {
+      try {
+        const conversation =
+          userId && conversationId
+            ? await backend.conversations.get(userId, conversationId)
+            : null;
+        if (!userId || !conversation) {
+          finish({
+            status: "failed",
+            canRetry: false,
+            message:
+              "This conversation isn't on this device. You can start a new one from your chats.",
+          });
+          return;
+        }
+        const history = await backend.chat.loadHistory(conversation);
+        finish({
+          status: "ready",
+          messages: history.map(toScreenMessage),
+          // The server answers "no such thread" with an empty list, so the
+          // only sign that it lost a conversation is that we remember one.
+          historyMissing: history.length === 0 && conversation.messageCount > 0,
+          remote: createRemoteConversation({
+            chat: backend.chat,
+            index: backend.conversations,
+            userId,
+            conversation,
+            history,
+          }),
+        });
+      } catch (error) {
+        logSilentFailure("chat.loadHistory", error);
+        finish({
+          status: "failed",
+          canRetry: true,
+          message: describeFailure(error, "this conversation didn't open"),
+        });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt, backend, conversationId, userId]);
+
+  if (state.status === "loading") {
+    return <ScreenSkeleton testID="active-chat-skeleton" />;
+  }
+
+  const showCrisisSupport = (): void => openCrisisSupport(navigation);
+
+  if (state.status === "failed") {
+    return (
+      <ScreenContainer testID="active-chat-failed">
+        <ServiceNotice
+          testID="chat-load-failure"
+          message={state.message}
+          onRetry={
+            state.canRetry
+              ? () => setAttempt((n) => n + 1)
+              : undefined
+          }
+          onCrisisSupport={showCrisisSupport}
+        />
+      </ScreenContainer>
+    );
+  }
+
+  const { remote } = state;
+  return (
+    <ActiveChatScreen
+      key={conversationId}
+      conversationId={conversationId}
+      initialMessages={state.messages}
+      statusLabel="AI companion"
+      notice={
+        state.historyMissing
+          ? "Earlier messages in this conversation are no longer available."
+          : undefined
+      }
+      onClose={() => navigation.goBack()}
+      onCrisisSupport={showCrisisSupport}
+      onCrisisDetected={showCrisisSupport}
+      onSendMessage={toScreenSend((text) => remote.send(text))}
+      onRetryMessage={toScreenSend((text) => remote.retry(text))}
+    />
+  );
+}
+
+function toScreenSend(send: RemoteConversation["send"]): SendMessage {
+  return async (text) => {
+    try {
+      const { text: reply, crisis } = await send(text);
+      return { reply, crisis };
+    } catch (error) {
+      // `ApiError` carries a kind and a status, never the message text.
+      logSilentFailure("chat.sendMessage", error);
+      throw new Error(describeFailure(error, "your message didn't send"));
+    }
+  };
+}
+
+function toScreenMessage(message: RemoteMessage): ChatMessage {
+  return {
+    id: message.id,
+    role: message.role === "user" ? "user" : "ai",
+    text: message.text,
+    timestamp: message.createdAt,
+  };
+}

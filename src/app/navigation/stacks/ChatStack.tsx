@@ -39,9 +39,12 @@ import {
   type CbtStepIndex,
 } from "../../../features/chat/screens/CbtThoughtRecordScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { getBackend } from "../../../shared/services/backend";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { RemoteActiveChat, RemoteChatsList } from "./RemoteChat";
 import { sendMessage as mockSendMessage } from "../../../features/chat/services/mockChatService";
 import type {
   ChatConversation,
@@ -228,6 +231,12 @@ function ActiveChatScreenContainer({
     [chat, conversationId, isReady, reportWriteFailure],
   );
 
+  const openCrisisSupport = (): void => {
+    navigation
+      .getParent<NavigationProp<RootStackParamList>>()
+      ?.navigate("CrisisModal", { screen: "CrisisSupport" });
+  };
+
   if (!isReady || !messages) {
     return (
       <ScreenSkeleton testID="active-chat-skeleton" />
@@ -240,14 +249,12 @@ function ActiveChatScreenContainer({
         conversationId={conversationId}
         initialMessages={messages.map(toScreenMessage)}
         onSendMessage={handleSendMessage}
+        statusLabel="Demo · scripted replies"
         onClose={() => navigation.goBack()}
-        onCrisisDetected={() => {
-          // Classifier tripwire — open the root-mounted crisis modal.
-          // Send is not blocked; modal is additive overlay.
-          navigation
-            .getParent<NavigationProp<RootStackParamList>>()
-            ?.navigate("CrisisModal", { screen: "CrisisSupport" });
-        }}
+        onCrisisSupport={openCrisisSupport}
+        // Classifier tripwire — open the root-mounted crisis modal.
+        // Send is not blocked; modal is additive overlay.
+        onCrisisDetected={openCrisisSupport}
       />
       {failureToast}
     </>
@@ -377,20 +384,13 @@ function toScreenMessage(msg: ChatMessage): ScreenChatMessage {
   };
 }
 
-function formatTimeAgo(ms: number): string {
-  const delta = Math.max(0, Date.now() - ms);
-  if (delta < 60_000) return "now";
-  if (delta < 3_600_000) return `${Math.round(delta / 60_000)}m`;
-  if (delta < 86_400_000) return `${Math.round(delta / 3_600_000)}h`;
-  if (delta < 7 * 86_400_000) return `${Math.round(delta / 86_400_000)}d`;
-  return `${Math.round(delta / (7 * 86_400_000))}w`;
-}
-
 // ---------------------------------------------------------------------------
 // Stack
 // ---------------------------------------------------------------------------
 
 export function ChatStack(): React.ReactElement {
+  // Fixed for the life of the app, so the routes never swap underneath a user.
+  const isRemote = getBackend().mode === "remote";
   return (
     <Stack.Navigator
       initialRouteName="ChatsList"
@@ -399,8 +399,14 @@ export function ChatStack(): React.ReactElement {
         animation: "slide_from_right",
       }}
     >
-      <Stack.Screen name="ChatsList" component={ChatsListScreenContainer} />
-      <Stack.Screen name="ActiveChat" component={ActiveChatScreenContainer} />
+      <Stack.Screen
+        name="ChatsList"
+        component={isRemote ? RemoteChatsList : ChatsListScreenContainer}
+      />
+      <Stack.Screen
+        name="ActiveChat"
+        component={isRemote ? RemoteActiveChat : ActiveChatScreenContainer}
+      />
       <Stack.Screen
         name="VoiceSession"
         component={VoiceSessionScreenContainer}

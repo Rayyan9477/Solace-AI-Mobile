@@ -28,6 +28,7 @@ import {
   ReactionChip,
   TypingIndicator,
 } from "@/shared/components/organisms/chat";
+import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
 
@@ -40,6 +41,8 @@ export interface ChatMessage {
   role: "user" | "ai";
   text: string;
   timestamp: number;
+  /** The message did not reach Solace. */
+  failed?: boolean;
   /** Optional embedded action card */
   action?: {
     iconName?: string;
@@ -58,6 +61,13 @@ export interface ChatMessage {
   }[];
 }
 
+export type SendMessage = (text: string) => Promise<{
+  reply: string;
+  action?: ChatMessage["action"];
+  /** The service, rather than the on-device classifier, flagged a crisis. */
+  crisis?: boolean;
+}>;
+
 export interface ActiveChatScreenProps {
   conversationId?: string;
   /** Optional pre-populated messages */
@@ -65,10 +75,19 @@ export interface ActiveChatScreenProps {
   onClose?: () => void;
   onPhonePress?: () => void;
   onMorePress?: () => void;
-  /** Override the mock send. Defaults to mockChatService.sendMessage. */
-  onSendMessage?: (
-    text: string,
-  ) => Promise<{ reply: string; action?: ChatMessage["action"] }>;
+  /** Status line under the title. Say truthfully what is answering. */
+  statusLabel?: string;
+  /** Shown above the conversation, e.g. when earlier messages are missing. */
+  notice?: string;
+  /** Opens crisis support. Replaces the phone button's action when given. */
+  onCrisisSupport?: () => void;
+  /**
+   * Override the mock send. Defaults to mockChatService.sendMessage. Reject
+   * with an `Error` whose message can be shown to the user.
+   */
+  onSendMessage?: SendMessage;
+  /** Resend a failed message. Defaults to `onSendMessage`. */
+  onRetryMessage?: SendMessage;
   /**
    * Invoked synchronously when the rule-based crisis classifier detects a
    * positive match in the user's outgoing message (Sprint 9 8.4 wiring). The
@@ -150,6 +169,9 @@ export const DEFAULT_INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
+/** How close to the end, in points, still counts as reading the latest. */
+const NEAR_BOTTOM = 80;
+
 // ---------------------------------------------------------------------------
 // Empty state
 // ---------------------------------------------------------------------------
@@ -178,6 +200,7 @@ function MessageRow({
   item,
   onReactionToggle,
 }: MessageRowProps): React.ReactElement {
+  const { palette } = useTheme();
   const isUser = item.role === "user";
 
   return (
@@ -188,8 +211,19 @@ function MessageRow({
         sender={item.role === "user" ? "user" : "ai"}
         timestamp={new Date(item.timestamp)}
         showTimestamp
-        accessibilityLabel={`${isUser ? "You" : "Solace"}: ${item.text}`}
+        accessibilityLabel={`${isUser ? "You" : "Solace"}: ${item.text}${
+          item.failed ? ". Not sent" : ""
+        }`}
       />
+
+      {item.failed ? (
+        <Text
+          testID={`not-sent-${item.id}`}
+          style={[styles.notSent, { color: palette.peach[300] }]}
+        >
+          Not sent
+        </Text>
+      ) : null}
 
       {/* Embedded action card — only below AI messages */}
       {!isUser && item.action ? (
@@ -238,7 +272,11 @@ export function ActiveChatScreen({
   onClose,
   onPhonePress,
   onMorePress,
+  statusLabel,
+  notice,
+  onCrisisSupport,
   onSendMessage,
+  onRetryMessage,
   onCrisisDetected,
   testID = "active-chat-screen",
 }: ActiveChatScreenProps): React.ReactElement {
@@ -248,7 +286,32 @@ export function ActiveChatScreen({
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [inputValue, setInputValue] = useState<string>("");
   const [isTyping, setIsTyping] = useState<boolean>(false);
+  const [failure, setFailure] = useState<{
+    readonly messageId: string;
+    readonly text: string;
+    readonly reason: string;
+  } | null>(null);
   const flatListRef = useRef<FlatList<ChatMessage>>(null);
+  // The service keeps flagging a conversation once it has seen a crisis.
+  // Reopening the modal over every later reply would trap the user behind it,
+  // so its flag opens it once; the on-device classifier still opens it for
+  // every message that matches.
+  const crisisShownRef = useRef<boolean>(false);
+  // Open on the latest message and keep up with new ones, including a reply
+  // that arrives while the crisis modal covers this screen. Stops once the
+  // user scrolls up to read, so the list never pulls them back down.
+  const followLatestRef = useRef<boolean>(true);
+  const lastOffsetRef = useRef<number>(0);
+  const contentHeightRef = useRef<number>(0);
+  // Not `scrollToEnd`: it estimates from the cells measured so far and stops
+  // short in a long history. Platforms clamp an offset past the end.
+  const scrollToLatest = (): void => {
+    if (!followLatestRef.current) return;
+    flatListRef.current?.scrollToOffset({
+      offset: contentHeightRef.current,
+      animated: false,
+    });
+  };
 
   // Toggle a reaction chip's selected state locally
   const handleReactionToggle = useCallback(
@@ -270,7 +333,7 @@ export function ActiveChatScreen({
     [],
   );
 
-  const handleSend = useCallback(async (): Promise<void> => {
+  const handleSend = async (): Promise<void> => {
     const trimmed = inputValue.trim();
     if (!trimmed) return;
 
@@ -280,6 +343,7 @@ export function ActiveChatScreen({
     if (onCrisisDetected) {
       const detection = detectCrisisSignals(trimmed);
       if (detection.matched) {
+        crisisShownRef.current = true;
         onCrisisDetected(trimmed);
       }
     }
@@ -291,23 +355,33 @@ export function ActiveChatScreen({
       timestamp: Date.now(),
     };
 
+    followLatestRef.current = true;
     setMessages((prev) => [...prev, userMsg]);
     setInputValue("");
+    await deliver(trimmed, userMsg.id, onSendMessage);
+  };
+
+  const deliver = async (
+    trimmed: string,
+    messageId: string,
+    send: SendMessage | undefined,
+  ): Promise<void> => {
+    setFailure(null);
     setIsTyping(true);
 
-    // Scroll after user message appends
-    setTimeout(() => {
-      flatListRef.current?.scrollToEnd({ animated: true });
-    }, 50);
 
     try {
       let reply: string;
       let action: ChatMessage["action"] | undefined;
 
-      if (onSendMessage) {
-        const result = await onSendMessage(trimmed);
+      if (send) {
+        const result = await send(trimmed);
         reply = result.reply;
         action = result.action;
+        if (result.crisis && !crisisShownRef.current) {
+          crisisShownRef.current = true;
+          onCrisisDetected?.(trimmed);
+        }
       } else {
         const result = await sendMessage({ input: trimmed, mode: "cbt" });
         reply = result.text;
@@ -326,15 +400,30 @@ export function ActiveChatScreen({
       };
 
       setIsTyping(false);
-      setMessages((prev) => [...prev, aiMsg]);
+      setMessages((prev) => [
+        ...prev.map((msg) =>
+          msg.id === messageId && msg.failed ? { ...msg, failed: false } : msg,
+        ),
+        aiMsg,
+      ]);
 
-      setTimeout(() => {
-        flatListRef.current?.scrollToEnd({ animated: true });
-      }, 50);
-    } catch {
+    } catch (error) {
       setIsTyping(false);
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === messageId ? { ...msg, failed: true } : msg,
+        ),
+      );
+      setFailure({
+        messageId,
+        text: trimmed,
+        reason:
+          error instanceof Error && error.message
+            ? error.message
+            : "Your message didn't send.",
+      });
     }
-  }, [inputValue, onSendMessage, onCrisisDetected]);
+  };
 
   const renderItem = useCallback(
     ({ item }: { item: ChatMessage }) => (
@@ -354,9 +443,10 @@ export function ActiveChatScreen({
       <ChatHeader
         testID={`${testID}-header`}
         title="Solace"
-        status="CBT mode · Online"
+        status={statusLabel ?? "CBT mode · Online"}
         onBack={onClose ?? noop}
-        onPhonePress={onPhonePress}
+        onPhonePress={onCrisisSupport ?? onPhonePress}
+        phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
         onMorePress={onMorePress}
       />
 
@@ -364,6 +454,15 @@ export function ActiveChatScreen({
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={styles.keyboardAvoid}
       >
+        {notice ? (
+          <Text
+            testID="chat-notice"
+            style={[styles.notice, { color: palette.warm[400] }]}
+          >
+            {notice}
+          </Text>
+        ) : null}
+
         <FlatList
           ref={flatListRef}
           testID="message-list"
@@ -380,6 +479,29 @@ export function ActiveChatScreen({
           maxToRenderPerBatch={10}
           initialNumToRender={15}
           removeClippedSubviews
+          onContentSizeChange={(_width, height) => {
+            contentHeightRef.current = height;
+            scrollToLatest();
+          }}
+          // On web a covered screen loses its scroll position; this fires when
+          // it is uncovered.
+          onLayout={scrollToLatest}
+          onScroll={({ nativeEvent }) => {
+            const { contentOffset, contentSize, layoutMeasurement } =
+              nativeEvent;
+            // Zero height: covered by another screen, not scrolled.
+            if (layoutMeasurement.height === 0) return;
+            const nearBottom =
+              contentOffset.y + layoutMeasurement.height >=
+              contentSize.height - NEAR_BOTTOM;
+            // Being short of the end is not enough: that also happens when
+            // content grows. Only the user moves the list upwards.
+            const movedUp = contentOffset.y < lastOffsetRef.current;
+            lastOffsetRef.current = contentOffset.y;
+            if (nearBottom) followLatestRef.current = true;
+            else if (movedUp) followLatestRef.current = false;
+          }}
+          scrollEventThrottle={100}
           accessibilityRole="list"
           accessibilityLabel="Chat messages"
           ListEmptyComponent={<EmptyState />}
@@ -392,6 +514,21 @@ export function ActiveChatScreen({
             variant="combined"
             size="md"
             showAvatar={false}
+          />
+        ) : null}
+
+        {failure ? (
+          <ServiceNotice
+            testID="send-failure"
+            message={failure.reason}
+            onRetry={() =>
+              void deliver(
+                failure.text,
+                failure.messageId,
+                onRetryMessage ?? onSendMessage,
+              )
+            }
+            onCrisisSupport={onCrisisSupport ?? noop}
           />
         ) : null}
 
@@ -446,6 +583,21 @@ const styles = StyleSheet.create({
   },
   messageListEmpty: {
     flex: 1,
+  },
+  notSent: {
+    fontFamily: "Inter_500Medium",
+    fontSize: 12,
+    marginBottom: 4,
+    marginHorizontal: 16,
+    textAlign: "right",
+  },
+  notice: {
+    fontFamily: "Inter_400Regular",
+    fontSize: 13,
+    lineHeight: 18,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    textAlign: "center",
   },
   reactionsRow: {
     flexDirection: "row",

@@ -19,7 +19,7 @@
  */
 
 import React from "react";
-import { render, fireEvent } from "@testing-library/react-native";
+import { act, render, fireEvent } from "@testing-library/react-native";
 import { NavigationContainer } from "@react-navigation/native";
 
 import { AuthStack } from "./AuthStack";
@@ -28,16 +28,19 @@ import { useAuth } from "../AuthContext";
 /** Credentials the probe hands to `onSignIn`; mutated per test. */
 const mockCredentials = { email: "", password: "" };
 
+/** The props the adapter last handed to the screen. */
+const mockScreenProps: { current: Record<string, any> } = { current: {} };
+
 jest.mock("../../features/auth/screens/SignInScreen", () => {
   const ReactModule = require("react");
   const { Text, TouchableOpacity } = require("react-native");
   return {
-    SignInScreen: ({
-      onSignIn,
-    }: {
+    SignInScreen: (props: {
       onSignIn: (email: string, password: string) => void;
-    }) =>
-      ReactModule.createElement(
+    }) => {
+      const { onSignIn } = props;
+      mockScreenProps.current = props;
+      return ReactModule.createElement(
         TouchableOpacity,
         {
           testID: "probe-submit",
@@ -45,7 +48,8 @@ jest.mock("../../features/auth/screens/SignInScreen", () => {
             onSignIn(mockCredentials.email, mockCredentials.password),
         },
         ReactModule.createElement(Text, null, "probe submit"),
-      ),
+      );
+    },
   };
 });
 
@@ -67,24 +71,35 @@ function renderSignInRoute() {
 }
 
 /** Press the probe with the given credentials. */
-function submit(email: string, password: string): void {
+async function submit(email: string, password: string): Promise<void> {
   mockCredentials.email = email;
   mockCredentials.password = password;
   const { getByTestId } = renderSignInRoute();
-  fireEvent.press(getByTestId("probe-submit"));
+  await act(async () => {
+    fireEvent.press(getByTestId("probe-submit"));
+  });
 }
 
 beforeEach(() => {
-  mockSignIn.mockClear();
-  mockUseAuth.mockReturnValue({
+  mockSignIn.mockReset().mockResolvedValue({ ok: true });
+  mockUseAuth.mockReturnValue(authWith({}));
+});
+
+/** The auth context value, in demo mode unless overridden. */
+function authWith(overrides: Record<string, unknown>) {
+  return {
     isAuthenticated: false,
     hasCompletedOnboarding: false,
     isLoading: false,
+    mode: "demo",
+    user: null,
+    sessionExpired: false,
     signIn: mockSignIn,
     signOut: jest.fn(),
     completeOnboarding: jest.fn(),
-  });
-});
+    ...overrides,
+  };
+}
 
 describe("AuthStack › SignInRoute", () => {
   it("mounts the sign-in route", () => {
@@ -92,28 +107,64 @@ describe("AuthStack › SignInRoute", () => {
     expect(getByTestId("probe-submit")).toBeTruthy();
   });
 
-  it("does not authenticate when both fields are empty", () => {
-    submit("", "");
+  it("does not authenticate when both fields are empty", async () => {
+    await submit("", "");
     expect(mockSignIn).not.toHaveBeenCalled();
   });
 
-  it("does not authenticate when both fields are whitespace", () => {
-    submit("   ", "   ");
+  it("does not authenticate when both fields are whitespace", async () => {
+    await submit("   ", "   ");
     expect(mockSignIn).not.toHaveBeenCalled();
   });
 
-  it("does not authenticate when the email is malformed", () => {
-    submit("not-an-email", "s3cr3t!");
+  it("does not authenticate when the email is malformed", async () => {
+    await submit("not-an-email", "s3cr3t!");
     expect(mockSignIn).not.toHaveBeenCalled();
   });
 
-  it("does not authenticate when the password is blank", () => {
-    submit("someone@example.com", "");
+  it("does not authenticate when the password is blank", async () => {
+    await submit("someone@example.com", "");
     expect(mockSignIn).not.toHaveBeenCalled();
   });
 
-  it("authenticates once, and only once, on a valid pair", () => {
-    submit("someone@example.com", "s3cr3t!");
+  it("authenticates once, and only once, on a valid pair", async () => {
+    await submit("someone@example.com", "s3cr3t!");
     expect(mockSignIn).toHaveBeenCalledTimes(1);
+    expect(mockSignIn).toHaveBeenCalledWith({
+      email: "someone@example.com",
+      password: "s3cr3t!",
+    });
+  });
+
+  it("shows why sign-in failed and lets the user try again", async () => {
+    mockSignIn.mockResolvedValue({ ok: false, message: "No match." });
+    await submit("someone@example.com", "wrong");
+    expect(mockScreenProps.current).toMatchObject({
+      errorMessage: "No match.",
+      loading: false,
+    });
+  });
+
+  it("labels demo mode, and only demo mode", () => {
+    renderSignInRoute();
+    expect(mockScreenProps.current.notice).toMatch(/demo mode/i);
+    mockUseAuth.mockReturnValue(authWith({ mode: "remote" }));
+    renderSignInRoute();
+    expect(mockScreenProps.current.notice).toBeUndefined();
+  });
+
+  it("lands on sign-in with an explanation when the session expired", () => {
+    mockUseAuth.mockReturnValue(
+      authWith({ mode: "remote", sessionExpired: true }),
+    );
+    const { getByTestId } = render(
+      <NavigationContainer>
+        <AuthStack />
+      </NavigationContainer>,
+    );
+    expect(getByTestId("probe-submit")).toBeTruthy();
+    expect(mockScreenProps.current.notice).toMatch(/signed out/i);
+    // There is no previous screen here; Back must still do something.
+    expect(() => act(() => mockScreenProps.current.onBack())).not.toThrow();
   });
 });

@@ -29,6 +29,7 @@ import { AccountSettingsScreen } from "../../../features/profile/screens/Account
 import { NotificationSettingsScreen } from "../../../features/profile/screens/NotificationSettingsScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { useAuth } from "../../AuthContext";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -75,6 +76,7 @@ interface AccountProfile {
  */
 function useAccountProfile(): AccountProfile | null {
   const { settings, isReady } = useRepositories();
+  const { user } = useAuth();
   const [profile, setProfile] = React.useState<AccountProfile | null>(null);
 
   React.useEffect(() => {
@@ -93,7 +95,11 @@ function useAccountProfile(): AccountProfile | null {
     };
   }, [isReady, settings]);
 
-  return profile;
+  // The account the user signed in to wins over anything typed locally.
+  return React.useMemo(
+    () => (user ? { name: user.displayName, email: user.email } : profile),
+    [profile, user],
+  );
 }
 
 /** Window used when summing mindful-session duration for the dashboard. */

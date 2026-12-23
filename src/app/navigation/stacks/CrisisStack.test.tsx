@@ -12,7 +12,10 @@
  */
 
 import React from "react";
-import { waitFor } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { CrisisStack } from "./CrisisStack";
 import { closeDatabase } from "@/shared/data/db";
@@ -111,5 +114,26 @@ describe("CrisisStack — the saved emergency contact is actually reachable", ()
     });
     expect(getByTestId("resource-988-hero")).toBeTruthy();
     expect(getByTestId("call-988-button")).toBeTruthy();
+  });
+});
+
+describe("CrisisStack — closing", () => {
+  it("returns to the current flow when nothing is left underneath", () => {
+    // What remains after a session expires while crisis support is open.
+    const Root = createNativeStackNavigator();
+    const { getByTestId } = render(
+      <NavigationContainer
+        initialState={{ index: 0, routes: [{ name: "CrisisModal" }] }}
+      >
+        <Root.Navigator>
+          <Root.Screen name="AuthFlow">
+            {() => <Text testID="auth-flow">sign in</Text>}
+          </Root.Screen>
+          <Root.Screen name="CrisisModal" component={CrisisStack} />
+        </Root.Navigator>
+      </NavigationContainer>,
+    );
+    fireEvent.press(getByTestId("close-button"));
+    expect(getByTestId("auth-flow")).toBeTruthy();
   });
 });
