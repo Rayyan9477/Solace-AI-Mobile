@@ -22,7 +22,7 @@ interface ViewProps {
 }
 
 interface HeatmapMockProps extends ViewProps {
-  cells?: Array<{ date: string; moodLevel: number | null }>;
+  cells?: Array<{ date: string; moodLevel: number | null } | null>;
   weeks?: number;
 }
 
@@ -42,7 +42,7 @@ jest.mock("@/shared/components/primitives", () => {
         accessibilityRole: "image",
       },
       (props.cells ?? []).map((c, i) =>
-        ReactLib.createElement(
+        c && ReactLib.createElement(
           View,
           { key: i, testID: `cell-${i}` },
           ReactLib.createElement(Text, null, c.date),
@@ -67,7 +67,15 @@ jest.mock("@/shared/components/primitives", () => {
 // ---------------------------------------------------------------------------
 
 const baseProps = {
+  month: 3,
+  year: 2026,
+  entries: [
+    { day: 1, level: 3 as const },
+    { day: 9, level: 2 as const, isToday: true },
+  ],
+  summarySubtitle: "2 days logged · average content",
   onBack: jest.fn(),
+  onPreviousMonth: jest.fn(),
 };
 
 beforeEach(() => {
@@ -110,7 +118,7 @@ describe("MoodCalendarScreen", () => {
 
   it("calls onBack when back button is tapped", () => {
     const onBack = jest.fn();
-    const { getByTestId } = render(<MoodCalendarScreen onBack={onBack} />);
+    const { getByTestId } = render(<MoodCalendarScreen {...baseProps} onBack={onBack} />);
     fireEvent.press(getByTestId("back-button"));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
@@ -119,7 +127,7 @@ describe("MoodCalendarScreen", () => {
     const { getByTestId } = render(<MoodCalendarScreen {...baseProps} />);
     expect(getByTestId("month-summary-title").props.children).toBe("Your month");
     expect(getByTestId("month-summary-subtitle").props.children).toBe(
-      "23 days logged · mostly calm",
+      "2 days logged · average content",
     );
   });
 
@@ -150,23 +158,36 @@ describe("MoodCalendarScreen", () => {
     });
   });
 
-  it("renders summary callout with default highlight text", () => {
-    const { getByTestId } = render(<MoodCalendarScreen {...baseProps} />);
-    expect(getByTestId("summary-card")).toBeTruthy();
-    expect(getByTestId("summary-title-text").props.children).toBe(
-      "18% better than March",
+  it("compares with the month before only when told to", () => {
+    const { queryByTestId, getByTestId, rerender } = render(
+      <MoodCalendarScreen {...baseProps} />,
     );
-  });
-
-  it("supports custom highlight text", () => {
-    const { getByTestId } = render(
+    expect(queryByTestId("summary-card")).toBeNull();
+    rerender(
       <MoodCalendarScreen
         {...baseProps}
-        highlightTitle="Custom highlight"
-        highlightSubtitle="Custom sub"
+        highlight={{ title: "Up from March", subtitle: "3.6 from 3.1", improved: true }}
       />,
     );
-    expect(getByTestId("summary-title-text").props.children).toBe("Custom highlight");
+    expect(getByTestId("summary-title-text").props.children).toBe("Up from March");
+  });
+
+  it("puts the 1st under its own weekday", () => {
+    // April 2026 starts on a Wednesday: two empty squares, then the 1st.
+    const { getByTestId, queryByTestId } = render(<MoodCalendarScreen {...baseProps} />);
+    expect(queryByTestId("cell-0")).toBeNull();
+    expect(queryByTestId("cell-1")).toBeNull();
+    expect(getByTestId("cell-2")).toBeTruthy();
+  });
+
+  it("goes back a month, and never past the current one", () => {
+    const onPreviousMonth = jest.fn();
+    const { getByTestId } = render(
+      <MoodCalendarScreen {...baseProps} onPreviousMonth={onPreviousMonth} />,
+    );
+    fireEvent.press(getByTestId("previous-month-button"));
+    expect(onPreviousMonth).toHaveBeenCalledTimes(1);
+    expect(getByTestId("next-month-button").props.accessibilityState.disabled).toBe(true);
   });
 
   it("does not render change-view button when onChangeView omitted", () => {

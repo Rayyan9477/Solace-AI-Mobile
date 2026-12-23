@@ -18,7 +18,11 @@
 
 import React, { useCallback, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import type { DashboardStackParamList } from "../../../shared/types/navigation";
+import { useNavigation, type NavigationProp } from "@react-navigation/native";
+import type {
+  DashboardStackParamList,
+  RootStackParamList,
+} from "../../../shared/types/navigation";
 
 import {
   HomeDashboardScreen,
@@ -27,51 +31,36 @@ import {
 import type { MoodLevel } from "../../../shared/components/primitives";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { practiceRoute } from "../practiceRoute";
+import { useAccountProfile } from "../useAccountProfile";
+import { useStoredData } from "../useStoredData";
 
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
-interface HomeAggregates {
-  readonly latestMoodLevel: MoodLevel | null;
-  readonly streakDays: number;
-  readonly journalCount: number;
-  readonly persistedSolaceScore: number | null;
-}
-
 function HomeDashboardScreenContainer(): React.ReactElement {
-  const { mood, journal, settings, isReady } = useRepositories();
+  const { mood } = useRepositories();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const profile = useAccountProfile();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
-  const [data, setData] = useState<HomeAggregates | null>(null);
+  // The face just tapped, or null to show what the database has.
   const [pendingMood, setPendingMood] = useState<MoodLevel | null>(null);
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const [moods, journals, streak, scoreRaw] = await Promise.all([
-        mood.list({ limit: 1 }),
-        journal.list({ limit: 365 }),
-        mood.getStreak(),
-        settings.getValue("solaceScore"),
-      ]);
-      if (cancelled) return;
-      const persistedSolaceScore =
-        typeof scoreRaw === "number"
-          ? scoreRaw
-          : typeof scoreRaw === "string"
-            ? Number.parseInt(scoreRaw, 10) || null
-            : null;
-      setData({
-        latestMoodLevel: moods[0]?.level ?? null,
-        streakDays: streak,
-        journalCount: journals.length,
-        persistedSolaceScore,
-      });
-    })();
-    return () => {
-      cancelled = true;
+  const data = useStoredData(async ({ mood: moods, settings }) => {
+    const [latest, streakDays, score] = await Promise.all([
+      moods.list({ limit: 1 }),
+      moods.getStreak(),
+      settings.getValue("solaceScore"),
+    ]);
+    const checkedInToday =
+      latest[0] && localDateKey(latest[0].createdAt) === localDateKey(Date.now());
+    return {
+      // Yesterday's face lit up under "right now" would answer for the user.
+      todayMood: checkedInToday ? latest[0]!.level : null,
+      streakDays,
+      solaceScore: Number.parseInt(String(score ?? ""), 10) || null,
     };
-  }, [isReady, journal, mood, settings]);
+  });
 
   const handleMoodChange = useCallback(
     (m: MoodLevel | null) => {
@@ -81,14 +70,9 @@ function HomeDashboardScreenContainer(): React.ReactElement {
       if (m === null) return;
       void mood
         .create({ level: m })
-        .then(() => {
-          setData((prev) =>
-            prev ? { ...prev, latestMoodLevel: m } : prev,
-          );
-        })
         .catch((error: unknown) => {
           // Roll the optimistic overlay back to nothing so the displayed mood
-          // falls through to `data.latestMoodLevel` — the last value the
+          // falls through to `data.todayMood` — the last value the
           // database actually accepted. Clearing to `null` rather than to the
           // previous selection avoids a stale-closure race when the user taps
           // two faces before the first write settles.
@@ -104,29 +88,68 @@ function HomeDashboardScreenContainer(): React.ReactElement {
     [mood, reportWriteFailure],
   );
 
-  const noop = useCallback(() => undefined, []);
-
-  if (!isReady || !data) {
+  if (!data || !profile) {
     return (
       <ScreenSkeleton testID="home-dashboard-skeleton" />
     );
   }
 
+  const openLibrary = (): void =>
+    navigation.navigate("MindfulModal", { screen: "MindfulnessLibrary" });
+
   return (
     <>
       <HomeDashboardScreen
-        userName="User"
-        todayMood={pendingMood ?? data.latestMoodLevel}
+        userName={profile.name?.split(" ")[0]}
+        todayMood={pendingMood ?? data.todayMood}
         onMoodChange={handleMoodChange}
-        solaceScore={
-          data.persistedSolaceScore ??
-          Math.min(100, data.journalCount * 5 + data.streakDays * 3)
-        }
+        solaceScore={data.solaceScore}
         streakDays={data.streakDays}
+        shortcuts={[
+          {
+            id: "breathe",
+            label: "Breathe",
+            iconName: "wind",
+            hue: "sage",
+            onPress: () =>
+              navigation.navigate("MindfulModal", {
+                screen: "BreathingExerciseActive",
+                params: {},
+              }),
+          },
+          {
+            id: "sleep",
+            label: "Sleep",
+            iconName: "moon",
+            hue: "lavender",
+            onPress: () =>
+              navigation.navigate("SleepModal", { screen: "SleepDashboard" }),
+          },
+          {
+            id: "sounds",
+            label: "Sounds",
+            iconName: "waves",
+            hue: "aurora",
+            onPress: () =>
+              navigation.navigate("MindfulModal", { screen: "Soundscapes" }),
+          },
+          {
+            id: "support",
+            label: "Get help",
+            iconName: "phone",
+            hue: "peach",
+            onPress: () =>
+              navigation.navigate("CrisisModal", { screen: "CrisisSupport" }),
+          },
+        ]}
         articles={DEFAULT_ARTICLES}
-        onArticlePress={noop}
-        onAllPracticesPress={noop}
-        onNotificationsPress={noop}
+        onArticlePress={(id) =>
+          navigation.navigate("MindfulModal", practiceRoute(id))
+        }
+        onAllPracticesPress={openLibrary}
+        onNotificationsPress={() =>
+          navigation.navigate("NotificationsModal", { screen: "NotificationsInbox" })
+        }
       />
       {failureToast}
     </>

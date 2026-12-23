@@ -70,7 +70,7 @@ describe("SleepDashboardScreen — truthfulness with no data", () => {
 // the screen inventing data — that is the Phase 1 truthfulness contract.
 const LOGGED_NIGHT = {
   durationMinutes: 7 * 60 + 48,
-  qualityPercent: 86,
+  quality: 4,
   bedtime: "11:14 PM",
   wakeTime: "7:02 AM",
   stages: { deep: 112, core: 225, rem: 66, awake: 65 },
@@ -158,7 +158,7 @@ describe("SleepDashboardScreen", () => {
     const { getByTestId } = renderScreen({
       lastNight: {
         durationMinutes: 6 * 60 + 12,
-        qualityPercent: 70,
+        quality: 4,
         bedtime: "12:00 AM",
         wakeTime: "6:12 AM",
         stages: { deep: 60, core: 200, rem: 50, awake: 62 },
@@ -207,9 +207,22 @@ describe("SleepDashboardScreen", () => {
     expect(getByText("7-day history")).toBeTruthy();
   });
 
-  it("displays the insight title", () => {
-    const { getByText } = renderWithNight();
-    expect(getByText("Your best sleep this week")).toBeTruthy();
+  it("averages only the nights that were logged", () => {
+    const { getByText } = renderWithNight({
+      weekHistory: [8, 6, 0, 0, 0, 0, 0].map((hours, index) => ({
+        label: "MTWTFSS"[index]!,
+        hours,
+      })),
+    });
+    expect(getByText(/7\.0h/)).toBeTruthy();
+  });
+
+  it("shows no sleep stages for a night nobody measured", () => {
+    const { queryByTestId } = renderScreen({
+      lastNight: { durationMinutes: 400, bedtime: "11:00 PM", wakeTime: "5:40 AM" },
+    });
+    expect(queryByTestId("sleep-stages-card")).toBeNull();
+    expect(queryByTestId("quality-text")).toBeNull();
   });
 
   it("renders the bedtime / wake schedule mono caption", () => {

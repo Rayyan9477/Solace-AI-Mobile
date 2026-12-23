@@ -213,13 +213,13 @@ export function ProfileDashboardScreen({
             iconColor={palette.sage[300]}
             value={String(sessionCount)}
             unit=""
-            label="Sessions"
+            label="Entries"
           />
           <StatTile
             testID="stat-mindful"
             iconName="wind"
             iconColor={palette.aurora[300]}
-            value={String(mindfulHours)}
+            value={mindfulHours.toFixed(mindfulHours > 0 && mindfulHours < 10 ? 1 : 0)}
             unit="h"
             label="Mindful"
           />

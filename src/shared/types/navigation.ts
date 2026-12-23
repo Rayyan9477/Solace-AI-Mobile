@@ -188,7 +188,7 @@ export type JournalStackParamList = {
   JournalList: undefined;
 
   /** Create new entry (uses TextJournalComposer) */
-  CreateJournalEntry: undefined;
+  CreateJournalEntry: { prompt?: string } | undefined;
 
   /** Edit existing entry (uses TextJournalComposer) */
   EditJournalEntry: {
@@ -214,6 +214,8 @@ export type JournalStackParamList = {
 export type SleepStackParamList = {
   /** Sleep dashboard */
   SleepDashboard: undefined;
+
+  SleepLogEntry: undefined;
 
   /** Sleep insights */
   SleepInsights: undefined;

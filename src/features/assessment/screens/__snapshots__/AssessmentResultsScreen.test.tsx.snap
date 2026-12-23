@@ -1690,9 +1690,9 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
         [
           {
             "alignItems": "center",
-            "backgroundColor": "#7C8AA6",
+            "backgroundColor": "#9BC4B0",
             "borderColor": "transparent",
-            "borderRadius": 8,
+            "borderRadius": 999,
             "borderWidth": 0,
             "flexDirection": "row",
             "justifyContent": "center",
@@ -1729,7 +1729,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
           style={
             [
               {
-                "color": "#F5F1EA",
+                "color": "#040818",
                 "fontSize": 16,
                 "fontWeight": "600",
                 "textAlign": "center",

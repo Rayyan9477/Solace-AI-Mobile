@@ -110,6 +110,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
         path: "sleep",
         screens: {
           SleepDashboard: "",
+          SleepLogEntry: "log",
           SleepInsights: "insights",
         },
       },

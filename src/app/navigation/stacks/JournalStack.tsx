@@ -37,12 +37,17 @@ import type {
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
-import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
+import { countStreak, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { useStoredData } from "../useStoredData";
 import type { JournalEntry } from "../../../shared/data/types";
 
 const Stack = createNativeStackNavigator<JournalStackParamList>();
+
+/** How many entries the journal opens with. */
+const RECENT_ENTRIES = 10;
 
 const MOOD_LABELS: Record<number, string> = {
   1: "Struggling",
@@ -67,7 +72,8 @@ function TextJournalComposerScreenAdapter({
   const { journal, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const editingId = (route.params as any)?.entryId as string | undefined;
-  const [title, setTitle] = useState("");
+  // A suggested prompt becomes the title, which can still be changed.
+  const [title, setTitle] = useState<string>((route.params as any)?.prompt ?? "");
   const [body, setBody] = useState("");
   const [moodLevel, setMoodLevel] = useState<MoodLevel | null>(null);
   const [hashtags, setHashtags] = useState<string[]>([]);
@@ -177,41 +183,45 @@ function JournalDashboardScreenAdapter({
   JournalStackParamList,
   "JournalList"
 >): React.ReactElement {
-  const { journal, isReady } = useRepositories();
-  const [entries, setEntries] = React.useState<readonly JournalEntry[] | null>(
-    null,
-  );
+  const [showAll, setShowAll] = useState(false);
+  const entries = useStoredData(({ journal }) => journal.list({ limit: 1000 }));
 
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await journal.list({ limit: 30 });
-      if (cancelled) return;
-      setEntries(list);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, journal]);
-
-  if (!isReady || !entries) {
+  if (!entries) {
     return (
       <ScreenSkeleton testID="journal-dashboard-skeleton" />
     );
   }
 
-  const screenEntries: ScreenJournalEntry[] = entries.slice(0, 10).map(
-    toScreenEntry,
-  );
+  if (entries.length === 0) {
+    return (
+      <EmptyStateScreen
+        headerTitle="Journal"
+        onPromptPress={(prompt) =>
+          navigation.navigate("CreateJournalEntry", { prompt })
+        }
+        onCta={() => navigation.navigate("CreateJournalEntry")}
+        testID="journal-empty"
+      />
+    );
+  }
+
+  const shown = showAll ? entries : entries.slice(0, RECENT_ENTRIES);
 
   return (
     <JournalDashboardScreen
-      entries={screenEntries}
+      entries={shown.map(toScreenEntry)}
       entryCount={entries.length}
-      onSearch={() => undefined}
+      streakDays={countStreak(entries.map((entry) => entry.createdAt))}
+      moodTrend={toMoodTrend(entries)}
+      onSearch={() =>
+        navigation
+          .getParent<NavigationProp<RootStackParamList>>()
+          ?.navigate("SearchModal", { screen: "SearchResults", params: { query: "" } })
+      }
       onCompose={() => navigation.navigate("CreateJournalEntry")}
-      onViewAll={() => undefined}
+      onViewAll={
+        shown.length < entries.length ? () => setShowAll(true) : undefined
+      }
       onEntryPress={(id) =>
         navigation.navigate("JournalEntryDetail", { entryId: id })
       }
@@ -227,54 +237,42 @@ function JournalEntryDetailScreenAdapter({
   JournalStackParamList,
   "JournalEntryDetail"
 >): React.ReactElement {
-  const { journal, isReady } = useRepositories();
   const entryId = route.params?.entryId;
-  const [entry, setEntry] = React.useState<JournalEntry | null>(null);
-  const [loaded, setLoaded] = React.useState(false);
+  const found = useStoredData(
+    async ({ journal }) => ({
+      entry: entryId ? await journal.byId(entryId) : null,
+    }),
+    entryId,
+  );
 
-  React.useEffect(() => {
-    if (!isReady || !entryId) {
-      setLoaded(true);
-      return;
-    }
-    let cancelled = false;
-    // Reset loaded on every entryId change so the skeleton replays cleanly
-    // for fast remount-during-fetch (deep-link churn).
-    setLoaded(false);
-    setEntry(null);
-    void (async () => {
-      try {
-        const found = await journal.byId(entryId);
-        if (cancelled) return;
-        setEntry(found);
-      } catch (error) {
-        // Repo failure must not strand the user on a skeleton — we still
-        // flip loaded so the screen renders the empty state. No toast: a
-        // failed READ already shows as "nothing here", and unlike a failed
-        // write it has destroyed nothing. It still deserves a breadcrumb.
-        logSilentFailure("journal.byId", error, { entryId });
-      } finally {
-        if (!cancelled) setLoaded(true);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [entryId, isReady, journal]);
-
-  if (!loaded) {
+  if (!found) {
     return (
       <ScreenSkeleton testID="journal-detail-skeleton" />
+    );
+  }
+  const { entry } = found;
+  if (!entry) {
+    return (
+      <EmptyStateScreen
+        headerTitle="Journal"
+        bracketLabel="Not found"
+        headline={{ first: "This entry", second: "isn't here." }}
+        subtitle="It may have been deleted, or written on another device. Entries stay on the device they were written on."
+        prompts={[]}
+        ctaLabel="Back to journal"
+        onCta={() => navigation.navigate("JournalList")}
+        testID="journal-entry-missing"
+      />
     );
   }
 
   return (
     <JournalEntryDetailScreen
-      entry={entry ? toDetailEntry(entry) : undefined}
+      entry={toDetailEntry(entry)}
       onBack={() => navigation.goBack()}
       onEdit={() =>
         navigation.navigate("EditJournalEntry", {
-          entryId: entry?.id ?? entryId ?? "",
+          entryId: entry.id,
         })
       }
     />
@@ -295,12 +293,12 @@ const HUE_BY_LEVEL: Record<number, JournalMoodHue> = {
 
 function toScreenEntry(entry: JournalEntry): ScreenJournalEntry {
   const date = new Date(entry.createdAt);
-  const moodLevel = entry.moodLevel ?? 3;
+  const { moodLevel } = entry;
   return {
     id: entry.id,
     date: formatRelativeDate(date),
-    mood: MOOD_LABELS[moodLevel] ?? "Reflective",
-    moodHue: HUE_BY_LEVEL[moodLevel] ?? "peach",
+    mood: moodLevel ? MOOD_LABELS[moodLevel] : undefined,
+    moodHue: (moodLevel && HUE_BY_LEVEL[moodLevel]) || "aurora",
     title: entry.title ?? "Untitled",
     preview: entry.body.slice(0, 120),
   };
@@ -308,22 +306,49 @@ function toScreenEntry(entry: JournalEntry): ScreenJournalEntry {
 
 function toDetailEntry(entry: JournalEntry): DetailJournalEntry {
   const date = new Date(entry.createdAt);
-  const level = (entry.moodLevel ?? 3) as MoodLevel;
   return {
     id: entry.id,
     date: date.toLocaleDateString(),
     time: date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    moodLevel: level,
-    moodLabel: MOOD_LABELS[level] ?? "",
+    moodLevel: entry.moodLevel,
+    moodLabel: entry.moodLevel ? MOOD_LABELS[entry.moodLevel] : undefined,
     title: entry.title ?? "Untitled",
     paragraphs: entry.body.split(/\n\n+/),
-    gratitudeItems: [],
-    insight: "",
     tags: entry.hashtags ? Array.from(entry.hashtags) : [],
     wordCount: entry.body.trim().split(/\s+/).filter(Boolean).length,
-    heartRate: 0,
-    weather: "",
     readMinutes: Math.max(1, Math.round(entry.body.length / 600)),
+  };
+}
+
+const TREND_DAYS = 30;
+const DAY_MS = 86_400_000;
+
+/** Average mood per day for the past 30 days; nothing with fewer than two. */
+function toMoodTrend(
+  entries: readonly JournalEntry[],
+): React.ComponentProps<typeof JournalDashboardScreen>["moodTrend"] {
+  const start = Date.now() - TREND_DAYS * DAY_MS;
+  const byDay = new Map<string, { time: number; levels: number[] }>();
+  for (const { createdAt, moodLevel } of entries) {
+    if (!moodLevel || createdAt < start) continue;
+    const key = localDateKey(createdAt);
+    const day = byDay.get(key) ?? { time: createdAt, levels: [] };
+    day.levels.push(moodLevel);
+    byDay.set(key, day);
+  }
+  const days = [...byDay.values()].sort((a, b) => a.time - b.time);
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (!first || !last || first === last) return undefined;
+  const label = (time: number): string =>
+    new Date(time).toLocaleDateString([], { day: "numeric", month: "short" });
+  return {
+    points: days.map(({ time, levels }) => ({
+      x: (time - first.time) / (last.time - first.time),
+      y: (levels.reduce((sum, level) => sum + level, 0) / levels.length - 1) / 4,
+    })),
+    startLabel: label(first.time),
+    endLabel: label(last.time),
   };
 }
 

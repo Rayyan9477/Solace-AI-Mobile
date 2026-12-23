@@ -170,7 +170,7 @@ describe("ProfileDashboardScreen", () => {
       <ProfileDashboardScreen {...makeProps()} sessionCount={142} />,
     );
     expect(getByTestId("stat-sessions").props.accessibilityLabel).toBe(
-      "Sessions: 142",
+      "Entries: 142",
     );
   });
 

@@ -47,61 +47,19 @@ export interface InsightRow {
 
 export interface MoodInsightsScreenProps {
   pageTitle?: string;
-  pageSubtitle?: string;
-  patternTitle?: string;
-  patternBody?: string;
-  patternHigh?: string;
-  patternLow?: string;
+  /** e.g. "From 23 days you logged" */
+  pageSubtitle: string;
+  /** The clearest pattern, when there is one. */
+  pattern?: { title: string; body: string; high: string; low: string };
+  /** One point per night slept and mood logged the next day. */
   scatterPoints?: ScatterPoint[];
-  scatterDayCount?: number;
-  insights?: InsightRow[];
+  insights: InsightRow[];
+  /** What is still needed before patterns can show. */
+  notYet?: string;
   onBack: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
-
-// ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_SCATTER_POINTS: ScatterPoint[] = [
-  { x: 0.15, y: 0.55, moodLevel: 2 },
-  { x: 0.40, y: 0.70, moodLevel: 3 },
-  { x: 0.55, y: 0.78, moodLevel: 3 },
-  { x: 0.70, y: 0.92, moodLevel: 4 },
-  { x: 0.78, y: 0.80, moodLevel: 3 },
-  { x: 0.20, y: 0.30, moodLevel: 1 },
-  { x: 0.85, y: 0.95, moodLevel: 4 },
-  { x: 0.45, y: 0.62, moodLevel: 2 },
-  { x: 0.92, y: 0.88, moodLevel: 4 },
-  { x: 0.95, y: 0.96, moodLevel: 4 },
-  { x: 0.60, y: 0.74, moodLevel: 3 },
-  { x: 0.82, y: 0.82, moodLevel: 3 },
-];
-
-export const DEFAULT_INSIGHTS: InsightRow[] = [
-  {
-    id: "sun",
-    iconName: "sun",
-    hue: "peach",
-    title: "You feel brighter after sunlight",
-    description: "21% boost on outdoor-activity days",
-  },
-  {
-    id: "social",
-    iconName: "users",
-    hue: "sage",
-    title: "Social time matters",
-    description: "Mood jumps when you log family or friends",
-  },
-  {
-    id: "monday",
-    iconName: "briefcase",
-    hue: "lavender",
-    title: "Mondays are harder",
-    description: "Consider a Sunday wind-down ritual",
-  },
-];
 
 // ---------------------------------------------------------------------------
 // Private subcomponents
@@ -244,14 +202,11 @@ function InsightCard({ row }: InsightCardProps): React.ReactElement {
 
 export function MoodInsightsScreen({
   pageTitle = "What we've learned",
-  pageSubtitle = "From 23 days of data · AI-analyzed",
-  patternTitle = "You feel calmer after 7+ hours of sleep.",
-  patternBody = "Your mood score averages high on well-rested days vs. lower on short nights. Protecting sleep is high-leverage for you.",
-  patternHigh = "78",
-  patternLow = "62",
-  scatterPoints = DEFAULT_SCATTER_POINTS,
-  scatterDayCount = 23,
-  insights = DEFAULT_INSIGHTS,
+  pageSubtitle,
+  pattern,
+  scatterPoints,
+  insights,
+  notYet,
   onBack,
   testID = "mood-insights-screen",
   style,
@@ -315,15 +270,23 @@ export function MoodInsightsScreen({
           {pageSubtitle}
         </Text>
 
-        <PatternHero
-          title={patternTitle}
-          body={patternBody}
-          high={patternHigh}
-          low={patternLow}
-          reducedMotion={reducedMotion}
-        />
+        {pattern ? <PatternHero {...pattern} reducedMotion={reducedMotion} /> : null}
+
+        {notYet ? (
+          <GlassCard testID="insights-not-yet" radius={16} style={styles.scatterCard}>
+            <Text
+              style={[
+                styles.pageSubtitle,
+                { color: palette.warm[200], fontFamily: typography.fontFamily.sans },
+              ]}
+            >
+              {notYet}
+            </Text>
+          </GlassCard>
+        ) : null}
 
         {/* Correlation scatter */}
+        {scatterPoints ? (
         <GlassCard testID="scatter-card" radius={16} style={styles.scatterCard}>
           <View style={styles.scatterHeader}>
             <Text
@@ -332,9 +295,9 @@ export function MoodInsightsScreen({
                 { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
               ]}
             >
-              Mood × Sleep correlation
+              Mood and sleep
             </Text>
-            <BracketLabel variant="muted">{`${scatterDayCount} days`}</BracketLabel>
+            <BracketLabel variant="muted">{`${scatterPoints.length} days`}</BracketLabel>
           </View>
           <Text
             style={[
@@ -351,13 +314,10 @@ export function MoodInsightsScreen({
             height={140}
             xAxisLabel="Sleep hours"
             yAxisLabel="Mood"
-            trendLine={{
-              from: { x: 0.05, y: 0.25, moodLevel: 1 },
-              to: { x: 0.95, y: 0.95, moodLevel: 4 },
-            }}
-            accessibilityLabel="Scatter plot showing positive correlation between sleep duration and mood"
+            accessibilityLabel="Scatter plot of hours slept against mood the next day"
           />
         </GlassCard>
+        ) : null}
 
         <View testID="insights-list" style={styles.insightsList}>
           {insights.map((row) => (

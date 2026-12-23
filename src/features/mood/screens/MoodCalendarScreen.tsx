@@ -45,22 +45,20 @@ export interface MoodCalendarEntry {
 }
 
 export interface MoodCalendarScreenProps {
-  /** 0-based month index (0 = January). Defaults to 3 (April). */
-  month?: number;
-  /** Full year. Defaults to 2026. */
-  year?: number;
-  /** Per-day entries (variable length up to days-in-month). */
-  entries?: MoodCalendarEntry[];
-  /** Title summary, e.g. "Your month". */
+  /** 0-based month index. */
+  month: number;
+  year: number;
+  /** Logged days of this month. */
+  entries: MoodCalendarEntry[];
   summaryTitle?: string;
-  /** Sub-summary, e.g. "23 days logged · mostly calm". */
-  summarySubtitle?: string;
-  /** Callout headline, e.g. "18% better than March". */
-  highlightTitle?: string;
-  /** Callout subtitle, e.g. "Your streak and sleep are both improving." */
-  highlightSubtitle?: string;
+  /** e.g. "12 days logged · mostly content" */
+  summarySubtitle: string;
+  /** Comparison with the month before; left out when there is too little data. */
+  highlight?: { title: string; subtitle: string; improved: boolean };
   onBack: () => void;
-  /** Tap handler for the calendar-view toggle in the header. */
+  onPreviousMonth: () => void;
+  /** Left out for the current month. */
+  onNextMonth?: () => void;
   onChangeView?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
@@ -93,21 +91,6 @@ const LEGEND_ITEMS: readonly LegendItem[] = [
 ] as const;
 
 // ---------------------------------------------------------------------------
-// Default fixture (April 2026 — 24 logged days)
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_CALENDAR_ENTRIES: MoodCalendarEntry[] = [
-  { day: 1, level: 3 }, { day: 2, level: 2 }, { day: 3, level: 3 },
-  { day: 4, level: 4 }, { day: 5, level: 2 }, { day: 6, level: 3 },
-  { day: 7, level: 3 }, { day: 8, level: 1 }, { day: 9, level: 2, isToday: true },
-  { day: 10, level: 3 }, { day: 11, level: 4 }, { day: 12, level: 4 },
-  { day: 13, level: 3 }, { day: 14, level: 2 }, { day: 15, level: 2 },
-  { day: 16, level: 3 }, { day: 17, level: 1 }, { day: 18, level: 2 },
-  { day: 19, level: 3 }, { day: 20, level: 4 }, { day: 21, level: 3 },
-  { day: 22, level: 3 }, { day: 23, level: 2 }, { day: 24, level: 3 },
-];
-
-// ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
@@ -119,7 +102,7 @@ function buildCells(
   year: number,
   month: number,
   entries: MoodCalendarEntry[],
-): { cells: HeatmapCell[]; weeks: number } {
+): { cells: (HeatmapCell | null)[]; weeks: number } {
   const total = daysInMonth(year, month);
   const byDay = new Map<number, MoodCalendarEntry>();
   entries.forEach((e) => byDay.set(e.day, e));
@@ -134,14 +117,15 @@ function buildCells(
       isToday: entry?.isToday === true,
     });
   }
-  const weeks = Math.ceil(cells.length / 7);
-  while (cells.length < weeks * 7) {
-    cells.push({
-      date: `${year}-${String(month + 1).padStart(2, "0")}-pad-${cells.length}`,
-      moodLevel: null,
-    });
-  }
-  return { cells, weeks };
+  // Weeks start on Monday, so the 1st has to sit under its own weekday.
+  const blanksBefore = (new Date(year, month, 1).getDay() + 6) % 7;
+  const padded: (HeatmapCell | null)[] = [
+    ...Array<null>(blanksBefore).fill(null),
+    ...cells,
+  ];
+  const weeks = Math.ceil(padded.length / 7);
+  while (padded.length < weeks * 7) padded.push(null);
+  return { cells: padded, weeks };
 }
 
 function legendColor(
@@ -264,14 +248,15 @@ function Legend(): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 export function MoodCalendarScreen({
-  month = 3,
-  year = 2026,
-  entries = DEFAULT_CALENDAR_ENTRIES,
+  month,
+  year,
+  entries,
   summaryTitle = "Your month",
-  summarySubtitle = "23 days logged · mostly calm",
-  highlightTitle = "18% better than March",
-  highlightSubtitle = "Your streak and sleep are both improving.",
+  summarySubtitle,
+  highlight,
   onBack,
+  onPreviousMonth,
+  onNextMonth,
   onChangeView,
   testID = "mood-calendar-screen",
   style,
@@ -314,6 +299,32 @@ export function MoodCalendarScreen({
           {summarySubtitle}
         </Text>
 
+        <View style={styles.monthNav}>
+          <TouchableOpacity
+            testID="previous-month-button"
+            onPress={onPreviousMonth}
+            accessibilityRole="button"
+            accessibilityLabel="Previous month"
+            style={[styles.monthNavButton, { borderColor: palette.midnight[600] }]}
+          >
+            <AppIcon name="chevron-left" size={16} color={palette.warm[200]} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            testID="next-month-button"
+            onPress={onNextMonth}
+            disabled={!onNextMonth}
+            accessibilityRole="button"
+            accessibilityLabel="Next month"
+            accessibilityState={{ disabled: !onNextMonth }}
+            style={[
+              styles.monthNavButton,
+              { borderColor: palette.midnight[600], opacity: onNextMonth ? 1 : 0.35 },
+            ]}
+          >
+            <AppIcon name="chevron-right" size={16} color={palette.warm[200]} />
+          </TouchableOpacity>
+        </View>
+
         {/* Month grid */}
         <HeroCard radius={24} style={styles.gridCard}>
           <GlassCard variant="strong" radius={23} style={styles.gridInner}>
@@ -344,9 +355,10 @@ export function MoodCalendarScreen({
         <Legend />
 
         {/* Summary callout */}
+        {highlight ? (
         <GlassCard testID="summary-card" radius={16} style={styles.summaryCard}>
           <View style={styles.summaryRow}>
-            <IconTile iconName="trending-up" hue="sage" size={40} iconSize={20} />
+            <IconTile iconName={highlight.improved ? "trending-up" : "trending-down"} hue="sage" size={40} iconSize={20} />
             <View style={styles.summaryTextCol}>
               <Text
                 testID="summary-title-text"
@@ -355,7 +367,7 @@ export function MoodCalendarScreen({
                   { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
                 ]}
               >
-                {highlightTitle}
+                {highlight.title}
               </Text>
               <Text
                 style={[
@@ -363,11 +375,12 @@ export function MoodCalendarScreen({
                   { color: palette.warm[500], fontFamily: typography.fontFamily.sans },
                 ]}
               >
-                {highlightSubtitle}
+                {highlight.subtitle}
               </Text>
             </View>
           </View>
         </GlassCard>
+        ) : null}
       </ScrollView>
     </ScreenContainer>
   );
@@ -379,7 +392,7 @@ export function MoodCalendarScreen({
 
 const styles = StyleSheet.create({
   gridCard: { marginBottom: 16 },
-  gridInner: { padding: 16 },
+  gridInner: { alignItems: "center", paddingHorizontal: 8, paddingVertical: 16 },
   highlightSubtitle: { fontSize: 11, lineHeight: 16, marginTop: 2 },
   highlightTitle: { fontSize: 13, lineHeight: 18 },
   iconButton: {
@@ -408,19 +421,28 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   miniTitle: { fontSize: 14 },
+  monthNav: { flexDirection: "row", gap: 8, justifyContent: "flex-end", marginBottom: 12 },
+  monthNavButton: {
+    alignItems: "center",
+    borderRadius: 22,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: "center",
+    width: 44,
+  },
   scroll: { paddingBottom: 32, paddingHorizontal: 24, paddingTop: 12 },
   summaryCard: { marginBottom: 16, padding: 14 },
   summaryRow: { alignItems: "center", flexDirection: "row", gap: 12 },
   summarySubtitle: { fontSize: 13, lineHeight: 18, marginBottom: 20, marginTop: 4 },
   summaryTextCol: { flex: 1 },
   summaryTitle: { fontSize: 30, lineHeight: 34 },
-  weekdayRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 8 },
+  weekdayRow: { flexDirection: "row", marginBottom: 8, width: 280 },
   weekdayText: {
     fontSize: 9,
     letterSpacing: 1.5,
     textAlign: "center",
     textTransform: "uppercase",
-    width: 36,
+    width: 40,
   },
 });
 

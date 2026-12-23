@@ -115,94 +115,77 @@ exports[`MoodFace snapshot renders a stable tree for level=4 content at 60px 1`]
         }
         strokeWidth={0.5}
       />
-    </RNSVGGroup>
-  </RNSVGSvgView>
-  <RNSVGSvgView
-    align="xMidYMid"
-    bbHeight={54}
-    bbWidth={54}
-    focusable={false}
-    height={54}
-    meetOrSlice={0}
-    minX={0}
-    minY={0}
-    style={
-      [
-        {
-          "backgroundColor": "transparent",
-          "borderWidth": 0,
-        },
-        {
-          "flex": 0,
-          "height": 54,
-          "width": 54,
-        },
-      ]
-    }
-    vbHeight={100}
-    vbWidth={100}
-    width={54}
-  >
-    <RNSVGGroup
-      fill={
-        {
-          "payload": 4278190080,
-          "type": 0,
-        }
-      }
-    >
-      <RNSVGCircle
-        cx={36}
-        cy={44}
+      <RNSVGGroup
         fill={
           {
-            "payload": 4278454296,
+            "payload": 4278190080,
             "type": 0,
           }
         }
-        propList={
+        matrix={
           [
-            "fill",
+            0.9,
+            0,
+            0,
+            0.9,
+            5,
+            5,
           ]
         }
-        r={3.5}
-      />
-      <RNSVGCircle
-        cx={64}
-        cy={44}
-        fill={
-          {
-            "payload": 4278454296,
-            "type": 0,
+      >
+        <RNSVGCircle
+          cx={36}
+          cy={44}
+          fill={
+            {
+              "payload": 4278454296,
+              "type": 0,
+            }
           }
-        }
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={3.5}
-      />
-      <RNSVGPath
-        d="M35 60 Q50 70 65 60"
-        fill={null}
-        propList={
-          [
-            "fill",
-            "stroke",
-            "strokeWidth",
-            "strokeLinecap",
-          ]
-        }
-        stroke={
-          {
-            "payload": 4278454296,
-            "type": 0,
+          propList={
+            [
+              "fill",
+            ]
           }
-        }
-        strokeLinecap={1}
-        strokeWidth={3.5}
-      />
+          r={3.5}
+        />
+        <RNSVGCircle
+          cx={64}
+          cy={44}
+          fill={
+            {
+              "payload": 4278454296,
+              "type": 0,
+            }
+          }
+          propList={
+            [
+              "fill",
+            ]
+          }
+          r={3.5}
+        />
+        <RNSVGPath
+          d="M35 60 Q50 70 65 60"
+          fill={null}
+          propList={
+            [
+              "fill",
+              "stroke",
+              "strokeWidth",
+              "strokeLinecap",
+            ]
+          }
+          stroke={
+            {
+              "payload": 4278454296,
+              "type": 0,
+            }
+          }
+          strokeLinecap={1}
+          strokeWidth={3.5}
+        />
+      </RNSVGGroup>
     </RNSVGGroup>
   </RNSVGSvgView>
 </View>

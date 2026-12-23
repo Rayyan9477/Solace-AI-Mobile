@@ -108,6 +108,8 @@ export const LUCIDE_TO_IONICON: Readonly<Record<string, string>> = {
   "thumbs-up": "thumbs-up-outline",
   "thumbs-down": "thumbs-down-outline",
   "trending-up": "trending-up",
+  "trending-down": "trending-down",
+  hash: "pricetag-outline",
 
   // Mindful / wellness
   sparkle: "sparkles-outline",

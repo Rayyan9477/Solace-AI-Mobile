@@ -14,7 +14,7 @@
  * - Dark mode first design
  */
 
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -82,6 +82,9 @@ function generateMinutes(interval: MinuteInterval): number[] {
   return minutes;
 }
 
+/** Height of one value in a wheel, including its gap. */
+const WHEEL_ROW = 48;
+
 /**
  * Wheel Item Component
  */
@@ -144,6 +147,14 @@ function Wheel({
   disabled,
   testID,
 }: WheelProps) {
+  const scroller = useRef<ScrollView>(null);
+  // Open on the chosen value, one row down so its neighbours show too.
+  const showSelected = useCallback(() => {
+    const row = values.indexOf(selectedValue) - 1;
+    scroller.current?.scrollTo({ animated: false, y: Math.max(0, row) * WHEEL_ROW });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on opening
+  }, []);
+
   return (
     <View
       testID={testID}
@@ -157,6 +168,8 @@ function Wheel({
       }}
     >
       <ScrollView
+        ref={scroller}
+        onLayout={showSelected}
         style={styles.wheelScroll}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.wheelContent}

@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontFamily: "Fraunces_700Italic",
+    fontFamily: "Fraunces_400Regular_Italic",
     fontSize: 17,
     lineHeight: 22,
     marginBottom: 4,

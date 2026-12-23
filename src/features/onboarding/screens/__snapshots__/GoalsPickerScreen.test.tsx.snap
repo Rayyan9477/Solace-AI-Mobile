@@ -1904,7 +1904,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             "alignItems": "center",
             "backgroundColor": "#161D3D",
             "borderColor": "transparent",
-            "borderRadius": 8,
+            "borderRadius": 999,
             "borderWidth": 0,
             "flexDirection": "row",
             "justifyContent": "center",
@@ -1946,7 +1946,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
           style={
             [
               {
-                "color": "#7C8AA6",
+                "color": "#C7BEA9",
                 "fontSize": 16,
                 "fontWeight": "600",
                 "textAlign": "center",

@@ -2,7 +2,7 @@
 
 exports[`ArticleCardV2 renders snapshot 1`] = `
 <View
-  accessibilityLabel="The Science of Mindfulness, 5 minute read"
+  accessibilityLabel="The Science of Mindfulness, 5 minutes"
   accessibilityRole="link"
   accessibilityState={
     {
@@ -181,7 +181,7 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
         }
       >
         5
-         min read
+         min
       </Text>
     </View>
   </View>

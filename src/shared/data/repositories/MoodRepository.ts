@@ -10,6 +10,8 @@
 
 import type { SQLiteDatabase } from "expo-sqlite";
 
+import { countStreak } from "../../utils/dates";
+
 import { generateId } from "../ids";
 import {
   decodeStringArray,
@@ -187,19 +189,7 @@ export function createSqliteMoodRepository(
       const rows = await db.getAllAsync<{ created_at: number }>(
         "SELECT created_at FROM mood_entries ORDER BY created_at DESC",
       );
-      if (rows.length === 0) return 0;
-      const days = new Set<string>();
-      for (const r of rows) {
-        days.add(toLocalDateKey(r.created_at));
-      }
-      let streak = 0;
-      const cursor = new Date();
-      cursor.setHours(0, 0, 0, 0);
-      while (days.has(toLocalDateKey(cursor.getTime()))) {
-        streak += 1;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      return streak;
+      return countStreak(rows.map((row) => row.created_at));
     },
 
     async getCalendar(month, year) {
@@ -252,10 +242,6 @@ function parseSyncStatus(raw: string): SyncStatus {
   return "pending";
 }
 
-function toLocalDateKey(ms: number): string {
-  const d = new Date(ms);
-  return formatIsoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
-}
 
 function formatIsoDate(year: number, month: number, day: number): string {
   const m = month.toString().padStart(2, "0");

@@ -8,11 +8,24 @@ import React from "react";
 
 import {
   JournalEntryDetailScreen,
-  DEFAULT_JOURNAL_ENTRY,
   type JournalEntry,
 } from "./JournalEntryDetailScreen";
 
+const ENTRY: JournalEntry = {
+  id: "quiet-morning",
+  date: "Apr 9, 2026",
+  time: "2:45 PM",
+  moodLevel: 4,
+  moodLabel: "Content",
+  title: "A quiet morning",
+  paragraphs: ["First.", "Second.", "Third."],
+  tags: ["gratitude", "morning"],
+  wordCount: 120,
+  readMinutes: 4,
+};
+
 const makeProps = (overrides = {}) => ({
+  entry: ENTRY,
   onBack: jest.fn(),
   onEdit: jest.fn(),
   ...overrides,
@@ -87,24 +100,6 @@ describe("JournalEntryDetailScreen", () => {
     expect(getByTestId("entry-paragraph-2")).toBeTruthy();
   });
 
-  // 9. Gratitude items render
-  it("renders all gratitude items", () => {
-    const { getByTestId } = render(
-      <JournalEntryDetailScreen {...makeProps()} />,
-    );
-    expect(getByTestId("gratitude-item-0")).toBeTruthy();
-    expect(getByTestId("gratitude-item-1")).toBeTruthy();
-    expect(getByTestId("gratitude-item-2")).toBeTruthy();
-  });
-
-  // 10. Insight card
-  it("renders the AI insight card", () => {
-    const { getByTestId } = render(
-      <JournalEntryDetailScreen {...makeProps()} />,
-    );
-    expect(getByTestId("insight-card")).toBeTruthy();
-  });
-
   // 11. Tags render
   it("renders both default tags", () => {
     const { getByTestId } = render(
@@ -128,17 +123,16 @@ describe("JournalEntryDetailScreen", () => {
       <JournalEntryDetailScreen {...makeProps()} />,
     );
     expect(getByTestId("metadata-row").props.accessibilityLabel).toBe(
-      "142 words. Heart rate 68 bpm. Rain 64°.",
+      "120 words",
     );
   });
 
   // 14. Custom entry overrides default
   it("renders a custom entry when provided", () => {
     const customEntry: JournalEntry = {
-      ...DEFAULT_JOURNAL_ENTRY,
+      ...ENTRY,
       title: "Spring rain",
       paragraphs: ["Watching the rain fall."],
-      gratitudeItems: [],
       tags: ["rain"],
     };
     const { getByTestId, queryByTestId } = render(
@@ -150,16 +144,16 @@ describe("JournalEntryDetailScreen", () => {
     expect(getByTestId("tag-rain")).toBeTruthy();
   });
 
-  // 15. Empty gratitude list
-  it("does not render gratitude list when items is empty", () => {
-    const customEntry: JournalEntry = {
-      ...DEFAULT_JOURNAL_ENTRY,
-      gratitudeItems: [],
-    };
-    const { queryByTestId } = render(
-      <JournalEntryDetailScreen {...makeProps()} entry={customEntry} />,
+  // 15. No mood picked
+  it("shows no mood when none was picked", () => {
+    const { queryByText } = render(
+      <JournalEntryDetailScreen
+        {...makeProps()}
+        entry={{ ...ENTRY, moodLevel: undefined, moodLabel: undefined }}
+      />,
     );
-    expect(queryByTestId("gratitude-list")).toBeNull();
+    expect(queryByText("[ CONTENT ]")).toBeNull();
+    expect(queryByText("[ NEUTRAL ]")).toBeNull();
   });
 
   // 16. a11y — title is announced as header

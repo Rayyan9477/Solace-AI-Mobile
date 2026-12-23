@@ -19,6 +19,7 @@ import { View, StyleSheet, type AccessibilityRole } from "react-native";
 import Svg, {
   Circle,
   Defs,
+  G,
   LinearGradient as SvgLinearGradient,
   Line,
   Path,
@@ -182,7 +183,6 @@ export function MoodFace({
   accessibilityLabel,
 }: MoodFaceProps): React.ReactElement {
   const face = FACES[level];
-  const innerSize = size * 0.9;
   const role: AccessibilityRole = interactive ? "button" : "image";
   const label = accessibilityLabel ?? `${face.label} mood`;
   const gradientId = `moodFace-grad-${level}`;
@@ -219,9 +219,11 @@ export function MoodFace({
           stroke="rgba(255,255,255,0.22)"
           strokeWidth={0.5}
         />
-      </Svg>
-      <Svg width={innerSize} height={innerSize} viewBox="0 0 100 100">
-        {face.renderFeatures("#040818")}
+        {/* Same drawing, at 90% around the centre. In a second <Svg> browsers
+            painted the circle over it, leaving a blank face. */}
+        <G transform="translate(5, 5) scale(0.9)">
+          {face.renderFeatures("#040818")}
+        </G>
       </Svg>
     </View>
   );

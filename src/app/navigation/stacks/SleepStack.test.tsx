@@ -11,7 +11,7 @@
  */
 
 import React from "react";
-import { waitFor } from "@testing-library/react-native";
+import { fireEvent, waitFor } from "@testing-library/react-native";
 
 import { SleepStack } from "./SleepStack";
 import { closeDatabase } from "@/shared/data/db";
@@ -81,5 +81,37 @@ describe("SleepStack — truthfulness with an empty repository", () => {
     expect(getByTestId("duration-display").props.accessibilityLabel).toBe(
       "7 hours 0 minutes",
     );
+  });
+});
+
+describe("SleepStack — logging a night", () => {
+  it("saves a night, shows it, and corrects it instead of adding another", async () => {
+    const { findByTestId, getByTestId, queryByTestId, repos } =
+      await renderWithRepos(<SleepStack />, { databaseName: "sleepstack_log.db" });
+
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("save-button"));
+    expect(await findByTestId("quality-text")).toBeTruthy();
+    // Nothing measured any stages, so none are shown.
+    expect(queryByTestId("sleep-stages-card")).toBeNull();
+
+    fireEvent.press(getByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("feeling-chip-calm"));
+    fireEvent.press(getByTestId("save-button"));
+    await waitFor(async () => {
+      const nights = await repos.sleep.list();
+      expect(nights.map((night) => night.feelings)).toEqual([["calm"]]);
+    });
+  });
+
+  it("keeps the form open when saving fails", async () => {
+    const { findByTestId, repos } = await renderWithRepos(<SleepStack />, {
+      databaseName: "sleepstack_fail.db",
+    });
+    jest.spyOn(repos.sleep, "create").mockRejectedValue(new Error("full"));
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("save-button"));
+    expect(await findByTestId("write-failure-toast")).toBeTruthy();
+    expect(await findByTestId("save-button")).toBeTruthy();
   });
 });

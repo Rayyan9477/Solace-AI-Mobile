@@ -51,7 +51,7 @@ describe("ArticleCardV2", () => {
 
   it("displays read time", () => {
     const { getByText } = render(<ArticleCardV2 {...defaultProps} />);
-    expect(getByText("5 min read")).toBeTruthy();
+    expect(getByText("5 min")).toBeTruthy();
   });
 
   it("renders thumbnail", () => {
@@ -79,7 +79,7 @@ describe("ArticleCardV2", () => {
     const { getByTestId } = render(<ArticleCardV2 {...defaultProps} />);
     const el = getByTestId("article-card");
     expect(el.props.accessibilityLabel).toContain("The Science of Mindfulness");
-    expect(el.props.accessibilityLabel).toContain("5 minute read");
+    expect(el.props.accessibilityLabel).toContain("5 minutes");
   });
 
   it.each<ArticleThumbnailGradient>(["sage", "peach", "lavender", "aurora"])(

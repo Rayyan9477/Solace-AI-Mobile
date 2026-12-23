@@ -22,11 +22,11 @@ import {
   type SearchResultType,
 } from "../../../features/search/screens/SearchResultsScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
-import { findPractice } from "../../../shared/content/catalog";
 import type { JournalEntry } from "../../../shared/data/types";
 import { searchContent } from "../../../shared/services/search/searchService";
 import type { SearchStackParamList } from "../../../shared/types/navigation";
-import { useRepositories } from "../../providers/RepositoryProvider";
+import { practiceRoute } from "../practiceRoute";
+import { useStoredData } from "../useStoredData";
 
 const Stack = createNativeStackNavigator<SearchStackParamList>();
 
@@ -38,25 +38,11 @@ const Stack = createNativeStackNavigator<SearchStackParamList>();
 const JOURNAL_SEARCH_LIMIT = 500;
 
 function SearchResultsRoute({ navigation, route }: any): React.ReactElement {
-  const { journal: journalRepo, isReady } = useRepositories();
   const [query, setQuery] = React.useState<string>(route.params?.query ?? "");
   const [category, setCategory] = React.useState<SearchCategory>("all");
-  const [entries, setEntries] = React.useState<readonly JournalEntry[] | null>(
-    null,
+  const entries = useStoredData<readonly JournalEntry[]>(({ journal }) =>
+    journal.list({ limit: JOURNAL_SEARCH_LIMIT }),
   );
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await journalRepo.list({ limit: JOURNAL_SEARCH_LIMIT });
-      if (cancelled) return;
-      setEntries(list);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, journalRepo]);
 
   const results = React.useMemo(
     () => searchContent(query, { journal: entries ?? [] }),
@@ -72,19 +58,10 @@ function SearchResultsRoute({ navigation, route }: any): React.ReactElement {
       return;
     }
 
-    // Practices are bundled content, so the catalogue knows which surface each
-    // one opens. An unknown id means the index and the catalogue disagree —
-    // do nothing rather than navigate somewhere arbitrary.
-    const practice = findPractice(id);
-    if (!practice) return;
-
-    navigation.navigate("MindfulModal", {
-      screen: practice.kind === "soundscape" ? "Soundscapes" : "MindfulPlayer",
-      params: practice.kind === "soundscape" ? undefined : { sessionId: id },
-    });
+    navigation.navigate("MindfulModal", practiceRoute(id));
   };
 
-  if (!isReady || !entries) {
+  if (!entries) {
     return <ScreenSkeleton testID="search-skeleton" />;
   }
 

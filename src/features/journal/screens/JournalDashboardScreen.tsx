@@ -39,75 +39,39 @@ export type JournalMoodHue = "sage" | "lavender" | "peach" | "aurora";
 export interface JournalEntry {
   id: string;
   date: string;
-  mood: string;
+  /** Left out when no mood was picked for the entry. */
+  mood?: string;
   moodHue: JournalMoodHue;
   title: string;
   preview: string;
 }
 
 export interface JournalDashboardScreenProps {
-  entries?: JournalEntry[];
+  entries: JournalEntry[];
   entryCount?: number;
+  /** Days in a row with an entry. */
   streakDays?: number;
-  monthLabel?: string;
+  moodTrend?: MoodTrend;
   onSearch: () => void;
   onCompose: () => void;
-  onViewAll: () => void;
+  /** Left out when every entry is already shown. */
+  onViewAll?: () => void;
   onEntryPress: (id: string) => void;
   testID?: string;
 }
 
 // ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-const DEFAULT_ENTRIES: JournalEntry[] = [
-  {
-    id: "today",
-    date: "Today",
-    mood: "Content",
-    moodHue: "sage",
-    title: "A quiet morning",
-    preview:
-      "Started the day with coffee and that book I keep meaning to finish. Still anxious about the meeting but…",
-  },
-  {
-    id: "yesterday",
-    date: "Yesterday",
-    mood: "Reflective",
-    moodHue: "lavender",
-    title: "Letting go",
-    preview:
-      "Talked to mom for an hour. It helped more than I expected. Sometimes just being heard…",
-  },
-  {
-    id: "apr-4",
-    date: "Apr 4",
-    mood: "Stressed",
-    moodHue: "peach",
-    title: "Deadline week",
-    preview:
-      "Three projects due this week. Trying to take it one task at a time…",
-  },
-];
-
-const TREND_POINTS = [
-  { x: 0, y: 0.28 },
-  { x: 0.18, y: 0.35 },
-  { x: 0.38, y: 0.55 },
-  { x: 0.55, y: 0.45 },
-  { x: 0.72, y: 0.7 },
-  { x: 0.86, y: 0.68 },
-  { x: 1, y: 0.86 },
-];
-
-const TREND_DATE_LABELS = ["Apr 1", "Apr 8", "Apr 15", "Apr 22", "Apr 29"];
-
-// ---------------------------------------------------------------------------
 // Sub-components
 // ---------------------------------------------------------------------------
 
-function TrendChartCard(): React.ReactElement {
+interface MoodTrend {
+  /** At least two days, oldest first, both axes 0–1. */
+  points: { x: number; y: number }[];
+  startLabel: string;
+  endLabel: string;
+}
+
+function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
   const { palette } = useTheme();
   return (
     <HeroCard radius={24} style={styles.trendHero} testID="trend-hero">
@@ -115,25 +79,10 @@ function TrendChartCard(): React.ReactElement {
         <View style={styles.trendHeader}>
           <View style={styles.trendHeaderText}>
             <Text style={[styles.trendTitle, { color: palette.warm[50] }]}>
-              Mood from your writing
+              Mood in your entries
             </Text>
             <Text style={[styles.trendSubtitle, { color: palette.warm[500] }]}>
-              Trending up over the last week
-            </Text>
-          </View>
-          <View
-            testID="ai-chip"
-            style={{
-              ...styles.aiChip,
-              backgroundColor: palette.midnight[700],
-              borderColor: palette.midnight[600],
-            }}
-            accessibilityRole="text"
-            accessibilityLabel="AI insight"
-          >
-            <AppIcon name="sparkles" size={10} color={palette.aurora[300]} />
-            <Text style={[styles.aiChipLabel, { color: palette.warm[200] }]}>
-              AI
+              Past 30 days
             </Text>
           </View>
         </View>
@@ -141,11 +90,11 @@ function TrendChartCard(): React.ReactElement {
         <View style={styles.chartWrap}>
           <LineChart
             testID="mood-trend-chart"
-            data={TREND_POINTS}
+            data={trend.points}
             width={260}
             height={96}
             variant="sage-aurora"
-            accessibilityLabel="Mood from writing over the past month, trending upward"
+            accessibilityLabel="Mood in your journal entries over the past 30 days"
           />
         </View>
 
@@ -154,12 +103,12 @@ function TrendChartCard(): React.ReactElement {
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          {TREND_DATE_LABELS.map((d) => (
+          {[trend.startLabel, trend.endLabel].map((label, index) => (
             <Text
-              key={d}
+              key={index}
               style={[styles.trendDateLabel, { color: palette.warm[500] }]}
             >
-              {d}
+              {label}
             </Text>
           ))}
         </View>
@@ -185,7 +134,7 @@ function EntryRow({
       testID={`entry-${entry.id}`}
       onPress={() => onPress(entry.id)}
       accessibilityRole="button"
-      accessibilityLabel={`${entry.title}, ${entry.mood}, ${entry.date}`}
+      accessibilityLabel={[entry.title, entry.mood, entry.date].filter(Boolean).join(", ")}
       activeOpacity={0.85}
       style={styles.entryButton}
     >
@@ -198,14 +147,16 @@ function EntryRow({
         <View style={styles.entryBody}>
           <View style={styles.entryMetaRow}>
             <BracketLabel variant="muted">{entry.date}</BracketLabel>
-            <View
-              style={{
-                ...styles.dotSeparator,
-                backgroundColor: palette.warm[500],
-              }}
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            />
+            {entry.mood ? (
+              <View
+                style={{
+                  ...styles.dotSeparator,
+                  backgroundColor: palette.warm[500],
+                }}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            ) : null}
             <Text style={[styles.entryMood, { color: accentColor }]}>
               {entry.mood}
             </Text>
@@ -233,10 +184,10 @@ function EntryRow({
 // ---------------------------------------------------------------------------
 
 export function JournalDashboardScreen({
-  entries = DEFAULT_ENTRIES,
+  entries,
   entryCount,
-  streakDays = 23,
-  monthLabel = "April",
+  streakDays = 0,
+  moodTrend,
   onSearch,
   onCompose,
   onViewAll,
@@ -277,7 +228,7 @@ export function JournalDashboardScreen({
               accessibilityRole="header"
               style={[styles.heading, { color: palette.warm[50] }]}
             >
-              {`${totalEntries} entries`}
+              {totalEntries === 1 ? "1 entry" : `${totalEntries} entries`}
             </Text>
           </View>
 
@@ -297,55 +248,46 @@ export function JournalDashboardScreen({
           </TouchableOpacity>
         </View>
 
-        {/* Streak subline */}
-        <View
-          testID="streak-subline"
-          style={styles.subline}
-          accessibilityRole="text"
-          accessibilityLabel={`${monthLabel}, ${streakDays} day streak`}
-        >
-          <Text style={[styles.sublineText, { color: palette.warm[400] }]}>
-            {monthLabel}
-          </Text>
+        {streakDays > 0 ? (
           <View
-            style={{
-              ...styles.dotSeparator,
-              backgroundColor: palette.warm[500],
-            }}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          />
-          <AppIcon name="flame" size={12} color={palette.peach[300]} />
-          <Text style={[styles.sublineText, { color: palette.warm[400] }]}>
-            {`${streakDays}-day streak`}
-          </Text>
-        </View>
+            testID="streak-subline"
+            style={styles.subline}
+            accessibilityRole="text"
+            accessibilityLabel={`${streakDays} day streak`}
+          >
+            <AppIcon name="flame" size={12} color={palette.peach[300]} />
+            <Text style={[styles.sublineText, { color: palette.warm[400] }]}>
+              {`${streakDays}-day streak`}
+            </Text>
+          </View>
+        ) : null}
 
         {/* Mood trend hero chart */}
-        <TrendChartCard />
+        {moodTrend ? <TrendChartCard trend={moodTrend} /> : null}
 
-        {/* Recent entries */}
-        <View style={styles.recentHeader}>
-          <Text
-            testID="recent-heading"
-            accessibilityRole="header"
-            style={[styles.recentTitle, { color: palette.warm[50] }]}
-          >
-            Recent
-          </Text>
-          <TouchableOpacity
-            testID="view-all-link"
-            onPress={onViewAll}
-            accessibilityRole="link"
-            accessibilityLabel="View all entries"
-            hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-            style={styles.viewAllButton}
-          >
-            <Text style={[styles.viewAllText, { color: palette.aurora[300] }]}>
-              View all →
+          <View style={styles.recentHeader}>
+            <Text
+              testID="recent-heading"
+              accessibilityRole="header"
+              style={[styles.recentTitle, { color: palette.warm[50] }]}
+            >
+              {onViewAll ? "Recent" : "All entries"}
             </Text>
-          </TouchableOpacity>
-        </View>
+            {onViewAll ? (
+              <TouchableOpacity
+                testID="view-all-link"
+                onPress={onViewAll}
+                accessibilityRole="link"
+                accessibilityLabel="View all entries"
+                hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
+                style={styles.viewAllButton}
+              >
+                <Text style={[styles.viewAllText, { color: palette.aurora[300] }]}>
+                  View all →
+                </Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
 
         <View style={styles.entryList} testID="entry-list">
           {entries.map((entry) => (
@@ -382,19 +324,6 @@ export function JournalDashboardScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  aiChip: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  aiChipLabel: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 9,
-  },
   chartWrap: {
     alignItems: "center",
     marginTop: 12,

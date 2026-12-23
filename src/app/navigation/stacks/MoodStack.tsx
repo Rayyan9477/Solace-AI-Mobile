@@ -33,7 +33,15 @@ import type {
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import {
+  findMoodPatterns,
+  MIN_SLEEP_PAIRS,
+  nearestLevel,
+  toScatterPoint,
+  type MoodPatterns,
+} from "../../../features/mood/moodPatterns";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { useStoredData } from "../useStoredData";
 import type {
   MoodCalendarCell,
   MoodEntry,
@@ -134,35 +142,10 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
 // Mood dashboard — read path: latest entry, weekly trend, streak, insights.
 // ---------------------------------------------------------------------------
 
-interface DashboardData {
-  readonly latest: MoodEntry | null;
-  readonly recent: readonly MoodEntry[];
-  readonly streakDays: number;
-}
-
 function MoodDashboardRoute({ navigation }: any): React.ReactElement {
-  const { mood, isReady } = useRepositories();
-  const [data, setData] = React.useState<DashboardData | null>(null);
+  const recent = useStoredData(({ mood }) => mood.list({ limit: 30 }));
 
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const recent = await mood.list({ limit: 30 });
-      const streakDays = await mood.getStreak();
-      if (cancelled) return;
-      setData({
-        latest: recent.length > 0 ? recent[0] : null,
-        recent,
-        streakDays,
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, mood]);
-
-  if (!isReady || !data) {
+  if (!recent) {
     return (
       <ScreenSkeleton testID="mood-dashboard-skeleton" />
     );
@@ -172,11 +155,11 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
   // average and no trend to draw. Passing `undefined` lets the screen render
   // its empty state; previously this sent seven flat bars and "Avg 0/5",
   // which read as real data the user had produced.
-  const hasEntries = data.recent.length > 0;
-  const weekly = hasEntries ? buildWeeklyMoodEntries(data.recent) : undefined;
-  const latestLevel = data.latest?.level;
+  const hasEntries = recent.length > 0;
+  const weekly = hasEntries ? buildWeeklyMoodEntries(recent) : undefined;
+  const latestLevel = recent[0]?.level;
   const latestLabel = latestLevel ? MOOD_LABELS[latestLevel] : undefined;
-  const averageScore = hasEntries ? computeAverageScore(data.recent) : undefined;
+  const averageScore = weeklyAverage(recent);
 
   return (
     <MoodDashboardScreen
@@ -195,97 +178,73 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 function MoodCalendarRoute({ navigation }: any): React.ReactElement {
-  const { mood, isReady } = useRepositories();
-  // `today` is state-not-memo so it can refresh when the screen regains focus
-  // after midnight rollover (app backgrounded across midnight then resumed).
-  const [today, setToday] = React.useState(() => new Date());
-  const [cells, setCells] = React.useState<MoodCalendarCell[] | null>(null);
+  /** Months back from the current one. */
+  const [monthsBack, setMonthsBack] = React.useState(0);
+  // Read on every render, so a tab left open past midnight moves on by itself.
+  const today = new Date();
+  const shown = new Date(today.getFullYear(), today.getMonth() - monthsBack, 1);
+  const before = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
 
-  // On every focus, bump `today` to the current date so calendar highlight
-  // tracks midnight rollover for backgrounded sessions.
-  React.useEffect(() => {
-    const unsub = navigation.addListener?.("focus", () => {
-      setToday(new Date());
-    });
-    return unsub as (() => void) | undefined;
-  }, [navigation]);
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const result = await mood.getCalendar(
-        today.getMonth() + 1,
-        today.getFullYear(),
+  const data = useStoredData(
+    async ({ mood }) => {
+      const [cells, previousCells] = await Promise.all(
+        [shown, before].map((month) =>
+          mood.getCalendar(month.getMonth() + 1, month.getFullYear()),
+        ),
       );
-      if (cancelled) return;
-      setCells(result);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, mood, today]);
+      return { cells: cells ?? [], previousCells: previousCells ?? [] };
+    },
+    shown.getTime(),
+  );
 
-  if (!isReady || !cells) {
+  if (!data) {
     return (
       <ScreenSkeleton testID="mood-calendar-skeleton" />
     );
   }
 
-  const todayDay = today.getDate();
-  const entries: MoodCalendarEntry[] = cells.map((cell) => ({
-    day: cell.day,
-    level: averageLevelToCalendarLevel(cell.averageLevel),
-    isToday: cell.day === todayDay,
-  }));
-
   return (
     <MoodCalendarScreen
-      month={today.getMonth()}
-      year={today.getFullYear()}
-      entries={entries}
+      month={shown.getMonth()}
+      year={shown.getFullYear()}
+      entries={data.cells.map((cell) => ({
+        day: cell.day,
+        level: averageLevelToCalendarLevel(cell.averageLevel),
+        isToday: monthsBack === 0 && cell.day === today.getDate(),
+      }))}
+      {...summariseMonth(data.cells, data.previousCells, before)}
       onBack={() => navigation.goBack()}
+      onPreviousMonth={() => setMonthsBack((months) => months + 1)}
+      onNextMonth={
+        monthsBack > 0 ? () => setMonthsBack((months) => months - 1) : undefined
+      }
       onChangeView={() => navigation.navigate("MoodInsights")}
     />
   );
 }
 
 // ---------------------------------------------------------------------------
-// Mood insights — read path: 90-day list (used by client-side aggregation).
+// Mood insights — patterns in the last 90 days of moods and nights.
 // ---------------------------------------------------------------------------
 
 function MoodInsightsRoute({ navigation }: any): React.ReactElement {
-  const { mood, isReady } = useRepositories();
-  const [entries, setEntries] = React.useState<readonly MoodEntry[] | null>(
-    null,
-  );
+  const patterns = useStoredData(async ({ mood, sleep }) => {
+    const [moods, nights] = await Promise.all([
+      mood.list({ limit: 365 }),
+      sleep.list({ limit: 90 }),
+    ]);
+    return findMoodPatterns(moods, nights);
+  });
 
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await mood.list({ limit: 90 });
-      if (cancelled) return;
-      setEntries(list);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, mood]);
-
-  if (!isReady || !entries) {
+  if (!patterns) {
     return (
       <ScreenSkeleton testID="mood-insights-skeleton" />
     );
   }
 
-  // The screen owns rich default visualisations; passing the raw entries
-  // count via `scatterDayCount` lets the screen show "N days analysed" while
-  // the visual design stays untouched. Anything richer (real scatter from
-  // entries) requires a primitive change and is flagged for follow-up.
   return (
     <MoodInsightsScreen
-      scatterDayCount={entries.length}
+      {...describePatterns(patterns)}
       onBack={() => navigation.goBack()}
     />
   );
@@ -300,8 +259,6 @@ const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 function buildWeeklyMoodEntries(
   entries: readonly MoodEntry[],
 ): WeeklyMoodEntry[] {
-  // Aggregate the seven most recent days. Default to a flat 0.5 row when
-  // there is nothing logged yet so the bars don't collapse.
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const buckets: { sum: number; count: number; date: Date }[] = [];
@@ -322,8 +279,9 @@ function buildWeeklyMoodEntries(
     }
   }
   return buckets.map((bucket, idx) => {
-    const avg = bucket.count > 0 ? bucket.sum / bucket.count : 3;
-    const value = Math.max(0, Math.min(1, (avg - 1) / 4));
+    // A day with nothing logged has no bar, rather than a "neutral" one.
+    const avg = bucket.count > 0 ? bucket.sum / bucket.count : 0;
+    const value = avg / 5;
     const hue: WeeklyMoodEntry["hue"] = avg >= 4
       ? "sage"
       : avg <= 2
@@ -338,10 +296,99 @@ function buildWeeklyMoodEntries(
   });
 }
 
-function computeAverageScore(entries: readonly MoodEntry[]): string {
-  if (entries.length === 0) return "0/5";
-  const total = entries.reduce((acc, e) => acc + e.level, 0);
-  return `${(total / entries.length).toFixed(1)}/5`;
+/** Average of the past seven days, the same days the chart shows. */
+function weeklyAverage(entries: readonly MoodEntry[]): string | undefined {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - 6);
+  const week = entries.filter((entry) => entry.createdAt >= start.getTime());
+  if (week.length === 0) return undefined;
+  const total = week.reduce((sum, entry) => sum + entry.level, 0);
+  return `${(total / week.length).toFixed(1)}/5`;
+}
+
+/** Days needed in both months before they are compared. */
+const MIN_DAYS_TO_COMPARE = 5;
+
+function summariseMonth(
+  cells: readonly MoodCalendarCell[],
+  previousCells: readonly MoodCalendarCell[],
+  previousMonth: Date,
+): Pick<
+  React.ComponentProps<typeof MoodCalendarScreen>,
+  "summarySubtitle" | "highlight"
+> {
+  const levels = cells.flatMap((cell) => cell.averageLevel ?? []);
+  const previous = previousCells.flatMap((cell) => cell.averageLevel ?? []);
+  if (levels.length === 0) return { summarySubtitle: "Nothing logged this month" };
+
+  const mean = (values: readonly number[]): number =>
+    values.reduce((sum, value) => sum + value, 0) / values.length;
+  const days = levels.length === 1 ? "1 day" : `${levels.length} days`;
+  const summarySubtitle = `${days} logged · average ${MOOD_LABELS[nearestLevel(mean(levels))].toLowerCase()}`;
+
+  if (Math.min(levels.length, previous.length) < MIN_DAYS_TO_COMPARE) {
+    return { summarySubtitle };
+  }
+  const now = mean(levels).toFixed(1);
+  const then = mean(previous).toFixed(1);
+  if (Math.abs(Number(now) - Number(then)) < 0.3) return { summarySubtitle };
+  const improved = Number(now) > Number(then);
+  const name = previousMonth.toLocaleDateString([], { month: "long" });
+  return {
+    summarySubtitle,
+    highlight: {
+      improved,
+      title: `${improved ? "Up" : "Down"} from ${name}`,
+      subtitle: `Average ${now} out of 5, compared with ${then}.`,
+    },
+  };
+}
+
+/** Puts the patterns found into words. */
+function describePatterns(
+  patterns: MoodPatterns,
+): Omit<React.ComponentProps<typeof MoodInsightsScreen>, "onBack"> {
+  const { daysLogged, sleepPairs, sleepDifference, differences } = patterns;
+  const insights = differences.slice(0, 4).map((difference) => {
+    const higher = difference.withAverage > difference.withoutAverage;
+    const name =
+      difference.kind === "weekday"
+        ? `on ${difference.subject}`
+        : `on days you tag ${difference.subject}`;
+    return {
+      id: `${difference.kind}-${difference.subject}`,
+      iconName: difference.kind === "weekday" ? "calendar-days" : "hash",
+      hue: higher ? ("sage" as const) : ("lavender" as const),
+      title: `Your mood is ${higher ? "higher" : "lower"} ${name}`,
+      description: `Average ${difference.withAverage.toFixed(1)} on those ${difference.days} days, ${difference.withoutAverage.toFixed(1)} on the others.`,
+    };
+  });
+
+  const longerIsBetter = sleepDifference
+    ? sleepDifference.long > sleepDifference.short
+    : false;
+  return {
+    pageSubtitle:
+      daysLogged === 1 ? "From 1 day you logged" : `From ${daysLogged} days you logged`,
+    pattern: sleepDifference
+      ? {
+          title: longerIsBetter
+            ? "Your mood is higher after 7+ hours of sleep."
+            : "Your mood is higher after shorter nights.",
+          body: "Average mood after nights of 7 hours or more, then after shorter ones. This is what your entries show, not a diagnosis.",
+          high: sleepDifference.long.toFixed(1),
+          low: sleepDifference.short.toFixed(1),
+        }
+      : undefined,
+    scatterPoints:
+      sleepPairs.length >= MIN_SLEEP_PAIRS ? sleepPairs.map(toScatterPoint) : undefined,
+    insights,
+    notYet:
+      insights.length === 0 && !sleepDifference
+        ? "No clear patterns yet. Log your mood, what influenced it and how you slept for a week or two, and anything that stands out will appear here."
+        : undefined,
+  };
 }
 
 function averageLevelToCalendarLevel(

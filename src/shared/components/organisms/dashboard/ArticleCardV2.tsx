@@ -44,7 +44,7 @@ export function ArticleCardV2({
 
   const [colorA, colorB] = GRADIENT_STOPS[thumbnailGradient](palette);
 
-  const a11yLabel = `${title}, ${readMinutes} minute read`;
+  const a11yLabel = `${title}, ${readMinutes} minutes`;
 
   return (
     <TouchableOpacity
@@ -101,7 +101,7 @@ export function ArticleCardV2({
               },
             ]}
           >
-            {readMinutes} min read
+            {readMinutes} min
           </Text>
         </View>
       </View>

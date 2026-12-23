@@ -30,6 +30,8 @@ import { NotificationSettingsScreen } from "../../../features/profile/screens/No
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
+import { useAccountProfile } from "../useAccountProfile";
+import { useStoredData } from "../useStoredData";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -48,60 +50,6 @@ interface ProfileAggregates {
   readonly mindfulHours: number;
 }
 
-/** Settings keys holding the account profile, once onboarding persists it. */
-const PROFILE_KEYS = {
-  name: "profile.name",
-  email: "profile.email",
-} as const;
-
-/** The account identity, as far as the app actually knows it. */
-interface AccountProfile {
-  readonly name?: string;
-  readonly email?: string;
-}
-
-/**
- * Read the stored account profile.
- *
- * Truthfulness contract (Phase 1): these keys are empty today — nothing
- * captures a name or email yet (onboarding holds both in local state, which
- * Phase 2 persists). Reading them anyway means both surfaces show their
- * "add your name" prompt now and the real value the moment one exists, instead
- * of the hardcoded "Rayyan Ahmed" they used to show forever.
- *
- * Shared by the dashboard and settings routes so the two cannot disagree about
- * who the user is.
- *
- * @returns the profile, or null while the read is still in flight
- */
-function useAccountProfile(): AccountProfile | null {
-  const { settings, isReady } = useRepositories();
-  const { user } = useAuth();
-  const [profile, setProfile] = React.useState<AccountProfile | null>(null);
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const [name, email] = await Promise.all([
-        settings.getValue(PROFILE_KEYS.name),
-        settings.getValue(PROFILE_KEYS.email),
-      ]);
-      if (cancelled) return;
-      setProfile({ name: name ?? undefined, email: email ?? undefined });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, settings]);
-
-  // The account the user signed in to wins over anything typed locally.
-  return React.useMemo(
-    () => (user ? { name: user.displayName, email: user.email } : profile),
-    [profile, user],
-  );
-}
-
 /** Window used when summing mindful-session duration for the dashboard. */
 const MINDFUL_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const MS_PER_HOUR = 3_600_000;
@@ -112,16 +60,11 @@ function ProfileDashboardRoute({
   ProfileStackParamList,
   "ProfileDashboard"
 >): React.ReactElement {
-  const { mood, journal, chat, mindful, isReady } = useRepositories();
-  const [data, setData] = React.useState<ProfileAggregates | null>(null);
   const profile = useAccountProfile();
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
+  const data = useStoredData<ProfileAggregates>(
+    async ({ mood, journal, chat, mindful }) => {
       const since = Date.now() - MINDFUL_WINDOW_MS;
-      const [moods, journals, conversations, streak, mindfulMs] =
+      const [moods, journals, conversations, streakDays, mindfulMs] =
         await Promise.all([
           mood.list({ limit: 365 }),
           journal.list({ limit: 365 }),
@@ -129,19 +72,15 @@ function ProfileDashboardRoute({
           mood.getStreak(),
           mindful.totalDurationMs({ since }),
         ]);
-      if (cancelled) return;
-      setData({
-        streakDays: streak,
+      return {
+        streakDays,
         sessionCount: conversations.length + journals.length + moods.length,
         mindfulHours: mindfulMs / MS_PER_HOUR,
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [chat, isReady, journal, mindful, mood]);
+      };
+    },
+  );
 
-  if (!isReady || !data || !profile) {
+  if (!data || !profile) {
     return (
       <ScreenSkeleton testID="profile-dashboard-skeleton" />
     );
@@ -169,26 +108,12 @@ function ProfileDashboardRoute({
 
 function AccountSettingsRoute({ navigation }: any): React.ReactElement {
   const { signOut } = useAuth();
-  const { settings, isReady } = useRepositories();
   const profile = useAccountProfile();
-  const [notificationsEnabled, setNotificationsEnabled] = React.useState<
-    boolean | null
-  >(null);
+  const notificationsEnabled = useStoredData(async ({ settings }) =>
+    parseBool(await settings.getValue(NOTIFICATION_KEYS.dailyCheckin), true),
+  );
 
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const raw = await settings.getValue(NOTIFICATION_KEYS.dailyCheckin);
-      if (cancelled) return;
-      setNotificationsEnabled(parseBool(raw, true));
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, settings]);
-
-  if (!isReady || !profile || notificationsEnabled === null) {
+  if (!profile || notificationsEnabled === null) {
     return <ScreenSkeleton testID="account-settings-skeleton" />;
   }
 

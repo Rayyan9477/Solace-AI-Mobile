@@ -1,246 +1,296 @@
-/**
- * Sleep Stack Navigator
- * @description Navigation stack for sleep tracking feature screens.
- *
- * Sprint 4 (prototype v4.2): slimmed to SleepDashboard + SleepInsights.
- * The 8 over-fragmented sleep screens (SleepingScreen, WakeUpScreen,
- * SleepQualityGauge, SleepSummary, NewSleepSchedule, etc.) were deleted;
- * S6 builds SleepLogEntryScreen as the single sleep-log surface.
- *
- * Sprint 11: dashboard wired to the SQLite-backed sleep repository. The
- * `SleepLogEntry` entry-point is **not yet** declared in
- * `SleepStackParamList` — see "Decision points" in the wiring report —
- * so this stack only owns the dashboard + insights routes today. The
- * dashboard's `onLogSleep` no-op will be replaced by a navigate call once
- * the route is added to the param list.
- */
-
+/** Sleep: last night, logging a night, and averages over time. */
 import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import type { SleepStackParamList } from "../../../shared/types/navigation";
+import {
+  createNativeStackNavigator,
+  type NativeStackScreenProps,
+} from "@react-navigation/native-stack";
 
-import { SleepDashboardScreen } from "../../../features/sleep/screens/SleepDashboardScreen";
-import { SleepInsightsScreen } from "../../../features/sleep/screens/SleepInsightsScreen";
-import type {
-  SleepEntry as DashboardSleepEntry,
+import {
+  averageBedtime,
+  averageMinutes,
+  clockTime,
+  lastNight,
+  minutesSlept,
+  type ClockTime,
+} from "../../../features/sleep/nights";
+import {
+  SleepDashboardScreen,
+  type SleepEntry as DashboardSleepEntry,
 } from "../../../features/sleep/screens/SleepDashboardScreen";
+import {
+  SleepInsightsScreen,
+  type SleepRangeDays,
+  type SleepSuggestion,
+} from "../../../features/sleep/screens/SleepInsightsScreen";
+import {
+  SleepLogEntryScreen,
+  type SleepQuality as QualityName,
+} from "../../../features/sleep/screens/SleepLogEntryScreen";
+import { TimePicker } from "../../../shared/components/molecules/pickers/TimePicker";
+import { to24Hour } from "../../../shared/components/molecules/pickers/TimePicker.types";
+import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import type { SleepHistoryDay } from "../../../shared/components/organisms/sleep";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
+import type { SleepStackParamList } from "../../../shared/types/navigation";
+import { localDateKey } from "../../../shared/utils/dates";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
-import type { SleepEntry } from "../../../shared/data/types";
+import { useStoredData } from "../useStoredData";
+
+type Props<Route extends keyof SleepStackParamList> = NativeStackScreenProps<
+  SleepStackParamList,
+  Route
+>;
 
 const Stack = createNativeStackNavigator<SleepStackParamList>();
 
-const WEEK_DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+const DAY_MS = 86_400_000;
+const DEFAULT_BEDTIME: ClockTime = { hours: 23, minutes: 0 };
+const DEFAULT_WAKE: ClockTime = { hours: 7, minutes: 0 };
+/** In order, so that index + 1 is the stored 1–5 quality. */
+const QUALITIES: readonly QualityName[] = [
+  "restless",
+  "light",
+  "okay",
+  "deep",
+  "restorative",
+];
 
-function SleepDashboardRoute({ navigation }: any): React.ReactElement {
-  const { sleep, isReady } = useRepositories();
-  const [entries, setEntries] = React.useState<readonly SleepEntry[] | null>(
-    null,
-  );
+function SleepDashboardRoute({
+  navigation,
+}: Props<"SleepDashboard">): React.ReactElement {
+  const nights = useStoredData(({ sleep }) => sleep.list({ limit: 30 }));
+  if (!nights) return <ScreenSkeleton testID="sleep-dashboard-skeleton" />;
 
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await sleep.list({ limit: 30 });
-      if (cancelled) return;
-      setEntries(list);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, sleep]);
-
-  if (!isReady || !entries) {
-    return (
-      <ScreenSkeleton testID="sleep-dashboard-skeleton" />
-    );
-  }
-
-  // Truthfulness contract (Phase 1): `buildWeekHistory` always returns seven
-  // days, filling unlogged ones with `hours: 0`. With an empty repository that
-  // is a fabricated week, not a real one — pass undefined so the screen shows
-  // its empty state instead.
-  const lastNight = entries[0] ? toDashboardEntry(entries[0]) : undefined;
-  const weekHistory = entries.length > 0 ? buildWeekHistory(entries) : undefined;
-
+  const latest = nights[0];
   return (
     <SleepDashboardScreen
-      lastNight={lastNight}
-      weekHistory={weekHistory}
+      lastNight={latest ? toDashboardEntry(latest) : undefined}
+      // With nothing logged this would be seven empty days posing as a week.
+      weekHistory={latest ? weekHistory(nights) : undefined}
       onBack={() => navigation.goBack()}
-      onLogSleep={() => undefined}
+      onLogSleep={() => navigation.navigate("SleepLogEntry")}
       onMore={() => navigation.navigate("SleepInsights")}
     />
   );
 }
 
-function SleepInsightsRoute({ navigation }: any): React.ReactElement {
-  const { sleep, isReady } = useRepositories();
-  const [entries, setEntries] = React.useState<readonly SleepEntry[] | null>(
-    null,
-  );
+function SleepLogEntryRoute({
+  navigation,
+}: Props<"SleepLogEntry">): React.ReactElement {
+  const { sleep } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [bedtime, setBedtime] = React.useState(DEFAULT_BEDTIME);
+  const [wokeUp, setWokeUp] = React.useState(DEFAULT_WAKE);
+  const [quality, setQuality] = React.useState<QualityName>("okay");
+  const [feelings, setFeelings] = React.useState<string[]>([]);
+  const [picking, setPicking] = React.useState<"bedtime" | "wokeUp" | null>(null);
+  const [saving, setSaving] = React.useState(false);
+  const night = lastNight(bedtime, wokeUp);
 
+  // Logging the same night twice corrects it, starting from what was saved.
+  const saved = useStoredData(async (stored) => ({
+    entry: await stored.sleep.byDate(lastNight(DEFAULT_BEDTIME, DEFAULT_WAKE).date),
+  }));
+  const savedEntry = saved?.entry;
   React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await sleep.list({ limit: 30 });
-      if (cancelled) return;
-      setEntries(list);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, sleep]);
+    if (!savedEntry) return;
+    setBedtime(clockTime(savedEntry.bedtime));
+    setWokeUp(clockTime(savedEntry.wokeUp));
+    setQuality(QUALITIES[(savedEntry.quality ?? 3) - 1] ?? "okay");
+    setFeelings([...(savedEntry.feelings ?? [])]);
+  }, [savedEntry]);
 
-  if (!isReady || !entries) {
-    return (
-      <ScreenSkeleton testID="sleep-insights-skeleton" />
-    );
-  }
+  const handleSave = async (): Promise<void> => {
+    if (saving) return;
+    setSaving(true);
+    const entry = {
+      ...night,
+      quality: (QUALITIES.indexOf(quality) + 1) as SleepQuality,
+      feelings,
+    };
+    try {
+      const existing = await sleep.byDate(night.date);
+      if (existing) await sleep.update(existing.id, entry);
+      else await sleep.create(entry);
+      navigation.goBack();
+    } catch (error) {
+      setSaving(false);
+      reportWriteFailure({
+        operation: "sleep.save",
+        error,
+        message: "We couldn't save this night. It's still here — try again.",
+      });
+    }
+  };
+
+  if (!saved) return <ScreenSkeleton testID="sleep-log-skeleton" />;
+
+  return (
+    <>
+      <SleepLogEntryScreen
+        durationMinutes={minutesSlept(night)}
+        bedtime={formatClock(bedtime)}
+        wokeUp={formatClock(wokeUp)}
+        quality={quality}
+        feelings={feelings}
+        onClose={() => navigation.goBack()}
+        onBedtimePress={() => setPicking("bedtime")}
+        onWokeUpPress={() => setPicking("wokeUp")}
+        onQualityChange={setQuality}
+        onFeelingsChange={setFeelings}
+        onSave={() => void handleSave()}
+      />
+      <Modal
+        visible={picking !== null}
+        title={picking === "wokeUp" ? "Woke up" : "Bedtime"}
+        onDismiss={() => setPicking(null)}
+      >
+        <TimePicker
+          key={picking}
+          testID="sleep-time-picker"
+          value={picking === "wokeUp" ? wokeUp : bedtime}
+          minuteInterval={5}
+          onCancel={() => setPicking(null)}
+          onConfirm={(value) => {
+            const { hours, minutes } = to24Hour(value);
+            (picking === "wokeUp" ? setWokeUp : setBedtime)({ hours, minutes });
+            setPicking(null);
+          }}
+        />
+      </Modal>
+      {failureToast}
+    </>
+  );
+}
+
+function SleepInsightsRoute({
+  navigation,
+}: Props<"SleepInsights">): React.ReactElement {
+  const [range, setRange] = React.useState<SleepRangeDays>(7);
+  const all = useStoredData(({ sleep }) => sleep.list({ limit: 90 }));
+  if (!all) return <ScreenSkeleton testID="sleep-insights-skeleton" />;
+
+  const since = localDateKey(Date.now() - (range - 1) * DAY_MS);
+  const nights = all.filter((night) => night.date >= since);
+  const minutes = averageMinutes(nights);
+  const bedtime = averageBedtime(nights);
+  const rated = nights.flatMap((night) => night.quality ?? []);
+  const figures = [
+    ...(minutes === null ? [] : [{ label: "Average", value: formatDuration(minutes) }]),
+    ...(bedtime ? [{ label: "Bedtime", value: formatClock(bedtime) }] : []),
+    ...(rated.length > 0
+      ? [
+          {
+            label: "Quality",
+            value: `${(rated.reduce((sum, q) => sum + q, 0) / rated.length).toFixed(1)}/5`,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <SleepInsightsScreen
-      selectedRange="1 Week"
-      suggestions={deriveSleepSuggestions(entries)}
+      selectedRange={range}
+      nightsLogged={nights.length}
+      figures={figures}
+      suggestions={suggestionsFor(nights, minutes)}
       onBack={() => navigation.goBack()}
-      onRangeChange={() => undefined}
-      onSuggestionPress={() => undefined}
-      onSeeAllPress={() => undefined}
+      onRangeChange={setRange}
+      onLogSleep={() => navigation.navigate("SleepLogEntry")}
     />
   );
 }
 
-// ---------------------------------------------------------------------------
-// Mappers
-// ---------------------------------------------------------------------------
-
 function toDashboardEntry(entry: SleepEntry): DashboardSleepEntry {
-  const durationMs = entry.wokeUp - entry.bedtime;
-  const durationMinutes = Math.max(0, Math.round(durationMs / 60_000));
-  const bedDate = new Date(entry.bedtime);
-  const wokeDate = new Date(entry.wokeUp);
   return {
-    durationMinutes,
-    qualityPercent: ((entry.quality ?? 3) / 5) * 100,
-    bedtime: formatTime(bedDate),
-    wakeTime: formatTime(wokeDate),
-    stages: deriveDashboardStages(entry, durationMinutes),
+    label:
+      entry.date === localDateKey(Date.now())
+        ? "Last night"
+        : new Date(entry.wokeUp).toLocaleDateString([], {
+            day: "numeric",
+            month: "short",
+            weekday: "short",
+          }),
+    durationMinutes: minutesSlept(entry),
+    quality: entry.quality,
+    bedtime: formatClock(clockTime(entry.bedtime)),
+    wakeTime: formatClock(clockTime(entry.wokeUp)),
+    // Only a sleep tracker can know these. Nobody can log them by hand.
+    stages: entry.stages && {
+      deep: Math.round(entry.stages.deepMinutes),
+      core: Math.round(entry.stages.coreMinutes),
+      rem: Math.round(entry.stages.remMinutes),
+      awake: Math.round(entry.stages.awakeMinutes),
+    },
   };
 }
 
-/**
- * Map a `SleepEntry.stages` payload (migration 002 onwards) into the dashboard
- * component's `{deep, core, rem, awake}` minute totals. Falls back to the
- * legacy even-split heuristic when the entry pre-dates the migration and its
- * `stages` column is NULL.
- */
-function deriveDashboardStages(
-  entry: SleepEntry,
-  durationMinutes: number,
-): DashboardSleepEntry["stages"] {
-  if (entry.stages) {
-    return {
-      deep: Math.max(0, Math.round(entry.stages.deepMinutes)),
-      core: Math.max(0, Math.round(entry.stages.coreMinutes)),
-      rem: Math.max(0, Math.round(entry.stages.remMinutes)),
-      awake: Math.max(0, Math.round(entry.stages.awakeMinutes)),
-    };
-  }
-  // Pre-migration entries: surface evenly so the gauge still renders.
-  return {
-    deep: Math.round(durationMinutes * 0.18),
-    core: Math.round(durationMinutes * 0.55),
-    rem: Math.round(durationMinutes * 0.18),
-    awake: Math.max(0, durationMinutes - Math.round(durationMinutes * 0.91)),
-  };
-}
-
-function buildWeekHistory(entries: readonly SleepEntry[]): SleepHistoryDay[] {
+function weekHistory(nights: readonly SleepEntry[]): SleepHistoryDay[] {
   const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const days: SleepHistoryDay[] = [];
-  for (let offset = 6; offset >= 0; offset -= 1) {
-    const target = new Date(today);
-    target.setDate(today.getDate() - offset);
-    const iso = formatIsoDate(target);
-    const match = entries.find((e) => e.date === iso);
-    const hours = match
-      ? Math.max(0, (match.wokeUp - match.bedtime) / 3_600_000)
-      : 0;
-    days.push({
-      label: WEEK_DAY_LETTERS[target.getDay()] ?? "",
-      hours,
-      isToday: offset === 0,
-    });
-  }
-  return days;
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6 + index);
+    const night = nights.find((entry) => entry.date === localDateKey(day));
+    return {
+      label: DAY_LETTERS[day.getDay()] ?? "",
+      hours: night ? minutesSlept(night) / 60 : 0,
+      isToday: index === 6,
+    };
+  });
 }
 
-function formatTime(date: Date): string {
-  return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-}
+/** Nights needed before the averages are worth commenting on. */
+const MIN_NIGHTS = 3;
 
-function formatIsoDate(d: Date): string {
-  const m = (d.getMonth() + 1).toString().padStart(2, "0");
-  const day = d.getDate().toString().padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
-}
-
-/**
- * Derive sleep-coaching suggestions from the user's recent entries. Returns an
- * empty list when not enough data — the screen renders the suggestions block
- * conditionally on length.
- */
-function deriveSleepSuggestions(
-  entries: readonly SleepEntry[],
-): { id: string; icon: string; iconColor: string; title: string; description: string }[] {
-  if (entries.length === 0) return [];
-  const suggestions: {
-    id: string;
-    icon: string;
-    iconColor: string;
-    title: string;
-    description: string;
-  }[] = [];
-  const avgHours =
-    entries.reduce((sum, e) => sum + (e.wokeUp - e.bedtime), 0) /
-    entries.length /
-    3_600_000;
-  if (avgHours < 7) {
+function suggestionsFor(
+  nights: readonly SleepEntry[],
+  minutes: number | null,
+): SleepSuggestion[] {
+  if (nights.length < MIN_NIGHTS || minutes === null) return [];
+  const suggestions: SleepSuggestion[] = [];
+  if (minutes < 7 * 60) {
     suggestions.push({
       id: "more-sleep",
-      icon: "moon-outline",
-      iconColor: "lavender",
-      title: "Aim for 7+ hours",
-      description: `You averaged ${avgHours.toFixed(1)}h over the last ${entries.length} nights.`,
+      iconName: "moon",
+      hue: "lavender",
+      title: "Under 7 hours on average",
+      description: "Most adults need at least 7. Going to bed 15 minutes earlier is a small first step.",
     });
   }
-  const lowQuality = entries.filter((e) => (e.quality ?? 3) <= 2).length;
-  if (lowQuality >= Math.ceil(entries.length / 3)) {
+  const poor = nights.filter((night) => night.quality !== undefined && night.quality <= 2);
+  if (poor.length * 3 >= nights.length) {
     suggestions.push({
       id: "quality",
-      icon: "flash-outline",
-      iconColor: "peach",
-      title: "Restless nights detected",
-      description: "Try a wind-down ritual 30 min before bed.",
+      iconName: "zap",
+      hue: "peach",
+      title: "Several restless nights",
+      description: `You rated ${poor.length} of ${nights.length} nights restless or light. If it goes on for weeks, it is worth mentioning to a doctor.`,
     });
   }
   return suggestions;
+}
+
+function formatClock({ hours, minutes }: ClockTime): string {
+  return new Date(2000, 0, 1, hours, minutes).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function formatDuration(minutes: number): string {
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
 export function SleepStack(): React.ReactElement {
   return (
     <Stack.Navigator
       initialRouteName="SleepDashboard"
-      screenOptions={{
-        headerShown: false,
-        animation: "slide_from_right",
-      }}
+      screenOptions={{ animation: "slide_from_right", headerShown: false }}
     >
       <Stack.Screen name="SleepDashboard" component={SleepDashboardRoute} />
+      <Stack.Screen name="SleepLogEntry" component={SleepLogEntryRoute} />
       <Stack.Screen name="SleepInsights" component={SleepInsightsRoute} />
     </Stack.Navigator>
   );

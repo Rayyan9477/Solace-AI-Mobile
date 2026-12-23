@@ -89,6 +89,26 @@ jest.mock("@/shared/hooks/useReducedMotion", () => ({
 // ---------------------------------------------------------------------------
 
 const baseProps = {
+  pageSubtitle: "From 23 days you logged",
+  pattern: {
+    title: "Your mood is higher after 7+ hours of sleep.",
+    body: "Average mood after longer nights, then shorter ones.",
+    high: "3.9",
+    low: "3.1",
+  },
+  scatterPoints: [
+    { x: 0.15, y: 0.55, moodLevel: 2 as const },
+    { x: 0.7, y: 0.92, moodLevel: 4 as const },
+  ],
+  insights: [
+    {
+      id: "exercise",
+      iconName: "hash",
+      hue: "sage" as const,
+      title: "Your mood is higher on days you tag exercise",
+      description: "Average 4.2 on those 5 days, 3.1 on the others.",
+    },
+  ],
   onBack: jest.fn(),
 };
 
@@ -116,7 +136,7 @@ describe("MoodInsightsScreen", () => {
 
   it("calls onBack when back button is tapped", () => {
     const onBack = jest.fn();
-    const { getByTestId } = render(<MoodInsightsScreen onBack={onBack} />);
+    const { getByTestId } = render(<MoodInsightsScreen {...baseProps} onBack={onBack} />);
     fireEvent.press(getByTestId("back-button"));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
@@ -131,7 +151,7 @@ describe("MoodInsightsScreen", () => {
   it("renders the page subtitle by default", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     expect(getByTestId("page-subtitle").props.children).toBe(
-      "From 23 days of data · AI-analyzed",
+      "From 23 days you logged",
     );
   });
 
@@ -151,7 +171,7 @@ describe("MoodInsightsScreen", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     expect(getByTestId("pattern-hero")).toBeTruthy();
     expect(getByTestId("pattern-title").props.children).toBe(
-      "You feel calmer after 7+ hours of sleep.",
+      "Your mood is higher after 7+ hours of sleep.",
     );
   });
 
@@ -177,7 +197,7 @@ describe("MoodInsightsScreen", () => {
     expect(getByTestId("pattern-orb").props["data-pulsing"]).toBe("true");
   });
 
-  it("renders the scatter card with default 12 points", () => {
+  it("renders one dot per day", () => {
     const { getByTestId, getAllByTestId } = render(
       <MoodInsightsScreen {...baseProps} />,
     );
@@ -186,7 +206,7 @@ describe("MoodInsightsScreen", () => {
     expect(scatter).toBeTruthy();
     expect(scatter.props.accessibilityLabel).toMatch(/Scatter plot/);
     const dots = getAllByTestId(/^dot-/);
-    expect(dots.length).toBe(12);
+    expect(dots.length).toBe(2);
   });
 
   it("supports custom scatter point count", () => {
@@ -204,12 +224,18 @@ describe("MoodInsightsScreen", () => {
     expect(dots.length).toBe(3);
   });
 
-  it("renders 3 default supporting insight rows", () => {
-    const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
-    expect(getByTestId("insights-list")).toBeTruthy();
-    expect(getByTestId("insight-sun")).toBeTruthy();
-    expect(getByTestId("insight-social")).toBeTruthy();
-    expect(getByTestId("insight-monday")).toBeTruthy();
+  it("shows no chart and no pattern when there is no data for them", () => {
+    const { getByText, queryByTestId } = render(
+      <MoodInsightsScreen
+        pageSubtitle="From 1 day you logged"
+        insights={[]}
+        notYet="No clear patterns yet."
+        onBack={jest.fn()}
+      />,
+    );
+    expect(getByText("No clear patterns yet.")).toBeTruthy();
+    expect(queryByTestId("scatter-card")).toBeNull();
+    expect(queryByTestId("pattern-hero")).toBeNull();
   });
 
   it("renders custom supporting insights", () => {
@@ -228,7 +254,7 @@ describe("MoodInsightsScreen", () => {
       />,
     );
     expect(getByTestId("insight-custom")).toBeTruthy();
-    expect(queryByTestId("insight-sun")).toBeNull();
+    expect(queryByTestId("insight-exercise")).toBeNull();
   });
 
   it("does not render legacy 'Freud' brand text", () => {

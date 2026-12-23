@@ -27,7 +27,9 @@ import {
   BracketLabel,
   GlassCard,
   MoodFace,
+  IconTile,
   MOOD_LEVELS,
+  type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
@@ -88,14 +90,22 @@ export interface HomeArticle {
   thumbnailGradient?: "sage" | "aurora" | "peach" | "lavender";
 }
 
+export interface HomeShortcut {
+  id: string;
+  label: string;
+  iconName: string;
+  hue: IconTileHue;
+  onPress: () => void;
+}
+
 export interface HomeDashboardScreenProps {
-  /** User's first name for the greeting */
-  userName: string;
+  /** First name for the greeting, once we know it */
+  userName?: string;
   /** Today's check-in mood (1–5 or null) */
   todayMood: MoodLevel | null;
   onMoodChange: (_m: MoodLevel | null) => void;
-  /** Solace score (0-100) */
-  solaceScore: number;
+  /** Score from the check-in questionnaire (0-100); null until it is taken */
+  solaceScore: number | null;
   /** Score delta from last week (e.g., +5) */
   solaceDelta?: number;
   /** Streak days */
@@ -111,6 +121,9 @@ export interface HomeDashboardScreenProps {
   onArticlePress: (_id: string) => void;
   onAllPracticesPress: () => void;
   onNotificationsPress: () => void;
+  /** Ways into the parts of the app that have no tab. */
+  shortcuts?: readonly HomeShortcut[];
+  hasUnreadNotifications?: boolean;
   /** Date label override; defaults to computed today */
   dateLabel?: string;
   /**
@@ -128,24 +141,24 @@ export interface HomeDashboardScreenProps {
 
 export const DEFAULT_ARTICLES: HomeArticle[] = [
   {
-    id: "breathing-4-7-8",
+    id: "breath-478",
     title: "4-7-8 calming breath",
     category: "Breathing",
     readMinutes: 4,
     thumbnailGradient: "sage",
   },
   {
-    id: "movement-body-scan",
-    title: "Full body scan release",
-    category: "Movement",
+    id: "body-scan",
+    title: "Body scan",
+    category: "Meditation",
     readMinutes: 10,
     thumbnailGradient: "peach",
   },
   {
-    id: "meditation-loving-kindness",
-    title: "Loving-kindness meditation",
+    id: "loving-kindness",
+    title: "Loving kindness",
     category: "Meditation",
-    readMinutes: 8,
+    readMinutes: 12,
     thumbnailGradient: "lavender",
   },
 ];
@@ -166,6 +179,8 @@ export function HomeDashboardScreen({
   onArticlePress,
   onAllPracticesPress,
   onNotificationsPress,
+  hasUnreadNotifications = false,
+  shortcuts = [],
   dateLabel,
   greeting,
   testID = "home-dashboard-screen",
@@ -210,16 +225,20 @@ export function HomeDashboardScreen({
             ]}
             onPress={onNotificationsPress}
             accessibilityRole="button"
-            accessibilityLabel="Notifications"
+            accessibilityLabel={
+              hasUnreadNotifications ? "Notifications, new" : "Notifications"
+            }
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <AppIcon name="bell" size={18} color={palette.warm[100]} />
+            {hasUnreadNotifications ? (
             <View
               testID="notification-dot"
               style={[styles.notifDot, { backgroundColor: palette.peach[300] }]}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
             />
+            ) : null}
           </TouchableOpacity>
         </View>
 
@@ -231,7 +250,8 @@ export function HomeDashboardScreen({
           accessibilityRole="header"
           style={[styles.greeting, { color: palette.warm[50] }]}
         >
-          {`${resolvedGreeting},\n`}
+          {userName ? `${resolvedGreeting},\n` : `${resolvedGreeting}.`}
+          {userName ? (
           <Text
             style={[
               styles.greetingName,
@@ -240,6 +260,7 @@ export function HomeDashboardScreen({
           >
             {`${userName}.`}
           </Text>
+          ) : null}
         </Text>
 
         {/* ---------------------------------------------------------------- */}
@@ -284,7 +305,7 @@ export function HomeDashboardScreen({
                 >
                   <MoodFace
                     level={level}
-                    size={56}
+                    size={48}
                     selected={isSelected}
                     interactive
                   />
@@ -293,6 +314,31 @@ export function HomeDashboardScreen({
             })}
           </View>
         </GlassCard>
+
+        {shortcuts.length > 0 ? (
+          <View style={styles.shortcutRow} testID="home-shortcuts">
+            {shortcuts.map((shortcut) => (
+              <TouchableOpacity
+                key={shortcut.id}
+                testID={`shortcut-${shortcut.id}`}
+                onPress={shortcut.onPress}
+                accessibilityRole="button"
+                accessibilityLabel={shortcut.label}
+                style={styles.shortcut}
+              >
+                <IconTile
+                  iconName={shortcut.iconName}
+                  hue={shortcut.hue}
+                  size={48}
+                  iconSize={22}
+                />
+                <Text style={[styles.shortcutLabel, { color: palette.warm[200] }]}>
+                  {shortcut.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        ) : null}
 
         {/* ---------------------------------------------------------------- */}
         {/* Stats row: Solace score + streak                                  */}
@@ -303,7 +349,11 @@ export function HomeDashboardScreen({
             testID="solace-tile"
             style={styles.statsTile}
             accessibilityRole="text"
-            accessibilityLabel={`Solace score ${solaceScore} out of 100${deltaLabel ? `, ${deltaLabel}` : ""}`}
+            accessibilityLabel={
+              solaceScore === null
+                ? "No Solace score yet"
+                : `Solace score ${solaceScore} out of 100${deltaLabel ? `, ${deltaLabel}` : ""}`
+            }
           >
             <View style={styles.statsTileHeader}>
               <BracketLabel variant="muted">Solace</BracketLabel>
@@ -325,7 +375,7 @@ export function HomeDashboardScreen({
                 },
               ]}
             >
-              {String(solaceScore)}
+              {solaceScore === null ? "—" : String(solaceScore)}
               <Text
                 style={[
                   styles.statsUnit,
@@ -335,7 +385,7 @@ export function HomeDashboardScreen({
                   },
                 ]}
               >
-                /100
+                {solaceScore === null ? " not yet" : "/100"}
               </Text>
             </Text>
 
@@ -500,7 +550,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   greeting: {
-    fontFamily: "Fraunces_300Light",
+    fontFamily: "Fraunces_400Regular",
     fontSize: 30,
     lineHeight: 34,
     marginTop: 8,
@@ -520,7 +570,6 @@ const styles = StyleSheet.create({
   moodRow: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 8,
     justifyContent: "space-between",
   },
   moodTouchable: {
@@ -558,6 +607,21 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
     paddingHorizontal: 24,
     paddingTop: 16,
+  },
+  shortcut: {
+    alignItems: "center",
+    flex: 1,
+    gap: 8,
+    minHeight: 44,
+  },
+  shortcutLabel: {
+    fontFamily: "Inter_500Medium",
+    fontSize: 12,
+  },
+  shortcutRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 20,
   },
   statsDelta: {
     fontFamily: "FiraCode_400Regular",

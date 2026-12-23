@@ -11,7 +11,21 @@ import {
   type JournalEntry,
 } from "./JournalDashboardScreen";
 
+const entry = (id: string, title: string, mood: string, date: string): JournalEntry => ({
+  id,
+  title,
+  mood,
+  date,
+  moodHue: "sage",
+  preview: "…",
+});
+
 const makeProps = (overrides = {}) => ({
+  entries: [
+    entry("today", "A quiet morning", "Content", "Today"),
+    entry("yesterday", "Letting go", "Down", "Yesterday"),
+    entry("apr-4", "Deadline week", "Struggling", "Apr 4"),
+  ],
   onSearch: jest.fn(),
   onCompose: jest.fn(),
   onViewAll: jest.fn(),
@@ -55,32 +69,51 @@ describe("JournalDashboardScreen", () => {
   });
 
   // 5. Streak subline
-  it("renders the streak subline with month and day count", () => {
-    const { getByTestId } = render(
-      <JournalDashboardScreen
-        {...makeProps()}
-        monthLabel="March"
-        streakDays={9}
-      />,
+  it("shows a streak only when there is one", () => {
+    const { getByTestId, queryByTestId, rerender } = render(
+      <JournalDashboardScreen {...makeProps()} streakDays={9} />,
     );
-    const sub = getByTestId("streak-subline");
-    expect(sub.props.accessibilityLabel).toBe("March, 9 day streak");
+    expect(getByTestId("streak-subline").props.accessibilityLabel).toBe("9 day streak");
+    rerender(<JournalDashboardScreen {...makeProps()} streakDays={0} />);
+    expect(queryByTestId("streak-subline")).toBeNull();
   });
 
-  // 6. Chart renders
-  it("renders the mood trend chart", () => {
-    const { getByTestId } = render(<JournalDashboardScreen {...makeProps()} />);
+  // 6. Chart renders only with data behind it
+  it("draws the mood chart only when given points", () => {
+    const { getByTestId, queryByTestId, rerender } = render(
+      <JournalDashboardScreen {...makeProps()} />,
+    );
+    expect(queryByTestId("mood-trend-chart")).toBeNull();
+    rerender(
+      <JournalDashboardScreen
+        {...makeProps()}
+        moodTrend={{
+          points: [
+            { x: 0, y: 0.2 },
+            { x: 1, y: 0.8 },
+          ],
+          startLabel: "Apr 1",
+          endLabel: "Apr 9",
+        }}
+      />,
+    );
     expect(getByTestId("mood-trend-chart")).toBeTruthy();
   });
 
-  // 7. AI chip
-  it("renders the AI insight chip", () => {
-    const { getByTestId } = render(<JournalDashboardScreen {...makeProps()} />);
-    expect(getByTestId("ai-chip")).toBeTruthy();
+  // 7. No mood picked means no mood shown
+  it("does not name a mood nobody picked", () => {
+    const { getByTestId } = render(
+      <JournalDashboardScreen
+        {...makeProps({
+          entries: [{ ...entry("x", "Note", "", "Today"), mood: undefined }],
+        })}
+      />,
+    );
+    expect(getByTestId("entry-x").props.accessibilityLabel).toBe("Note, Today");
   });
 
   // 8. Entries list
-  it("renders 3 default entries", () => {
+  it("renders the entries", () => {
     const { getByTestId } = render(<JournalDashboardScreen {...makeProps()} />);
     expect(getByTestId("entry-today")).toBeTruthy();
     expect(getByTestId("entry-yesterday")).toBeTruthy();

@@ -40,62 +40,29 @@ export interface JournalEntry {
   id: string;
   date: string;
   time: string;
-  moodLevel: MoodLevel;
-  moodLabel: string;
+  /** Left out when no mood was picked. */
+  moodLevel?: MoodLevel;
+  moodLabel?: string;
   title: string;
   paragraphs: string[];
-  gratitudeItems: string[];
-  insight: string;
   tags: string[];
   wordCount: number;
-  heartRate: number;
-  weather: string;
   readMinutes: number;
 }
 
 export interface JournalEntryDetailScreenProps {
-  entry?: JournalEntry;
+  entry: JournalEntry;
   onBack: () => void;
   onEdit: () => void;
   testID?: string;
 }
 
 // ---------------------------------------------------------------------------
-// Default fixture
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_JOURNAL_ENTRY: JournalEntry = {
-  id: "default-quiet-morning",
-  date: "Apr 9, 2026",
-  time: "2:45 PM",
-  moodLevel: 4,
-  moodLabel: "Content",
-  title: "A quiet morning",
-  paragraphs: [
-    "Started the day with coffee and that book I've been meaning to finish. The rain outside makes everything feel softer — like the world is holding its breath with me.",
-    "I'm still anxious about the meeting today, but I'm also noticing how much lighter I feel after journaling for the past week. Maybe Solace is onto something with the “small consistent actions” idea.",
-    "Things I'm grateful for right now:",
-  ],
-  gratitudeItems: [
-    "The hum of the rain",
-    "This quiet hour before everyone wakes",
-    "The fact that I'm learning to sit with feelings instead of running",
-  ],
-  insight:
-    "This is the 4th morning entry mentioning gratitude. Your morning routine seems to be a stable anchor — worth protecting.",
-  tags: ["gratitude", "morning"],
-  wordCount: 142,
-  heartRate: 68,
-  weather: "Rain 64°",
-  readMinutes: 4,
-};
-
-// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
 export function JournalEntryDetailScreen({
-  entry = DEFAULT_JOURNAL_ENTRY,
+  entry,
   onBack,
   onEdit,
   testID = "journal-entry-detail-screen",
@@ -159,9 +126,11 @@ export function JournalEntryDetailScreen({
         {/* Mood badge + meta                                                  */}
         {/* ---------------------------------------------------------------- */}
         <View style={styles.moodRow}>
-          <MoodFace level={entry.moodLevel} size={52} />
+          {entry.moodLevel ? <MoodFace level={entry.moodLevel} size={52} /> : null}
           <View style={styles.moodMeta}>
-            <BracketLabel variant="sage">{entry.moodLabel}</BracketLabel>
+            {entry.moodLabel ? (
+              <BracketLabel variant="sage">{entry.moodLabel}</BracketLabel>
+            ) : null}
             <Text
               style={[styles.moodTime, { color: palette.warm[500] }]}
               accessibilityLabel={`${entry.time}, ${entry.readMinutes} minute read`}
@@ -196,60 +165,7 @@ export function JournalEntryDetailScreen({
             </Text>
           ))}
 
-          {entry.gratitudeItems.length > 0 ? (
-            <View
-              style={styles.gratitudeList}
-              testID="gratitude-list"
-              accessibilityRole="list"
-            >
-              {entry.gratitudeItems.map((item, idx) => (
-                <View
-                  key={`gratitude-${idx}`}
-                  testID={`gratitude-item-${idx}`}
-                  style={styles.gratitudeRow}
-                  accessibilityRole="text"
-                >
-                  <Text
-                    style={[
-                      styles.gratitudeBullet,
-                      { color: palette.warm[200] },
-                    ]}
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                  >
-                    —
-                  </Text>
-                  <Text
-                    style={[styles.gratitudeText, { color: palette.warm[200] }]}
-                  >
-                    {item}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          ) : null}
         </View>
-
-        {/* ---------------------------------------------------------------- */}
-        {/* AI insight                                                         */}
-        {/* ---------------------------------------------------------------- */}
-        <GlassAuroraCard
-          testID="insight-card"
-          radius={20}
-          style={styles.insightCard}
-          accessibilityRole="text"
-          accessibilityLabel={`Solace noticed: ${entry.insight}`}
-        >
-          <View style={styles.insightInner}>
-            <View style={styles.insightHeader}>
-              <AppIcon name="sparkles" size={14} color={palette.sage[300]} />
-              <BracketLabel variant="sage">Solace noticed</BracketLabel>
-            </View>
-            <Text style={[styles.insightBody, { color: palette.warm[200] }]}>
-              {entry.insight}
-            </Text>
-          </View>
-        </GlassAuroraCard>
 
         {/* ---------------------------------------------------------------- */}
         {/* Tags                                                               */}
@@ -280,30 +196,10 @@ export function JournalEntryDetailScreen({
           style={styles.metadataRow}
           testID="metadata-row"
           accessibilityRole="text"
-          accessibilityLabel={`${entry.wordCount} words. Heart rate ${entry.heartRate} bpm. ${entry.weather}.`}
+          accessibilityLabel={`${entry.wordCount} words`}
         >
           <Text style={[styles.metadataText, { color: palette.warm[500] }]}>
             {`${entry.wordCount} words`}
-          </Text>
-          <View
-            style={[styles.metaDot, { backgroundColor: palette.warm[500] }]}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          />
-          <Text style={[styles.metadataText, { color: palette.warm[500] }]}>
-            {"HR "}
-            <Text style={[styles.metadataAccent, { color: palette.warm[200] }]}>
-              {String(entry.heartRate)}
-            </Text>
-            {" bpm"}
-          </Text>
-          <View
-            style={[styles.metaDot, { backgroundColor: palette.warm[500] }]}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          />
-          <Text style={[styles.metadataText, { color: palette.warm[500] }]}>
-            {entry.weather}
           </Text>
         </View>
       </ScrollView>

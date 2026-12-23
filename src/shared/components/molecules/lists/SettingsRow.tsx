@@ -63,7 +63,7 @@ export function SettingsRow({
   const resolvedShowChevron =
     showChevron !== undefined
       ? showChevron
-      : !rightSlot && !value && badgeCount === undefined;
+      : !rightSlot && !value && !badgeCount;
 
   const handlePress = onPress
     ? () => {
@@ -117,7 +117,7 @@ export function SettingsRow({
         <Text style={[styles.valueText, { color: palette.warm[400] }]}>
           {value}
         </Text>
-      ) : badgeCount !== undefined ? (
+      ) : badgeCount ? (
         <View
           style={[styles.badge, { backgroundColor: palette.peach[300] }]}
           accessibilityLabel={`${badgeCount} notifications`}

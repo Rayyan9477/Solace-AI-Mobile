@@ -1,383 +1,214 @@
-/**
- * SleepInsightsScreen Component
- * @description Sleep analytics dashboard with time range tabs, timeline chart,
- *   chart legend, and AI-powered suggestion cards
- * @task Task 3.10.7: Sleep Insights Screen (Screen 95)
- */
-
+/** Sleep insights: averages over the nights a person has logged. */
 import React from "react";
 import {
-  View,
-  Text,
-  TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { palette, colors } from "../../../shared/theme";
 
-interface Suggestion {
+import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { ScreenContainer } from "@/shared/components/atoms/layout";
+import {
+  BracketLabel,
+  GlassCard,
+  IconTile,
+  type IconTileHue,
+} from "@/shared/components/primitives";
+import { useTheme } from "@/shared/theme/useTheme";
+
+export const SLEEP_RANGES = [
+  { days: 7, label: "7 days" },
+  { days: 30, label: "30 days" },
+  { days: 90, label: "90 days" },
+] as const;
+
+export type SleepRangeDays = (typeof SLEEP_RANGES)[number]["days"];
+
+export interface SleepFigure {
+  label: string;
+  value: string;
+}
+
+export interface SleepSuggestion {
   id: string;
-  icon: string;
-  iconColor: string;
+  iconName: string;
+  hue: IconTileHue;
   title: string;
   description: string;
 }
 
-interface SleepInsightsScreenProps {
-  selectedRange: string;
-  suggestions: Suggestion[];
+export interface SleepInsightsScreenProps {
+  selectedRange: SleepRangeDays;
+  /** How many nights in the range were logged. */
+  nightsLogged: number;
+  figures: readonly SleepFigure[];
+  suggestions: readonly SleepSuggestion[];
   onBack: () => void;
-  onRangeChange: (range: string) => void;
-  onSuggestionPress: (id: string) => void;
-  onSeeAllPress: () => void;
+  onRangeChange: (days: SleepRangeDays) => void;
+  onLogSleep: () => void;
 }
-
-const TIME_RANGES = ["1 Day", "1 Week", "1 Month", "1 Year", "All Time"];
-const TIME_LABELS = ["11:00", "12:00", "13:00", "14:00", "15:00"];
-
-const LEGEND_ITEMS = [
-  { label: "Core", color: palette.sage[300] },
-  { label: "REM", color: palette.accent.orange },
-  { label: "Post-REM", color: palette.aurora[500] },
-];
 
 export function SleepInsightsScreen({
   selectedRange,
+  nightsLogged,
+  figures,
   suggestions,
   onBack,
   onRangeChange,
-  onSuggestionPress,
-  onSeeAllPress,
+  onLogSleep,
 }: SleepInsightsScreenProps): React.ReactElement {
+  const { palette, typography } = useTheme();
+  const { fontFamily } = typography;
+  const body = { color: palette.warm[400], fontFamily: fontFamily.sans };
+
   return (
-    <View testID="sleep-insights-screen" style={styles.container}>
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity
-            testID="back-button"
-            style={styles.backButton}
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-          >
-            <Text style={styles.backIcon}>{"\u263E"}</Text>
-          </TouchableOpacity>
-        </View>
+    <ScreenContainer
+      testID="sleep-insights-screen"
+      backgroundColor={palette.midnight[950]}
+    >
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <TouchableOpacity
+          testID="back-button"
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+          style={[
+            styles.back,
+            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+          ]}
+        >
+          <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
+        </TouchableOpacity>
 
-        <Text style={styles.title}>Sleep Insights</Text>
+        <BracketLabel variant="muted">Sleep</BracketLabel>
+        <Text
+          accessibilityRole="header"
+          style={[
+            styles.title,
+            { color: palette.warm[50], fontFamily: fontFamily.displayRegular },
+          ]}
+        >
+          Your nights
+        </Text>
 
-        {/* Time Range Selector */}
-        <View testID="time-range-selector" style={styles.timeRangeSelector}>
-          {TIME_RANGES.map((range) => {
-            const isSelected = range === selectedRange;
+        <View style={styles.ranges} accessibilityRole="radiogroup" accessibilityLabel="Period">
+          {SLEEP_RANGES.map(({ days, label }) => {
+            const selected = days === selectedRange;
             return (
               <TouchableOpacity
-                key={range}
-                testID={`time-range-tab-${range}`}
+                key={days}
+                testID={`range-${days}`}
+                onPress={() => onRangeChange(days)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: selected }}
+                accessibilityLabel={label}
                 style={[
-                  styles.timeRangeTab,
-                  isSelected && styles.timeRangeTabSelected,
+                  styles.range,
+                  {
+                    backgroundColor: selected ? palette.aurora[300] : palette.midnight[800],
+                  },
                 ]}
-                onPress={() => onRangeChange(range)}
-                accessibilityRole="button"
-                accessibilityLabel={`Select ${range} range`}
               >
                 <Text
-                  style={[
-                    styles.timeRangeText,
-                    isSelected && styles.timeRangeTextSelected,
-                  ]}
+                  style={{
+                    color: selected ? palette.midnight[950] : palette.warm[200],
+                    fontFamily: fontFamily.sansMedium,
+                  }}
                 >
-                  {range}
+                  {label}
                 </Text>
               </TouchableOpacity>
             );
           })}
         </View>
 
-        {/* Sleep Timeline Chart */}
-        <View testID="sleep-timeline-chart" style={styles.chartCard}>
-          {/* Irregularity Marker */}
-          <View testID="irregularity-marker" style={styles.irregularityMarker}>
-            <Text style={styles.irregularityText}>Sleep Irregularity</Text>
-          </View>
-
-          {/* Chart Bars */}
-          <View style={styles.chartBars}>
-            <View
-              style={[
-                styles.chartBar,
-                { backgroundColor: palette.sage[300], width: "60%" },
-              ]}
-            />
-            <View
-              style={[
-                styles.chartBar,
-                {
-                  backgroundColor: palette.accent.orange,
-                  width: "30%",
-                  marginLeft: "60%",
-                },
-              ]}
-            />
-            <View
-              style={[
-                styles.chartBar,
-                {
-                  backgroundColor: palette.aurora[500],
-                  width: "20%",
-                  marginLeft: "70%",
-                },
-              ]}
-            />
-          </View>
-
-          {/* Time Axis */}
-          <View style={styles.timeAxis}>
-            {TIME_LABELS.map((label) => (
-              <Text key={label} style={styles.timeLabel}>
-                {label}
-              </Text>
-            ))}
-          </View>
-
-          {/* Legend */}
-          <View testID="chart-legend" style={styles.legend}>
-            {LEGEND_ITEMS.map((item) => (
-              <View key={item.label} style={styles.legendItem}>
-                <View
-                  style={[styles.legendDot, { backgroundColor: item.color }]}
-                />
-                <Text style={styles.legendText}>{item.label}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {/* AI Suggestions Header */}
-        <View style={styles.suggestionsHeader}>
-          <Text style={styles.suggestionsTitle}>AI Suggestions</Text>
-          <TouchableOpacity
-            testID="see-all-button"
-            onPress={onSeeAllPress}
-            accessibilityRole="button"
-            accessibilityLabel="See all suggestions"
-          >
-            <Text style={styles.seeAllText}>See All</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Suggestion Cards */}
-        {suggestions.map((suggestion) => (
-          <TouchableOpacity
-            key={suggestion.id}
-            testID={`suggestion-card-${suggestion.id}`}
-            style={styles.suggestionCard}
-            onPress={() => onSuggestionPress(suggestion.id)}
-            accessibilityRole="button"
-            accessibilityLabel={`${suggestion.title}: ${suggestion.description}`}
-          >
-            <View
-              testID={`suggestion-icon-${suggestion.id}`}
-              style={[
-                styles.suggestionIconBadge,
-                { backgroundColor: suggestion.iconColor },
-              ]}
+        {nightsLogged === 0 ? (
+          <GlassCard radius={20} style={styles.empty} testID="sleep-insights-empty">
+            <Text style={body}>No nights logged in this period.</Text>
+            <TouchableOpacity
+              testID="log-sleep-link"
+              onPress={onLogSleep}
+              accessibilityRole="button"
+              style={styles.link}
             >
-              <Text style={styles.suggestionIcon}>{suggestion.icon}</Text>
-            </View>
-            <View style={styles.suggestionContent}>
-              <Text style={styles.suggestionTitle}>{suggestion.title}</Text>
-              <Text style={styles.suggestionDescription}>
-                {suggestion.description}
+              <Text style={{ color: palette.aurora[300], fontFamily: fontFamily.sansMedium }}>
+                Log last night
               </Text>
-            </View>
-            <Text
-              testID={`suggestion-chevron-${suggestion.id}`}
-              style={styles.chevron}
-            >
-              {"\u203A"}
+            </TouchableOpacity>
+          </GlassCard>
+        ) : (
+          <>
+            <Text testID="nights-logged" style={body}>
+              {nightsLogged === 1 ? "From 1 night" : `From ${nightsLogged} nights`}
             </Text>
-          </TouchableOpacity>
+            <View style={styles.figures}>
+              {figures.map(({ label, value }) => (
+                <GlassCard key={label} radius={20} style={styles.figure}>
+                  <BracketLabel variant="muted">{label}</BracketLabel>
+                  <Text
+                    style={[
+                      styles.value,
+                      { color: palette.warm[50], fontFamily: fontFamily.displayRegular },
+                    ]}
+                  >
+                    {value}
+                  </Text>
+                </GlassCard>
+              ))}
+            </View>
+          </>
+        )}
+
+        {suggestions.map((suggestion) => (
+          <GlassCard
+            key={suggestion.id}
+            testID={`suggestion-${suggestion.id}`}
+            radius={16}
+            style={styles.suggestion}
+          >
+            <View style={styles.suggestionRow}>
+              <IconTile iconName={suggestion.iconName} hue={suggestion.hue} size={40} iconSize={20} />
+              <View style={styles.suggestionText}>
+                <Text style={{ color: palette.warm[50], fontFamily: fontFamily.sansMedium }}>
+                  {suggestion.title}
+                </Text>
+                <Text style={body}>{suggestion.description}</Text>
+              </View>
+            </View>
+          </GlassCard>
         ))}
       </ScrollView>
-    </View>
+    </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  backButton: {
+  back: {
     alignItems: "center",
+    borderRadius: 22,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: "center",
+    marginBottom: 20,
+    width: 44,
+  },
+  empty: { gap: 8, padding: 20 },
+  figure: { flexBasis: 140, flexGrow: 1, gap: 8, padding: 16 },
+  figures: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginVertical: 12 },
+  link: { justifyContent: "center", minHeight: 44 },
+  range: {
+    borderRadius: 999,
     justifyContent: "center",
     minHeight: 44,
-    minWidth: 44,
+    paddingHorizontal: 16,
   },
-  backIcon: {
-    color: colors.text.primary,
-    fontSize: 24,
-  },
-  chartBar: {
-    borderRadius: 4,
-    height: 12,
-    marginBottom: 4,
-    position: "absolute",
-  },
-  chartBars: {
-    height: 48,
-    marginTop: 16,
-    position: "relative",
-  },
-  chartCard: {
-    backgroundColor: colors.background.secondary,
-    borderRadius: 16,
-    marginHorizontal: 24,
-    marginTop: 20,
-    padding: 16,
-  },
-  chevron: {
-    color: palette.opacity.white30,
-    fontSize: 24,
-    fontWeight: "300",
-  },
-  container: {
-    backgroundColor: colors.background.primary,
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 16,
-  },
-  irregularityMarker: {
-    alignSelf: "flex-end",
-    backgroundColor: colors.background.tertiary,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  irregularityText: {
-    color: colors.text.primary,
-    fontSize: 11,
-    fontWeight: "600",
-  },
-  legend: {
-    flexDirection: "row",
-    gap: 20,
-    justifyContent: "center",
-    marginTop: 12,
-  },
-  legendDot: {
-    borderRadius: 4,
-    height: 8,
-    width: 8,
-  },
-  legendItem: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 6,
-  },
-  legendText: {
-    color: palette.opacity.white60,
-    fontSize: 12,
-    fontWeight: "500",
-  },
-  scrollContent: {
-    paddingBottom: 48,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  seeAllText: {
-    color: palette.green[450],
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  suggestionCard: {
-    alignItems: "center",
-    flexDirection: "row",
-    marginHorizontal: 24,
-    paddingVertical: 14,
-  },
-  suggestionContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  suggestionDescription: {
-    color: palette.opacity.white60,
-    fontSize: 13,
-    marginTop: 2,
-  },
-  suggestionIcon: {
-    fontSize: 16,
-  },
-  suggestionIconBadge: {
-    alignItems: "center",
-    borderRadius: 20,
-    height: 40,
-    justifyContent: "center",
-    width: 40,
-  },
-  suggestionTitle: {
-    color: colors.text.primary,
-    fontSize: 15,
-    fontWeight: "700",
-  },
-  suggestionsHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 28,
-    paddingHorizontal: 24,
-  },
-  suggestionsTitle: {
-    color: colors.text.primary,
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  timeAxis: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 8,
-  },
-  timeLabel: {
-    color: palette.opacity.white60,
-    fontSize: 11,
-  },
-  timeRangeSelector: {
-    flexDirection: "row",
-    gap: 4,
-    marginTop: 20,
-    paddingHorizontal: 24,
-  },
-  timeRangeTab: {
-    borderColor: "transparent",
-    borderRadius: 16,
-    borderWidth: 0,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  timeRangeTabSelected: {
-    borderColor: colors.text.primary,
-    borderWidth: 1,
-  },
-  timeRangeText: {
-    color: palette.opacity.white60,
-    fontSize: 13,
-    fontWeight: "500",
-  },
-  timeRangeTextSelected: {
-    color: colors.text.primary,
-  },
-  title: {
-    color: colors.text.primary,
-    fontSize: 28,
-    fontWeight: "800",
-    paddingHorizontal: 24,
-  },
+  ranges: { flexDirection: "row", gap: 8, marginVertical: 20 },
+  scroll: { paddingBottom: 32, paddingHorizontal: 24, paddingTop: 12 },
+  suggestion: { marginBottom: 12, padding: 14 },
+  suggestionRow: { alignItems: "center", flexDirection: "row", gap: 12 },
+  suggestionText: { flex: 1, gap: 2 },
+  title: { fontSize: 30, lineHeight: 36, marginTop: 4 },
+  value: { fontSize: 24, lineHeight: 30 },
 });
-
-export default SleepInsightsScreen;

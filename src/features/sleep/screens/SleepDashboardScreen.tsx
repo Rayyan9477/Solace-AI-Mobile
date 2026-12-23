@@ -4,7 +4,7 @@
  * Night-sky LinearGradient backdrop with StarField + lavender SmokeBlob,
  * mini-header (back / "[ Sleep ]" / more), HeroCard "Last night" duration,
  * GlassCard with SleepStagesBar + 4-col stage grid, GlassAuroraCard insight,
- * GlassCard 7-day HistoryBars, and a primary "Log tonight's sleep" CTA.
+ * GlassCard 7-day HistoryBars, and a primary "Log last night's sleep" CTA.
  *
  * Maps to `prototypes/screens/11-sleep.js`.
  */
@@ -27,7 +27,6 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
   BracketLabel,
-  GlassAuroraCard,
   GlassCard,
   HeroCard,
   SmokeBlob,
@@ -46,14 +45,16 @@ import {
 export interface SleepEntry {
   /** Total sleep duration in minutes */
   durationMinutes: number;
-  /** Quality percentage 0-100 */
-  qualityPercent: number;
+  /** Which night, e.g. "Last night" or "Tue, Jun 9" */
+  label?: string;
+  /** How it was rated, 1–5 */
+  quality?: number;
   /** Bedtime display string e.g. "11:14 PM" */
   bedtime: string;
   /** Wake time display string e.g. "7:02 AM" */
   wakeTime: string;
-  /** Stage breakdown in minutes */
-  stages: {
+  /** Minutes in each stage, when a tracker measured them */
+  stages?: {
     deep: number;
     core: number;
     rem: number;
@@ -111,6 +112,11 @@ export function SleepDashboardScreen({
   const hasEntry = lastNight !== undefined;
   const history = weekHistory ?? [];
   const hasHistory = history.length > 0;
+  const alreadyLogged = lastNight?.label === "Last night";
+  // Days with nothing logged are gaps, not nights without sleep.
+  const slept = history.filter((day) => day.hours > 0);
+  const averageHours =
+    slept.reduce((sum, day) => sum + day.hours, 0) / Math.max(1, slept.length);
 
   const { h, m } = formatHM(lastNight?.durationMinutes ?? 0);
   const stages = lastNight?.stages;
@@ -247,7 +253,7 @@ export function SleepDashboardScreen({
                     { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
                   ]}
                 >
-                  Log a night to see your duration, stages and weekly trend.
+                  Log a night to see how long you slept and your weekly trend.
                 </Text>
               </View>
             </GlassCard>
@@ -267,7 +273,7 @@ export function SleepDashboardScreen({
             <View style={styles.heroBracketRow}>
               <AppIcon name="moon" size={14} color={palette.lavender[300]} />
               <BracketLabel variant="default" style={styles.heroBracket}>
-                Last night
+                {lastNight?.label ?? "Last night"}
               </BracketLabel>
             </View>
 
@@ -301,6 +307,7 @@ export function SleepDashboardScreen({
             </Text>
 
             <View style={styles.heroMetaRow}>
+              {lastNight?.quality ? (
               <View
                 style={[
                   styles.qualityChip,
@@ -315,9 +322,10 @@ export function SleepDashboardScreen({
                   ]}
                 >
                   Quality
-                  <Text style={{ fontFamily: typography.fontFamily.mono }}>{` ${lastNight?.qualityPercent ?? 0}%`}</Text>
+                  <Text style={{ fontFamily: typography.fontFamily.mono }}>{` ${lastNight.quality}/5`}</Text>
                 </Text>
               </View>
+              ) : null}
               <Text
                 style={[
                   styles.heroSchedule,
@@ -332,7 +340,7 @@ export function SleepDashboardScreen({
         )}
 
         {/* Sleep stages — a hypnogram is a claim about measured sleep */}
-        {hasEntry ? (
+        {stages ? (
         <GlassCard radius={20} style={styles.stagesCard} testID="sleep-stages-card">
           <View style={styles.stagesHeader}>
             <Text
@@ -343,7 +351,7 @@ export function SleepDashboardScreen({
             >
               Sleep stages
             </Text>
-            <BracketLabel variant="muted">Per hypnogram</BracketLabel>
+            <BracketLabel variant="muted">Measured</BracketLabel>
           </View>
 
           <SleepStagesBar
@@ -380,43 +388,6 @@ export function SleepDashboardScreen({
         </GlassCard>
         ) : null}
 
-        {/* Insight — an observation about the user's sleep; needs real data */}
-        {hasEntry ? (
-        <GlassAuroraCard radius={20} style={styles.insightCard}>
-          <View style={styles.insightRow}>
-            <View
-              style={[
-                styles.insightIconWrap,
-                {
-                  backgroundColor: `${palette.sage[300]}${palette.alpha[15]}`,
-                  borderColor: `${palette.sage[300]}${palette.alpha[30]}`,
-                },
-              ]}
-            >
-              <AppIcon name="sparkles" size={16} color={palette.sage[300]} />
-            </View>
-            <View style={styles.insightTextWrap}>
-              <Text
-                style={[
-                  styles.insightTitle,
-                  { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
-                ]}
-              >
-                Your best sleep this week
-              </Text>
-              <Text
-                style={[
-                  styles.insightSubtitle,
-                  { color: palette.warm[500], fontFamily: typography.fontFamily.sans },
-                ]}
-              >
-                You went to bed 30 min earlier — keep it up.
-              </Text>
-            </View>
-          </View>
-        </GlassAuroraCard>
-        ) : null}
-
         {/* Weekly history — only render days we actually have */}
         {hasHistory ? (
         <GlassCard radius={20} style={styles.historyCard} testID="weekly-history-card">
@@ -437,7 +408,7 @@ export function SleepDashboardScreen({
             >
               Avg
               <Text style={{ color: palette.warm[200], fontFamily: typography.fontFamily.mono }}>
-                {" 7.2h"}
+                {` ${averageHours.toFixed(1)}h`}
               </Text>
             </Text>
           </View>
@@ -450,12 +421,12 @@ export function SleepDashboardScreen({
         {/* CTA */}
         <Button
           testID="log-sleep-button"
-          label="Log tonight's sleep"
+          label={alreadyLogged ? "Edit last night" : "Log last night's sleep"}
           variant="primary"
           fullWidth
           onPress={onLogSleep}
-          accessibilityLabel="Log tonight's sleep"
-          leftIcon={<AppIcon name="moon" size={16} color={palette.warm[50]} />}
+          accessibilityLabel={alreadyLogged ? "Edit last night" : "Log last night's sleep"}
+          leftIcon={<AppIcon name="moon" size={16} color={palette.midnight[950]} />}
           style={styles.cta}
         />
       </ScrollView>
@@ -540,33 +511,6 @@ const styles = StyleSheet.create({
     minHeight: 44,
     minWidth: 44,
     width: 44,
-  },
-  insightCard: {
-    marginTop: 16,
-    padding: 16,
-  },
-  insightIconWrap: {
-    alignItems: "center",
-    borderRadius: 12,
-    borderWidth: 1,
-    height: 36,
-    justifyContent: "center",
-    width: 36,
-  },
-  insightRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
-  },
-  insightSubtitle: {
-    fontSize: 11,
-    marginTop: 2,
-  },
-  insightTextWrap: {
-    flex: 1,
-  },
-  insightTitle: {
-    fontSize: 13,
   },
   qualityChip: {
     borderRadius: 999,

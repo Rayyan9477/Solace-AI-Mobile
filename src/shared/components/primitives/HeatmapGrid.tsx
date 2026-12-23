@@ -35,7 +35,8 @@ export interface HeatmapCell {
 }
 
 export interface HeatmapGridProps {
-  cells: HeatmapCell[]; // length = 7 × weeks
+  /** Length = 7 × weeks; null leaves the square empty. */
+  cells: (HeatmapCell | null)[];
   weeks?: number; // default 5 — rows
   cellSize?: number; // default 36
   accessibilityLabel: string;
@@ -60,7 +61,7 @@ export function HeatmapGrid({
   const moodColors = MOOD_COLOR(palette);
 
   // Split flat cells array into rows of 7
-  const rows: HeatmapCell[][] = [];
+  const rows: (HeatmapCell | null)[][] = [];
   for (let r = 0; r < weeks; r++) {
     rows.push(cells.slice(r * 7, r * 7 + 7));
   }
@@ -75,6 +76,14 @@ export function HeatmapGrid({
       {rows.map((row, rowIdx) => (
         <View key={rowIdx} style={styles.row}>
           {row.map((cell, colIdx) => {
+            if (cell === null) {
+              return (
+                <View
+                  key={`${rowIdx}-${colIdx}`}
+                  style={{ height: cellSize, margin: 2, width: cellSize }}
+                />
+              );
+            }
             const fill =
               cell.moodLevel !== null
                 ? moodColors[cell.moodLevel]

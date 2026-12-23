@@ -53,12 +53,12 @@ const sizeSpecs: Record<ButtonSize, SizeSpec> = {
  */
 const variantColors: Record<ButtonVariant, VariantColors> = {
   primary: {
-    background: palette.warm[500],
-    text: palette.warm[50],
+    background: palette.sage[300],
+    text: palette.midnight[950],
     border: "transparent",
-    pressedBackground: palette.midnight[600],
+    pressedBackground: palette.sage[500],
     disabledBackground: palette.midnight[700],
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
   secondary: {
     background: palette.warm[100],
@@ -66,23 +66,23 @@ const variantColors: Record<ButtonVariant, VariantColors> = {
     border: "transparent",
     pressedBackground: palette.warm[200],
     disabledBackground: palette.midnight[700],
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
   outline: {
     background: "transparent",
-    text: palette.warm[500],
+    text: palette.warm[100],
     border: palette.warm[500],
     pressedBackground: `${palette.warm[500]}${palette.alpha[10]}`,
     disabledBackground: "transparent",
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
   ghost: {
     background: "transparent",
-    text: palette.warm[500],
+    text: palette.warm[100],
     border: "transparent",
     pressedBackground: `${palette.warm[500]}${palette.alpha[10]}`,
     disabledBackground: "transparent",
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
   crisis: {
     background: palette.red[500],
@@ -90,7 +90,7 @@ const variantColors: Record<ButtonVariant, VariantColors> = {
     border: palette.red[600],
     pressedBackground: palette.red[600],
     disabledBackground: palette.midnight[700],
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
   link: {
     background: "transparent",
@@ -98,7 +98,7 @@ const variantColors: Record<ButtonVariant, VariantColors> = {
     border: "transparent",
     pressedBackground: "transparent",
     disabledBackground: "transparent",
-    disabledText: palette.warm[500],
+    disabledText: palette.warm[200],
   },
 };
 
@@ -152,7 +152,7 @@ export function Button({
       justifyContent: "center",
       minHeight: Math.max(sizeSpec.height, 44),
       paddingHorizontal: sizeSpec.paddingHorizontal,
-      borderRadius: 8,
+      borderRadius: 999,
       backgroundColor: isDisabled
         ? colors.disabledBackground
         : colors.background,
