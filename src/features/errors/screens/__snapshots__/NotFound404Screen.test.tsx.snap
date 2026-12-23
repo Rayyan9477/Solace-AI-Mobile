@@ -20,464 +20,163 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
   testID="not-found-404-screen"
 >
   <View
-    accessibilityElementsHidden={true}
-    importantForAccessibility="no-hide-descendants"
-    pointerEvents="none"
     style={
-      {
-        "alignItems": "center",
-        "left": 0,
-        "opacity": 0.45,
-        "position": "absolute",
-        "right": 0,
-        "top": 80,
-      }
+      [
+        {
+          "alignSelf": "center",
+          "flex": 1,
+          "width": "100%",
+        },
+        {
+          "maxWidth": 720,
+        },
+      ]
     }
-    testID="not-found-ambient-orb-wrap"
   >
     <View
       accessibilityElementsHidden={true}
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       style={
-        [
-          {
-            "height": 288,
-            "width": 288,
-          },
-          undefined,
-        ]
+        {
+          "alignItems": "center",
+          "left": 0,
+          "opacity": 0.45,
+          "position": "absolute",
+          "right": 0,
+          "top": 80,
+        }
       }
-      testID="not-found-ambient-orb"
+      testID="not-found-ambient-orb-wrap"
     >
       <View
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
         style={
           [
             {
-              "bottom": 0,
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
+              "height": 288,
+              "width": 288,
             },
-            {
-              "opacity": 1,
-              "transform": [
-                {
-                  "scale": 1,
-                },
-              ],
-            },
+            undefined,
           ]
         }
+        testID="not-found-ambient-orb"
       >
-        <RNSVGSvgView
-          bbHeight={288}
-          bbWidth={288}
-          focusable={false}
-          height={288}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 288,
-                "width": 288,
-              },
-            ]
-          }
-          width={288}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4278190080,
-                "type": 0,
-              }
-            }
-          >
-            <RNSVGDefs>
-              <RNSVGRadialGradient
-                cx="30%"
-                cy="30%"
-                fx="30%"
-                fy="30%"
-                gradient={
-                  [
-                    0,
-                    -1801730896,
-                    0.35,
-                    1466667007,
-                    0.6,
-                    866687712,
-                    0.75,
-                    11049696,
-                  ]
-                }
-                gradientTransform={null}
-                gradientUnits={0}
-                name="breath-cool-288"
-                rx="60%"
-                ry="60%"
-              />
-            </RNSVGDefs>
-            <RNSVGEllipse
-              cx={144}
-              cy={144}
-              fill={
-                {
-                  "brushRef": "breath-cool-288",
-                  "type": 1,
-                }
-              }
-              propList={
-                [
-                  "fill",
-                ]
-              }
-              rx={144}
-              ry={144}
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "flexDirection": "row",
-        "paddingHorizontal": 24,
-        "paddingTop": 12,
-      }
-    }
-  >
-    <View
-      accessibilityLabel="Go back"
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      collapsable={false}
-      focusable={true}
-      hitSlop={
-        {
-          "bottom": 8,
-          "left": 8,
-          "right": 8,
-          "top": 8,
-        }
-      }
-      onClick={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        {
-          "alignItems": "center",
-          "backgroundColor": "#0E1430",
-          "borderColor": "#202A55",
-          "borderRadius": 22,
-          "borderWidth": 1,
-          "height": 44,
-          "justifyContent": "center",
-          "opacity": 1,
-          "width": 44,
-        }
-      }
-      testID="not-found-back-button"
-    >
-      <Text />
-    </View>
-  </View>
-  <RCTScrollView
-    contentContainerStyle={
-      {
-        "alignItems": "center",
-        "flexGrow": 1,
-        "justifyContent": "center",
-        "paddingBottom": 40,
-        "paddingHorizontal": 24,
-        "paddingTop": 16,
-      }
-    }
-    showsVerticalScrollIndicator={false}
-  >
-    <View>
-      <View
-        accessibilityLabel="Page not found"
-        accessibilityRole="image"
-        style={
-          {
-            "alignItems": "center",
-            "height": 160,
-            "justifyContent": "center",
-            "marginBottom": 16,
-            "marginTop": 8,
-            "position": "relative",
-            "width": "100%",
-          }
-        }
-        testID="not-found-hero"
-      >
-        <Text
-          accessibilityElementsHidden={true}
-          importantForAccessibility="no-hide-descendants"
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_300Light",
-                "fontSize": 120,
-                "letterSpacing": -4,
-                "lineHeight": 120,
-                "opacity": 0.06,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-          testID="not-found-ghost-404"
-        >
-          404
-        </Text>
         <View
-          accessibilityElementsHidden={true}
-          importantForAccessibility="no-hide-descendants"
-          pointerEvents="none"
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "opacity": 1,
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              },
+            ]
           }
         >
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            pointerEvents="none"
+          <RNSVGSvgView
+            bbHeight={288}
+            bbWidth={288}
+            focusable={false}
+            height={288}
             style={
               [
                 {
-                  "height": 144,
-                  "width": 144,
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
                 },
-                undefined,
+                {
+                  "flex": 0,
+                  "height": 288,
+                  "width": 288,
+                },
               ]
             }
-            testID="not-found-compass"
+            width={288}
           >
-            <View
-              style={
-                [
-                  {
-                    "bottom": 0,
-                    "left": 0,
-                    "position": "absolute",
-                    "right": 0,
-                    "top": 0,
-                  },
-                  {
-                    "opacity": 1,
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
               }
             >
-              <RNSVGSvgView
-                bbHeight={144}
-                bbWidth={144}
-                focusable={false}
-                height={144}
-                style={
+              <RNSVGDefs>
+                <RNSVGRadialGradient
+                  cx="30%"
+                  cy="30%"
+                  fx="30%"
+                  fy="30%"
+                  gradient={
+                    [
+                      0,
+                      -1801730896,
+                      0.35,
+                      1466667007,
+                      0.6,
+                      866687712,
+                      0.75,
+                      11049696,
+                    ]
+                  }
+                  gradientTransform={null}
+                  gradientUnits={0}
+                  name="breath-cool-288"
+                  rx="60%"
+                  ry="60%"
+                />
+              </RNSVGDefs>
+              <RNSVGEllipse
+                cx={144}
+                cy={144}
+                fill={
+                  {
+                    "brushRef": "breath-cool-288",
+                    "type": 1,
+                  }
+                }
+                propList={
                   [
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                    },
-                    {
-                      "flex": 0,
-                      "height": 144,
-                      "width": 144,
-                    },
+                    "fill",
                   ]
                 }
-                width={144}
-              >
-                <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4278190080,
-                      "type": 0,
-                    }
-                  }
-                >
-                  <RNSVGDefs>
-                    <RNSVGRadialGradient
-                      cx="30%"
-                      cy="30%"
-                      fx="30%"
-                      fy="30%"
-                      gradient={
-                        [
-                          0,
-                          -1801730896,
-                          0.35,
-                          1466667007,
-                          0.6,
-                          866687712,
-                          0.75,
-                          11049696,
-                        ]
-                      }
-                      gradientTransform={null}
-                      gradientUnits={0}
-                      name="breath-cool-144"
-                      rx="60%"
-                      ry="60%"
-                    />
-                  </RNSVGDefs>
-                  <RNSVGEllipse
-                    cx={72}
-                    cy={72}
-                    fill={
-                      {
-                        "brushRef": "breath-cool-144",
-                        "type": 1,
-                      }
-                    }
-                    propList={
-                      [
-                        "fill",
-                      ]
-                    }
-                    rx={72}
-                    ry={72}
-                  />
-                </RNSVGGroup>
-              </RNSVGSvgView>
-            </View>
-          </View>
+                rx={144}
+                ry={144}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
         </View>
       </View>
-      <View
-        testID="not-found-bracket"
-      >
-        <Text
-          accessibilityLabel="This page doesn't exist"
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 10,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "marginBottom": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          [ THIS PAGE DOESN'T EXIST ]
-        </Text>
-      </View>
-      <Text
-        accessibilityRole="header"
-        style={
-          [
-            {
-              "fontFamily": "Fraunces_300Light",
-              "fontSize": 26,
-              "lineHeight": 30,
-              "marginBottom": 12,
-              "textAlign": "center",
-            },
-            {
-              "color": "#F5F1EA",
-            },
-          ]
+    </View>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "paddingHorizontal": 24,
+          "paddingTop": 12,
         }
-        testID="not-found-headline"
-      >
-        Let's get you
-
-        <Text
-          style={
-            {
-              "fontFamily": "Fraunces_400Regular_Italic",
-              "fontStyle": "italic",
-            }
-          }
-        >
-          back to calm.
-        </Text>
-      </Text>
-      <Text
-        accessibilityRole="text"
-        style={
-          [
-            {
-              "fontFamily": "Inter_400Regular",
-              "fontSize": 13,
-              "lineHeight": 19,
-              "marginBottom": 24,
-              "maxWidth": 260,
-              "textAlign": "center",
-            },
-            {
-              "color": "#8B95A8",
-            },
-          ]
-        }
-        testID="not-found-subtitle"
-      >
-        The page you're looking for has moved, or perhaps it was never here.
-      </Text>
+      }
+    >
       <View
-        accessibilityLabel="Back home"
+        accessibilityLabel="Go back"
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": false,
+            "busy": undefined,
             "checked": undefined,
-            "disabled": false,
+            "disabled": undefined,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -493,9 +192,15 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
         accessible={true}
         collapsable={false}
         focusable={true}
-        onBlur={[Function]}
+        hitSlop={
+          {
+            "bottom": 8,
+            "left": 8,
+            "right": 8,
+            "top": 8,
+          }
+        }
         onClick={[Function]}
-        onFocus={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
         onResponderRelease={[Function]}
@@ -503,79 +208,389 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
         onResponderTerminationRequest={[Function]}
         onStartShouldSetResponder={[Function]}
         style={
-          [
+          {
+            "alignItems": "center",
+            "backgroundColor": "#0E1430",
+            "borderColor": "#202A55",
+            "borderRadius": 22,
+            "borderWidth": 1,
+            "height": 44,
+            "justifyContent": "center",
+            "opacity": 1,
+            "width": 44,
+          }
+        }
+        testID="not-found-back-button"
+      >
+        <Text />
+      </View>
+    </View>
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "alignItems": "center",
+          "flexGrow": 1,
+          "justifyContent": "center",
+          "paddingBottom": 40,
+          "paddingHorizontal": 24,
+          "paddingTop": 16,
+        }
+      }
+      showsVerticalScrollIndicator={false}
+    >
+      <View>
+        <View
+          accessibilityLabel="Page not found"
+          accessibilityRole="image"
+          style={
             {
               "alignItems": "center",
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderRadius": 999,
-              "borderWidth": 0,
-              "flexDirection": "row",
+              "height": 160,
               "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
-              "width": "100%",
-            },
-            {},
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderRadius": 28,
+              "marginBottom": 16,
               "marginTop": 8,
-              "maxWidth": 320,
+              "position": "relative",
               "width": "100%",
-            },
-          ]
-        }
-        testID="not-found-home-button"
-      >
-        <View
-          style={
-            [
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              },
-              {
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
-          }
-        >
-          <View
-            style={
-              {
-                "marginRight": 8,
-              }
             }
-          >
-            <Text />
-          </View>
+          }
+          testID="not-found-hero"
+        >
           <Text
-            numberOfLines={1}
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
             style={
               [
                 {
-                  "color": "#040818",
-                  "fontSize": 16,
-                  "fontWeight": "600",
+                  "fontFamily": "Fraunces_300Light",
+                  "fontSize": 120,
+                  "letterSpacing": -4,
+                  "lineHeight": 120,
+                  "opacity": 0.06,
                   "textAlign": "center",
                 },
                 {
-                  "color": "#040818",
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+            testID="not-found-ghost-404"
+          >
+            404
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            pointerEvents="none"
+            style={
+              {
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "height": 144,
+                    "width": 144,
+                  },
+                  undefined,
+                ]
+              }
+              testID="not-found-compass"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  bbHeight={144}
+                  bbWidth={144}
+                  focusable={false}
+                  height={144}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 144,
+                        "width": 144,
+                      },
+                    ]
+                  }
+                  width={144}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGRadialGradient
+                        cx="30%"
+                        cy="30%"
+                        fx="30%"
+                        fy="30%"
+                        gradient={
+                          [
+                            0,
+                            -1801730896,
+                            0.35,
+                            1466667007,
+                            0.6,
+                            866687712,
+                            0.75,
+                            11049696,
+                          ]
+                        }
+                        gradientTransform={null}
+                        gradientUnits={0}
+                        name="breath-cool-144"
+                        rx="60%"
+                        ry="60%"
+                      />
+                    </RNSVGDefs>
+                    <RNSVGEllipse
+                      cx={72}
+                      cy={72}
+                      fill={
+                        {
+                          "brushRef": "breath-cool-144",
+                          "type": 1,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      rx={72}
+                      ry={72}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          testID="not-found-bracket"
+        >
+          <Text
+            accessibilityLabel="This page doesn't exist"
+            accessibilityRole="text"
+            style={
+              [
+                {
+                  "fontSize": 10,
+                  "lineHeight": 12,
+                },
+                {
+                  "color": "#8AA3FF",
+                  "fontFamily": "FiraCode_500Medium",
+                  "letterSpacing": 1.5,
+                },
+                {
+                  "marginBottom": 8,
+                  "textAlign": "center",
                 },
               ]
             }
           >
-            Back home
+            [ THIS PAGE DOESN'T EXIST ]
           </Text>
         </View>
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontFamily": "Fraunces_300Light",
+                "fontSize": 26,
+                "lineHeight": 30,
+                "marginBottom": 12,
+                "textAlign": "center",
+              },
+              {
+                "color": "#F5F1EA",
+              },
+            ]
+          }
+          testID="not-found-headline"
+        >
+          Let's get you
+
+          <Text
+            style={
+              {
+                "fontFamily": "Fraunces_400Regular_Italic",
+                "fontStyle": "italic",
+              }
+            }
+          >
+            back to calm.
+          </Text>
+        </Text>
+        <Text
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 13,
+                "lineHeight": 19,
+                "marginBottom": 24,
+                "maxWidth": 260,
+                "textAlign": "center",
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ]
+          }
+          testID="not-found-subtitle"
+        >
+          The page you're looking for has moved, or perhaps it was never here.
+        </Text>
+        <View
+          accessibilityLabel="Back home"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#9BC4B0",
+                "borderColor": "transparent",
+                "borderRadius": 999,
+                "borderWidth": 0,
+                "flexDirection": "row",
+                "justifyContent": "center",
+                "minHeight": 44,
+                "paddingHorizontal": 16,
+                "width": "100%",
+              },
+              {},
+              {
+                "backgroundColor": "#9BC4B0",
+                "borderRadius": 28,
+                "marginTop": 8,
+                "maxWidth": 320,
+                "width": "100%",
+              },
+            ]
+          }
+          testID="not-found-home-button"
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "center",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "marginRight": 8,
+                }
+              }
+            >
+              <Text />
+            </View>
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "color": "#040818",
+                    "fontSize": 16,
+                    "fontWeight": "600",
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#040818",
+                  },
+                ]
+              }
+            >
+              Back home
+            </Text>
+          </View>
+        </View>
       </View>
-    </View>
-  </RCTScrollView>
+    </RCTScrollView>
+  </View>
 </View>
 `;

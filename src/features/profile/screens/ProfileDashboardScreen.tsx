@@ -473,6 +473,7 @@ const styles = StyleSheet.create({
   statsRow: {
     flexDirection: "row",
     gap: 10,
+    marginBottom: 16,
     marginTop: 24,
   },
   supportSpacer: {

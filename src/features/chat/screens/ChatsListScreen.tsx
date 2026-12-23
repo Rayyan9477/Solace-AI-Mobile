@@ -10,11 +10,12 @@
  * Maps to `prototypes/screens/24-chat-list.js`.
  */
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
   type StyleProp,
@@ -59,9 +60,10 @@ export interface Conversation {
 }
 
 export interface ChatsListScreenProps {
-  conversations?: Conversation[];
+  conversations: Conversation[];
   selectedFilter?: ConversationFilter;
-  onSearch: () => void;
+  /** The conversation open beside the list, if any. */
+  selectedId?: string;
   onNewConversation: () => void;
   onConversationPress: (id: string) => void;
   onFilterChange: (filter: ConversationFilter) => void;
@@ -70,71 +72,18 @@ export interface ChatsListScreenProps {
 }
 
 // ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_CONVERSATIONS: Conversation[] = [
-  {
-    id: "work-stress",
-    title: "Work stress & boundaries",
-    preview: "Let us reframe that meeting…",
-    hue: "sage",
-    tag: "CBT",
-    msgs: 12,
-    time: "3m",
-    unread: true,
-  },
-  {
-    id: "morning-anxiety",
-    title: "Morning anxiety routine",
-    preview: "Try starting with 5 breaths before…",
-    hue: "sage",
-    tag: "Mindfulness",
-    msgs: 8,
-    time: "2h",
-  },
-  {
-    id: "processing-breakup",
-    title: "Processing the breakup",
-    preview: "Grief takes time — that is okay.",
-    hue: "lavender",
-    tag: "Support",
-    msgs: 34,
-    time: "1d",
-  },
-  {
-    id: "sleep-routine",
-    title: "Sleep routine check-in",
-    preview: "Your bedtime has improved by 20 min",
-    hue: "lavender",
-    tag: "Sleep",
-    msgs: 6,
-    time: "3d",
-    archived: true,
-  },
-  {
-    id: "interview-prep",
-    title: "Handling the interview",
-    preview: "Congratulations on getting to stage 3!",
-    hue: "peach",
-    tag: "Growth",
-    msgs: 22,
-    time: "1w",
-    archived: true,
-  },
-];
-
-// ---------------------------------------------------------------------------
 // Conversation row
 // ---------------------------------------------------------------------------
 
 interface ConversationRowProps {
   item: Conversation;
+  selected: boolean;
   onPress: (id: string) => void;
 }
 
 function ConversationRow({
   item,
+  selected,
   onPress,
 }: ConversationRowProps): React.ReactElement {
   const { palette } = useTheme();
@@ -155,11 +104,15 @@ function ConversationRow({
       onPress={() => onPress(item.id)}
       accessibilityRole="button"
       accessibilityLabel={a11yLabel}
+      accessibilityState={{ selected }}
       activeOpacity={0.85}
       style={rowStyles.touchable}
       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
     >
-      <GlassCard radius={20} style={rowStyles.card}>
+      <GlassCard
+        radius={20}
+        style={[rowStyles.card, selected && { borderColor: palette.aurora[300] }]}
+      >
         <View
           style={[rowStyles.accentBar, { backgroundColor: accentBar }]}
           accessibilityElementsHidden
@@ -241,9 +194,9 @@ function ConversationRow({
 // ---------------------------------------------------------------------------
 
 export function ChatsListScreen({
-  conversations = DEFAULT_CONVERSATIONS,
+  conversations,
   selectedFilter = "all",
-  onSearch,
+  selectedId,
   onNewConversation,
   onConversationPress,
   onFilterChange,
@@ -252,6 +205,8 @@ export function ChatsListScreen({
 }: ChatsListScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   useReducedMotion();
+  /** Null while the search field is closed. */
+  const [search, setSearch] = useState<string | null>(null);
 
   const counts = useMemo(() => {
     const total = conversations.length;
@@ -261,14 +216,14 @@ export function ChatsListScreen({
   }, [conversations]);
 
   const filtered = useMemo(() => {
-    if (selectedFilter === "active") {
-      return conversations.filter((c) => !c.archived);
-    }
-    if (selectedFilter === "archived") {
-      return conversations.filter((c) => c.archived);
-    }
-    return conversations;
-  }, [conversations, selectedFilter]);
+    const words = search?.trim().toLowerCase() ?? "";
+    return conversations.filter(
+      (conversation) =>
+        (selectedFilter === "all" ||
+          Boolean(conversation.archived) === (selectedFilter === "archived")) &&
+        `${conversation.title} ${conversation.preview}`.toLowerCase().includes(words),
+    );
+  }, [conversations, search, selectedFilter]);
 
   const pills = [
     { id: "all", label: "All", count: counts.all },
@@ -315,9 +270,11 @@ export function ChatsListScreen({
 
           <TouchableOpacity
             testID="search-button"
-            onPress={onSearch}
+            onPress={() => setSearch(search === null ? "" : null)}
             accessibilityRole="button"
-            accessibilityLabel="Search conversations"
+            accessibilityLabel={
+              search === null ? "Search conversations" : "Close search"
+            }
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={[
               styles.iconButton,
@@ -327,9 +284,34 @@ export function ChatsListScreen({
               },
             ]}
           >
-            <AppIcon name="search" size={18} color={palette.warm[100]} />
+            <AppIcon
+              name={search === null ? "search" : "x"}
+              size={18}
+              color={palette.warm[100]}
+            />
           </TouchableOpacity>
         </View>
+
+        {search !== null ? (
+          <TextInput
+            testID="search-input"
+            autoFocus
+            value={search}
+            onChangeText={setSearch}
+            placeholder="Search your conversations"
+            placeholderTextColor={palette.warm[500]}
+            accessibilityLabel="Search your conversations"
+            style={[
+              styles.searchInput,
+              {
+                backgroundColor: palette.midnight[800],
+                borderColor: palette.midnight[600],
+                color: palette.warm[50],
+                fontFamily: typography.fontFamily.sans,
+              },
+            ]}
+          />
+        ) : null}
 
         {/* Filter pills */}
         <View style={styles.pillsRow}>
@@ -353,13 +335,16 @@ export function ChatsListScreen({
               testID="empty-state-text"
               style={[styles.emptyText, { color: palette.warm[400] }]}
             >
-              No conversations match this filter yet.
+              {conversations.length === 0
+                ? "No conversations yet. Start one with the + button."
+                : "Nothing matches."}
             </Text>
           ) : (
             filtered.map((item) => (
               <ConversationRow
                 key={item.id}
                 item={item}
+                selected={item.id === selectedId}
                 onPress={onConversationPress}
               />
             ))
@@ -450,6 +435,14 @@ const styles = StyleSheet.create({
     paddingBottom: 120,
     paddingHorizontal: 24,
     paddingTop: 16,
+  },
+  searchInput: {
+    borderRadius: 999,
+    borderWidth: 1,
+    fontSize: 15,
+    marginBottom: 16,
+    minHeight: 48,
+    paddingHorizontal: 20,
   },
   title: {
     fontSize: 30,

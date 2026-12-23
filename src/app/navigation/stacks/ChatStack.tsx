@@ -44,6 +44,12 @@ import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { getBackend } from "../../../shared/services/backend";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { useStoredData } from "../useStoredData";
+import {
+  createChatRoutes,
+  type ActiveChatProps,
+  type ChatsListProps,
+} from "./ChatSplit";
 import { RemoteActiveChat, RemoteChatsList } from "./RemoteChat";
 import { sendMessage as mockSendMessage } from "../../../features/chat/services/mockChatService";
 import type {
@@ -63,42 +69,30 @@ const noop = (): void => {
 
 function ChatsListScreenContainer({
   navigation,
-}: NativeStackScreenProps<
-  ChatStackParamList,
-  "ChatsList"
->): React.ReactElement {
-  const { chat, isReady } = useRepositories();
+  openConversationId,
+  revision,
+}: ChatsListProps): React.ReactElement {
+  const { chat } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [filter, setFilter] = useState<"all" | "active" | "archived">("all");
-  const [enriched, setEnriched] = React.useState<
-    readonly EnrichedConversation[] | null
-  >(null);
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const list = await chat.listConversations();
-      // Enrich each conversation with its message count + latest preview text.
-      // N+1 queries are acceptable for the conversation-list scale (<50 rows);
-      // a future sprint can fold these into a denormalised conversations view.
-      const withCounts = await Promise.all(
+  const enriched = useStoredData<readonly EnrichedConversation[]>(
+    async ({ chat: chats }) => {
+      const list = await chats.listConversations();
+      // One query per conversation, for its count and latest text. Fine for
+      // the few dozen conversations a person has on one device.
+      return Promise.all(
         list.map(async (conv) => {
-          const msgs = await chat.listMessages(conv.id);
+          const messages = await chats.listMessages(conv.id);
           return {
             conv,
-            msgCount: msgs.length,
-            preview: msgs.length > 0 ? msgs[msgs.length - 1]!.content : "",
+            msgCount: messages.length,
+            preview: messages[messages.length - 1]?.content ?? "",
           };
         }),
       );
-      if (cancelled) return;
-      setEnriched(withCounts);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [chat, isReady]);
+    },
+    `${openConversationId ?? ""}:${revision ?? 0}`,
+  );
 
   const handleNewConversation = useCallback(async () => {
     try {
@@ -116,7 +110,7 @@ function ChatsListScreenContainer({
     }
   }, [chat, navigation, reportWriteFailure]);
 
-  if (!isReady || !enriched) {
+  if (!enriched) {
     return (
       <ScreenSkeleton testID="chats-list-skeleton" />
     );
@@ -129,7 +123,7 @@ function ChatsListScreenContainer({
       <ChatsListScreen
         conversations={screenConversations}
         selectedFilter={filter}
-        onSearch={noop}
+        selectedId={openConversationId}
         onNewConversation={handleNewConversation}
         onConversationPress={(id) =>
           navigation.navigate("ActiveChat", { conversationId: id })
@@ -144,10 +138,9 @@ function ChatsListScreenContainer({
 function ActiveChatScreenContainer({
   navigation,
   route,
-}: NativeStackScreenProps<
-  ChatStackParamList,
-  "ActiveChat"
->): React.ReactElement {
+  besideList,
+  onActivity,
+}: ActiveChatProps): React.ReactElement {
   const { chat, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const conversationId = route.params?.conversationId;
@@ -226,9 +219,10 @@ function ActiveChatScreenContainer({
       } catch (error) {
         reportTranscriptLoss(error, "assistant");
       }
+      onActivity?.();
       return { reply };
     },
-    [chat, conversationId, isReady, reportWriteFailure],
+    [chat, conversationId, isReady, onActivity, reportWriteFailure],
   );
 
   const openCrisisSupport = (): void => {
@@ -250,7 +244,7 @@ function ActiveChatScreenContainer({
         initialMessages={messages.map(toScreenMessage)}
         onSendMessage={handleSendMessage}
         statusLabel="Demo · scripted replies"
-        onClose={() => navigation.goBack()}
+        onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
         onCrisisSupport={openCrisisSupport}
         // Classifier tripwire — open the root-mounted crisis modal.
         // Send is not blocked; modal is additive overlay.
@@ -388,6 +382,9 @@ function toScreenMessage(msg: ChatMessage): ScreenChatMessage {
 // Stack
 // ---------------------------------------------------------------------------
 
+const demoRoutes = createChatRoutes(ChatsListScreenContainer, ActiveChatScreenContainer);
+const remoteRoutes = createChatRoutes(RemoteChatsList, RemoteActiveChat);
+
 export function ChatStack(): React.ReactElement {
   // Fixed for the life of the app, so the routes never swap underneath a user.
   const isRemote = getBackend().mode === "remote";
@@ -401,11 +398,11 @@ export function ChatStack(): React.ReactElement {
     >
       <Stack.Screen
         name="ChatsList"
-        component={isRemote ? RemoteChatsList : ChatsListScreenContainer}
+        component={isRemote ? remoteRoutes.ChatsListRoute : demoRoutes.ChatsListRoute}
       />
       <Stack.Screen
         name="ActiveChat"
-        component={isRemote ? RemoteActiveChat : ActiveChatScreenContainer}
+        component={isRemote ? remoteRoutes.ActiveChatRoute : demoRoutes.ActiveChatRoute}
       />
       <Stack.Screen
         name="VoiceSession"

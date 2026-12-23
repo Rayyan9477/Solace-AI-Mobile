@@ -34,6 +34,7 @@ import { AuthProvider, useAuth } from "./src/app/AuthContext";
 import { RepositoryProvider } from "./src/app/providers/RepositoryProvider";
 import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
+import { documentTitle } from "./src/app/navigation/documentTitle";
 import { palette } from "./src/shared/theme";
 
 // Keep the splash visible until fonts resolve so headlines never flash in the
@@ -109,7 +110,10 @@ function App(): React.ReactElement | null {
           <ThemeProvider>
             <SafeAreaView style={styles.container}>
               <StatusBar barStyle="light-content" backgroundColor={palette.midnight[950]} />
-              <NavigationContainer linking={linking}>
+              <NavigationContainer
+                linking={linking}
+                documentTitle={{ formatter: (_options, route) => documentTitle(route?.name) }}
+              >
                 <RootNavigatorContainer />
               </NavigationContainer>
             </SafeAreaView>
@@ -148,6 +152,13 @@ export default App;
 AppRegistry.registerComponent("main", () => App);
 
 if (Platform.OS === "web") {
+  // Shown when moving with the keyboard, not on mouse clicks.
+  const focusRing = document.createElement("style");
+  focusRing.textContent = `
+    :focus-visible { outline: 2px solid ${palette.aurora[300]}; outline-offset: 2px; }
+    html, body { background: ${palette.midnight[950]}; }
+  `;
+  document.head.append(focusRing);
   const rootTag = document.getElementById("root");
   if (rootTag) {
     AppRegistry.runApplication("main", { rootTag });

@@ -15,11 +15,17 @@
  */
 
 import React from "react";
-import { ActivityIndicator, View } from "react-native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import {
+  createNativeStackNavigator,
+  type NativeStackScreenProps,
+} from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../shared/types/navigation";
 import { colors } from "../../shared/theme";
+import { DialogFrame } from "../../shared/layout/DialogFrame";
+import { useIsWideWindow } from "../../shared/layout/layout";
 import { useAuth } from "../AuthContext";
+import { closeFlow } from "./closeFlow";
 
 // Flow Navigators
 import { AuthStack } from "./AuthStack";
@@ -34,6 +40,36 @@ import { SearchStack } from "./stacks/SearchStack";
 import { CrisisStack } from "./stacks/CrisisStack";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+type DialogName =
+  | "SleepModal"
+  | "NotificationsModal"
+  | "MindfulModal"
+  | "SearchModal"
+  | "CrisisModal";
+
+/** Shows a flow in a {@link DialogFrame}. */
+function inDialog(
+  Flow: React.ComponentType,
+  label: string,
+): React.ComponentType<NativeStackScreenProps<RootStackParamList, DialogName>> {
+  return function Dialog({ navigation }) {
+    const dismiss = React.useCallback(() => closeFlow(navigation), [navigation]);
+    return (
+      <DialogFrame label={label} onDismiss={dismiss}>
+        <Flow />
+      </DialogFrame>
+    );
+  };
+}
+
+const DIALOGS = [
+  { name: "SleepModal", component: inDialog(SleepStack, "Sleep") },
+  { name: "NotificationsModal", component: inDialog(NotificationsStack, "Notifications") },
+  { name: "MindfulModal", component: inDialog(MindfulStack, "Mindfulness") },
+  { name: "SearchModal", component: inDialog(SearchStack, "Search") },
+  { name: "CrisisModal", component: inDialog(CrisisStack, "Crisis support") },
+] as const;
 
 /**
  * Root Navigator Props
@@ -70,6 +106,8 @@ export function RootNavigator({
     }
     return "MainFlow";
   };
+
+  const isWide = useIsWideWindow();
 
   return (
     <Stack.Navigator
@@ -117,51 +155,26 @@ export function RootNavigator({
         />
       )}
 
-      {/* Feature Modal Stacks (accessible from anywhere in the main app) */}
-      <Stack.Screen
-        name="SleepModal"
-        component={SleepStack}
-        options={{
-          presentation: "modal",
-          animation: "slide_from_bottom",
-        }}
-      />
-      <Stack.Screen
-        name="NotificationsModal"
-        component={NotificationsStack}
-        options={{
-          presentation: "modal",
-          animation: "slide_from_bottom",
-        }}
-      />
-      <Stack.Screen
-        name="MindfulModal"
-        component={MindfulStack}
-        options={{
-          presentation: "modal",
-          animation: "slide_from_bottom",
-        }}
-      />
-      <Stack.Screen
-        name="SearchModal"
-        component={SearchStack}
-        options={{
-          presentation: "modal",
-          animation: "slide_from_bottom",
-        }}
-      />
-      <Stack.Screen
-        name="CrisisModal"
-        component={CrisisStack}
-        options={{
-          presentation: "modal",
-          animation: "slide_from_bottom",
-          gestureEnabled: true,
-        }}
-      />
+      {/* Reachable from anywhere: dialogs on wide windows, screens on phones */}
+      {DIALOGS.map(({ name, component }) => (
+        <Stack.Screen
+          key={name}
+          name={name}
+          component={component}
+          options={{
+            animation: isWide ? "fade" : "slide_from_bottom",
+            contentStyle: isWide ? styles.seeThrough : undefined,
+            presentation: isWide ? "transparentModal" : "modal",
+          }}
+        />
+      ))}
     </Stack.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  seeThrough: { backgroundColor: "transparent" },
+});
 
 /**
  * Default export connected to AuthContext

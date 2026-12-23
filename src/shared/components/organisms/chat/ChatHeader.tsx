@@ -35,7 +35,8 @@ export interface ChatHeaderProps {
   title?: string;
   /** Status line. Defaults to "CBT mode · Online". */
   status?: string;
-  onBack: () => void;
+  /** Left out when there is nothing to go back to. */
+  onBack?: () => void;
   onPhonePress?: () => void;
   /** Defaults to "Start phone call". */
   phoneAccessibilityLabel?: string;
@@ -75,6 +76,7 @@ export function ChatHeader({
       ]}
     >
       {/* Back button */}
+      {onBack ? (
       <TouchableOpacity
         testID={testID ? `${testID}-back` : undefined}
         style={styles.iconButton}
@@ -85,6 +87,7 @@ export function ChatHeader({
       >
         <AppIcon name="chevron-left" size={24} color={palette.warm[50]} />
       </TouchableOpacity>
+      ) : null}
 
       {/* Avatar + identity block */}
       <View style={styles.identity}>

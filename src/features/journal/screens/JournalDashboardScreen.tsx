@@ -28,6 +28,7 @@ import {
   LineChart,
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useLayoutWidth } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -72,6 +73,8 @@ interface MoodTrend {
 }
 
 function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
+  // Fills the card: the screen's column, less its margins and padding.
+  const chartWidth = Math.min(useLayoutWidth(), 720) - 96;
   const { palette } = useTheme();
   return (
     <HeroCard radius={24} style={styles.trendHero} testID="trend-hero">
@@ -91,7 +94,7 @@ function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
           <LineChart
             testID="mood-trend-chart"
             data={trend.points}
-            width={260}
+            width={chartWidth}
             height={96}
             variant="sage-aurora"
             accessibilityLabel="Mood in your journal entries over the past 30 days"

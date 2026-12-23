@@ -16,6 +16,9 @@ import * as Linking from "expo-linking";
 import type { LinkingOptions } from "@react-navigation/native";
 import type { RootStackParamList } from "../../shared/types/navigation";
 
+/** React Navigation's types stop short of `initialRouteName` this deep down. */
+const startingAt = (initialRouteName: string): object => ({ initialRouteName });
+
 export const linking: LinkingOptions<RootStackParamList> = {
   prefixes: [
     "solace://",
@@ -24,6 +27,9 @@ export const linking: LinkingOptions<RootStackParamList> = {
   ],
 
   config: {
+    // Opening a link straight to a dialog or an inner screen still leaves
+    // something underneath to go back to.
+    initialRouteName: "MainFlow",
     screens: {
       AuthFlow: {
         path: "auth",
@@ -65,6 +71,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
           MoodTab: {
             path: "mood",
+            ...startingAt("MoodDashboard"),
             screens: {
               MoodDashboard: "",
               MoodSelector: "log",
@@ -75,6 +82,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
           ChatTab: {
             path: "chat",
+            ...startingAt("ChatsList"),
             screens: {
               ChatsList: "",
               ActiveChat: ":conversationId",
@@ -86,6 +94,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
           JournalTab: {
             path: "journal",
+            ...startingAt("JournalList"),
             screens: {
               JournalList: "",
               CreateJournalEntry: "new",
@@ -97,6 +106,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
           ProfileTab: {
             path: "profile",
+            ...startingAt("ProfileDashboard"),
             screens: {
               ProfileDashboard: "",
               AccountSettings: "account",
@@ -108,6 +118,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
       SleepModal: {
         path: "sleep",
+        initialRouteName: "SleepDashboard",
         screens: {
           SleepDashboard: "",
           SleepLogEntry: "log",
@@ -117,6 +128,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
       NotificationsModal: {
         path: "notifications",
+        initialRouteName: "NotificationsInbox",
         screens: {
           NotificationsInbox: "",
           NotificationSettings: "settings",
@@ -126,6 +138,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
       MindfulModal: {
         path: "mindful",
+        initialRouteName: "MindfulnessLibrary",
         screens: {
           MindfulnessLibrary: "",
           MindfulPlayer: "play/:sessionId",
@@ -144,6 +157,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
 
       CrisisModal: {
         path: "crisis",
+        initialRouteName: "CrisisSupport",
         screens: {
           CrisisSupport: "",
           CrisisSupportAlert: "alert",

@@ -14,11 +14,6 @@
 import React from "react";
 import { Linking } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import {
-  StackActions,
-  type NavigationProp,
-  type ParamListBase,
-} from "@react-navigation/native";
 import type { CrisisStackParamList } from "../../../shared/types/navigation";
 
 import { CrisisSupportScreen } from "../../../features/crisis/screens/CrisisSupportScreen";
@@ -26,6 +21,7 @@ import { CrisisSupportAlertScreen } from "../../../features/crisis/screens/Crisi
 import { EmergencyContactScreen } from "../../../features/crisis/screens/EmergencyContactScreen";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { closeFlow } from "../closeFlow";
 import type { CrisisEmergencyContact } from "../../../features/crisis/screens/CrisisSupportScreen";
 
 /** Settings key written by `EmergencyContactScreen`. */
@@ -102,24 +98,6 @@ function openCrisisResource(url: string, resource: string): void {
   });
 }
 
-/**
- * Leave the crisis flow.
- *
- * Usually that is just "back". But if the session expired while this modal was
- * open, the flow underneath it is gone and there is nothing to go back to: the
- * close button would do nothing and strand the user here. The root's first
- * route is always the current flow (sign-in, onboarding or main), so go there.
- */
-function closeCrisis(navigation: NavigationProp<ParamListBase>): void {
-  if (navigation.canGoBack()) {
-    navigation.goBack();
-    return;
-  }
-  const root = navigation.getParent();
-  const flow = root?.getState().routeNames[0];
-  if (root && flow) root.dispatch(StackActions.replace(flow));
-}
-
 function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null {
   return (
     <CrisisSupportAlertScreen
@@ -128,8 +106,8 @@ function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null
       onCallForHelp={() => {
         openCrisisResource("tel:988", "lifeline-988");
       }}
-      onDismiss={() => closeCrisis(navigation)}
-      onClose={() => closeCrisis(navigation)}
+      onDismiss={() => closeFlow(navigation)}
+      onClose={() => closeFlow(navigation)}
     />
   );
 }
@@ -147,7 +125,7 @@ function CrisisSupportRoute({ navigation }: any): React.ReactElement {
           "emergency-contact",
         );
       }}
-      onClose={() => closeCrisis(navigation)}
+      onClose={() => closeFlow(navigation)}
       onCallHotline={() => {
         openCrisisResource("tel:988", "lifeline-988");
       }}
@@ -157,8 +135,8 @@ function CrisisSupportRoute({ navigation }: any): React.ReactElement {
       onInternational={() => {
         openCrisisResource("https://findahelpline.com", "findahelpline");
       }}
-      onStartChat={() => closeCrisis(navigation)}
-      onDismiss={() => closeCrisis(navigation)}
+      onStartChat={() => closeFlow(navigation)}
+      onDismiss={() => closeFlow(navigation)}
     />
   );
 }

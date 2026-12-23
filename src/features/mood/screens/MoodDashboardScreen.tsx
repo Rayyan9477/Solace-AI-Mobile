@@ -32,6 +32,7 @@ import {
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -167,6 +168,7 @@ export function MoodDashboardScreen({
   testID = "mood-dashboard-screen",
   style,
 }: MoodDashboardScreenProps): React.ReactElement {
+  const twoColumns = useHasTwoColumns();
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
 
@@ -192,6 +194,7 @@ export function MoodDashboardScreen({
       testID={testID}
       backgroundColor={palette.midnight[950]}
       style={style}
+      wide
     >
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* Header */}
@@ -224,12 +227,13 @@ export function MoodDashboardScreen({
           </TouchableOpacity>
         </View>
 
+        <View style={twoColumns && styles.columns}>
         {/* Current-mood hero */}
         <GlassCard
           testID="mood-hero-card"
           variant="strong"
           radius={24}
-          style={styles.heroCard}
+          style={[styles.heroCard, twoColumns && styles.column]}
         >
           <View style={styles.heroOrbWrapper} pointerEvents="none">
             <BreathingOrb
@@ -312,7 +316,7 @@ export function MoodDashboardScreen({
         </GlassCard>
 
         {/* 7-day trend */}
-        <GlassCard testID="weekly-chart-card" radius={24} style={styles.trendCard}>
+        <GlassCard testID="weekly-chart-card" radius={24} style={[styles.trendCard, twoColumns && styles.column]}>
           <View style={styles.trendHeaderRow}>
             <Text
               style={[
@@ -366,6 +370,8 @@ export function MoodDashboardScreen({
             </View>
           )}
         </GlassCard>
+
+        </View>
 
         {/* Insights — rendered ONLY when real insights are supplied. The
             `[ AI-ANALYZED ]` kicker is a claim about the user's data; showing
@@ -427,6 +433,8 @@ const styles = StyleSheet.create({
   },
   avgText: { fontSize: 10 },
   chartEmpty: { alignItems: "center", justifyContent: "center", minHeight: 140, paddingHorizontal: 8 },
+  column: { flex: 1 },
+  columns: { alignItems: "stretch", flexDirection: "row", gap: 16 },
   deltaRow: { alignItems: "center", flexDirection: "row", gap: 6, marginTop: 8 },
   deltaText: { fontSize: 11 },
   fab: {

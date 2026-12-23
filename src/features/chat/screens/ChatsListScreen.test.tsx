@@ -17,7 +17,6 @@ import { ThemeProvider } from "@/shared/theme/useTheme";
 import {
   ChatsListScreen,
   ConversationsListScreen,
-  DEFAULT_CONVERSATIONS,
   type ChatsListScreenProps,
   type Conversation,
 } from "./ChatsListScreen";
@@ -26,8 +25,59 @@ function renderWithTheme(ui: React.ReactElement) {
   return render(<ThemeProvider>{ui}</ThemeProvider>);
 }
 
+const DEFAULT_CONVERSATIONS: Conversation[] = [
+  {
+    id: "work-stress",
+    title: "Work stress & boundaries",
+    preview: "Let us reframe that meeting…",
+    hue: "sage",
+    tag: "CBT",
+    msgs: 12,
+    time: "3m",
+    unread: true,
+  },
+  {
+    id: "morning-anxiety",
+    title: "Morning anxiety routine",
+    preview: "Try starting with 5 breaths before…",
+    hue: "sage",
+    tag: "Mindfulness",
+    msgs: 8,
+    time: "2h",
+  },
+  {
+    id: "processing-breakup",
+    title: "Processing the breakup",
+    preview: "Grief takes time — that is okay.",
+    hue: "lavender",
+    tag: "Support",
+    msgs: 34,
+    time: "1d",
+  },
+  {
+    id: "sleep-routine",
+    title: "Sleep routine check-in",
+    preview: "Your bedtime has improved by 20 min",
+    hue: "lavender",
+    tag: "Sleep",
+    msgs: 6,
+    time: "3d",
+    archived: true,
+  },
+  {
+    id: "interview-prep",
+    title: "Handling the interview",
+    preview: "Congratulations on getting to stage 3!",
+    hue: "peach",
+    tag: "Growth",
+    msgs: 22,
+    time: "1w",
+    archived: true,
+  },
+];
+
 const baseProps: ChatsListScreenProps = {
-  onSearch: jest.fn(),
+  conversations: DEFAULT_CONVERSATIONS,
   onNewConversation: jest.fn(),
   onConversationPress: jest.fn(),
   onFilterChange: jest.fn(),
@@ -61,13 +111,18 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     expect(btn.props.accessibilityLabel).toBe("Search conversations");
   });
 
-  it("invokes onSearch when search button is pressed", () => {
-    const onSearch = jest.fn();
-    const { getByTestId } = renderWithTheme(
-      <ChatsListScreen {...baseProps} onSearch={onSearch} />,
+  it("finds a conversation by what was said in it", () => {
+    const { getByTestId, getByText, queryByTestId } = renderWithTheme(
+      <ChatsListScreen {...baseProps} />,
     );
     fireEvent.press(getByTestId("search-button"));
-    expect(onSearch).toHaveBeenCalledTimes(1);
+    fireEvent.changeText(getByTestId("search-input"), "GRIEF takes");
+    expect(getByTestId("conversation-row-processing-breakup")).toBeTruthy();
+    expect(queryByTestId("conversation-row-work-stress")).toBeNull();
+    fireEvent.changeText(getByTestId("search-input"), "zebra");
+    expect(getByText("Nothing matches.")).toBeTruthy();
+    fireEvent.press(getByTestId("search-button"));
+    expect(getByTestId("conversation-row-work-stress")).toBeTruthy();
   });
 
   it("renders the FAB with proper a11y", () => {

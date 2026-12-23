@@ -44,6 +44,7 @@ import type {
 } from "../../../shared/types/navigation";
 import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+import type { ActiveChatProps, ChatsListProps } from "./ChatSplit";
 
 const noop = (): void => undefined;
 
@@ -82,10 +83,9 @@ function describeFailure(error: unknown, action: string): string {
 
 export function RemoteChatsList({
   navigation,
-}: NativeStackScreenProps<
-  ChatStackParamList,
-  "ChatsList"
->): React.ReactElement {
+  openConversationId,
+  revision,
+}: ChatsListProps): React.ReactElement {
   const { backend, user } = useRemote();
   const userId = user?.id;
   const [filter, setFilter] = React.useState<ConversationFilter>("all");
@@ -116,7 +116,7 @@ export function RemoteChatsList({
       cancelled = true;
       unsubscribe();
     };
-  }, [backend, navigation, userId]);
+  }, [backend, navigation, openConversationId, revision, userId]);
 
   const startConversation = async (): Promise<void> => {
     if (!userId || creatingRef.current) return;
@@ -146,7 +146,7 @@ export function RemoteChatsList({
       <ChatsListScreen
         conversations={conversations.map(toListItem)}
         selectedFilter={filter}
-        onSearch={noop}
+        selectedId={openConversationId}
         onNewConversation={() => void startConversation()}
         onConversationPress={(id) =>
           navigation.navigate("ActiveChat", { conversationId: id })
@@ -206,10 +206,9 @@ type ChatState =
 export function RemoteActiveChat({
   navigation,
   route,
-}: NativeStackScreenProps<
-  ChatStackParamList,
-  "ActiveChat"
->): React.ReactElement {
+  besideList,
+  onActivity,
+}: ActiveChatProps): React.ReactElement {
   const { backend, user } = useRemote();
   const userId = user?.id;
   const conversationId = route.params?.conversationId;
@@ -301,11 +300,11 @@ export function RemoteActiveChat({
           ? "Earlier messages in this conversation are no longer available."
           : undefined
       }
-      onClose={() => navigation.goBack()}
+      onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
       onCrisisSupport={showCrisisSupport}
       onCrisisDetected={showCrisisSupport}
-      onSendMessage={toScreenSend((text) => remote.send(text))}
-      onRetryMessage={toScreenSend((text) => remote.retry(text))}
+      onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity))}
+      onRetryMessage={toScreenSend((text) => remote.retry(text).finally(onActivity))}
     />
   );
 }

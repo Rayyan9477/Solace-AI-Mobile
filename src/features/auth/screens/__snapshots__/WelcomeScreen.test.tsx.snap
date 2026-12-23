@@ -20,112 +20,17 @@ exports[`renders and matches snapshot 1`] = `
   testID="welcome-screen"
 >
   <View
-    accessibilityElementsHidden={true}
-    importantForAccessibility="no-hide-descendants"
-    pointerEvents="none"
     style={
       [
         {
-          "height": 320,
-          "width": 320,
+          "alignSelf": "center",
+          "flex": 1,
+          "width": "100%",
         },
         {
-          "left": -60,
-          "position": "absolute",
-          "top": -40,
+          "maxWidth": 720,
         },
       ]
-    }
-  >
-    <RNSVGSvgView
-      bbHeight={320}
-      bbWidth={320}
-      focusable={false}
-      height={320}
-      style={
-        [
-          {
-            "backgroundColor": "transparent",
-            "borderWidth": 0,
-          },
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "flex": 0,
-            "height": 320,
-            "width": 320,
-          },
-        ]
-      }
-      width={320}
-    >
-      <RNSVGGroup
-        fill={
-          {
-            "payload": 4278190080,
-            "type": 0,
-          }
-        }
-      >
-        <RNSVGDefs>
-          <RNSVGRadialGradient
-            cx="40%"
-            cy="40%"
-            fx="40%"
-            fy="40%"
-            gradient={
-              [
-                0,
-                778801151,
-                0.5,
-                275484671,
-                0.8,
-                7049215,
-              ]
-            }
-            gradientTransform={null}
-            gradientUnits={0}
-            name="smoke-aurora-320"
-            rx="60%"
-            ry="80%"
-          />
-        </RNSVGDefs>
-        <RNSVGEllipse
-          cx={160}
-          cy={160}
-          fill={
-            {
-              "brushRef": "smoke-aurora-320",
-              "type": 1,
-            }
-          }
-          propList={
-            [
-              "fill",
-            ]
-          }
-          rx={160}
-          ry={160}
-        />
-      </RNSVGGroup>
-    </RNSVGSvgView>
-  </View>
-  <View
-    pointerEvents="none"
-    style={
-      {
-        "alignItems": "center",
-        "bottom": 0,
-        "left": 0,
-        "position": "absolute",
-        "right": 0,
-        "top": 60,
-      }
     }
   >
     <View
@@ -135,17 +40,28 @@ exports[`renders and matches snapshot 1`] = `
       style={
         [
           {
-            "height": 280,
-            "width": 280,
+            "height": 320,
+            "width": 320,
           },
-          undefined,
+          {
+            "left": -60,
+            "position": "absolute",
+            "top": -40,
+          },
         ]
       }
-      testID="breathing-orb"
     >
-      <View
+      <RNSVGSvgView
+        bbHeight={320}
+        bbWidth={320}
+        focusable={false}
+        height={320}
         style={
           [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
             {
               "bottom": 0,
               "left": 0,
@@ -154,434 +70,105 @@ exports[`renders and matches snapshot 1`] = `
               "top": 0,
             },
             {
-              "opacity": 1,
-              "transform": [
-                {
-                  "scale": 1,
-                },
-              ],
+              "flex": 0,
+              "height": 320,
+              "width": 320,
             },
           ]
         }
+        width={320}
       >
-        <RNSVGSvgView
-          bbHeight={280}
-          bbWidth={280}
-          focusable={false}
-          height={280}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 280,
-                "width": 280,
-              },
-            ]
-          }
-          width={280}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4278190080,
-                "type": 0,
-              }
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
             }
-          >
-            <RNSVGDefs>
-              <RNSVGRadialGradient
-                cx="30%"
-                cy="30%"
-                fx="30%"
-                fy="30%"
-                gradient={
-                  [
-                    0,
-                    -1801730896,
-                    0.35,
-                    1466667007,
-                    0.6,
-                    866687712,
-                    0.75,
-                    11049696,
-                  ]
-                }
-                gradientTransform={null}
-                gradientUnits={0}
-                name="breath-cool-280"
-                rx="60%"
-                ry="60%"
-              />
-            </RNSVGDefs>
-            <RNSVGEllipse
-              cx={140}
-              cy={140}
-              fill={
-                {
-                  "brushRef": "breath-cool-280",
-                  "type": 1,
-                }
-              }
-              propList={
+          }
+        >
+          <RNSVGDefs>
+            <RNSVGRadialGradient
+              cx="40%"
+              cy="40%"
+              fx="40%"
+              fy="40%"
+              gradient={
                 [
-                  "fill",
+                  0,
+                  778801151,
+                  0.5,
+                  275484671,
+                  0.8,
+                  7049215,
                 ]
               }
-              rx={140}
-              ry={140}
+              gradientTransform={null}
+              gradientUnits={0}
+              name="smoke-aurora-320"
+              rx="60%"
+              ry="80%"
             />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
+          </RNSVGDefs>
+          <RNSVGEllipse
+            cx={160}
+            cy={160}
+            fill={
+              {
+                "brushRef": "smoke-aurora-320",
+                "type": 1,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+            rx={160}
+            ry={160}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
     </View>
-  </View>
-  <RCTScrollView
-    contentContainerStyle={
-      {
-        "alignItems": "center",
-        "flexGrow": 1,
-        "justifyContent": "flex-end",
-        "paddingBottom": 40,
-        "paddingHorizontal": 24,
-        "paddingTop": 60,
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "alignItems": "center",
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 60,
+        }
       }
-    }
-    showsVerticalScrollIndicator={false}
-  >
-    <View>
-      <Text
-        accessibilityLabel="SOLACE AI"
-        accessibilityRole="text"
-        style={
-          [
-            {
-              "fontSize": 10,
-              "lineHeight": 12,
-            },
-            {
-              "color": "#F4A77E",
-              "fontFamily": "FiraCode_500Medium",
-              "letterSpacing": 1.5,
-            },
-            {
-              "marginBottom": 4,
-              "textAlign": "center",
-            },
-          ]
-        }
-      >
-        [ SOLACE AI ]
-      </Text>
-      <Text
-        accessibilityRole="header"
-        style={
-          [
-            {
-              "fontFamily": "Fraunces_400Regular",
-              "fontSize": 32,
-              "lineHeight": 38,
-              "marginBottom": 12,
-              "marginTop": 16,
-              "textAlign": "center",
-            },
-            {
-              "color": "#F5F1EA",
-            },
-          ]
-        }
-      >
-        Welcome to 
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_400Regular_Italic",
-                "fontStyle": "italic",
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-        >
-          Solace
-        </Text>
-      </Text>
-      <Text
-        accessibilityRole="text"
-        style={
-          [
-            {
-              "fontFamily": "Inter_400Regular",
-              "fontSize": 14,
-              "lineHeight": 22,
-              "marginBottom": 28,
-              "maxWidth": 280,
-              "textAlign": "center",
-            },
-            {
-              "color": "#8B95A8",
-            },
-          ]
-        }
-      >
-        Your mindful companion for daily mental wellness
-      </Text>
+    >
       <View
-        accessibilityLabel="Trust signals"
-        style={
-          {
-            "flexDirection": "row",
-            "flexWrap": "wrap",
-            "gap": 8,
-            "justifyContent": "center",
-            "marginBottom": 32,
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "alignItems": "center",
-                "borderRadius": 20,
-                "borderWidth": 1,
-                "flexDirection": "row",
-                "gap": 5,
-                "paddingHorizontal": 10,
-                "paddingVertical": 6,
-              },
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-              },
-            ]
-          }
-        >
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            style={
-              [
-                {
-                  "borderRadius": 3,
-                  "height": 6,
-                  "width": 6,
-                },
-                {
-                  "backgroundColor": "#9BC4B0",
-                },
-              ]
-            }
-          />
-          <Text
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#9BC4B0",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                undefined,
-              ]
-            }
-          >
-            [ AAA ACCESSIBLE ]
-          </Text>
-        </View>
-        <View
-          style={
-            [
-              {
-                "alignItems": "center",
-                "borderRadius": 20,
-                "borderWidth": 1,
-                "flexDirection": "row",
-                "gap": 5,
-                "paddingHorizontal": 10,
-                "paddingVertical": 6,
-              },
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-              },
-            ]
-          }
-        >
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            style={
-              [
-                {
-                  "borderRadius": 3,
-                  "height": 6,
-                  "width": 6,
-                },
-                {
-                  "backgroundColor": "#9BC4B0",
-                },
-              ]
-            }
-          />
-          <Text
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#9BC4B0",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                undefined,
-              ]
-            }
-          >
-            [ PRIVACY FIRST ]
-          </Text>
-        </View>
-        <View
-          style={
-            [
-              {
-                "alignItems": "center",
-                "borderRadius": 20,
-                "borderWidth": 1,
-                "flexDirection": "row",
-                "gap": 5,
-                "paddingHorizontal": 10,
-                "paddingVertical": 6,
-              },
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-              },
-            ]
-          }
-        >
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            style={
-              [
-                {
-                  "borderRadius": 3,
-                  "height": 6,
-                  "width": 6,
-                },
-                {
-                  "backgroundColor": "#9BC4B0",
-                },
-              ]
-            }
-          />
-          <Text
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#9BC4B0",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                undefined,
-              ]
-            }
-          >
-            [ THERAPEUTIC ]
-          </Text>
-        </View>
-      </View>
-      <View
-        style={
-          {
-            "flex": 1,
-            "minHeight": 40,
-          }
-        }
-      />
-      <View
-        accessibilityLabel="Get Started"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": false,
-            "checked": undefined,
-            "disabled": false,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onBlur={[Function]}
-        onClick={[Function]}
-        onFocus={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityElementsHidden={true}
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
         style={
           [
             {
-              "alignItems": "center",
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderRadius": 999,
-              "borderWidth": 0,
-              "flexDirection": "row",
-              "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
-              "width": "100%",
+              "height": 280,
+              "width": 280,
             },
-            {},
-            {
-              "backgroundColor": "#F4A77E",
-              "borderRadius": 28,
-              "marginBottom": 4,
-            },
+            undefined,
           ]
         }
-        testID="get-started-button"
+        testID="breathing-orb"
       >
         <View
           style={
             [
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               },
               {
+                "opacity": 1,
                 "transform": [
                   {
                     "scale": 1,
@@ -591,81 +178,163 @@ exports[`renders and matches snapshot 1`] = `
             ]
           }
         >
-          <Text
-            numberOfLines={1}
+          <RNSVGSvgView
+            bbHeight={280}
+            bbWidth={280}
+            focusable={false}
+            height={280}
             style={
               [
                 {
-                  "color": "#040818",
-                  "fontSize": 16,
-                  "fontWeight": "600",
-                  "textAlign": "center",
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
                 },
                 {
-                  "color": "#040818",
+                  "flex": 0,
+                  "height": 280,
+                  "width": 280,
+                },
+              ]
+            }
+            width={280}
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGDefs>
+                <RNSVGRadialGradient
+                  cx="30%"
+                  cy="30%"
+                  fx="30%"
+                  fy="30%"
+                  gradient={
+                    [
+                      0,
+                      -1801730896,
+                      0.35,
+                      1466667007,
+                      0.6,
+                      866687712,
+                      0.75,
+                      11049696,
+                    ]
+                  }
+                  gradientTransform={null}
+                  gradientUnits={0}
+                  name="breath-cool-280"
+                  rx="60%"
+                  ry="60%"
+                />
+              </RNSVGDefs>
+              <RNSVGEllipse
+                cx={140}
+                cy={140}
+                fill={
+                  {
+                    "brushRef": "breath-cool-280",
+                    "type": 1,
+                  }
+                }
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+                rx={140}
+                ry={140}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+      </View>
+    </View>
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "alignItems": "center",
+          "flexGrow": 1,
+          "justifyContent": "flex-end",
+          "paddingBottom": 40,
+          "paddingHorizontal": 24,
+          "paddingTop": 60,
+        }
+      }
+      showsVerticalScrollIndicator={false}
+    >
+      <View>
+        <Text
+          accessibilityLabel="SOLACE AI"
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontSize": 10,
+                "lineHeight": 12,
+              },
+              {
+                "color": "#F4A77E",
+                "fontFamily": "FiraCode_500Medium",
+                "letterSpacing": 1.5,
+              },
+              {
+                "marginBottom": 4,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          [ SOLACE AI ]
+        </Text>
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontFamily": "Fraunces_400Regular",
+                "fontSize": 32,
+                "lineHeight": 38,
+                "marginBottom": 12,
+                "marginTop": 16,
+                "textAlign": "center",
+              },
+              {
+                "color": "#F5F1EA",
+              },
+            ]
+          }
+        >
+          Welcome to 
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Fraunces_400Regular_Italic",
+                  "fontStyle": "italic",
+                },
+                {
+                  "color": "#F5F1EA",
                 },
               ]
             }
           >
-            Get Started →
+            Solace
           </Text>
-        </View>
-      </View>
-      <View
-        accessibilityLabel="Already have an account? Sign In"
-        accessibilityRole="link"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 16,
-            "right": 16,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "alignItems": "center",
-            "marginTop": 16,
-            "minHeight": 44,
-            "opacity": 1,
-            "paddingVertical": 10,
-          }
-        }
-        testID="sign-in-link"
-      >
+        </Text>
         <Text
+          accessibilityRole="text"
           style={
             [
               {
                 "fontFamily": "Inter_400Regular",
                 "fontSize": 14,
+                "lineHeight": 22,
+                "marginBottom": 28,
+                "maxWidth": 280,
                 "textAlign": "center",
               },
               {
@@ -674,25 +343,371 @@ exports[`renders and matches snapshot 1`] = `
             ]
           }
         >
-          Already have an account? 
-          <Text
+          Your mindful companion for daily mental wellness
+        </Text>
+        <View
+          accessibilityLabel="Trust signals"
+          style={
+            {
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 8,
+              "justifyContent": "center",
+              "marginBottom": 32,
+            }
+          }
+        >
+          <View
             style={
               [
                 {
-                  "fontFamily": "Inter_500Medium",
-                  "textDecorationLine": "underline",
+                  "alignItems": "center",
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 5,
+                  "paddingHorizontal": 10,
+                  "paddingVertical": 6,
                 },
                 {
-                  "color": "#F4A77E",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#202A55",
                 },
               ]
             }
           >
-            Sign In.
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "borderRadius": 3,
+                    "height": 6,
+                    "width": 6,
+                  },
+                  {
+                    "backgroundColor": "#9BC4B0",
+                  },
+                ]
+              }
+            />
+            <Text
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#9BC4B0",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              [ AAA ACCESSIBLE ]
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 5,
+                  "paddingHorizontal": 10,
+                  "paddingVertical": 6,
+                },
+                {
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#202A55",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "borderRadius": 3,
+                    "height": 6,
+                    "width": 6,
+                  },
+                  {
+                    "backgroundColor": "#9BC4B0",
+                  },
+                ]
+              }
+            />
+            <Text
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#9BC4B0",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              [ PRIVACY FIRST ]
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 5,
+                  "paddingHorizontal": 10,
+                  "paddingVertical": 6,
+                },
+                {
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#202A55",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "borderRadius": 3,
+                    "height": 6,
+                    "width": 6,
+                  },
+                  {
+                    "backgroundColor": "#9BC4B0",
+                  },
+                ]
+              }
+            />
+            <Text
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#9BC4B0",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              [ THERAPEUTIC ]
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+              "minHeight": 40,
+            }
+          }
+        />
+        <View
+          accessibilityLabel="Get Started"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "backgroundColor": "#9BC4B0",
+                "borderColor": "transparent",
+                "borderRadius": 999,
+                "borderWidth": 0,
+                "flexDirection": "row",
+                "justifyContent": "center",
+                "minHeight": 44,
+                "paddingHorizontal": 16,
+                "width": "100%",
+              },
+              {},
+              {
+                "backgroundColor": "#F4A77E",
+                "borderRadius": 28,
+                "marginBottom": 4,
+              },
+            ]
+          }
+          testID="get-started-button"
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "center",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              numberOfLines={1}
+              style={
+                [
+                  {
+                    "color": "#040818",
+                    "fontSize": 16,
+                    "fontWeight": "600",
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#040818",
+                  },
+                ]
+              }
+            >
+              Get Started →
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Already have an account? Sign In"
+          accessibilityRole="link"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 8,
+              "left": 16,
+              "right": 16,
+              "top": 8,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "marginTop": 16,
+              "minHeight": 44,
+              "opacity": 1,
+              "paddingVertical": 10,
+            }
+          }
+          testID="sign-in-link"
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 14,
+                  "textAlign": "center",
+                },
+                {
+                  "color": "#8B95A8",
+                },
+              ]
+            }
+          >
+            Already have an account? 
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_500Medium",
+                    "textDecorationLine": "underline",
+                  },
+                  {
+                    "color": "#F4A77E",
+                  },
+                ]
+              }
+            >
+              Sign In.
+            </Text>
           </Text>
-        </Text>
+        </View>
       </View>
-    </View>
-  </RCTScrollView>
+    </RCTScrollView>
+  </View>
 </View>
 `;

@@ -19,658 +19,150 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
   }
   testID="mindful-player-screen"
 >
-  <RCTScrollView
-    contentContainerStyle={
-      {
-        "paddingBottom": 16,
-      }
+  <View
+    style={
+      [
+        {
+          "alignSelf": "center",
+          "flex": 1,
+          "width": "100%",
+        },
+        {
+          "maxWidth": 720,
+        },
+      ]
     }
-    showsVerticalScrollIndicator={false}
   >
-    <View>
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "justifyContent": "space-between",
-            "paddingHorizontal": 24,
-            "paddingTop": 8,
-          }
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 16,
         }
-      >
-        <Text
-          accessibilityLabel="NOW PLAYING"
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 10,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "flex": 1,
-              },
-            ]
-          }
-        >
-          [ NOW PLAYING ]
-        </Text>
-        <View
-          accessibilityLabel="Close player"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "backgroundColor": "#0E1430",
-              "borderColor": "#202A55",
-              "borderRadius": 18,
-              "borderWidth": 1,
-              "height": 36,
-              "justifyContent": "center",
-              "opacity": 1,
-              "width": 36,
-            }
-          }
-          testID="close-button"
-        >
-          <Text
-            accessibilityElementsHidden={true}
-            accessibilityRole="none"
-            allowFontScaling={false}
-            importantForAccessibility="no-hide-descendants"
-            selectable={false}
-            style={
-              [
-                {
-                  "color": "#8B95A8",
-                  "fontSize": 16,
-                },
-                undefined,
-                {
-                  "fontFamily": "ionicons",
-                  "fontStyle": "normal",
-                  "fontWeight": "normal",
-                },
-                {},
-              ]
-            }
-          >
-            
-          </Text>
-        </View>
-      </View>
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "marginBottom": 24,
-            "marginTop": 8,
-          }
-        }
-      >
-        <ViewManagerAdapter_ExpoLinearGradient
-          accessibilityLabel="Morning calm cover art"
-          accessibilityRole="image"
-          colors={
-            [
-              4288398512,
-              4287276031,
-              4289239776,
-            ]
-          }
-          endPoint={
-            [
-              1,
-              1,
-            ]
-          }
-          startPoint={
-            [
-              0,
-              0,
-            ]
-          }
-          style={
-            {
-              "alignItems": "center",
-              "borderRadius": 24,
-              "height": 320,
-              "justifyContent": "center",
-              "overflow": "hidden",
-              "width": 320,
-            }
-          }
-          testID="artwork-tile"
-        >
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            pointerEvents="none"
-            style={
-              [
-                {
-                  "height": 160,
-                  "width": 160,
-                },
-                undefined,
-              ]
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "bottom": 0,
-                    "left": 0,
-                    "position": "absolute",
-                    "right": 0,
-                    "top": 0,
-                  },
-                  {
-                    "opacity": 1,
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
-              }
-            >
-              <RNSVGSvgView
-                bbHeight={160}
-                bbWidth={160}
-                focusable={false}
-                height={160}
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                    },
-                    {
-                      "flex": 0,
-                      "height": 160,
-                      "width": 160,
-                    },
-                  ]
-                }
-                width={160}
-              >
-                <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4278190080,
-                      "type": 0,
-                    }
-                  }
-                >
-                  <RNSVGDefs>
-                    <RNSVGRadialGradient
-                      cx="30%"
-                      cy="30%"
-                      fx="30%"
-                      fy="30%"
-                      gradient={
-                        [
-                          0,
-                          -1801730896,
-                          0.35,
-                          1466667007,
-                          0.6,
-                          866687712,
-                          0.75,
-                          11049696,
-                        ]
-                      }
-                      gradientTransform={null}
-                      gradientUnits={0}
-                      name="breath-cool-160"
-                      rx="60%"
-                      ry="60%"
-                    />
-                  </RNSVGDefs>
-                  <RNSVGEllipse
-                    cx={80}
-                    cy={80}
-                    fill={
-                      {
-                        "brushRef": "breath-cool-160",
-                        "type": 1,
-                      }
-                    }
-                    propList={
-                      [
-                        "fill",
-                      ]
-                    }
-                    rx={80}
-                    ry={80}
-                  />
-                </RNSVGGroup>
-              </RNSVGSvgView>
-            </View>
-          </View>
-        </ViewManagerAdapter_ExpoLinearGradient>
-      </View>
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "marginBottom": 24,
-            "paddingHorizontal": 24,
-          }
-        }
-      >
-        <Text
-          accessibilityLabel="MEDITATION · 10 MIN"
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 10,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "marginBottom": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          [ MEDITATION · 10 MIN ]
-        </Text>
-        <Text
-          accessibilityRole="header"
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_400Regular",
-                "fontSize": 28,
-                "lineHeight": 32,
-                "marginBottom": 4,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-          testID="session-title"
-        >
-          Morning calm
-        </Text>
-        <Text
-          accessibilityLabel="NARRATED BY · MAYA WONG"
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 10,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#7C8AA6",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "marginTop": 4,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          [ NARRATED BY · MAYA WONG ]
-        </Text>
-      </View>
-      <View
-        accessibilityRole="none"
-        style={
-          {
-            "marginBottom": 28,
-            "paddingHorizontal": 24,
-          }
-        }
-        testID="progress-section"
-      >
-        <View
-          accessibilityLabel="Playback progress"
-          accessibilityRole="progressbar"
-          accessibilityValue={
-            {
-              "max": 100,
-              "min": 0,
-              "now": 34,
-            }
-          }
-          style={
-            [
-              {
-                "borderRadius": 2,
-                "height": 4,
-                "marginBottom": 8,
-                "overflow": "hidden",
-              },
-              {
-                "backgroundColor": "#161D3D",
-              },
-            ]
-          }
-          testID="progress-track"
-        >
-          <ViewManagerAdapter_ExpoLinearGradient
-            colors={
-              [
-                4288398512,
-                4287276031,
-              ]
-            }
-            endPoint={
-              [
-                1,
-                0,
-              ]
-            }
-            startPoint={
-              [
-                0,
-                0,
-              ]
-            }
-            style={
-              [
-                {
-                  "borderRadius": 2,
-                  "height": 4,
-                },
-                {
-                  "width": "34%",
-                },
-              ]
-            }
-            testID="progress-fill"
-          />
-        </View>
+      }
+      showsVerticalScrollIndicator={false}
+    >
+      <View>
         <View
           style={
-            {
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-            }
-          }
-        >
-          <Text
-            style={
-              [
-                {
-                  "fontFamily": "FiraCode_400Regular",
-                  "fontSize": 12,
-                },
-                {
-                  "color": "#C7BEA9",
-                },
-              ]
-            }
-            testID="current-time"
-          >
-            3:24
-          </Text>
-          <Text
-            style={
-              [
-                {
-                  "fontFamily": "FiraCode_400Regular",
-                  "fontSize": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                },
-              ]
-            }
-            testID="total-time"
-          >
-            10:00
-          </Text>
-        </View>
-      </View>
-      <View
-        accessibilityRole="toolbar"
-        style={
-          [
             {
               "alignItems": "center",
               "flexDirection": "row",
               "justifyContent": "space-between",
               "paddingHorizontal": 24,
-            },
-            {
-              "marginBottom": 20,
-            },
-          ]
-        }
-        testID="transport-controls"
-      >
-        <View
-          accessibilityLabel="Previous track"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
+              "paddingTop": 8,
             }
           }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "backgroundColor": "#0E1430",
-              "borderRadius": 24,
-              "height": 48,
-              "justifyContent": "center",
-              "opacity": 1,
-              "width": 48,
-            }
-          }
-          testID="transport-controls-prev"
         >
           <Text
-            accessibilityElementsHidden={true}
-            accessibilityRole="none"
-            allowFontScaling={false}
-            importantForAccessibility="no-hide-descendants"
-            selectable={false}
+            accessibilityLabel="NOW PLAYING"
+            accessibilityRole="text"
             style={
               [
                 {
-                  "color": "#EAE3D5",
-                  "fontSize": 22,
+                  "fontSize": 10,
+                  "lineHeight": 12,
                 },
-                undefined,
                 {
-                  "fontFamily": "ionicons",
-                  "fontStyle": "normal",
-                  "fontWeight": "normal",
+                  "color": "#8AA3FF",
+                  "fontFamily": "FiraCode_500Medium",
+                  "letterSpacing": 1.5,
                 },
-                {},
+                {
+                  "flex": 1,
+                },
               ]
             }
           >
-            
+            [ NOW PLAYING ]
           </Text>
+          <View
+            accessibilityLabel="Close player"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
+                "borderColor": "#202A55",
+                "borderRadius": 18,
+                "borderWidth": 1,
+                "height": 36,
+                "justifyContent": "center",
+                "opacity": 1,
+                "width": 36,
+              }
+            }
+            testID="close-button"
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#8B95A8",
+                    "fontSize": 16,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
         </View>
         <View
-          accessibilityLabel="Skip back 15 seconds"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
           style={
             {
               "alignItems": "center",
-              "backgroundColor": "#0E1430",
-              "borderRadius": 24,
-              "height": 48,
-              "justifyContent": "center",
-              "opacity": 1,
-              "width": 48,
+              "marginBottom": 24,
+              "marginTop": 8,
             }
           }
-          testID="transport-controls-rewind"
-        >
-          <Text
-            accessibilityElementsHidden={true}
-            accessibilityRole="none"
-            allowFontScaling={false}
-            importantForAccessibility="no-hide-descendants"
-            selectable={false}
-            style={
-              [
-                {
-                  "color": "#EAE3D5",
-                  "fontSize": 22,
-                },
-                undefined,
-                {
-                  "fontFamily": "ionicons",
-                  "fontStyle": "normal",
-                  "fontWeight": "normal",
-                },
-                {},
-              ]
-            }
-          >
-            
-          </Text>
-        </View>
-        <View
-          accessibilityLabel="Pause"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "borderRadius": 40,
-              "height": 80,
-              "opacity": 1,
-              "overflow": "hidden",
-              "width": 80,
-            }
-          }
-          testID="transport-controls-playpause"
         >
           <ViewManagerAdapter_ExpoLinearGradient
+            accessibilityLabel="Morning calm cover art"
+            accessibilityRole="image"
             colors={
               [
                 4288398512,
                 4287276031,
+                4289239776,
               ]
             }
             endPoint={
@@ -688,608 +180,1131 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             style={
               {
                 "alignItems": "center",
-                "flex": 1,
+                "borderRadius": 24,
+                "height": 320,
                 "justifyContent": "center",
+                "overflow": "hidden",
+                "width": 320,
               }
             }
+            testID="artwork-tile"
           >
-            <Text
+            <View
               accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
               importantForAccessibility="no-hide-descendants"
-              selectable={false}
+              pointerEvents="none"
               style={
                 [
                   {
-                    "color": "#040818",
-                    "fontSize": 32,
+                    "height": 160,
+                    "width": 160,
                   },
                   undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
                 ]
               }
             >
-              
-            </Text>
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  bbHeight={160}
+                  bbWidth={160}
+                  focusable={false}
+                  height={160}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 160,
+                        "width": 160,
+                      },
+                    ]
+                  }
+                  width={160}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGRadialGradient
+                        cx="30%"
+                        cy="30%"
+                        fx="30%"
+                        fy="30%"
+                        gradient={
+                          [
+                            0,
+                            -1801730896,
+                            0.35,
+                            1466667007,
+                            0.6,
+                            866687712,
+                            0.75,
+                            11049696,
+                          ]
+                        }
+                        gradientTransform={null}
+                        gradientUnits={0}
+                        name="breath-cool-160"
+                        rx="60%"
+                        ry="60%"
+                      />
+                    </RNSVGDefs>
+                    <RNSVGEllipse
+                      cx={80}
+                      cy={80}
+                      fill={
+                        {
+                          "brushRef": "breath-cool-160",
+                          "type": 1,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      rx={80}
+                      ry={80}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
           </ViewManagerAdapter_ExpoLinearGradient>
         </View>
         <View
-          accessibilityLabel="Skip forward 15 seconds"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
           style={
             {
               "alignItems": "center",
-              "backgroundColor": "#0E1430",
-              "borderRadius": 24,
-              "height": 48,
-              "justifyContent": "center",
-              "opacity": 1,
-              "width": 48,
+              "marginBottom": 24,
+              "paddingHorizontal": 24,
             }
           }
-          testID="transport-controls-forward"
         >
           <Text
-            accessibilityElementsHidden={true}
-            accessibilityRole="none"
-            allowFontScaling={false}
-            importantForAccessibility="no-hide-descendants"
-            selectable={false}
+            accessibilityLabel="MEDITATION · 10 MIN"
+            accessibilityRole="text"
             style={
               [
                 {
-                  "color": "#EAE3D5",
-                  "fontSize": 22,
+                  "fontSize": 10,
+                  "lineHeight": 12,
                 },
-                undefined,
                 {
-                  "fontFamily": "ionicons",
-                  "fontStyle": "normal",
-                  "fontWeight": "normal",
+                  "color": "#8AA3FF",
+                  "fontFamily": "FiraCode_500Medium",
+                  "letterSpacing": 1.5,
                 },
-                {},
+                {
+                  "marginBottom": 8,
+                  "textAlign": "center",
+                },
               ]
             }
           >
-            
+            [ MEDITATION · 10 MIN ]
+          </Text>
+          <Text
+            accessibilityRole="header"
+            style={
+              [
+                {
+                  "fontFamily": "Fraunces_400Regular",
+                  "fontSize": 28,
+                  "lineHeight": 32,
+                  "marginBottom": 4,
+                  "textAlign": "center",
+                },
+                {
+                  "color": "#F5F1EA",
+                },
+              ]
+            }
+            testID="session-title"
+          >
+            Morning calm
+          </Text>
+          <Text
+            accessibilityLabel="NARRATED BY · MAYA WONG"
+            accessibilityRole="text"
+            style={
+              [
+                {
+                  "fontSize": 10,
+                  "lineHeight": 12,
+                },
+                {
+                  "color": "#7C8AA6",
+                  "fontFamily": "FiraCode_500Medium",
+                  "letterSpacing": 1.5,
+                },
+                {
+                  "marginTop": 4,
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            [ NARRATED BY · MAYA WONG ]
           </Text>
         </View>
         <View
-          accessibilityLabel="Next track"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
+          accessibilityRole="none"
           style={
             {
-              "alignItems": "center",
-              "backgroundColor": "#0E1430",
-              "borderRadius": 24,
-              "height": 48,
-              "justifyContent": "center",
-              "opacity": 1,
-              "width": 48,
+              "marginBottom": 28,
+              "paddingHorizontal": 24,
             }
           }
-          testID="transport-controls-next"
+          testID="progress-section"
         >
-          <Text
-            accessibilityElementsHidden={true}
-            accessibilityRole="none"
-            allowFontScaling={false}
-            importantForAccessibility="no-hide-descendants"
-            selectable={false}
+          <View
+            accessibilityLabel="Playback progress"
+            accessibilityRole="progressbar"
+            accessibilityValue={
+              {
+                "max": 100,
+                "min": 0,
+                "now": 34,
+              }
+            }
             style={
               [
                 {
-                  "color": "#EAE3D5",
-                  "fontSize": 22,
+                  "borderRadius": 2,
+                  "height": 4,
+                  "marginBottom": 8,
+                  "overflow": "hidden",
                 },
-                undefined,
                 {
-                  "fontFamily": "ionicons",
-                  "fontStyle": "normal",
-                  "fontWeight": "normal",
+                  "backgroundColor": "#161D3D",
                 },
-                {},
               ]
             }
+            testID="progress-track"
           >
-            
-          </Text>
+            <ViewManagerAdapter_ExpoLinearGradient
+              colors={
+                [
+                  4288398512,
+                  4287276031,
+                ]
+              }
+              endPoint={
+                [
+                  1,
+                  0,
+                ]
+              }
+              startPoint={
+                [
+                  0,
+                  0,
+                ]
+              }
+              style={
+                [
+                  {
+                    "borderRadius": 2,
+                    "height": 4,
+                  },
+                  {
+                    "width": "34%",
+                  },
+                ]
+              }
+              testID="progress-fill"
+            />
+          </View>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+              }
+            }
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "FiraCode_400Regular",
+                    "fontSize": 12,
+                  },
+                  {
+                    "color": "#C7BEA9",
+                  },
+                ]
+              }
+              testID="current-time"
+            >
+              3:24
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "FiraCode_400Regular",
+                    "fontSize": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                  },
+                ]
+              }
+              testID="total-time"
+            >
+              10:00
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="toolbar"
+          style={
+            [
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+                "paddingHorizontal": 24,
+              },
+              {
+                "marginBottom": 20,
+              },
+            ]
+          }
+          testID="transport-controls"
+        >
+          <View
+            accessibilityLabel="Previous track"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
+                "borderRadius": 24,
+                "height": 48,
+                "justifyContent": "center",
+                "opacity": 1,
+                "width": 48,
+              }
+            }
+            testID="transport-controls-prev"
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#EAE3D5",
+                    "fontSize": 22,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Skip back 15 seconds"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
+                "borderRadius": 24,
+                "height": 48,
+                "justifyContent": "center",
+                "opacity": 1,
+                "width": 48,
+              }
+            }
+            testID="transport-controls-rewind"
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#EAE3D5",
+                    "fontSize": 22,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Pause"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "borderRadius": 40,
+                "height": 80,
+                "opacity": 1,
+                "overflow": "hidden",
+                "width": 80,
+              }
+            }
+            testID="transport-controls-playpause"
+          >
+            <ViewManagerAdapter_ExpoLinearGradient
+              colors={
+                [
+                  4288398512,
+                  4287276031,
+                ]
+              }
+              endPoint={
+                [
+                  1,
+                  1,
+                ]
+              }
+              startPoint={
+                [
+                  0,
+                  0,
+                ]
+              }
+              style={
+                {
+                  "alignItems": "center",
+                  "flex": 1,
+                  "justifyContent": "center",
+                }
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#040818",
+                      "fontSize": 32,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </ViewManagerAdapter_ExpoLinearGradient>
+          </View>
+          <View
+            accessibilityLabel="Skip forward 15 seconds"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
+                "borderRadius": 24,
+                "height": 48,
+                "justifyContent": "center",
+                "opacity": 1,
+                "width": 48,
+              }
+            }
+            testID="transport-controls-forward"
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#EAE3D5",
+                    "fontSize": 22,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Next track"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
+                "borderRadius": 24,
+                "height": 48,
+                "justifyContent": "center",
+                "opacity": 1,
+                "width": 48,
+              }
+            }
+            testID="transport-controls-next"
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              accessibilityRole="none"
+              allowFontScaling={false}
+              importantForAccessibility="no-hide-descendants"
+              selectable={false}
+              style={
+                [
+                  {
+                    "color": "#EAE3D5",
+                    "fontSize": 22,
+                  },
+                  undefined,
+                  {
+                    "fontFamily": "ionicons",
+                    "fontStyle": "normal",
+                    "fontWeight": "normal",
+                  },
+                  {},
+                ]
+              }
+            >
+              
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "flex-start",
+              "flexDirection": "row",
+              "justifyContent": "space-around",
+              "paddingBottom": 32,
+              "paddingHorizontal": 16,
+              "paddingTop": 8,
+            }
+          }
+        >
+          <View
+            accessibilityLabel="Playback speed"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "minHeight": 56,
+                "minWidth": 56,
+                "opacity": 1,
+              }
+            }
+            testID="speed-button"
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 16,
+                    "height": 56,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                  },
+                ]
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#8B95A8",
+                      "fontSize": 20,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+            <Text
+              accessibilityLabel="1.0×"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginTop": 6,
+                    "textAlign": "center",
+                  },
+                ]
+              }
+            >
+              [ 1.0× ]
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Like session"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "minHeight": 56,
+                "minWidth": 56,
+                "opacity": 1,
+              }
+            }
+            testID="like-button"
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 16,
+                    "height": 56,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                  },
+                ]
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#8B95A8",
+                      "fontSize": 20,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+            <Text
+              accessibilityLabel="LIKE"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginTop": 6,
+                    "textAlign": "center",
+                  },
+                ]
+              }
+            >
+              [ LIKE ]
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Enable loop"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": false,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "minHeight": 56,
+                "minWidth": 56,
+                "opacity": 1,
+              }
+            }
+            testID="loop-button"
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 16,
+                    "height": 56,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                  },
+                ]
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#8B95A8",
+                      "fontSize": 20,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+            <Text
+              accessibilityLabel="LOOP"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginTop": 6,
+                    "textAlign": "center",
+                  },
+                ]
+              }
+            >
+              [ LOOP ]
+            </Text>
+          </View>
+          <View
+            accessibilityLabel="Download session"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "minHeight": 56,
+                "minWidth": 56,
+                "opacity": 1,
+              }
+            }
+            testID="download-button"
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 16,
+                    "height": 56,
+                    "justifyContent": "center",
+                    "width": 56,
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                  },
+                ]
+              }
+            >
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#8B95A8",
+                      "fontSize": 20,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+            <Text
+              accessibilityLabel="SAVE"
+              accessibilityRole="text"
+              style={
+                [
+                  {
+                    "fontSize": 10,
+                    "lineHeight": 12,
+                  },
+                  {
+                    "color": "#7C8AA6",
+                    "fontFamily": "FiraCode_500Medium",
+                    "letterSpacing": 1.5,
+                  },
+                  {
+                    "marginTop": 6,
+                    "textAlign": "center",
+                  },
+                ]
+              }
+            >
+              [ SAVE ]
+            </Text>
+          </View>
         </View>
       </View>
-      <View
-        style={
-          {
-            "alignItems": "flex-start",
-            "flexDirection": "row",
-            "justifyContent": "space-around",
-            "paddingBottom": 32,
-            "paddingHorizontal": 16,
-            "paddingTop": 8,
-          }
-        }
-      >
-        <View
-          accessibilityLabel="Playback speed"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "minHeight": 56,
-              "minWidth": 56,
-              "opacity": 1,
-            }
-          }
-          testID="speed-button"
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 16,
-                  "height": 56,
-                  "justifyContent": "center",
-                  "width": 56,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                },
-              ]
-            }
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 20,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-          <Text
-            accessibilityLabel="1.0×"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 6,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ 1.0× ]
-          </Text>
-        </View>
-        <View
-          accessibilityLabel="Like session"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": false,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "minHeight": 56,
-              "minWidth": 56,
-              "opacity": 1,
-            }
-          }
-          testID="like-button"
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 16,
-                  "height": 56,
-                  "justifyContent": "center",
-                  "width": 56,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                },
-              ]
-            }
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 20,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-          <Text
-            accessibilityLabel="LIKE"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 6,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ LIKE ]
-          </Text>
-        </View>
-        <View
-          accessibilityLabel="Enable loop"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": false,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "minHeight": 56,
-              "minWidth": 56,
-              "opacity": 1,
-            }
-          }
-          testID="loop-button"
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 16,
-                  "height": 56,
-                  "justifyContent": "center",
-                  "width": 56,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                },
-              ]
-            }
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 20,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-          <Text
-            accessibilityLabel="LOOP"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 6,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ LOOP ]
-          </Text>
-        </View>
-        <View
-          accessibilityLabel="Download session"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "minHeight": 56,
-              "minWidth": 56,
-              "opacity": 1,
-            }
-          }
-          testID="download-button"
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 16,
-                  "height": 56,
-                  "justifyContent": "center",
-                  "width": 56,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                },
-              ]
-            }
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 20,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-          <Text
-            accessibilityLabel="SAVE"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 10,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 6,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ SAVE ]
-          </Text>
-        </View>
-      </View>
-    </View>
-  </RCTScrollView>
+    </RCTScrollView>
+  </View>
 </View>
 `;

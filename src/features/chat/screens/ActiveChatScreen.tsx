@@ -462,7 +462,7 @@ export function ActiveChatScreen({
         testID={`${testID}-header`}
         title="Solace"
         status={statusLabel ?? "CBT mode · Online"}
-        onBack={onClose ?? noop}
+        onBack={onClose}
         onPhonePress={onCrisisSupport ?? onPhonePress}
         phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
         onMorePress={onMorePress}

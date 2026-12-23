@@ -32,6 +32,7 @@ import {
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -187,6 +188,7 @@ export function HomeDashboardScreen({
   style,
 }: HomeDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const twoColumns = useHasTwoColumns();
 
   const resolvedGreeting = greeting ?? computeGreeting();
   const resolvedDateLabel = dateLabel ?? computeDateLabel();
@@ -196,11 +198,72 @@ export function HomeDashboardScreen({
     return solaceDelta >= 0 ? `+${solaceDelta} this week` : `${solaceDelta} this week`;
   }, [solaceDelta]);
 
+  const practices = (
+    <>
+        {/* ---------------------------------------------------------------- */}
+        {/* Today's practice section                                          */}
+        {/* ---------------------------------------------------------------- */}
+        <View style={styles.practiceHeader}>
+          <Text
+            testID="practice-heading"
+            accessibilityRole="header"
+            style={[
+              styles.practiceTitle,
+              {
+                color: palette.warm[50],
+                fontFamily: typography.fontFamily.display,
+              },
+            ]}
+          >
+            Today&apos;s practice
+          </Text>
+
+          <TouchableOpacity
+            testID="all-practices-link"
+            onPress={onAllPracticesPress}
+            accessibilityRole="link"
+            accessibilityLabel="All practices"
+            style={styles.allPracticesButton}
+          >
+            <Text
+              style={[
+                styles.allPracticesText,
+                { color: palette.aurora[300] },
+              ]}
+            >
+              All practices →
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.practiceScroll}
+          testID="practice-scroll"
+          accessibilityRole="list"
+        >
+          {articles.map((article) => (
+            <ArticleCardV2
+              key={article.id}
+              testID={`article-card-${article.id}`}
+              title={article.title}
+              category={article.category}
+              readMinutes={article.readMinutes}
+              thumbnailGradient={article.thumbnailGradient ?? "sage"}
+              onPress={() => onArticlePress(article.id)}
+            />
+          ))}
+        </ScrollView>
+    </>
+  );
+
   return (
     <ScreenContainer
       testID={testID}
       backgroundColor={palette.midnight[950]}
       style={style as ViewStyle | undefined}
+      wide
     >
       <ScrollView
         contentContainerStyle={styles.scroll}
@@ -263,6 +326,8 @@ export function HomeDashboardScreen({
           ) : null}
         </Text>
 
+        <View style={twoColumns && styles.columns}>
+        <View style={twoColumns && styles.mainColumn}>
         {/* ---------------------------------------------------------------- */}
         {/* Check-in card                                                     */}
         {/* ---------------------------------------------------------------- */}
@@ -340,6 +405,10 @@ export function HomeDashboardScreen({
           </View>
         ) : null}
 
+{twoColumns ? practices : null}
+        </View>
+
+        <View style={twoColumns && styles.sideColumn}>
         {/* ---------------------------------------------------------------- */}
         {/* Stats row: Solace score + streak                                  */}
         {/* ---------------------------------------------------------------- */}
@@ -456,61 +525,9 @@ export function HomeDashboardScreen({
           />
         ) : null}
 
-        {/* ---------------------------------------------------------------- */}
-        {/* Today's practice section                                          */}
-        {/* ---------------------------------------------------------------- */}
-        <View style={styles.practiceHeader}>
-          <Text
-            testID="practice-heading"
-            accessibilityRole="header"
-            style={[
-              styles.practiceTitle,
-              {
-                color: palette.warm[50],
-                fontFamily: typography.fontFamily.display,
-              },
-            ]}
-          >
-            Today&apos;s practice
-          </Text>
-
-          <TouchableOpacity
-            testID="all-practices-link"
-            onPress={onAllPracticesPress}
-            accessibilityRole="link"
-            accessibilityLabel="All practices"
-            style={styles.allPracticesButton}
-          >
-            <Text
-              style={[
-                styles.allPracticesText,
-                { color: palette.aurora[300] },
-              ]}
-            >
-              All practices →
-            </Text>
-          </TouchableOpacity>
         </View>
-
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.practiceScroll}
-          testID="practice-scroll"
-          accessibilityRole="list"
-        >
-          {articles.map((article) => (
-            <ArticleCardV2
-              key={article.id}
-              testID={`article-card-${article.id}`}
-              title={article.title}
-              category={article.category}
-              readMinutes={article.readMinutes}
-              thumbnailGradient={article.thumbnailGradient ?? "sage"}
-              onPress={() => onArticlePress(article.id)}
-            />
-          ))}
-        </ScrollView>
+        </View>
+        {twoColumns ? null : practices}
       </ScrollView>
     </ScreenContainer>
   );
@@ -546,6 +563,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: 16,
   },
+  columns: { flexDirection: "row", gap: 24 },
   continueCard: {
     marginTop: 16,
   },
@@ -567,6 +585,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 4,
   },
+  mainColumn: { flex: 1, minWidth: 0 },
   moodRow: {
     alignItems: "center",
     flexDirection: "row",
@@ -623,6 +642,7 @@ const styles = StyleSheet.create({
     gap: 8,
     marginTop: 20,
   },
+  sideColumn: { width: 320 },
   statsDelta: {
     fontFamily: "FiraCode_400Regular",
     fontSize: 10,
