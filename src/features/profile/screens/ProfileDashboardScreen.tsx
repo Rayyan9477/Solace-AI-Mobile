@@ -459,7 +459,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flex: 1,
     gap: 6,
-    padding: 14,
+    paddingHorizontal: 4,
+    paddingVertical: 14,
   },
   statUnit: {
     fontFamily: "FiraCode_400Regular",

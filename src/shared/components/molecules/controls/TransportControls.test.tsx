@@ -47,21 +47,17 @@ describe("TransportControls", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("renders all 5 buttons", () => {
+  it("renders all 3 buttons", () => {
     const { getByTestId } = renderWithTheme(
       <TransportControls
         {...baseProps}
-        onPrev={jest.fn()}
-        onNext={jest.fn()}
         onRewind={jest.fn()}
         onForward={jest.fn()}
       />,
     );
-    expect(getByTestId("transport-prev")).toBeTruthy();
     expect(getByTestId("transport-rewind")).toBeTruthy();
     expect(getByTestId("transport-playpause")).toBeTruthy();
     expect(getByTestId("transport-forward")).toBeTruthy();
-    expect(getByTestId("transport-next")).toBeTruthy();
   });
 
   describe("isPlaying prop", () => {
@@ -90,24 +86,6 @@ describe("TransportControls", () => {
       expect(onPlayPause).toHaveBeenCalledTimes(1);
     });
 
-    it("calls onPrev when prev button pressed", () => {
-      const onPrev = jest.fn();
-      const { getByTestId } = renderWithTheme(
-        <TransportControls {...baseProps} onPrev={onPrev} />,
-      );
-      fireEvent.press(getByTestId("transport-prev"));
-      expect(onPrev).toHaveBeenCalledTimes(1);
-    });
-
-    it("calls onNext when next button pressed", () => {
-      const onNext = jest.fn();
-      const { getByTestId } = renderWithTheme(
-        <TransportControls {...baseProps} onNext={onNext} />,
-      );
-      fireEvent.press(getByTestId("transport-next"));
-      expect(onNext).toHaveBeenCalledTimes(1);
-    });
-
     it("calls onRewind when rewind button pressed", () => {
       const onRewind = jest.fn();
       const { getByTestId } = renderWithTheme(
@@ -128,11 +106,11 @@ describe("TransportControls", () => {
   });
 
   describe("disabled state", () => {
-    it("renders prev as disabled when no onPrev handler", () => {
+    it("renders rewind as disabled when no onRewind handler", () => {
       const { getByTestId } = renderWithTheme(
         <TransportControls {...baseProps} />,
       );
-      expect(getByTestId("transport-prev").props.accessibilityState?.disabled).not.toBe(false);
+      expect(getByTestId("transport-rewind").props.accessibilityState?.disabled).not.toBe(false);
     });
 
     it("renders all optional buttons with opacity 0.4 when handlers not provided", () => {
@@ -144,27 +122,6 @@ describe("TransportControls", () => {
   });
 
   describe("accessibility", () => {
-    it("prev button has accessibilityRole=button", () => {
-      const { getByTestId } = renderWithTheme(
-        <TransportControls {...baseProps} onPrev={jest.fn()} />,
-      );
-      expect(getByTestId("transport-prev").props.accessibilityRole).toBe("button");
-    });
-
-    it("prev button has accessibilityLabel 'Previous track'", () => {
-      const { getByTestId } = renderWithTheme(
-        <TransportControls {...baseProps} onPrev={jest.fn()} />,
-      );
-      expect(getByTestId("transport-prev").props.accessibilityLabel).toBe("Previous track");
-    });
-
-    it("next button has accessibilityLabel 'Next track'", () => {
-      const { getByTestId } = renderWithTheme(
-        <TransportControls {...baseProps} onNext={jest.fn()} />,
-      );
-      expect(getByTestId("transport-next").props.accessibilityLabel).toBe("Next track");
-    });
-
     it("rewind button has accessibilityLabel 'Skip back 15 seconds'", () => {
       const { getByTestId } = renderWithTheme(
         <TransportControls {...baseProps} onRewind={jest.fn()} />,
@@ -183,14 +140,12 @@ describe("TransportControls", () => {
       const { getAllByRole } = renderWithTheme(
         <TransportControls
           {...baseProps}
-          onPrev={jest.fn()}
-          onNext={jest.fn()}
           onRewind={jest.fn()}
           onForward={jest.fn()}
         />,
       );
       const buttons = getAllByRole("button");
-      expect(buttons.length).toBe(5);
+      expect(buttons.length).toBe(3);
     });
   });
 });

@@ -18,26 +18,26 @@
 - Check at 390, 768 and 1440 px in a real browser, plus tests, before calling it done.
 
 ## 1. Real storage and honest data
-- [ ] Web saves mood, journal, sleep, settings (today every web write fails)
-- [ ] One database per signed-in user, so a shared browser never shows someone else's journal
-- [ ] Remove invented data: mood calendar, mood insights, journal header and chart, Home bell dot
-- [ ] Mood faces draw on web; primary buttons match the design
+- [x] Web saves mood, journal, sleep, settings (today every web write fails)
+- [x] One database per signed-in user, so a shared browser never shows someone else's journal
+- [x] Remove invented data: mood calendar, mood insights, journal header and chart, Home bell dot
+- [x] Mood faces draw on web; primary buttons match the design
 
 ## 2. Responsive shell
-- [ ] Rail navigation on wide screens, tab bar on phones
-- [ ] Content column widths; dialogs instead of full-screen modals on wide screens
-- [ ] Chat: list and conversation side by side on wide screens
-- [ ] Keyboard focus, page titles, back button
+- [x] Rail navigation on wide screens, tab bar on phones
+- [x] Content column widths; dialogs instead of full-screen modals on wide screens
+- [x] Chat: list and conversation side by side on wide screens
+- [x] Keyboard focus, page titles, back button
 
 ## 3. Everything reachable
-- [ ] Home links to sleep, breathing, mindfulness, search, notifications
+- [x] Home links to sleep, breathing, mindfulness, search, notifications
 - [ ] Emergency contact from the crisis screen and settings
 - [ ] CBT record and session summary from chat
 
 ## 4. Features that are only screens today
-- [ ] Sleep logging
-- [ ] Breathing and meditation timers that record sessions
-- [ ] Soundscapes that play
+- [x] Sleep logging
+- [x] Breathing and meditation timers that record sessions
+- [x] Soundscapes that play
 - [ ] CBT thought records saved and listed
 - [ ] Notifications inbox and reminders
 - [ ] Voice session

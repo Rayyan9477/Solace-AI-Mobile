@@ -8,6 +8,11 @@ import { render, fireEvent } from "@testing-library/react-native";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 
 const baseProps = {
+  sessionMinutes: 10,
+  sessionTitle: "Monday reset meditation",
+  totalMinutes: 24,
+  streakDays: 23,
+  sessionCount: 12,
   onClose: jest.fn(),
   onCheckIn: jest.fn(),
   onBack: jest.fn(),
@@ -111,16 +116,6 @@ describe("SessionCompleteScreen", () => {
   it("renders default streak days 23", () => {
     const { UNSAFE_root } = renderScreen();
     expect(findText(UNSAFE_root, "stat-streak-value")).toContain("23");
-  });
-
-  it("renders mood points with leading + sign", () => {
-    const { UNSAFE_root } = renderScreen();
-    expect(findText(UNSAFE_root, "stat-mood-value")).toBe("+2");
-  });
-
-  it("supports negative mood points without doubling sign", () => {
-    const { UNSAFE_root } = renderScreen({ moodPoints: -3 });
-    expect(findText(UNSAFE_root, "stat-mood-value")).toBe("-3");
   });
 
   it("renders the primary check-in button", () => {

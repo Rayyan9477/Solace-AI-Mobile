@@ -2093,7 +2093,7 @@ exports[`2. matches snapshot 1`] = `
         >
           <View>
             <View
-              accessibilityLabel="4-7-8 calming breath, 4 minutes"
+              accessibilityLabel="4-7-8 calming breath, 3 minutes"
               accessibilityRole="link"
               accessibilityState={
                 {
@@ -2271,7 +2271,7 @@ exports[`2. matches snapshot 1`] = `
                       ]
                     }
                   >
-                    4
+                    3
                      min
                   </Text>
                 </View>

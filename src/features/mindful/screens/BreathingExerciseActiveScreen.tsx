@@ -23,9 +23,8 @@ import {
 import Animated, {
   Easing,
   useAnimatedStyle,
+  cancelAnimation,
   useSharedValue,
-  withRepeat,
-  withSequence,
   withTiming,
 } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
@@ -48,6 +47,10 @@ import {
 export type BreathingPhase = "inhale" | "hold" | "exhale";
 
 export interface BreathingExerciseActiveScreenProps {
+  /** Shown at the top. Default "4-7-8 Breathing". */
+  title?: string;
+  /** Length of the current phase: the orb grows or shrinks over it. */
+  phaseSeconds?: number;
   /** Total cycles in the session. Default 8. */
   cycleCount?: number;
   /** Current cycle index (1-based). Default 1. */
@@ -71,6 +74,9 @@ export interface BreathingExerciseActiveScreenProps {
 // Helpers
 // ---------------------------------------------------------------------------
 
+/** How small the orb gets after breathing out. */
+const ORB_SMALL = 0.72;
+
 const PHASE_LABEL: Record<BreathingPhase, string> = {
   inhale: "Breathe in",
   hold: "Hold",
@@ -84,6 +90,8 @@ const padTwo = (n: number): string => String(Math.max(0, Math.floor(n))).padStar
 // ---------------------------------------------------------------------------
 
 export function BreathingExerciseActiveScreen({
+  title = "4-7-8 Breathing",
+  phaseSeconds = 4,
   cycleCount = 8,
   currentCycle = 1,
   currentPhase = "inhale",
@@ -100,26 +108,24 @@ export function BreathingExerciseActiveScreen({
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
 
-  const shouldAnimate = !reducedMotion && !isPaused;
-  const pulse = useSharedValue(1);
+  const orbScale = useSharedValue(ORB_SMALL);
 
+  // The orb breathes with the person: out to full on the way in, still while
+  // holding, small again on the way out.
   useEffect(() => {
-    if (!shouldAnimate) {
-      pulse.value = 1;
+    if (reducedMotion || isPaused) {
+      cancelAnimation(orbScale);
       return;
     }
-    pulse.value = withRepeat(
-      withSequence(
-        withTiming(1.08, { duration: 3200, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 3200, easing: Easing.inOut(Easing.ease) }),
-      ),
-      -1,
-      false,
-    );
-  }, [shouldAnimate, pulse]);
+    if (currentPhase === "hold") return;
+    orbScale.value = withTiming(currentPhase === "inhale" ? 1 : ORB_SMALL, {
+      duration: phaseSeconds * 1000,
+      easing: Easing.inOut(Easing.ease),
+    });
+  }, [currentCycle, currentPhase, isPaused, orbScale, phaseSeconds, reducedMotion]);
 
   const orbAnimStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: pulse.value }],
+    transform: [{ scale: orbScale.value }],
   }));
 
   const phaseLabel = PHASE_LABEL[currentPhase];
@@ -172,7 +178,7 @@ export function BreathingExerciseActiveScreen({
         </TouchableOpacity>
 
         <View style={styles.headerCenter}>
-          <BracketLabel variant="default">4-7-8 Breathing</BracketLabel>
+          <BracketLabel variant="default">{title}</BracketLabel>
           <Text
             testID="cycle-counter"
             style={[styles.cycleText, { color: palette.warm[500], fontFamily: typography.fontFamily.mono }]}
@@ -181,6 +187,7 @@ export function BreathingExerciseActiveScreen({
           </Text>
         </View>
 
+        {onToggleSound ? (
         <TouchableOpacity
           testID="sound-button"
           style={[
@@ -189,13 +196,15 @@ export function BreathingExerciseActiveScreen({
             { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
           ]}
           onPress={onToggleSound}
-          disabled={!onToggleSound}
           accessibilityRole="button"
           accessibilityLabel="Toggle sound"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <AppIcon name="volume-2" size={16} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : (
+          <View style={[styles.iconBtnSm, styles.spacer]} />
+        )}
       </View>
 
       {/* Center stack */}
@@ -436,6 +445,7 @@ const styles = StyleSheet.create({
   smokeWrap: {
     position: "absolute",
   },
+  spacer: { width: 44 },
 });
 
 export default BreathingExerciseActiveScreen;

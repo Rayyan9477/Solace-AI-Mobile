@@ -23,7 +23,7 @@
     "plugins": [
       "expo-font",
       "expo-camera",
-      "expo-av"
+      ["expo-audio", { "enableBackgroundPlayback": true }]
     ],
     "experiments": {
       "typedRoutes": false

@@ -38,16 +38,16 @@ import {
 // ---------------------------------------------------------------------------
 
 export interface SessionCompleteScreenProps {
-  /** Minutes for this session. Default 10. */
-  sessionMinutes?: number;
-  /** Title displayed in the body copy. Default "Monday reset meditation". */
-  sessionTitle?: string;
-  /** Total minutes practiced today (for the stat tile). Default 24. */
-  totalMinutes?: number;
-  /** Total streak days. Default 23. */
-  streakDays?: number;
-  /** Mood points earned. Default 2. */
-  moodPoints?: number;
+  /** Minutes for this session. */
+  sessionMinutes: number;
+  /** Title displayed in the body copy. */
+  sessionTitle: string;
+  /** Minutes practised today. */
+  totalMinutes: number;
+  /** Days in a row with a practice. */
+  streakDays: number;
+  /** Practices finished so far. */
+  sessionCount: number;
   onClose: () => void;
   onCheckIn: () => void;
   onBack: () => void;
@@ -60,11 +60,11 @@ export interface SessionCompleteScreenProps {
 // ---------------------------------------------------------------------------
 
 export function SessionCompleteScreen({
-  sessionMinutes = 10,
-  sessionTitle = "Monday reset meditation",
-  totalMinutes = 24,
-  streakDays = 23,
-  moodPoints = 2,
+  sessionMinutes,
+  sessionTitle,
+  totalMinutes,
+  streakDays,
+  sessionCount,
   onClose,
   onCheckIn,
   onBack,
@@ -73,7 +73,6 @@ export function SessionCompleteScreen({
 }: SessionCompleteScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
-  const moodLabel = moodPoints >= 0 ? `+${moodPoints}` : `${moodPoints}`;
 
   return (
     <ScreenContainer
@@ -209,7 +208,7 @@ export function SessionCompleteScreen({
             { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
           ]}
         >
-          {`That's ${sessionMinutes} minutes\n`}
+          {sessionMinutes === 1 ? "That's 1 minute\n" : `That's ${sessionMinutes} minutes\n`}
           <Text
             style={[
               styles.heroItalic,
@@ -226,7 +225,7 @@ export function SessionCompleteScreen({
             { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
           ]}
         >
-          {`You completed the ${sessionTitle}. Small actions compound.`}
+          {`You completed the ${sessionTitle}. It is saved in your history.`}
         </Text>
 
         {/* Stats grid */}
@@ -242,7 +241,7 @@ export function SessionCompleteScreen({
               {String(totalMinutes)}
             </Text>
             <BracketLabel variant="muted" style={styles.statLabel}>
-              Total min
+              Minutes
             </BracketLabel>
           </GlassCard>
 
@@ -277,10 +276,10 @@ export function SessionCompleteScreen({
                 { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
               ]}
             >
-              {moodLabel}
+              {String(sessionCount)}
             </Text>
             <BracketLabel variant="muted" style={styles.statLabel}>
-              Mood points
+              Total
             </BracketLabel>
           </GlassCard>
         </View>

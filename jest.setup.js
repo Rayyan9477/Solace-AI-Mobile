@@ -807,3 +807,10 @@ jest.mock("expo-linking", () => ({
 // to the entire suite. `RootNavigator.test.tsx` mocks `MainTabNavigator`
 // locally, so it never reached the stacks anyway. Any test that genuinely
 // needs a stack stubbed should mock it locally, in that file.
+
+// expo-audio and expo-speech load native modules on import.
+jest.mock("expo-audio", () => ({
+  setAudioModeAsync: jest.fn(async () => undefined),
+  createAudioPlayer: jest.fn(() => ({ loop: false, play: jest.fn(), remove: jest.fn() })),
+}));
+jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn(async () => undefined) }));

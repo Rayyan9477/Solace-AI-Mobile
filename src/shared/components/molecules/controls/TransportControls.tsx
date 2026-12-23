@@ -29,8 +29,6 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 export interface TransportControlsProps {
   isPlaying: boolean;
   onPlayPause: () => void;
-  onPrev?: () => void;
-  onNext?: () => void;
   /** Skip back 15 seconds */
   onRewind?: () => void;
   /** Skip forward 15 seconds */
@@ -46,8 +44,6 @@ export interface TransportControlsProps {
 export function TransportControls({
   isPlaying,
   onPlayPause,
-  onPrev,
-  onNext,
   onRewind,
   onForward,
   testID,
@@ -64,22 +60,6 @@ export function TransportControls({
       accessibilityRole="toolbar"
       style={[styles.row, style]}
     >
-      {/* Previous */}
-      <TouchableOpacity
-        testID={testID ? `${testID}-prev` : "transport-prev"}
-        onPress={onPrev}
-        disabled={!onPrev}
-        accessibilityRole="button"
-        accessibilityLabel="Previous track"
-        style={[
-          styles.outerButton,
-          { backgroundColor: palette.midnight[800] },
-          !onPrev && styles.disabled,
-        ]}
-      >
-        <AppIcon name="skip-back" size={22} color={palette.warm[100]} />
-      </TouchableOpacity>
-
       {/* Rewind 15 */}
       <TouchableOpacity
         testID={testID ? `${testID}-rewind` : "transport-rewind"}
@@ -134,21 +114,6 @@ export function TransportControls({
         <AppIcon name="rotate-cw" size={22} color={palette.warm[100]} />
       </TouchableOpacity>
 
-      {/* Next */}
-      <TouchableOpacity
-        testID={testID ? `${testID}-next` : "transport-next"}
-        onPress={onNext}
-        disabled={!onNext}
-        accessibilityRole="button"
-        accessibilityLabel="Next track"
-        style={[
-          styles.outerButton,
-          { backgroundColor: palette.midnight[800] },
-          !onNext && styles.disabled,
-        ]}
-      >
-        <AppIcon name="skip-forward" size={22} color={palette.warm[100]} />
-      </TouchableOpacity>
     </View>
   );
 }

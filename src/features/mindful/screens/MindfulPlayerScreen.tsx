@@ -53,18 +53,16 @@ export interface MindfulPlayerScreenProps {
   artworkVariant?: ArtworkVariant;
   onClose: () => void;
   onPlayPause: () => void;
-  onNext?: () => void;
-  onPrev?: () => void;
   /** Skip back 15 seconds */
   onRewind?: () => void;
   /** Skip forward 15 seconds */
   onForward?: () => void;
-  onSpeedToggle?: () => void;
-  onLikeToggle?: () => void;
-  liked?: boolean;
-  onLoopToggle?: () => void;
-  looping?: boolean;
-  onDownload?: () => void;
+  /** What to do right now, in words. */
+  guidance?: string;
+  /** Whether the words are read aloud as well. */
+  isReadAloud?: boolean;
+  /** Left out where the device cannot speak. */
+  onReadAloudToggle?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -103,16 +101,11 @@ export function MindfulPlayerScreen({
   artworkVariant = "sage-aurora",
   onClose,
   onPlayPause,
-  onNext,
-  onPrev,
   onRewind,
   onForward,
-  onSpeedToggle,
-  onLikeToggle,
-  liked = false,
-  onLoopToggle,
-  looping = false,
-  onDownload,
+  guidance,
+  isReadAloud = false,
+  onReadAloudToggle,
   testID = "mindful-player-screen",
   style: _style,
 }: MindfulPlayerScreenProps): React.ReactElement {
@@ -202,6 +195,16 @@ export function MindfulPlayerScreen({
           ) : null}
         </View>
 
+        {guidance ? (
+          <Text
+            testID="guidance"
+            accessibilityLiveRegion="polite"
+            style={[styles.guidance, { color: palette.warm[100] }]}
+          >
+            {guidance}
+          </Text>
+        ) : null}
+
         {/* ── Progress bar ─────────────────────────────────────────── */}
         <View
           testID="progress-section"
@@ -244,123 +247,46 @@ export function MindfulPlayerScreen({
           testID="transport-controls"
           isPlaying={isPlaying}
           onPlayPause={onPlayPause}
-          onPrev={onPrev}
-          onNext={onNext}
           onRewind={onRewind}
           onForward={onForward}
           style={styles.transport}
         />
 
-        {/* ── Bottom action buttons ────────────────────────────────── */}
-        <View style={styles.actionsRow}>
-          {/* Speed */}
+        {onReadAloudToggle ? (
           <TouchableOpacity
-            testID="speed-button"
-            style={styles.actionButton}
-            onPress={onSpeedToggle}
-            disabled={!onSpeedToggle}
-            accessibilityRole="button"
-            accessibilityLabel="Playback speed"
+            testID="read-aloud-button"
+            style={[
+              styles.readAloud,
+              {
+                backgroundColor: isReadAloud ? palette.aurora[300] : palette.midnight[800],
+              },
+            ]}
+            onPress={onReadAloudToggle}
+            accessibilityRole="switch"
+            accessibilityLabel="Read aloud"
+            accessibilityState={{ checked: isReadAloud }}
           >
-            <View style={[styles.actionIcon, { backgroundColor: palette.midnight[800] }]}>
-              <AppIcon name="gauge" size={20} color={palette.warm[400]} />
-            </View>
-            <BracketLabel variant="muted" style={styles.actionLabel}>
-              1.0×
-            </BracketLabel>
+            <AppIcon
+              name="volume-2"
+              size={18}
+              color={isReadAloud ? palette.midnight[950] : palette.warm[200]}
+            />
+            <Text
+              style={[
+                styles.readAloudText,
+                { color: isReadAloud ? palette.midnight[950] : palette.warm[200] },
+              ]}
+            >
+              Read aloud
+            </Text>
           </TouchableOpacity>
-
-          {/* Like */}
-          <TouchableOpacity
-            testID="like-button"
-            style={styles.actionButton}
-            onPress={onLikeToggle}
-            disabled={!onLikeToggle}
-            accessibilityRole="button"
-            accessibilityLabel={liked ? "Unlike session" : "Like session"}
-            accessibilityState={{ selected: liked }}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: palette.midnight[800] }]}>
-              <AppIcon
-                name="heart"
-                size={20}
-                color={liked ? palette.peach[300] : palette.warm[400]}
-              />
-            </View>
-            <BracketLabel variant={liked ? "peach" : "muted"} style={styles.actionLabel}>
-              LIKE
-            </BracketLabel>
-          </TouchableOpacity>
-
-          {/* Loop */}
-          <TouchableOpacity
-            testID="loop-button"
-            style={styles.actionButton}
-            onPress={onLoopToggle}
-            disabled={!onLoopToggle}
-            accessibilityRole="button"
-            accessibilityLabel={looping ? "Disable loop" : "Enable loop"}
-            accessibilityState={{ selected: looping }}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: palette.midnight[800] }]}>
-              <AppIcon
-                name="repeat"
-                size={20}
-                color={looping ? palette.aurora[300] : palette.warm[400]}
-              />
-            </View>
-            <BracketLabel variant={looping ? "aurora" : "muted"} style={styles.actionLabel}>
-              LOOP
-            </BracketLabel>
-          </TouchableOpacity>
-
-          {/* Download */}
-          <TouchableOpacity
-            testID="download-button"
-            style={styles.actionButton}
-            onPress={onDownload}
-            disabled={!onDownload}
-            accessibilityRole="button"
-            accessibilityLabel="Download session"
-          >
-            <View style={[styles.actionIcon, { backgroundColor: palette.midnight[800] }]}>
-              <AppIcon name="download" size={20} color={palette.warm[400]} />
-            </View>
-            <BracketLabel variant="muted" style={styles.actionLabel}>
-              SAVE
-            </BracketLabel>
-          </TouchableOpacity>
-        </View>
+        ) : null}
       </ScrollView>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  actionButton: {
-    alignItems: "center",
-    minHeight: 56,
-    minWidth: 56,
-  },
-  actionIcon: {
-    alignItems: "center",
-    borderRadius: 16,
-    height: 56,
-    justifyContent: "center",
-    width: 56,
-  },
-  actionLabel: {
-    marginTop: 6,
-    textAlign: "center",
-  },
-  actionsRow: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingBottom: 32,
-    paddingHorizontal: 16,
-    paddingTop: 8,
-  },
   artworkTile: {
     alignItems: "center",
     borderRadius: 24,
@@ -380,6 +306,15 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+  },
+  guidance: {
+    fontFamily: "Fraunces_400Regular",
+    fontSize: 19,
+    lineHeight: 27,
+    // Room for three lines, so the controls do not jump as the words change.
+    marginHorizontal: 24,
+    minHeight: 81,
+    textAlign: "center",
   },
   header: {
     alignItems: "center",
@@ -422,6 +357,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     overflow: "hidden",
   },
+  readAloud: {
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 999,
+    flexDirection: "row",
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 18,
+  },
+  readAloudText: { fontFamily: "Inter_500Medium", fontSize: 14 },
   scroll: {
     paddingBottom: 16,
   },

@@ -8,6 +8,8 @@ import { render, fireEvent } from "@testing-library/react-native";
 import { MindfulnessLibraryScreen } from "./MindfulnessLibraryScreen";
 
 const baseProps = {
+  onClose: jest.fn(),
+  onSounds: jest.fn(),
   onSearch: jest.fn(),
   onCategoryChange: jest.fn(),
   onSelectSession: jest.fn(),
@@ -105,7 +107,7 @@ describe("MindfulnessLibraryScreen", () => {
   it("session tile a11y label includes title and duration", () => {
     const { getByTestId } = renderScreen();
     expect(getByTestId("session-breath-478").props.accessibilityLabel).toBe(
-      "4-7-8 breath, 4 minutes",
+      "4-7-8 breath, 3 minutes",
     );
   });
 

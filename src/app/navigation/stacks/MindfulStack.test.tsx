@@ -13,9 +13,12 @@
  */
 
 import React from "react";
-import { render } from "@testing-library/react-native";
+import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { NavigationContainer } from "@react-navigation/native";
+import { createAudioPlayer } from "expo-audio";
 
+import { closeDatabase } from "@/shared/data/db";
+import { renderWithRepos } from "@/test/renderWithRepos";
 import { MindfulStack } from "./MindfulStack";
 
 /** Mount the stack straight onto the player for `sessionId`. */
@@ -65,5 +68,53 @@ describe("MindfulStack — player resolves the session it was given", () => {
     const { queryByText } = renderPlayer("no-such-session");
     expect(queryByText("Monday reset")).toBeNull();
     expect(queryByText("Body scan")).toBeNull();
+  });
+});
+
+describe("MindfulStack — a practice is saved", () => {
+  afterEach(async () => {
+    jest.restoreAllMocks();
+    await closeDatabase();
+  });
+
+  it("records what was practised when someone leaves early", async () => {
+    const { findByTestId, repos } = await renderWithRepos(<MindfulStack />, {
+      navigationState: {
+        routes: [
+          { name: "MindfulnessLibrary" },
+          { name: "BreathingExerciseActive", params: { patternId: "box" } },
+        ],
+      },
+    });
+    const close = await findByTestId("close-button");
+    const now = Date.now();
+    jest.spyOn(Date, "now").mockReturnValue(now + 40_000);
+    fireEvent.press(close);
+    await waitFor(async () => expect(await repos.mindful.count()).toBe(1));
+    const [session] = await repos.mindful.list();
+    expect(session?.type).toBe("breathing");
+    expect(Math.round(session!.durationMs / 1000)).toBe(40);
+  });
+
+  it("stops a sound when it is switched off, changed, or the screen closes", async () => {
+    const players: { loop: boolean; play: jest.Mock; remove: jest.Mock }[] = [];
+    jest.mocked(createAudioPlayer).mockImplementation(() => {
+      const player = { loop: false, play: jest.fn(), remove: jest.fn() };
+      players.push(player);
+      return player as unknown as ReturnType<typeof createAudioPlayer>;
+    });
+    const { findByText, getAllByText, getByText, unmount } = await renderWithRepos(
+      <MindfulStack />,
+      { navigationState: { routes: [{ name: "Soundscapes" }] } },
+    );
+    fireEvent.press(await findByText("Gentle rain"));
+    fireEvent.press(getByText("Ocean waves"));
+    expect(players.map(({ remove }) => remove.mock.calls.length)).toEqual([1, 0]);
+    expect(players[1]).toMatchObject({ loop: true });
+    fireEvent.press(getAllByText("Ocean waves").at(-1)!);
+    expect(players[1]!.remove).toHaveBeenCalledTimes(1);
+    fireEvent.press(getByText("Gentle rain"));
+    unmount();
+    expect(players[2]!.remove).toHaveBeenCalledTimes(1);
   });
 });

@@ -145,7 +145,7 @@ export const DEFAULT_ARTICLES: HomeArticle[] = [
     id: "breath-478",
     title: "4-7-8 calming breath",
     category: "Breathing",
-    readMinutes: 4,
+    readMinutes: 3,
     thumbnailGradient: "sage",
   },
   {

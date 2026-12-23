@@ -28,10 +28,6 @@ const defaultProps = {
   onPrev: jest.fn(),
   onRewind: jest.fn(),
   onForward: jest.fn(),
-  onSpeedToggle: jest.fn(),
-  onLikeToggle: jest.fn(),
-  onLoopToggle: jest.fn(),
-  onDownload: jest.fn(),
 };
 
 function renderScreen(overrides: Partial<typeof defaultProps> = {}) {
@@ -143,65 +139,6 @@ describe("MindfulPlayerScreen", () => {
     expect(onForward).toHaveBeenCalledTimes(1);
   });
 
-  it("calls onPrev when transport prev is pressed", () => {
-    const onPrev = jest.fn();
-    const { getByTestId } = renderScreen({ onPrev });
-    fireEvent.press(getByTestId("transport-controls-prev"));
-    expect(onPrev).toHaveBeenCalledTimes(1);
-  });
-
-  it("calls onNext when transport next is pressed", () => {
-    const onNext = jest.fn();
-    const { getByTestId } = renderScreen({ onNext });
-    fireEvent.press(getByTestId("transport-controls-next"));
-    expect(onNext).toHaveBeenCalledTimes(1);
-  });
-
-  // 12 — Speed / Like / Loop / Download
-  it("calls onSpeedToggle when speed button is pressed", () => {
-    const onSpeedToggle = jest.fn();
-    const { getByTestId } = renderScreen({ onSpeedToggle });
-    fireEvent.press(getByTestId("speed-button"));
-    expect(onSpeedToggle).toHaveBeenCalledTimes(1);
-  });
-
-  it("calls onLikeToggle when like button is pressed", () => {
-    const onLikeToggle = jest.fn();
-    const { getByTestId } = renderScreen({ onLikeToggle });
-    fireEvent.press(getByTestId("like-button"));
-    expect(onLikeToggle).toHaveBeenCalledTimes(1);
-  });
-
-  it("calls onLoopToggle when loop button is pressed", () => {
-    const onLoopToggle = jest.fn();
-    const { getByTestId } = renderScreen({ onLoopToggle });
-    fireEvent.press(getByTestId("loop-button"));
-    expect(onLoopToggle).toHaveBeenCalledTimes(1);
-  });
-
-  it("calls onDownload when download button is pressed", () => {
-    const onDownload = jest.fn();
-    const { getByTestId } = renderScreen({ onDownload });
-    fireEvent.press(getByTestId("download-button"));
-    expect(onDownload).toHaveBeenCalledTimes(1);
-  });
-
-  // 13 — liked=true changes accessibilityState
-  it("like button has accessibilityState.selected=true when liked=true", () => {
-    const { getByTestId } = renderScreen({ liked: true });
-    expect(getByTestId("like-button").props.accessibilityState).toEqual(
-      expect.objectContaining({ selected: true }),
-    );
-  });
-
-  it("like button has accessibilityState.selected=false when liked=false", () => {
-    const { getByTestId } = renderScreen({ liked: false });
-    expect(getByTestId("like-button").props.accessibilityState).toEqual(
-      expect.objectContaining({ selected: false }),
-    );
-  });
-
-  // 14 — CTA buttons accessibilityLabel + role
   it("close button has accessibilityRole=button and correct label", () => {
     const { getByTestId } = renderScreen();
     const btn = getByTestId("close-button");
@@ -209,22 +146,6 @@ describe("MindfulPlayerScreen", () => {
     expect(btn.props.accessibilityLabel).toBe("Close player");
   });
 
-  it("like button has accessibilityRole=button", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("like-button").props.accessibilityRole).toBe("button");
-  });
-
-  it("loop button has accessibilityRole=button", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("loop-button").props.accessibilityRole).toBe("button");
-  });
-
-  it("download button has accessibilityRole=button", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("download-button").props.accessibilityRole).toBe("button");
-  });
-
-  // 15 — Transport buttons meet 44pt touch targets
   it("transport play/pause button meets 44pt minimum touch target", () => {
     const { getByTestId } = renderScreen();
     const btn = getByTestId("transport-controls-playpause");
@@ -234,11 +155,9 @@ describe("MindfulPlayerScreen", () => {
     expect((flat as Record<string, number>).height ?? 80).toBeGreaterThanOrEqual(44);
   });
 
-  it("transport prev/next/rewind/forward buttons meet 44pt minimum", () => {
+  it("transport rewind/forward buttons meet 44pt minimum", () => {
     const { getByTestId } = renderScreen();
     for (const id of [
-      "transport-controls-prev",
-      "transport-controls-next",
       "transport-controls-rewind",
       "transport-controls-forward",
     ]) {
@@ -250,7 +169,6 @@ describe("MindfulPlayerScreen", () => {
     }
   });
 
-  // 16 — Close button calls onClose
   it("calls onClose when the close button is pressed", () => {
     const onClose = jest.fn();
     const { getByTestId } = renderScreen({ onClose });
@@ -265,6 +183,30 @@ describe("MindfulPlayerScreen", () => {
   });
 
   // Extra: zero duration guard
+  it("shows the words, and offers to read them only where it can", () => {
+    const onReadAloudToggle = jest.fn();
+    const props = {
+      durationSeconds: 60,
+      guidance: "Feel your feet.",
+      isPlaying: true,
+      onClose: jest.fn(),
+      onPlayPause: jest.fn(),
+      positionSeconds: 5,
+      title: "Quick reset",
+    };
+    const { getByTestId, queryByTestId, rerender } = render(
+      <MindfulPlayerScreen {...props} />,
+    );
+    expect(getByTestId("guidance").props.children).toBe("Feel your feet.");
+    expect(queryByTestId("read-aloud-button")).toBeNull();
+    rerender(
+      <MindfulPlayerScreen {...props} isReadAloud onReadAloudToggle={onReadAloudToggle} />,
+    );
+    expect(getByTestId("read-aloud-button").props.accessibilityState.checked).toBe(true);
+    fireEvent.press(getByTestId("read-aloud-button"));
+    expect(onReadAloudToggle).toHaveBeenCalledTimes(1);
+  });
+
   it("does not crash when durationSeconds=0", () => {
     expect(() =>
       renderScreen({ durationSeconds: 0, positionSeconds: 0 }),

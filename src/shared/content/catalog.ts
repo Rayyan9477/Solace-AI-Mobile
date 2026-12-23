@@ -65,10 +65,10 @@ const SESSIONS: readonly CatalogPractice[] = [
   },
   {
     id: "breath-478",
-    durationMinutes: 4,
+    durationMinutes: 3,
     category: "BREATHING",
     title: "4-7-8 breath",
-    caption: "4 min breathing exercise",
+    caption: "3 min breathing exercise",
     iconName: "wind",
     hue: "sage",
     kind: "session",
@@ -159,7 +159,7 @@ const SOUNDSCAPES: readonly CatalogPractice[] = [
   },
   {
     id: "forest",
-    durationMinutes: 60,
+    durationMinutes: null,
     category: "SOUNDSCAPE",
     title: "Forest night",
     caption: "Soundscape · 60 min",
@@ -181,7 +181,7 @@ const SOUNDSCAPES: readonly CatalogPractice[] = [
   },
   {
     id: "fire",
-    durationMinutes: 45,
+    durationMinutes: null,
     category: "SOUNDSCAPE",
     title: "Crackling fire",
     caption: "Soundscape · 45 min",
@@ -192,7 +192,7 @@ const SOUNDSCAPES: readonly CatalogPractice[] = [
   },
   {
     id: "bowl",
-    durationMinutes: 20,
+    durationMinutes: null,
     category: "SOUNDSCAPE",
     title: "Tibetan bowl",
     caption: "Soundscape · 20 min",

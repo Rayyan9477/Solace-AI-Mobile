@@ -72,19 +72,13 @@ export interface SoundscapesScreenProps {
 // Defaults
 // ---------------------------------------------------------------------------
 
-const DEFAULT_NOW_PLAYING: NowPlayingState = {
-  id: "rain",
-  title: "Gentle rain",
-  minutes: 24,
-};
-
 export const DEFAULT_SOUNDS: Soundscape[] = [
   { id: "rain", title: "Gentle rain", duration: "∞", iconName: "cloud-rain", gradient: "lavender" },
   { id: "ocean", title: "Ocean waves", duration: "∞", iconName: "waves", gradient: "sage" },
-  { id: "forest", title: "Forest night", duration: "60m", iconName: "trees", gradient: "forest" },
+  { id: "forest", title: "Forest night", duration: "∞", iconName: "trees", gradient: "forest" },
   { id: "white-noise", title: "White noise", duration: "∞", iconName: "radio", gradient: "warm" },
-  { id: "fire", title: "Crackling fire", duration: "45m", iconName: "flame", gradient: "peach" },
-  { id: "bowl", title: "Tibetan bowl", duration: "20m", iconName: "circle-dot", gradient: "lavenderSoft" },
+  { id: "fire", title: "Crackling fire", duration: "∞", iconName: "flame", gradient: "peach" },
+  { id: "bowl", title: "Tibetan bowl", duration: "∞", iconName: "circle-dot", gradient: "lavenderSoft" },
 ];
 
 // ---------------------------------------------------------------------------

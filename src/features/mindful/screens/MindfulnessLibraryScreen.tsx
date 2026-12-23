@@ -55,6 +55,8 @@ export interface MindfulnessLibraryScreenProps {
   sessions?: SessionItem[];
   /** Featured hero. Defaults provided. */
   featured?: FeaturedSession;
+  onClose: () => void;
+  onSounds: () => void;
   onSearch: () => void;
   onCategoryChange: (_id: string) => void;
   onSelectSession: (_id: string) => void;
@@ -87,7 +89,7 @@ export const DEFAULT_FEATURED: FeaturedSession = {
 };
 
 export const DEFAULT_SESSIONS: SessionItem[] = [
-  { id: "breath-478", title: "4-7-8 breath", durationMinutes: 4, hue: "sage", iconName: "wind" },
+  { id: "breath-478", title: "4-7-8 breath", durationMinutes: 3, hue: "sage", iconName: "wind" },
   { id: "body-scan", title: "Body scan", durationMinutes: 10, hue: "lavender", iconName: "user-round" },
   { id: "loving-kindness", title: "Loving kindness", durationMinutes: 12, hue: "peach", iconName: "heart" },
   { id: "noting", title: "Noting practice", durationMinutes: 15, hue: "aurora", iconName: "feather" },
@@ -99,6 +101,8 @@ export function MindfulnessLibraryScreen({
   selectedCategory = "for-you",
   sessions = DEFAULT_SESSIONS,
   featured = DEFAULT_FEATURED,
+  onClose,
+  onSounds,
   onSearch,
   onCategoryChange,
   onSelectSession,
@@ -145,6 +149,18 @@ export function MindfulnessLibraryScreen({
       >
         {/* Header */}
         <View style={styles.header}>
+          <TouchableOpacity
+            testID="close-button"
+            style={[
+              styles.iconBtn,
+              { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+            ]}
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="Close mindfulness"
+          >
+            <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
+          </TouchableOpacity>
           <View style={styles.headerText}>
             <BracketLabel variant="muted">Mindfulness</BracketLabel>
             <Text
@@ -302,6 +318,29 @@ export function MindfulnessLibraryScreen({
           })}
         </ScrollView>
 
+        <TouchableOpacity
+          testID="sounds-link"
+          onPress={onSounds}
+          accessibilityRole="button"
+          accessibilityLabel="Sounds for resting and sleep"
+          style={styles.soundsLink}
+        >
+          <GlassCard radius={20} style={styles.soundsCard}>
+            <View style={styles.soundsRow}>
+            <AppIcon name="waves" size={20} color={palette.aurora[300]} />
+            <View style={styles.soundsText}>
+              <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}>
+                Sounds
+              </Text>
+              <Text style={{ color: palette.warm[400], fontFamily: typography.fontFamily.sans }}>
+                Rain, waves, a fire. They play until you stop them.
+              </Text>
+            </View>
+            <AppIcon name="chevron-right" size={18} color={palette.warm[400]} />
+            </View>
+          </GlassCard>
+        </TouchableOpacity>
+
         {/* Sessions grid */}
         <View testID="sessions-grid" style={styles.sessionsGrid} accessibilityRole="list">
           {sessions.map((session) => {
@@ -442,6 +481,7 @@ const styles = StyleSheet.create({
   },
   headerText: {
     flex: 1,
+    paddingLeft: 14,
     paddingRight: 12,
   },
   headline: {
@@ -494,6 +534,10 @@ const styles = StyleSheet.create({
     gap: 12,
     rowGap: 12,
   },
+  soundsCard: { padding: 16 },
+  soundsLink: { marginBottom: 16 },
+  soundsRow: { alignItems: "center", flexDirection: "row", gap: 14 },
+  soundsText: { flex: 1, gap: 2 },
 });
 
 export default MindfulnessLibraryScreen;
