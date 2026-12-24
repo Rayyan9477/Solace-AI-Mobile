@@ -386,9 +386,11 @@ const styles = StyleSheet.create({
   legendItem: { alignItems: "center", gap: 6 },
   legendLabel: { fontSize: 13 },
   legendRow: {
-    alignItems: "center",
+    columnGap: 12,
     flexDirection: "row",
-    justifyContent: "space-between",
+    flexWrap: "wrap",
+    justifyContent: "space-around",
+    rowGap: 8,
   },
   legendSwatch: {
     alignItems: "center",
