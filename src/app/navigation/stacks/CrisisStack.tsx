@@ -111,14 +111,30 @@ const EMERGENCY = {
   resource: "emergency",
 } as const;
 
+const VIOLENCE = {
+  instruction: "If no call has started, dial this from any phone in the US:",
+  number: "1-800-799-7233",
+  resource: "violence",
+} as const;
+
+const ASSAULT = { ...VIOLENCE, number: "1-800-656-4673", resource: "assault" } as const;
+
 const publicResources = (
   dial: ReturnType<typeof useDialing>["dial"],
 ): Pick<
   CrisisSupportScreenProps,
-  "onCallEmergency" | "onCallHotline" | "onChatOnline" | "onInternational" | "onTextLine"
+  | "onCallAssaultLine"
+  | "onCallEmergency"
+  | "onCallHotline"
+  | "onCallViolenceLine"
+  | "onChatOnline"
+  | "onInternational"
+  | "onTextLine"
 > => ({
+  onCallAssaultLine: () => dial("tel:18006564673", ASSAULT),
   onCallEmergency: () => dial("tel:911", EMERGENCY),
   onCallHotline: () => dial("tel:988", LIFELINE),
+  onCallViolenceLine: () => dial("tel:18007997233", VIOLENCE),
   onChatOnline: () =>
     void openCrisisResource("https://988lifeline.org/chat/", "lifeline-chat"),
   onInternational: () =>

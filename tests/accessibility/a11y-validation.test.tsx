@@ -153,7 +153,9 @@ describe("Accessibility Validation Tests", () => {
       render(
         <CrisisSupportScreen
           onCallEmergency={nothing}
+          onCallAssaultLine={nothing}
           onCallHotline={nothing}
+          onCallViolenceLine={nothing}
           onChatOnline={nothing}
           onClose={nothing}
           onDismiss={nothing}

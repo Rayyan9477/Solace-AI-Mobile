@@ -216,7 +216,7 @@ export function MoodDashboardScreen({
         ]}
       />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={twoColumns && styles.columns}>
+        <View style={twoColumns ? styles.columns : styles.stack}>
         {/* Current-mood hero */}
         <GlassCard
           testID="mood-hero-card"
@@ -464,7 +464,8 @@ const styles = StyleSheet.create({
   insightsTitle: { fontSize: 18, lineHeight: 24 },
   scroll: { paddingBottom: MAIN_ACTION_SPACE, paddingHorizontal: 20 },
   seeAll: { justifyContent: "center", minHeight: 44 },
-  trendCard: { marginTop: 16, padding: 20 },
+  stack: { gap: 12 },
+  trendCard: { padding: 20 },
   trendHeaderRow: {
     alignItems: "center",
     flexDirection: "row",

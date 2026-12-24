@@ -9,13 +9,11 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
     style={
       [
         {
-          "borderWidth": 1,
           "overflow": "hidden",
-          "position": "relative",
         },
         {
-          "borderColor": "rgba(255,255,255,0.06)",
-          "borderRadius": 20,
+          "backgroundColor": "#0E1430",
+          "borderRadius": 24,
         },
         [
           {
@@ -28,79 +26,6 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
     }
     testID="score-v2"
   >
-    <View
-      style={
-        [
-          {
-            "backgroundColor": "transparent",
-          },
-          [
-            {
-              "bottom": 0,
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            },
-            {
-              "borderRadius": 20,
-            },
-          ],
-        ]
-      }
-    >
-      <ViewManagerAdapter_ExpoBlurView
-        blurReductionFactor={4}
-        experimentalBlurMethod="none"
-        intensity={20}
-        style={
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          }
-        }
-        tint="dark"
-      />
-    </View>
-    <View
-      style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "backgroundColor": "rgba(22, 29, 61, 0.5)",
-            "borderRadius": 20,
-          },
-        ]
-      }
-    />
-    <View
-      pointerEvents="none"
-      style={
-        [
-          {
-            "borderTopColor": "rgba(255,255,255,0.05)",
-            "borderTopWidth": 1,
-            "height": 1,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "borderRadius": 20,
-          },
-        ]
-      }
-    />
     <View
       style={
         {
@@ -292,7 +217,7 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
               style={
                 [
                   {
-                    "fontSize": 14,
+                    "fontSize": 15,
                     "marginTop": 2,
                   },
                   {
@@ -321,13 +246,11 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
     style={
       [
         {
-          "borderWidth": 1,
           "overflow": "hidden",
-          "position": "relative",
         },
         {
-          "borderColor": "rgba(255,255,255,0.06)",
-          "borderRadius": 20,
+          "backgroundColor": "#0E1430",
+          "borderRadius": 24,
         },
         [
           {
@@ -340,79 +263,6 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
     }
     testID="score-v2"
   >
-    <View
-      style={
-        [
-          {
-            "backgroundColor": "transparent",
-          },
-          [
-            {
-              "bottom": 0,
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            },
-            {
-              "borderRadius": 20,
-            },
-          ],
-        ]
-      }
-    >
-      <ViewManagerAdapter_ExpoBlurView
-        blurReductionFactor={4}
-        experimentalBlurMethod="none"
-        intensity={20}
-        style={
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          }
-        }
-        tint="dark"
-      />
-    </View>
-    <View
-      style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "backgroundColor": "rgba(22, 29, 61, 0.5)",
-            "borderRadius": 20,
-          },
-        ]
-      }
-    />
-    <View
-      pointerEvents="none"
-      style={
-        [
-          {
-            "borderTopColor": "rgba(255,255,255,0.05)",
-            "borderTopWidth": 1,
-            "height": 1,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "borderRadius": 20,
-          },
-        ]
-      }
-    />
     <View
       style={
         {
@@ -604,7 +454,7 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
               style={
                 [
                   {
-                    "fontSize": 14,
+                    "fontSize": 15,
                     "marginTop": 2,
                   },
                   {

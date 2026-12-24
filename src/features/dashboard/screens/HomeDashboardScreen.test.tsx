@@ -64,25 +64,10 @@ it("2. matches snapshot", () => {
 // ---------------------------------------------------------------------------
 // 3. Greeting + name displayed: "Good morning, Rayyan."
 // ---------------------------------------------------------------------------
-it("3. displays greeting and name", () => {
-  const { getByTestId } = render(<HomeDashboardScreen {...baseProps} />);
-  const greetingEl = getByTestId("greeting-text");
-  // The text node tree contains both the greeting and the name
-  const fullText = greetingEl.props.children?.toString?.() ?? "";
-  expect(fullText).toContain("Good morning");
-  // Name appears as a nested Text child
-  const { getAllByText } = render(<HomeDashboardScreen {...baseProps} />);
-  // "Rayyan." — the dot is in the child span
-  expect(getAllByText(/Rayyan\./)).toBeTruthy();
-});
-
-// ---------------------------------------------------------------------------
-// 4. Date bracket displayed
-// ---------------------------------------------------------------------------
-it("4. displays date bracket label", () => {
-  const { getByText } = render(<HomeDashboardScreen {...baseProps} />);
-  // BracketLabel uppercases: "[ TUESDAY · APRIL 9 ]"
-  expect(getByText("[ TUESDAY · APRIL 9 ]")).toBeTruthy();
+it("3. greets by name, with the day below", () => {
+  const { getByRole, getByText } = render(<HomeDashboardScreen {...baseProps} />);
+  expect(getByRole("header", { name: /^Good \w+, Rayyan$/ })).toBeTruthy();
+  expect(getByText("TUESDAY · APRIL 9")).toBeTruthy();
 });
 
 // ---------------------------------------------------------------------------
@@ -144,9 +129,7 @@ it("11. streak tile shows streak days", () => {
     <HomeDashboardScreen {...baseProps} streakDays={23} />,
   );
   expect(getByTestId("streak-tile")).toBeTruthy();
-  const streakEl = getByTestId("streak-value");
-  // children[0] is "23", children[1] is nested "d" Text
-  expect(String(streakEl.props.children[0])).toBe("23");
+  expect(getByTestId("streak-value").props.children).toBe("23 days in a row");
 });
 
 // ---------------------------------------------------------------------------
@@ -298,9 +281,9 @@ describe("radio semantics", () => {
 
 it("says when the short check was done, and opens it", () => {
   const { getByTestId, rerender } = render(<HomeDashboardScreen {...baseProps} />);
-  expect(getByTestId("checked-on").props.children).toBe("Dec 3");
+  expect(getByTestId("checked-on").props.children).toBe("Five short questions. Last answered Dec 3.");
   fireEvent.press(getByTestId("check-tile"));
   expect(baseProps.onCheck).toHaveBeenCalled();
   rerender(<HomeDashboardScreen {...baseProps} checkedOn={undefined} />);
-  expect(getByTestId("checked-on").props.children).toBe("Not yet");
+  expect(getByTestId("checked-on").props.children).toBe("Five short questions. Not answered yet.");
 });

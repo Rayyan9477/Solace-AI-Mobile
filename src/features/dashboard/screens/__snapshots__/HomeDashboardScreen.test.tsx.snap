@@ -31,165 +31,164 @@ exports[`2. matches snapshot 1`] = `
       ]
     }
   >
+    <View
+      style={
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
+      }
+      testID="page-header"
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "gap": 4,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 32,
+                    "letterSpacing": -0.4,
+                    "lineHeight": 38,
+                  },
+                  false,
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
+                  },
+                ]
+              }
+              testID="page-header-title"
+            >
+              Good morning, Rayyan
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 16,
+                    "lineHeight": 23,
+                  },
+                  {
+                    "color": "#C7BEA9",
+                    "fontFamily": "Inter_400Regular",
+                  },
+                ]
+              }
+              testID="page-header-subtitle"
+            >
+              Tuesday · April 9
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Notifications"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
+          }
+          testID="notifications-button"
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#EAE3D5",
+                  "fontSize": 20,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+      </View>
+    </View>
     <RCTScrollView
       contentContainerStyle={
         {
           "paddingBottom": 40,
-          "paddingHorizontal": 24,
-          "paddingTop": 16,
+          "paddingHorizontal": 20,
         }
       }
       showsVerticalScrollIndicator={false}
     >
       <View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "marginBottom": 4,
-            }
-          }
-        >
-          <Text
-            accessibilityLabel="Tuesday · April 9"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                undefined,
-              ]
-            }
-          >
-            [ TUESDAY · APRIL 9 ]
-          </Text>
-          <View
-            accessibilityLabel="Notifications"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            hitSlop={
-              {
-                "bottom": 8,
-                "left": 8,
-                "right": 8,
-                "top": 8,
-              }
-            }
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-                "borderRadius": 22,
-                "borderWidth": 1,
-                "height": 44,
-                "justifyContent": "center",
-                "opacity": 1,
-                "width": 44,
-              }
-            }
-            testID="notifications-button"
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#EAE3D5",
-                    "fontSize": 18,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-        </View>
-        <Text
-          accessibilityRole="header"
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_400Regular",
-                "fontSize": 30,
-                "lineHeight": 34,
-                "marginTop": 8,
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-          testID="greeting-text"
-        >
-          Good morning,
-
-          <Text
-            style={
-              [
-                {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontSize": 30,
-                  "fontStyle": "italic",
-                  "lineHeight": 34,
-                },
-                {
-                  "color": "#F5F1EA",
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                },
-              ]
-            }
-          >
-            Rayyan.
-          </Text>
-        </Text>
         <View
           style={false}
         >
@@ -200,95 +199,19 @@ exports[`2. matches snapshot 1`] = `
               style={
                 [
                   {
-                    "borderWidth": 1,
                     "overflow": "hidden",
-                    "position": "relative",
                   },
                   {
-                    "borderColor": "rgba(255,255,255,0.06)",
-                    "borderRadius": 20,
+                    "backgroundColor": "#0E1430",
+                    "borderRadius": 24,
                   },
                   {
-                    "marginTop": 20,
                     "padding": 20,
                   },
                 ]
               }
               testID="checkin-card"
             >
-              <View
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                    },
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 20,
-                      },
-                    ],
-                  ]
-                }
-              >
-                <ViewManagerAdapter_ExpoBlurView
-                  blurReductionFactor={4}
-                  experimentalBlurMethod="none"
-                  intensity={20}
-                  style={
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    }
-                  }
-                  tint="dark"
-                />
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                      "borderRadius": 20,
-                    },
-                  ]
-                }
-              />
-              <View
-                pointerEvents="none"
-                style={
-                  [
-                    {
-                      "borderTopColor": "rgba(255,255,255,0.05)",
-                      "borderTopWidth": 1,
-                      "height": 1,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "borderRadius": 20,
-                    },
-                  ]
-                }
-              />
               <View
                 style={
                   {
@@ -301,8 +224,8 @@ exports[`2. matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontSize": 16,
-                        "lineHeight": 22,
+                        "fontSize": 20,
+                        "lineHeight": 26,
                         "marginBottom": 16,
                       },
                       {
@@ -1566,322 +1489,59 @@ exports[`2. matches snapshot 1`] = `
             style={false}
           >
             <View
-              style={
+              accessibilityLabel="How have you been lately? Five short questions. Last answered Dec 3."
+              accessibilityRole="button"
+              accessibilityState={
                 {
-                  "flexDirection": "row",
-                  "gap": 12,
-                  "marginTop": 16,
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
                 }
               }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "opacity": 1,
+                }
+              }
+              testID="check-tile"
             >
               <View
-                accessibilityLabel="How you are doing, last checked Dec 3. Check again"
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onClick={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  {
-                    "flex": 1,
-                    "opacity": 1,
-                  }
-                }
-                testID="check-tile"
-              >
-                <View
-                  style={
-                    [
-                      {
-                        "borderWidth": 1,
-                        "overflow": "hidden",
-                        "position": "relative",
-                      },
-                      {
-                        "borderColor": "rgba(255,255,255,0.06)",
-                        "borderRadius": 20,
-                      },
-                      {
-                        "flex": 1,
-                        "padding": 16,
-                      },
-                    ]
-                  }
-                >
-                  <View
-                    style={
-                      [
-                        {
-                          "backgroundColor": "transparent",
-                        },
-                        [
-                          {
-                            "bottom": 0,
-                            "left": 0,
-                            "position": "absolute",
-                            "right": 0,
-                            "top": 0,
-                          },
-                          {
-                            "borderRadius": 20,
-                          },
-                        ],
-                      ]
-                    }
-                  >
-                    <ViewManagerAdapter_ExpoBlurView
-                      blurReductionFactor={4}
-                      experimentalBlurMethod="none"
-                      intensity={20}
-                      style={
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        }
-                      }
-                      tint="dark"
-                    />
-                  </View>
-                  <View
-                    style={
-                      [
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        },
-                        {
-                          "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                          "borderRadius": 20,
-                        },
-                      ]
-                    }
-                  />
-                  <View
-                    pointerEvents="none"
-                    style={
-                      [
-                        {
-                          "borderTopColor": "rgba(255,255,255,0.05)",
-                          "borderTopWidth": 1,
-                          "height": 1,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        },
-                        {
-                          "borderRadius": 20,
-                        },
-                      ]
-                    }
-                  />
-                  <View
-                    style={
-                      {
-                        "position": "relative",
-                        "zIndex": 1,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "alignItems": "center",
-                          "flexDirection": "row",
-                          "justifyContent": "space-between",
-                        }
-                      }
-                    >
-                      <Text
-                        accessibilityLabel="Check"
-                        accessibilityRole="text"
-                        style={
-                          [
-                            {
-                              "fontSize": 11,
-                              "lineHeight": 12,
-                            },
-                            {
-                              "color": "#7C8AA6",
-                              "fontFamily": "FiraCode_500Medium",
-                              "letterSpacing": 1.5,
-                            },
-                            undefined,
-                          ]
-                        }
-                      >
-                        [ CHECK ]
-                      </Text>
-                      <Text
-                        accessibilityElementsHidden={true}
-                        accessibilityRole="none"
-                        allowFontScaling={false}
-                        aria-hidden={true}
-                        importantForAccessibility="no-hide-descendants"
-                        selectable={false}
-                        style={
-                          [
-                            {
-                              "color": "#9BC4B0",
-                              "fontSize": 14,
-                            },
-                            undefined,
-                            {
-                              "fontFamily": "ionicons",
-                              "fontStyle": "normal",
-                              "fontWeight": "normal",
-                            },
-                            {},
-                          ]
-                        }
-                      >
-                        
-                      </Text>
-                    </View>
-                    <Text
-                      style={
-                        [
-                          {
-                            "fontSize": 22,
-                            "lineHeight": 28,
-                          },
-                          {
-                            "color": "#F5F1EA",
-                            "fontFamily": "Fraunces_500Medium",
-                          },
-                        ]
-                      }
-                      testID="checked-on"
-                    >
-                      Dec 3
-                    </Text>
-                  </View>
-                </View>
-              </View>
-              <View
-                accessibilityLabel="23 day streak"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "borderWidth": 1,
                       "overflow": "hidden",
-                      "position": "relative",
                     },
                     {
-                      "borderColor": "rgba(255,255,255,0.06)",
-                      "borderRadius": 20,
+                      "backgroundColor": "#0E1430",
+                      "borderRadius": 24,
                     },
                     {
-                      "flex": 1,
+                      "marginBottom": 12,
                       "padding": 16,
                     },
                   ]
                 }
-                testID="streak-tile"
               >
-                <View
-                  style={
-                    [
-                      {
-                        "backgroundColor": "transparent",
-                      },
-                      [
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        },
-                        {
-                          "borderRadius": 20,
-                        },
-                      ],
-                    ]
-                  }
-                >
-                  <ViewManagerAdapter_ExpoBlurView
-                    blurReductionFactor={4}
-                    experimentalBlurMethod="none"
-                    intensity={20}
-                    style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
-                    }
-                    tint="dark"
-                  />
-                </View>
-                <View
-                  style={
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                        "borderRadius": 20,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  pointerEvents="none"
-                  style={
-                    [
-                      {
-                        "borderTopColor": "rgba(255,255,255,0.05)",
-                        "borderTopWidth": 1,
-                        "height": 1,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 20,
-                      },
-                    ]
-                  }
-                />
                 <View
                   style={
                     {
@@ -1895,42 +1555,193 @@ exports[`2. matches snapshot 1`] = `
                       {
                         "alignItems": "center",
                         "flexDirection": "row",
-                        "justifyContent": "space-between",
+                        "gap": 14,
                       }
                     }
                   >
-                    <Text
-                      accessibilityLabel="Streak"
-                      accessibilityRole="text"
+                    <View
+                      accessibilityElementsHidden={true}
+                      aria-hidden={true}
+                      importantForAccessibility="no-hide-descendants"
                       style={
                         [
                           {
-                            "fontSize": 11,
-                            "lineHeight": 12,
-                          },
-                          {
-                            "color": "#7C8AA6",
-                            "fontFamily": "FiraCode_500Medium",
-                            "letterSpacing": 1.5,
+                            "alignItems": "center",
+                            "backgroundColor": "#D6E0FF",
+                            "borderRadius": 12,
+                            "height": 44,
+                            "justifyContent": "center",
+                            "width": 44,
                           },
                           undefined,
                         ]
                       }
                     >
-                      [ STREAK ]
-                    </Text>
+                      <Text
+                        accessibilityElementsHidden={true}
+                        accessibilityRole="none"
+                        allowFontScaling={false}
+                        aria-hidden={true}
+                        importantForAccessibility="no-hide-descendants"
+                        selectable={false}
+                        style={
+                          [
+                            {
+                              "color": "#161D3D",
+                              "fontSize": 22,
+                            },
+                            undefined,
+                            {
+                              "fontFamily": "ionicons",
+                              "fontStyle": "normal",
+                              "fontWeight": "normal",
+                            },
+                            {},
+                          ]
+                        }
+                      >
+                        
+                      </Text>
+                    </View>
+                    <View
+                      style={
+                        {
+                          "flex": 1,
+                          "gap": 2,
+                        }
+                      }
+                    >
+                      <Text
+                        style={
+                          [
+                            {
+                              "fontSize": 16,
+                              "lineHeight": 22,
+                            },
+                            {
+                              "color": "#F5F1EA",
+                              "fontFamily": "Inter_600SemiBold",
+                            },
+                          ]
+                        }
+                      >
+                        How have you been lately?
+                      </Text>
+                      <Text
+                        style={
+                          [
+                            {
+                              "fontSize": 14,
+                              "lineHeight": 20,
+                            },
+                            {
+                              "color": "#C7BEA9",
+                              "fontFamily": "Inter_400Regular",
+                            },
+                          ]
+                        }
+                        testID="checked-on"
+                      >
+                        Five short questions. Last answered Dec 3.
+                      </Text>
+                    </View>
                     <Text
-                      accessibilityElementsHidden={false}
-                      accessibilityLabel="Flame"
-                      accessibilityRole="image"
+                      accessibilityElementsHidden={true}
+                      accessibilityRole="none"
                       allowFontScaling={false}
-                      importantForAccessibility="yes"
+                      aria-hidden={true}
+                      importantForAccessibility="no-hide-descendants"
                       selectable={false}
                       style={
                         [
                           {
-                            "color": "#F4A77E",
-                            "fontSize": 14,
+                            "color": "#C7BEA9",
+                            "fontSize": 20,
+                          },
+                          undefined,
+                          {
+                            "fontFamily": "ionicons",
+                            "fontStyle": "normal",
+                            "fontWeight": "normal",
+                          },
+                          {},
+                        ]
+                      }
+                    >
+                      
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="23 days in a row"
+              accessibilityRole="text"
+              accessible={true}
+              style={
+                [
+                  {
+                    "overflow": "hidden",
+                  },
+                  {
+                    "backgroundColor": "#0E1430",
+                    "borderRadius": 24,
+                  },
+                  {
+                    "marginBottom": 12,
+                    "padding": 16,
+                  },
+                ]
+              }
+              testID="streak-tile"
+            >
+              <View
+                style={
+                  {
+                    "position": "relative",
+                    "zIndex": 1,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 14,
+                    }
+                  }
+                >
+                  <View
+                    accessibilityElementsHidden={true}
+                    aria-hidden={true}
+                    importantForAccessibility="no-hide-descendants"
+                    style={
+                      [
+                        {
+                          "alignItems": "center",
+                          "backgroundColor": "#FCE3D4",
+                          "borderRadius": 12,
+                          "height": 44,
+                          "justifyContent": "center",
+                          "width": 44,
+                        },
+                        undefined,
+                      ]
+                    }
+                  >
+                    <Text
+                      accessibilityElementsHidden={true}
+                      accessibilityRole="none"
+                      allowFontScaling={false}
+                      aria-hidden={true}
+                      importantForAccessibility="no-hide-descendants"
+                      selectable={false}
+                      style={
+                        [
+                          {
+                            "color": "#161D3D",
+                            "fontSize": 22,
                           },
                           undefined,
                           {
@@ -1945,39 +1756,48 @@ exports[`2. matches snapshot 1`] = `
                       
                     </Text>
                   </View>
-                  <Text
+                  <View
                     style={
-                      [
-                        {
-                          "fontSize": 28,
-                          "lineHeight": 32,
-                          "marginTop": 6,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                          "fontFamily": "Fraunces_500Medium",
-                        },
-                      ]
+                      {
+                        "flex": 1,
+                        "gap": 2,
+                      }
                     }
-                    testID="streak-value"
                   >
-                    23
+                    <Text
+                      style={
+                        [
+                          {
+                            "fontSize": 16,
+                            "lineHeight": 22,
+                          },
+                          {
+                            "color": "#F5F1EA",
+                            "fontFamily": "Inter_600SemiBold",
+                          },
+                        ]
+                      }
+                      testID="streak-value"
+                    >
+                      23 days in a row
+                    </Text>
                     <Text
                       style={
                         [
                           {
                             "fontSize": 14,
+                            "lineHeight": 20,
                           },
                           {
-                            "color": "#8B95A8",
-                            "fontFamily": "FiraCode_400Regular",
+                            "color": "#C7BEA9",
+                            "fontFamily": "Inter_400Regular",
                           },
                         ]
                       }
                     >
-                      d
+                      With a check-in every day
                     </Text>
-                  </Text>
+                  </View>
                 </View>
               </View>
             </View>
@@ -1989,7 +1809,7 @@ exports[`2. matches snapshot 1`] = `
               "alignItems": "center",
               "flexDirection": "row",
               "justifyContent": "space-between",
-              "marginBottom": 12,
+              "marginBottom": 8,
               "marginTop": 24,
             }
           }
@@ -2000,8 +1820,8 @@ exports[`2. matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 18,
-                  "lineHeight": 22,
+                  "fontSize": 22,
+                  "lineHeight": 28,
                 },
                 {
                   "color": "#F5F1EA",
@@ -2045,9 +1865,9 @@ exports[`2. matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "justifyContent": "center",
                 "minHeight": 44,
                 "opacity": 1,
-                "paddingVertical": 8,
               }
             }
             testID="all-practices-link"
@@ -2056,8 +1876,8 @@ exports[`2. matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontFamily": "Inter_500Medium",
-                    "fontSize": 12,
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 16,
                   },
                   {
                     "color": "#8AA3FF",
@@ -2065,7 +1885,7 @@ exports[`2. matches snapshot 1`] = `
                 ]
               }
             >
-              All practices →
+              See all
             </Text>
           </View>
         </View>
@@ -2114,7 +1934,7 @@ exports[`2. matches snapshot 1`] = `
                 {
                   "marginRight": 12,
                   "opacity": 1,
-                  "width": 240,
+                  "width": 220,
                 }
               }
               testID="article-card-breath-478"
@@ -2140,85 +1960,37 @@ exports[`2. matches snapshot 1`] = `
                 }
                 style={
                   {
-                    "borderRadius": 16,
-                    "height": 140,
-                    "width": "100%",
+                    "borderRadius": 24,
+                    "flex": 1,
+                    "justifyContent": "space-between",
+                    "minHeight": 168,
+                    "padding": 16,
                   }
                 }
                 testID="article-card-breath-478-thumbnail"
-              />
-              <View
-                style={
-                  {
-                    "paddingHorizontal": 12,
-                    "paddingTop": 12,
-                  }
-                }
               >
-                <Text
-                  accessibilityLabel="Breathing"
-                  accessibilityRole="text"
-                  style={
-                    [
-                      {
-                        "fontSize": 11,
-                        "lineHeight": 12,
-                      },
-                      {
-                        "color": "#9BC4B0",
-                        "fontFamily": "FiraCode_500Medium",
-                        "letterSpacing": 1.5,
-                      },
-                      undefined,
-                    ]
-                  }
-                >
-                  [ BREATHING ]
-                </Text>
-                <Text
-                  numberOfLines={2}
-                  style={
-                    [
-                      {
-                        "fontSize": 16,
-                        "lineHeight": 22,
-                        "marginTop": 4,
-                      },
-                      {
-                        "color": "#F5F1EA",
-                        "fontFamily": "Fraunces_500Medium",
-                      },
-                    ]
-                  }
-                >
-                  4-7-8 calming breath
-                </Text>
                 <View
                   style={
                     {
-                      "alignItems": "center",
+                      "alignItems": "flex-start",
                       "flexDirection": "row",
-                      "gap": 6,
-                      "marginTop": 8,
+                      "justifyContent": "space-between",
                     }
                   }
-                  testID="article-card-breath-478-meta"
                 >
                   <View
-                    accessibilityElementsHidden={true}
-                    aria-hidden={true}
-                    importantForAccessibility="no-hide-descendants"
                     style={
                       [
                         {
                           "alignItems": "center",
-                          "backgroundColor": "#EAE3D5",
                           "borderRadius": 12,
-                          "height": 16,
+                          "height": 44,
                           "justifyContent": "center",
-                          "width": 16,
+                          "width": 44,
                         },
-                        undefined,
+                        {
+                          "backgroundColor": "#040818",
+                        },
                       ]
                     }
                   >
@@ -2232,8 +2004,8 @@ exports[`2. matches snapshot 1`] = `
                       style={
                         [
                           {
-                            "color": "#161D3D",
-                            "fontSize": 10,
+                            "color": "#9BC4B0",
+                            "fontSize": 22,
                           },
                           undefined,
                           {
@@ -2245,27 +2017,62 @@ exports[`2. matches snapshot 1`] = `
                         ]
                       }
                     >
-                      
+                      
                     </Text>
                   </View>
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 12,
+                          "fontSize": 14,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#8B95A8",
-                          "fontFamily": "Inter_400Regular",
+                          "color": "#040818",
+                          "fontFamily": "Inter_600SemiBold",
                         },
                       ]
                     }
                   >
-                    3
-                     min
+                    3 min
                   </Text>
                 </View>
-              </View>
+                <View>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 14,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Breathing
+                  </Text>
+                  <Text
+                    numberOfLines={2}
+                    style={
+                      [
+                        {
+                          "fontSize": 20,
+                          "lineHeight": 26,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Fraunces_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    4-7-8 calming breath
+                  </Text>
+                </View>
+              </ViewManagerAdapter_ExpoLinearGradient>
             </View>
             <View
               accessibilityLabel="Body scan, 10 minutes"
@@ -2301,7 +2108,7 @@ exports[`2. matches snapshot 1`] = `
                 {
                   "marginRight": 12,
                   "opacity": 1,
-                  "width": 240,
+                  "width": 220,
                 }
               }
               testID="article-card-body-scan"
@@ -2327,85 +2134,37 @@ exports[`2. matches snapshot 1`] = `
                 }
                 style={
                   {
-                    "borderRadius": 16,
-                    "height": 140,
-                    "width": "100%",
+                    "borderRadius": 24,
+                    "flex": 1,
+                    "justifyContent": "space-between",
+                    "minHeight": 168,
+                    "padding": 16,
                   }
                 }
                 testID="article-card-body-scan-thumbnail"
-              />
-              <View
-                style={
-                  {
-                    "paddingHorizontal": 12,
-                    "paddingTop": 12,
-                  }
-                }
               >
-                <Text
-                  accessibilityLabel="Meditation"
-                  accessibilityRole="text"
-                  style={
-                    [
-                      {
-                        "fontSize": 11,
-                        "lineHeight": 12,
-                      },
-                      {
-                        "color": "#9BC4B0",
-                        "fontFamily": "FiraCode_500Medium",
-                        "letterSpacing": 1.5,
-                      },
-                      undefined,
-                    ]
-                  }
-                >
-                  [ MEDITATION ]
-                </Text>
-                <Text
-                  numberOfLines={2}
-                  style={
-                    [
-                      {
-                        "fontSize": 16,
-                        "lineHeight": 22,
-                        "marginTop": 4,
-                      },
-                      {
-                        "color": "#F5F1EA",
-                        "fontFamily": "Fraunces_500Medium",
-                      },
-                    ]
-                  }
-                >
-                  Body scan
-                </Text>
                 <View
                   style={
                     {
-                      "alignItems": "center",
+                      "alignItems": "flex-start",
                       "flexDirection": "row",
-                      "gap": 6,
-                      "marginTop": 8,
+                      "justifyContent": "space-between",
                     }
                   }
-                  testID="article-card-body-scan-meta"
                 >
                   <View
-                    accessibilityElementsHidden={true}
-                    aria-hidden={true}
-                    importantForAccessibility="no-hide-descendants"
                     style={
                       [
                         {
                           "alignItems": "center",
-                          "backgroundColor": "#EAE3D5",
                           "borderRadius": 12,
-                          "height": 16,
+                          "height": 44,
                           "justifyContent": "center",
-                          "width": 16,
+                          "width": 44,
                         },
-                        undefined,
+                        {
+                          "backgroundColor": "#040818",
+                        },
                       ]
                     }
                   >
@@ -2419,8 +2178,8 @@ exports[`2. matches snapshot 1`] = `
                       style={
                         [
                           {
-                            "color": "#161D3D",
-                            "fontSize": 10,
+                            "color": "#F4A77E",
+                            "fontSize": 22,
                           },
                           undefined,
                           {
@@ -2432,27 +2191,62 @@ exports[`2. matches snapshot 1`] = `
                         ]
                       }
                     >
-                      
+                      
                     </Text>
                   </View>
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 12,
+                          "fontSize": 14,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#8B95A8",
-                          "fontFamily": "Inter_400Regular",
+                          "color": "#040818",
+                          "fontFamily": "Inter_600SemiBold",
                         },
                       ]
                     }
                   >
-                    10
-                     min
+                    10 min
                   </Text>
                 </View>
-              </View>
+                <View>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 14,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Meditation
+                  </Text>
+                  <Text
+                    numberOfLines={2}
+                    style={
+                      [
+                        {
+                          "fontSize": 20,
+                          "lineHeight": 26,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Fraunces_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Body scan
+                  </Text>
+                </View>
+              </ViewManagerAdapter_ExpoLinearGradient>
             </View>
             <View
               accessibilityLabel="Loving kindness, 12 minutes"
@@ -2488,7 +2282,7 @@ exports[`2. matches snapshot 1`] = `
                 {
                   "marginRight": 12,
                   "opacity": 1,
-                  "width": 240,
+                  "width": 220,
                 }
               }
               testID="article-card-loving-kindness"
@@ -2514,85 +2308,37 @@ exports[`2. matches snapshot 1`] = `
                 }
                 style={
                   {
-                    "borderRadius": 16,
-                    "height": 140,
-                    "width": "100%",
+                    "borderRadius": 24,
+                    "flex": 1,
+                    "justifyContent": "space-between",
+                    "minHeight": 168,
+                    "padding": 16,
                   }
                 }
                 testID="article-card-loving-kindness-thumbnail"
-              />
-              <View
-                style={
-                  {
-                    "paddingHorizontal": 12,
-                    "paddingTop": 12,
-                  }
-                }
               >
-                <Text
-                  accessibilityLabel="Meditation"
-                  accessibilityRole="text"
-                  style={
-                    [
-                      {
-                        "fontSize": 11,
-                        "lineHeight": 12,
-                      },
-                      {
-                        "color": "#9BC4B0",
-                        "fontFamily": "FiraCode_500Medium",
-                        "letterSpacing": 1.5,
-                      },
-                      undefined,
-                    ]
-                  }
-                >
-                  [ MEDITATION ]
-                </Text>
-                <Text
-                  numberOfLines={2}
-                  style={
-                    [
-                      {
-                        "fontSize": 16,
-                        "lineHeight": 22,
-                        "marginTop": 4,
-                      },
-                      {
-                        "color": "#F5F1EA",
-                        "fontFamily": "Fraunces_500Medium",
-                      },
-                    ]
-                  }
-                >
-                  Loving kindness
-                </Text>
                 <View
                   style={
                     {
-                      "alignItems": "center",
+                      "alignItems": "flex-start",
                       "flexDirection": "row",
-                      "gap": 6,
-                      "marginTop": 8,
+                      "justifyContent": "space-between",
                     }
                   }
-                  testID="article-card-loving-kindness-meta"
                 >
                   <View
-                    accessibilityElementsHidden={true}
-                    aria-hidden={true}
-                    importantForAccessibility="no-hide-descendants"
                     style={
                       [
                         {
                           "alignItems": "center",
-                          "backgroundColor": "#EAE3D5",
                           "borderRadius": 12,
-                          "height": 16,
+                          "height": 44,
                           "justifyContent": "center",
-                          "width": 16,
+                          "width": 44,
                         },
-                        undefined,
+                        {
+                          "backgroundColor": "#040818",
+                        },
                       ]
                     }
                   >
@@ -2606,8 +2352,8 @@ exports[`2. matches snapshot 1`] = `
                       style={
                         [
                           {
-                            "color": "#161D3D",
-                            "fontSize": 10,
+                            "color": "#A89AE0",
+                            "fontSize": 22,
                           },
                           undefined,
                           {
@@ -2619,27 +2365,62 @@ exports[`2. matches snapshot 1`] = `
                         ]
                       }
                     >
-                      
+                      
                     </Text>
                   </View>
                   <Text
                     style={
                       [
                         {
-                          "fontSize": 12,
+                          "fontSize": 14,
+                          "lineHeight": 20,
                         },
                         {
-                          "color": "#8B95A8",
-                          "fontFamily": "Inter_400Regular",
+                          "color": "#040818",
+                          "fontFamily": "Inter_600SemiBold",
                         },
                       ]
                     }
                   >
-                    12
-                     min
+                    12 min
                   </Text>
                 </View>
-              </View>
+                <View>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontSize": 14,
+                          "lineHeight": 20,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Meditation
+                  </Text>
+                  <Text
+                    numberOfLines={2}
+                    style={
+                      [
+                        {
+                          "fontSize": 20,
+                          "lineHeight": 26,
+                        },
+                        {
+                          "color": "#040818",
+                          "fontFamily": "Fraunces_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Loving kindness
+                  </Text>
+                </View>
+              </ViewManagerAdapter_ExpoLinearGradient>
             </View>
           </View>
         </RCTScrollView>

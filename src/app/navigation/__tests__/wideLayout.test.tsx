@@ -46,7 +46,7 @@ it("has a rail with crisis support on a wide window", async () => {
 it("has no rail and no dialog frame on a phone", async () => {
   setWindow(390);
   const { findByTestId, queryByTestId } = await renderApp();
-  fireEvent.press(await findByTestId("shortcut-support"));
+  fireEvent.press(await findByTestId("help-button"));
   await findByTestId("dialog-content");
   expect(queryByTestId("navigation-rail") === null).toBe(true);
   expect(queryByTestId("dialog-backdrop") === null).toBe(true);

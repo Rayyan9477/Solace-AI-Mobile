@@ -33,9 +33,9 @@ describe("ArticleCardV2", () => {
     expect(getByText("The Science of Mindfulness")).toBeTruthy();
   });
 
-  it("displays bracket category chip", () => {
+  it("says what kind it is", () => {
     const { getByText } = render(<ArticleCardV2 {...defaultProps} />);
-    expect(getByText("[ MINDFULNESS ]")).toBeTruthy();
+    expect(getByText("Mindfulness")).toBeTruthy();
   });
 
   it("does not render category when not provided", () => {
@@ -59,9 +59,9 @@ describe("ArticleCardV2", () => {
     expect(getByTestId("article-card-thumbnail")).toBeTruthy();
   });
 
-  it("renders meta row", () => {
-    const { getByTestId } = render(<ArticleCardV2 {...defaultProps} />);
-    expect(getByTestId("article-card-meta")).toBeTruthy();
+  it("says how long it takes", () => {
+    const { getByText } = render(<ArticleCardV2 {...defaultProps} />);
+    expect(getByText(`${defaultProps.readMinutes} min`)).toBeTruthy();
   });
 
   it("calls onPress when tapped", () => {

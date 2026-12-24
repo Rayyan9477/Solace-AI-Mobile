@@ -39,7 +39,7 @@ describe("ScoreCardV2", () => {
     const { getByText } = render(
       <ScoreCardV2 score={72} bracketKicker="MENTAL HEALTH" />
     );
-    expect(getByText("[ MENTAL HEALTH ]")).toBeTruthy();
+    expect(getByText("MENTAL HEALTH")).toBeTruthy();
   });
 
   it("renders subtitle when provided", () => {

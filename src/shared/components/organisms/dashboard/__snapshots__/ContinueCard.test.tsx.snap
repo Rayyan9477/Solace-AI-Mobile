@@ -229,24 +229,22 @@ exports[`ContinueCard renders snapshot 1`] = `
         }
       >
         <Text
-          accessibilityLabel="Continue"
           accessibilityRole="text"
           style={
             [
               {
-                "fontSize": 11,
-                "lineHeight": 12,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#9BC4B0",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
+                "fontFamily": "Inter_500Medium",
               },
               undefined,
             ]
           }
         >
-          [ CONTINUE ]
+          Continue
         </Text>
         <Text
           numberOfLines={2}
@@ -271,8 +269,8 @@ exports[`ContinueCard renders snapshot 1`] = `
           style={
             [
               {
-                "fontSize": 13,
-                "lineHeight": 18,
+                "fontSize": 14,
+                "lineHeight": 19,
                 "marginTop": 2,
               },
               {

@@ -53,7 +53,7 @@ describe("CrisisStack — the saved emergency contact is actually reachable", ()
     await waitFor(() => {
       expect(getByTestId("emergency-contact-button")).toBeTruthy();
     });
-    expect(getByText("Sam Okonkwo")).toBeTruthy();
+    expect(getByText("Call Sam Okonkwo")).toBeTruthy();
   });
 
   it("offers nothing when the user never saved one", async () => {
@@ -113,7 +113,6 @@ describe("CrisisStack — the saved emergency contact is actually reachable", ()
     await waitFor(() => {
       expect(getByTestId("emergency-contact-button")).toBeTruthy();
     });
-    expect(getByTestId("resource-988-hero")).toBeTruthy();
     expect(getByTestId("call-988-button")).toBeTruthy();
   });
 });

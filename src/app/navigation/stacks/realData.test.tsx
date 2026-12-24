@@ -29,7 +29,7 @@ it("shows a mood on the dashboard as soon as you come back from logging it", asy
   expect(await findByTestId("weekly-chart-empty")).toBeTruthy();
   fireEvent.press(getByTestId("log-mood-fab"));
   fireEvent.press(await findByTestId("save-mood"));
-  expect(await findByText("Avg 3.0/5")).toBeTruthy();
+  expect(await findByText("Average 3.0/5")).toBeTruthy();
   expect(queryByTestId("weekly-chart-empty") === null).toBe(true);
 });
 
@@ -45,7 +45,7 @@ it("does not light up yesterday's face as how you feel right now", async () => {
 
 it("says that the short check was not done yet, until it was", async () => {
   const { findByText } = await renderWithRepos(<DashboardStack />);
-  expect(await findByText("Not yet")).toBeTruthy();
+  expect(await findByText(/Not answered yet/)).toBeTruthy();
 });
 
 it("starts an empty journal with a prompt, then lists the entry", async () => {

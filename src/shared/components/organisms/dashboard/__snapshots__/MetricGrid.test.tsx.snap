@@ -90,7 +90,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "flex": 1,
-              "fontSize": 13,
+              "fontSize": 14,
             },
             {
               "color": "#8B95A8",
@@ -118,7 +118,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "fontSize": 28,
-              "lineHeight": 32,
+              "lineHeight": 34,
             },
             {
               "color": "#F5F1EA",
@@ -133,7 +133,7 @@ exports[`MetricGrid renders snapshot 1`] = `
         style={
           [
             {
-              "fontSize": 14,
+              "fontSize": 15,
               "paddingBottom": 4,
             },
             {
@@ -297,7 +297,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "flex": 1,
-              "fontSize": 13,
+              "fontSize": 14,
             },
             {
               "color": "#8B95A8",
@@ -325,7 +325,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "fontSize": 28,
-              "lineHeight": 32,
+              "lineHeight": 34,
             },
             {
               "color": "#F5F1EA",
@@ -340,7 +340,7 @@ exports[`MetricGrid renders snapshot 1`] = `
         style={
           [
             {
-              "fontSize": 14,
+              "fontSize": 15,
               "paddingBottom": 4,
             },
             {
@@ -504,7 +504,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "flex": 1,
-              "fontSize": 13,
+              "fontSize": 14,
             },
             {
               "color": "#8B95A8",
@@ -532,7 +532,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "fontSize": 28,
-              "lineHeight": 32,
+              "lineHeight": 34,
             },
             {
               "color": "#F5F1EA",
@@ -547,7 +547,7 @@ exports[`MetricGrid renders snapshot 1`] = `
         style={
           [
             {
-              "fontSize": 14,
+              "fontSize": 15,
               "paddingBottom": 4,
             },
             {
@@ -637,7 +637,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "flex": 1,
-              "fontSize": 13,
+              "fontSize": 14,
             },
             {
               "color": "#8B95A8",
@@ -665,7 +665,7 @@ exports[`MetricGrid renders snapshot 1`] = `
           [
             {
               "fontSize": 28,
-              "lineHeight": 32,
+              "lineHeight": 34,
             },
             {
               "color": "#F5F1EA",

@@ -35,7 +35,7 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
     {
       "marginRight": 12,
       "opacity": 1,
-      "width": 240,
+      "width": 220,
     }
   }
   testID="article-card"
@@ -61,85 +61,37 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
     }
     style={
       {
-        "borderRadius": 16,
-        "height": 140,
-        "width": "100%",
+        "borderRadius": 24,
+        "flex": 1,
+        "justifyContent": "space-between",
+        "minHeight": 168,
+        "padding": 16,
       }
     }
     testID="article-card-thumbnail"
-  />
-  <View
-    style={
-      {
-        "paddingHorizontal": 12,
-        "paddingTop": 12,
-      }
-    }
   >
-    <Text
-      accessibilityLabel="MINDFULNESS"
-      accessibilityRole="text"
-      style={
-        [
-          {
-            "fontSize": 11,
-            "lineHeight": 12,
-          },
-          {
-            "color": "#9BC4B0",
-            "fontFamily": "FiraCode_500Medium",
-            "letterSpacing": 1.5,
-          },
-          undefined,
-        ]
-      }
-    >
-      [ MINDFULNESS ]
-    </Text>
-    <Text
-      numberOfLines={2}
-      style={
-        [
-          {
-            "fontSize": 16,
-            "lineHeight": 22,
-            "marginTop": 4,
-          },
-          {
-            "color": "#F5F1EA",
-            "fontFamily": "Fraunces_500Medium",
-          },
-        ]
-      }
-    >
-      The Science of Mindfulness
-    </Text>
     <View
       style={
         {
-          "alignItems": "center",
+          "alignItems": "flex-start",
           "flexDirection": "row",
-          "gap": 6,
-          "marginTop": 8,
+          "justifyContent": "space-between",
         }
       }
-      testID="article-card-meta"
     >
       <View
-        accessibilityElementsHidden={true}
-        aria-hidden={true}
-        importantForAccessibility="no-hide-descendants"
         style={
           [
             {
               "alignItems": "center",
-              "backgroundColor": "#EAE3D5",
               "borderRadius": 12,
-              "height": 16,
+              "height": 44,
               "justifyContent": "center",
-              "width": 16,
+              "width": 44,
             },
-            undefined,
+            {
+              "backgroundColor": "#040818",
+            },
           ]
         }
       >
@@ -153,8 +105,8 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
           style={
             [
               {
-                "color": "#161D3D",
-                "fontSize": 10,
+                "color": "#9BC4B0",
+                "fontSize": 22,
               },
               undefined,
               {
@@ -166,26 +118,61 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
             ]
           }
         >
-          
+          
         </Text>
       </View>
       <Text
         style={
           [
             {
-              "fontSize": 12,
+              "fontSize": 14,
+              "lineHeight": 20,
             },
             {
-              "color": "#8B95A8",
-              "fontFamily": "Inter_400Regular",
+              "color": "#040818",
+              "fontFamily": "Inter_600SemiBold",
             },
           ]
         }
       >
-        5
-         min
+        5 min
       </Text>
     </View>
-  </View>
+    <View>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#040818",
+              "fontFamily": "Inter_500Medium",
+            },
+          ]
+        }
+      >
+        MINDFULNESS
+      </Text>
+      <Text
+        numberOfLines={2}
+        style={
+          [
+            {
+              "fontSize": 20,
+              "lineHeight": 26,
+            },
+            {
+              "color": "#040818",
+              "fontFamily": "Fraunces_500Medium",
+            },
+          ]
+        }
+      >
+        The Science of Mindfulness
+      </Text>
+    </View>
+  </ViewManagerAdapter_ExpoLinearGradient>
 </View>
 `;

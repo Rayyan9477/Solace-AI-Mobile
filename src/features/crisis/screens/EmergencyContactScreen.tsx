@@ -27,6 +27,8 @@ import { ScreenContainer } from "../../../shared/components/atoms/layout";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { useRepositories } from "../../../app/providers/RepositoryProvider";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 import { a11yState } from "@/shared/utils/a11y";
 
 const STORAGE_KEY = "emergencyContact";
@@ -126,44 +128,20 @@ export function EmergencyContactScreen({
         testID="emergency-contact-screen"
         style={styles.container}
       >
-        <View style={styles.header}>
-          <TouchableOpacity
-            testID="back-button"
-            style={styles.backButton}
-            onPress={() => navigation.goBack()}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Text style={styles.backIcon}>{"←"}</Text>
-          </TouchableOpacity>
-          <Text testID="kicker" style={styles.kicker}>{"[ CRISIS PLAN ]"}</Text>
-          <View style={styles.spacer} />
-        </View>
+        <PageHeader
+          title="Someone you trust"
+          onBack={onSkip ? undefined : () => navigation.goBack()}
+          hideHelp={!!onSkip}
+        />
 
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
         >
-          <Text accessibilityRole="header" style={styles.title}>Who would you call</Text>
-          <Text style={styles.italicTitle}>on a hard day?</Text>
-          {/*
-            Truthfulness contract (Phase 1): this previously read "one trusted
-            person we can reach if our AI detects you may be in distress.
-            Stored locally, encrypted on this device."
-
-            Both halves were false. Nothing reads this contact — there is no
-            automatic outreach of any kind — and it is written as plaintext
-            JSON into the settings table, not encrypted. Someone in crisis
-            could have been relying on either claim.
-
-            The copy now describes what the app actually does: it keeps the
-            number to hand so the *user* can reach them in one tap from the
-            crisis screen. Encryption at rest is Phase 7.
-          */}
+          {/* Nobody is told by itself, and nothing is encrypted: only what is true. */}
           <Text style={styles.body}>
-            Pick one person you trust. We'll keep them one tap away on the
-            crisis screen.
+            Who would you call on a hard day? You will find them on the page with
+            people to talk to.
           </Text>
           <Text testID="storage-disclosure" style={styles.disclosure}>
             Saved only on this device. Solace never calls or messages anyone on
@@ -237,37 +215,25 @@ export function EmergencyContactScreen({
 
           {savedAt != null && (
             <Text testID="saved-banner" style={styles.savedBanner}>
-              Saved {"✓"}
+              Saved
             </Text>
           )}
         </ScrollView>
 
-        <TouchableOpacity
-          testID="save-button"
-          style={[
-            styles.saveButton,
-            !canSave && styles.saveButtonDisabled,
-          ]}
-          onPress={handleSave}
-          disabled={!canSave || saving}
-          accessibilityRole="button"
-          accessibilityLabel="Save emergency contact"
-          {...a11yState({ disabled: !canSave || saving }, "button")}
-        >
-          <Text style={[styles.saveButtonText, !canSave && { color: palette.warm[200] }]}>
-            {saving ? "Saving…" : "Save contact"}
-          </Text>
-        </TouchableOpacity>
-
-        {onSkip ? (
+        <View style={styles.end}>
           <Button
-            testID="skip-button"
-            label="Skip for now"
-            variant="ghost"
+            testID="save-button"
+            label={saving ? "Saving…" : "Save"}
+            accessibilityLabel="Save emergency contact"
+            size="lg"
             fullWidth
-            onPress={onSkip}
+            onPress={() => void handleSave()}
+            disabled={!canSave || saving}
           />
-        ) : null}
+          {onSkip ? (
+            <Button testID="skip-button" label="Skip for now" variant="ghost" fullWidth onPress={onSkip} />
+          ) : null}
+        </View>
 
         {failureToast}
       </ScreenContainer>
@@ -278,144 +244,37 @@ export function EmergencyContactScreen({
 export default EmergencyContactScreen;
 
 const styles = StyleSheet.create({
-  backButton: {
-    alignItems: "center",
-    backgroundColor: palette.midnight[800],
-    borderRadius: 999,
-    height: 44,
+  body: { color: palette.warm[100], fontFamily: "Inter_400Regular", fontSize: 16, lineHeight: 24 },
+  chip: {
+    borderColor: palette.midnight[600],
+    borderRadius: shape.pill,
+    borderWidth: 1,
     justifyContent: "center",
     minHeight: 44,
-    minWidth: 44,
-    width: 44,
+    paddingHorizontal: 18,
   },
-  backIcon: {
-    color: palette.warm[50],
-    fontSize: 20,
-  },
-  body: {
-    color: palette.warm[400],
-    fontSize: 16,
-    lineHeight: 23,
-    marginTop: 12,
-  },
-  chip: {
-    backgroundColor: palette.midnight[800],
-    borderColor: palette.midnight[600],
-    borderRadius: 999,
-    borderWidth: 1,
-    minHeight: 44,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  chipRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 8,
-  },
-  chipSelected: {
-    backgroundColor: palette.sage[300],
-    borderColor: palette.sage[300],
-  },
-  chipText: {
-    color: palette.warm[100],
-    fontSize: 15,
-    fontWeight: "500",
-  },
-  chipTextSelected: {
-    color: palette.midnight[950],
-    fontWeight: "600",
-  },
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-  },
-  disclosure: {
-    color: palette.warm[500],
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 8,
-  },
-  fieldGroup: {
-    marginTop: 20,
-  },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingTop: 12,
-  },
+  chipRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
+  chipSelected: { backgroundColor: palette.aurora[300], borderColor: palette.aurora[300] },
+  chipText: { color: palette.warm[100], fontFamily: "Inter_500Medium", fontSize: 16 },
+  chipTextSelected: { color: palette.midnight[950], fontFamily: "Inter_600SemiBold" },
+  container: { flex: 1 },
+  disclosure: { color: palette.warm[200], fontFamily: "Inter_400Regular", fontSize: 14, lineHeight: 20, marginTop: 8 },
+  end: { gap: 8, paddingBottom: 16, paddingHorizontal: 20, paddingTop: 8 },
+  fieldGroup: { marginTop: 24 },
   input: {
     backgroundColor: palette.midnight[800],
     borderColor: palette.midnight[600],
-    borderRadius: 12,
+    borderRadius: shape.field,
     borderWidth: 1,
     color: palette.warm[50],
+    fontFamily: "Inter_400Regular",
     fontSize: 16,
     marginTop: 8,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    minHeight: 52,
+    paddingHorizontal: 16,
   },
-  italicTitle: {
-    color: palette.warm[50],
-    fontFamily: "Fraunces_400Regular_Italic",
-    fontSize: 30,
-    fontWeight: "400",
-    lineHeight: 36,
-  },
-  keyboardWrap: {
-    backgroundColor: palette.midnight[950],
-    flex: 1,
-  },
-  kicker: {
-    color: palette.peach[300],
-    fontFamily: "FiraCode_500Medium",
-    fontSize: 13,
-    letterSpacing: 1.5,
-  },
-  label: {
-    color: palette.warm[400],
-    fontFamily: "FiraCode_500Medium",
-    fontSize: 13,
-    letterSpacing: 1.2,
-    textTransform: "uppercase",
-  },
-  saveButton: {
-    alignItems: "center",
-    backgroundColor: palette.peach[300],
-    borderRadius: 999,
-    justifyContent: "center",
-    marginTop: 24,
-    minHeight: 56,
-    paddingVertical: 18,
-  },
-  saveButtonDisabled: {
-    backgroundColor: palette.midnight[700],
-  },
-  saveButtonText: {
-    color: palette.midnight[950],
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  savedBanner: {
-    color: palette.sage[300],
-    fontSize: 15,
-    marginTop: 16,
-    textAlign: "center",
-  },
-  scroll: {
-    paddingBottom: 24,
-  },
-  spacer: {
-    width: 44,
-  },
-  title: {
-    color: palette.warm[50],
-    fontFamily: "Fraunces_600SemiBold",
-    fontSize: 30,
-    fontWeight: "600",
-    lineHeight: 36,
-    marginTop: 24,
-  },
+  keyboardWrap: { backgroundColor: palette.midnight[950], flex: 1 },
+  label: { color: palette.warm[50], fontFamily: "Inter_600SemiBold", fontSize: 16, lineHeight: 22 },
+  savedBanner: { color: palette.sage[300], fontFamily: "Inter_500Medium", fontSize: 16, marginTop: 16, textAlign: "center" },
+  scroll: { paddingBottom: 24, paddingHorizontal: 20 },
 });
