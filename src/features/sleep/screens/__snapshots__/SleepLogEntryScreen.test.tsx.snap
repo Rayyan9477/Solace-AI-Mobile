@@ -12,10 +12,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      {
-        "flex": 1,
-        "overflow": "hidden",
-      },
+      undefined,
     ]
   }
   testID="sleep-log-entry-screen"
@@ -29,652 +26,168 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
           "width": "100%",
         },
         {
-          "maxWidth": 720,
+          "maxWidth": 1120,
         },
       ]
     }
   >
     <View
       style={
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        }
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
       }
-      testID="star-field"
+      testID="page-header"
     >
       <View
-        accessibilityElementsHidden={true}
-        aria-hidden={true}
-        importantForAccessibility="no-hide-descendants"
-        pointerEvents="none"
         style={
-          [
-            {
-              "height": 700,
-              "width": 375,
-            },
-            undefined,
-          ]
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
+          }
         }
       >
-        <RNSVGSvgView
-          bbHeight={700}
-          bbWidth={375}
-          focusable={false}
-          height={700}
+        <View
+          accessibilityLabel="Close"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
+          }
+          testID="close-button"
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#EAE3D5",
+                  "fontSize": 20,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        />
+      </View>
+      <View
+        style={
+          {
+            "gap": 4,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
           style={
             [
               {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
+                "fontSize": 32,
+                "letterSpacing": -0.4,
+                "lineHeight": 38,
               },
+              false,
               {
-                "flex": 0,
-                "height": 700,
-                "width": 375,
+                "color": "#F5F1EA",
+                "fontFamily": "Fraunces_500Medium",
               },
             ]
           }
-          width={375}
+          testID="page-header-title"
         >
-          <RNSVGGroup
-            fill={
+          Log sleep
+        </Text>
+        <Text
+          style={
+            [
               {
-                "payload": 4278190080,
-                "type": 0,
-              }
-            }
-          >
-            <RNSVGCircle
-              cx={206.53840157319792}
-              cy={517.6469994476065}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.30983853586949406}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.05020774807781}
-            />
-            <RNSVGCircle
-              cx={167.44813160039485}
-              cy={573.2463560532779}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.6552772612776607}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.1651211518328637}
-            />
-            <RNSVGCircle
-              cx={296.26504465704784}
-              cy={673.9168776199222}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.7850658665411174}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.3060772996395826}
-            />
-            <RNSVGCircle
-              cx={85.07868848391809}
-              cy={573.5710941487923}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.6770030308049172}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.6389218338299543}
-            />
-            <RNSVGCircle
-              cx={213.73232931364328}
-              cy={88.88515701983124}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.46481032194569705}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.7015000052051619}
-            />
-            <RNSVGCircle
-              cx={314.29833301808685}
-              cy={161.62792269606143}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.637910029431805}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.325458318926394}
-            />
-            <RNSVGCircle
-              cx={208.55693114572205}
-              cy={435.10748657863587}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.7034541798289865}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.581079011550173}
-            />
-            <RNSVGCircle
-              cx={158.04427178227343}
-              cy={477.7823206037283}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.7192500576842575}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.6930206537945196}
-            />
-            <RNSVGCircle
-              cx={133.90555782825686}
-              cy={628.135865367949}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.6282192540820688}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.6189144952222705}
-            />
-            <RNSVGCircle
-              cx={214.22477276064456}
-              cy={90.7048708293587}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.4403186678420752}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.5208611784037203}
-            />
-            <RNSVGCircle
-              cx={194.2365044960752}
-              cy={587.8392917104065}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.847592440014705}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.8865447320276871}
-            />
-            <RNSVGCircle
-              cx={332.9718000604771}
-              cy={637.8841226454824}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8330717286095022}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.022649975377135}
-            />
-            <RNSVGCircle
-              cx={145.08064422989264}
-              cy={198.89710808638483}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.523693640017882}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.7145904843928292}
-            />
-            <RNSVGCircle
-              cx={26.777497289003804}
-              cy={444.6267024381086}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.46535747749730944}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.74240102537442}
-            />
-            <RNSVGCircle
-              cx={158.26576444669627}
-              cy={551.026743510738}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8246167737990617}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.365613186964765}
-            />
-            <RNSVGCircle
-              cx={281.28292254405096}
-              cy={543.9636574592441}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8978417876176537}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.578691076603718}
-            />
-            <RNSVGCircle
-              cx={22.086240991484374}
-              cy={392.63214038219303}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8926475503016262}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.3299336201744154}
-            />
-            <RNSVGCircle
-              cx={329.61082697147503}
-              cy={55.24983913637698}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.31195277511142194}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.6220012572593987}
-            />
-            <RNSVGCircle
-              cx={296.45058026653714}
-              cy={589.9220251478255}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.7458061486948282}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.23508970416151}
-            />
-            <RNSVGCircle
-              cx={136.00948581006378}
-              cy={670.6714662956074}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8937909255735577}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.579687265213579}
-            />
-            <RNSVGCircle
-              cx={79.18692563544028}
-              cy={333.909274591133}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.6157564859837293}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.6544793642824516}
-            />
-            <RNSVGCircle
-              cx={176.68035352835432}
-              cy={588.838632684201}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.6056194452568888}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.4501691831974313}
-            />
-            <RNSVGCircle
-              cx={325.3261733043473}
-              cy={11.24517279677093}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.594856293266639}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.535243695951067}
-            />
-            <RNSVGCircle
-              cx={17.59276687516831}
-              cy={413.8577913166955}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8718999255448578}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.4184533663792536}
-            />
-            <RNSVGCircle
-              cx={357.5655032764189}
-              cy={180.54581040050834}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8111306451726705}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.1309436488663778}
-            />
-            <RNSVGCircle
-              cx={313.98841939517297}
-              cy={146.7671832535416}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.7049289590679109}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.889544204925187}
-            />
-            <RNSVGCircle
-              cx={234.41048740642145}
-              cy={582.4195699533448}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.4060921874362975}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.660634777857922}
-            />
-            <RNSVGCircle
-              cx={226.2207825842779}
-              cy={15.917218290269375}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8690072315745054}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.973714423715137}
-            />
-            <RNSVGCircle
-              cx={374.9894254433457}
-              cy={104.14055571891367}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.5021728317718953}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.8665261261630803}
-            />
-            <RNSVGCircle
-              cx={305.6715722777881}
-              cy={251.43729080446064}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.5704326553735881}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={0.8504765959223732}
-            />
-            <RNSVGCircle
-              cx={276.43021105905063}
-              cy={611.2471338827163}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.8793203206267208}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={1.4243786800652742}
-            />
-            <RNSVGCircle
-              cx={118.10591263929382}
-              cy={480.0157696707174}
-              fill={
-                {
-                  "payload": 4294308330,
-                  "type": 0,
-                }
-              }
-              fillOpacity={0.5329091945663094}
-              propList={
-                [
-                  "fill",
-                  "fillOpacity",
-                ]
-              }
-              r={2.0754248067969456}
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
+                "fontSize": 16,
+                "lineHeight": 23,
+              },
+              {
+                "color": "#C7BEA9",
+                "fontFamily": "Inter_400Regular",
+              },
+            ]
+          }
+          testID="page-header-subtitle"
+        >
+          Last night
+        </Text>
       </View>
     </View>
     <RCTScrollView
       contentContainerStyle={
-        {
-          "paddingBottom": 120,
-          "paddingHorizontal": 24,
-        }
+        [
+          {
+            "gap": 24,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+          },
+          false,
+        ]
       }
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
@@ -682,163 +195,218 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
       <View>
         <View
           style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "paddingBottom": 4,
-              "paddingHorizontal": 0,
-              "paddingTop": 8,
-            }
-          }
-        >
-          <Text
-            accessibilityLabel="Log Sleep"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#8AA3FF",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "flex": 1,
-                },
-              ]
-            }
-          >
-            [ LOG SLEEP ]
-          </Text>
-          <View
-            accessibilityHint="Dismisses the sleep log entry form"
-            accessibilityLabel="Close sleep log"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            hitSlop={
-              {
-                "bottom": 8,
-                "left": 8,
-                "right": 8,
-                "top": 8,
-              }
-            }
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-                "borderRadius": 18,
-                "borderWidth": 1,
-                "height": 36,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
-                "opacity": 1,
-                "width": 36,
-              }
-            }
-            testID="close-button"
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 16,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-        </View>
-        <Text
-          accessibilityRole="header"
-          style={
             [
               {
-                "fontSize": 24,
-                "fontWeight": "300",
-                "letterSpacing": -0.3,
-                "lineHeight": 28,
-                "marginBottom": 4,
-                "marginTop": 16,
-                "textAlign": "center",
+                "gap": 12,
               },
-              {
-                "color": "#F5F1EA",
-                "fontFamily": "Fraunces_500Medium",
-              },
+              false,
             ]
           }
         >
-          Last night you slept
-        </Text>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "marginBottom": 24,
-              "marginTop": 8,
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "flexWrap": "wrap",
+                "gap": 12,
+              }
             }
-          }
-        >
+          >
+            <View
+              accessibilityLabel="Went to bed: 10:42 PM. Tap to change."
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": true,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={false}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#202A55",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "flexBasis": 140,
+                  "flexGrow": 1,
+                  "gap": 4,
+                  "opacity": 1,
+                  "padding": 16,
+                }
+              }
+              testID="bedtime-card"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 14,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                      "fontFamily": "Inter_400Regular",
+                    },
+                  ]
+                }
+              >
+                Went to bed
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 24,
+                      "lineHeight": 30,
+                    },
+                    {
+                      "color": "#F5F1EA",
+                      "fontFamily": "Fraunces_500Medium",
+                    },
+                  ]
+                }
+                testID="bedtime-value"
+              >
+                10:42 PM
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Got up: 6:30 AM. Tap to change."
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": true,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={false}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#202A55",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "flexBasis": 140,
+                  "flexGrow": 1,
+                  "gap": 4,
+                  "opacity": 1,
+                  "padding": 16,
+                }
+              }
+              testID="woke-up-card"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 14,
+                      "lineHeight": 21,
+                    },
+                    {
+                      "color": "#C7BEA9",
+                      "fontFamily": "Inter_400Regular",
+                    },
+                  ]
+                }
+              >
+                Got up
+              </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 24,
+                      "lineHeight": 30,
+                    },
+                    {
+                      "color": "#F5F1EA",
+                      "fontFamily": "Fraunces_500Medium",
+                    },
+                  ]
+                }
+                testID="woke-up-value"
+              >
+                6:30 AM
+              </Text>
+            </View>
+          </View>
           <Text
-            accessibilityLabel="Duration: 7h 48m"
-            accessibilityRole="text"
             style={
               [
                 {
-                  "fontSize": 52,
-                  "fontWeight": "300",
-                  "letterSpacing": -1,
-                  "lineHeight": 56,
+                  "fontSize": 16,
+                  "lineHeight": 23,
                   "textAlign": "center",
+                },
+                {
+                  "color": "#C7BEA9",
+                  "fontFamily": "Inter_400Regular",
+                },
+              ]
+            }
+            testID="duration-display"
+          >
+            7 h 48 min in bed
+          </Text>
+        </View>
+        <View
+          style={
+            [
+              {
+                "gap": 12,
+              },
+              false,
+            ]
+          }
+        >
+          <Text
+            accessibilityRole="header"
+            style={
+              [
+                {
+                  "fontSize": 22,
+                  "lineHeight": 28,
                 },
                 {
                   "color": "#F5F1EA",
@@ -846,367 +414,20 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 },
               ]
             }
-            testID="duration-display"
           >
-            7h 48m
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "flexDirection": "row",
-              "gap": 12,
-              "marginBottom": 16,
-            }
-          }
-        >
-          <View
-            accessibilityHint="Opens the bedtime time picker"
-            accessibilityLabel="Bedtime: 10:42 PM. Tap to change."
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": true,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-                "borderRadius": 16,
-                "borderWidth": 1,
-                "flex": 1,
-                "minHeight": 80,
-                "opacity": 1,
-                "padding": 16,
-              }
-            }
-            testID="bedtime-card"
-          >
-            <Text
-              accessibilityLabel="Bedtime"
-              accessibilityRole="text"
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "lineHeight": 12,
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_500Medium",
-                    "letterSpacing": 1.5,
-                  },
-                  {
-                    "marginBottom": 6,
-                  },
-                ]
-              }
-            >
-              [ BEDTIME ]
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 22,
-                    "fontWeight": "300",
-                    "letterSpacing": 0.5,
-                  },
-                  {
-                    "color": "#F5F1EA",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
-              }
-              testID="bedtime-value"
-            >
-              10:42 PM
-            </Text>
-          </View>
-          <View
-            accessibilityHint="Opens the wake-up time picker"
-            accessibilityLabel="Woke up: 6:30 AM. Tap to change."
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": true,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={false}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-                "borderRadius": 16,
-                "borderWidth": 1,
-                "flex": 1,
-                "minHeight": 80,
-                "opacity": 1,
-                "padding": 16,
-              }
-            }
-            testID="woke-up-card"
-          >
-            <Text
-              accessibilityLabel="Woke Up"
-              accessibilityRole="text"
-              style={
-                [
-                  {
-                    "fontSize": 11,
-                    "lineHeight": 12,
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_500Medium",
-                    "letterSpacing": 1.5,
-                  },
-                  {
-                    "marginBottom": 6,
-                  },
-                ]
-              }
-            >
-              [ WOKE UP ]
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 22,
-                    "fontWeight": "300",
-                    "letterSpacing": 0.5,
-                  },
-                  {
-                    "color": "#F5F1EA",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
-              }
-              testID="woke-up-value"
-            >
-              6:30 AM
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            [
-              {
-                "borderRadius": 16,
-                "borderWidth": 1,
-                "marginBottom": 16,
-                "paddingHorizontal": 16,
-                "paddingVertical": 16,
-              },
-              {
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-              },
-            ]
-          }
-        >
-          <Text
-            accessibilityLabel="Quality"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#9BC4B0",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 4,
-                },
-              ]
-            }
-          >
-            [ QUALITY ]
-          </Text>
-          <Text
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 14,
-                  "letterSpacing": 0.5,
-                  "marginBottom": 12,
-                  "marginTop": 4,
-                  "textAlign": "center",
-                },
-                {
-                  "color": "#A89AE0",
-                  "fontFamily": "FiraCode_400Regular",
-                },
-              ]
-            }
-            testID="quality-label"
-          >
-            Okay
+            How was it?
           </Text>
           <View
-            aria-hidden={true}
-            style={
-              {
-                "alignItems": "center",
-                "justifyContent": "center",
-                "marginBottom": 6,
-                "position": "relative",
-              }
-            }
-          >
-            <ViewManagerAdapter_ExpoLinearGradient
-              colors={
-                [
-                  4289239776,
-                  4288398512,
-                ]
-              }
-              endPoint={
-                [
-                  1,
-                  0.5,
-                ]
-              }
-              pointerEvents="none"
-              startPoint={
-                [
-                  0,
-                  0.5,
-                ]
-              }
-              style={
-                {
-                  "borderRadius": 4,
-                  "height": 6,
-                  "left": 0,
-                  "position": "absolute",
-                  "right": 0,
-                  "top": "50%",
-                }
-              }
-              testID="quality-gradient-track"
-            />
-            <View
-              onLayout={[Function]}
-              style={
-                [
-                  [
-                    {
-                      "height": 40,
-                    },
-                    {
-                      "height": 40,
-                      "width": "100%",
-                    },
-                  ],
-                  {
-                    "justifyContent": "center",
-                  },
-                ]
-              }
-            >
-              <RNCSlider
-                disabled={false}
-                inverted={false}
-                lowerLimit={-9007199254740991}
-                maximumTrackTintColor="transparent"
-                maximumValue={4}
-                minimumTrackTintColor="transparent"
-                minimumValue={0}
-                onChange={[Function]}
-                onRNCSliderAccessibilityAction={null}
-                onRNCSliderSlidingComplete={null}
-                onRNCSliderSlidingStart={null}
-                onRNCSliderValueChange={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                step={1}
-                style={
-                  [
-                    {
-                      "width": 0,
-                      "zIndex": 1,
-                    },
-                    {
-                      "height": 40,
-                    },
-                    {
-                      "alignContent": "center",
-                      "alignItems": "center",
-                    },
-                  ]
-                }
-                tapToSeek={false}
-                testID="quality-slider"
-                thumbTintColor="#E0DAF3"
-                upperLimit={9007199254740991}
-                value={2}
-              />
-            </View>
-          </View>
-          <View
-            accessibilityLabel="Sleep quality"
+            accessibilityLabel="How was it?"
             role="radiogroup"
             style={
               {
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "marginTop": 2,
+                "gap": 8,
               }
             }
           >
             <View
-              accessibilityLabel="Restless"
+              accessibilityLabel="Very poor"
               accessibilityRole="radio"
               accessibilityState={
                 {
@@ -1237,10 +458,17 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 16,
+                  "borderWidth": 2,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "justifyContent": "space-between",
+                  "minHeight": 52,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
                 }
               }
               testID="quality-restless"
@@ -1249,22 +477,22 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "letterSpacing": 0.2,
-                      "textAlign": "center",
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                      "lineHeight": 23,
                     },
                     {
-                      "color": "#8B95A8",
-                      "fontFamily": "FiraCode_400Regular",
+                      "color": "#F5F1EA",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                Restless
+                Very poor
               </Text>
             </View>
             <View
-              accessibilityLabel="Light"
+              accessibilityLabel="Poor"
               accessibilityRole="radio"
               accessibilityState={
                 {
@@ -1295,10 +523,17 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 16,
+                  "borderWidth": 2,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "justifyContent": "space-between",
+                  "minHeight": 52,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
                 }
               }
               testID="quality-light"
@@ -1307,18 +542,18 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "letterSpacing": 0.2,
-                      "textAlign": "center",
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                      "lineHeight": 23,
                     },
                     {
-                      "color": "#8B95A8",
-                      "fontFamily": "FiraCode_400Regular",
+                      "color": "#F5F1EA",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                Light
+                Poor
               </Text>
             </View>
             <View
@@ -1353,10 +588,17 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "#8AA3FF",
+                  "borderRadius": 16,
+                  "borderWidth": 2,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "justifyContent": "space-between",
+                  "minHeight": 52,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
                 }
               }
               testID="quality-okay"
@@ -1365,22 +607,47 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "letterSpacing": 0.2,
-                      "textAlign": "center",
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                      "lineHeight": 23,
                     },
                     {
-                      "color": "#A89AE0",
-                      "fontFamily": "FiraCode_400Regular",
+                      "color": "#F5F1EA",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
                 Okay
               </Text>
+              <Text
+                accessibilityElementsHidden={true}
+                accessibilityRole="none"
+                allowFontScaling={false}
+                aria-hidden={true}
+                importantForAccessibility="no-hide-descendants"
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": "#8AA3FF",
+                      "fontSize": 20,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "ionicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
             </View>
             <View
-              accessibilityLabel="Deep"
+              accessibilityLabel="Good"
               accessibilityRole="radio"
               accessibilityState={
                 {
@@ -1411,10 +678,17 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 16,
+                  "borderWidth": 2,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "justifyContent": "space-between",
+                  "minHeight": 52,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
                 }
               }
               testID="quality-deep"
@@ -1423,22 +697,22 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "letterSpacing": 0.2,
-                      "textAlign": "center",
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                      "lineHeight": 23,
                     },
                     {
-                      "color": "#8B95A8",
-                      "fontFamily": "FiraCode_400Regular",
+                      "color": "#F5F1EA",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                Deep
+                Good
               </Text>
             </View>
             <View
-              accessibilityLabel="Restorative"
+              accessibilityLabel="Very good"
               accessibilityRole="radio"
               accessibilityState={
                 {
@@ -1469,10 +743,17 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 16,
+                  "borderWidth": 2,
+                  "flexDirection": "row",
+                  "gap": 12,
+                  "justifyContent": "space-between",
+                  "minHeight": 52,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
                 }
               }
               testID="quality-restorative"
@@ -1481,569 +762,480 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "letterSpacing": 0.2,
-                      "textAlign": "center",
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                      "lineHeight": 23,
                     },
                     {
-                      "color": "#8B95A8",
-                      "fontFamily": "FiraCode_400Regular",
+                      "color": "#F5F1EA",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                Restorative
+                Very good
               </Text>
             </View>
           </View>
-        </View>
-        <View
-          style={
-            {
-              "marginBottom": 16,
-            }
-          }
-        >
           <Text
-            accessibilityLabel="How Do You Feel?"
-            accessibilityRole="text"
+            accessibilityRole="header"
             style={
               [
                 {
-                  "fontSize": 11,
-                  "lineHeight": 12,
+                  "fontSize": 22,
+                  "lineHeight": 28,
                 },
                 {
-                  "color": "#F4A77E",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
+                  "color": "#F5F1EA",
+                  "fontFamily": "Fraunces_500Medium",
                 },
                 {
-                  "marginBottom": 4,
+                  "marginTop": 12,
                 },
               ]
             }
           >
-            [ HOW DO YOU FEEL? ]
+            How do you feel?
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 14,
+                  "lineHeight": 21,
+                },
+                {
+                  "color": "#C7BEA9",
+                  "fontFamily": "Inter_400Regular",
+                },
+              ]
+            }
+          >
+            Only if you like.
           </Text>
           <View
             style={
-              {
-                "flexDirection": "row",
-                "flexWrap": "wrap",
-                "gap": 8,
-                "marginTop": 10,
-              }
+              [
+                {
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "#0E1430",
+                  "borderRadius": 24,
+                },
+                {
+                  "padding": 12,
+                },
+              ]
             }
           >
             <View
-              accessibilityLabel="Refreshed"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "opacity": 1,
+                  "position": "relative",
+                  "zIndex": 1,
                 }
               }
-              testID="feeling-chip-refreshed"
             >
               <View
-                accessible={false}
                 style={
-                  [
+                  {
+                    "flexDirection": "row",
+                    "flexWrap": "wrap",
+                    "gap": 8,
+                  }
+                }
+              >
+                <View
+                  accessibilityLabel="Refreshed"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-refreshed"
                 >
-                  Refreshed
-                </Text>
-              </View>
-            </View>
-            <View
-              accessibilityLabel="Groggy"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "opacity": 1,
-                }
-              }
-              testID="feeling-chip-groggy"
-            >
-              <View
-                accessible={false}
-                style={
-                  [
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Refreshed
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Groggy"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-groggy"
                 >
-                  Groggy
-                </Text>
-              </View>
-            </View>
-            <View
-              accessibilityLabel="Tired"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "opacity": 1,
-                }
-              }
-              testID="feeling-chip-tired"
-            >
-              <View
-                accessible={false}
-                style={
-                  [
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Groggy
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Tired"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-tired"
                 >
-                  Tired
-                </Text>
-              </View>
-            </View>
-            <View
-              accessibilityLabel="Energized"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "opacity": 1,
-                }
-              }
-              testID="feeling-chip-energized"
-            >
-              <View
-                accessible={false}
-                style={
-                  [
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Tired
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Full of energy"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-energized"
                 >
-                  Energized
-                </Text>
-              </View>
-            </View>
-            <View
-              accessibilityLabel="Foggy"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "opacity": 1,
-                }
-              }
-              testID="feeling-chip-foggy"
-            >
-              <View
-                accessible={false}
-                style={
-                  [
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Full of energy
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Foggy"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-foggy"
                 >
-                  Foggy
-                </Text>
-              </View>
-            </View>
-            <View
-              accessibilityLabel="Calm"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": false,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "opacity": 1,
-                }
-              }
-              testID="feeling-chip-calm"
-            >
-              <View
-                accessible={false}
-                style={
-                  [
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Foggy
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Calm"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": false,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onClick={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
                     {
                       "alignItems": "center",
-                      "alignSelf": "flex-start",
+                      "backgroundColor": "#0E1430",
+                      "borderColor": "transparent",
                       "borderRadius": 999,
                       "borderWidth": 1,
                       "flexDirection": "row",
-                      "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
-                    },
-                    {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
-                    },
-                  ]
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
+                      "gap": 6,
+                      "minHeight": 44,
+                      "minWidth": 44,
+                      "opacity": 1,
+                      "paddingHorizontal": 16,
+                      "paddingVertical": 8,
+                    }
                   }
+                  testID="feeling-chip-calm"
                 >
-                  Calm
-                </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "flexShrink": 1,
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#EAE3D5",
+                          "fontFamily": "Inter_500Medium",
+                        },
+                      ]
+                    }
+                  >
+                    Calm
+                  </Text>
+                </View>
               </View>
             </View>
           </View>
@@ -2052,24 +1244,15 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
     </RCTScrollView>
     <View
       style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "paddingBottom": 24,
-            "paddingHorizontal": 24,
-            "paddingTop": 12,
-            "position": "absolute",
-            "right": 0,
-          },
-          {
-            "backgroundColor": "#040818",
-          },
-        ]
+        {
+          "gap": 8,
+          "paddingBottom": 16,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+        }
       }
     >
       <View
-        accessibilityHint="Saves this night"
         accessibilityLabel="Save sleep log"
         accessibilityRole="button"
         accessibilityState={
@@ -2116,9 +1299,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               "width": "100%",
             },
             {},
-            {
-              "minHeight": 44,
-            },
+            undefined,
             false,
           ]
         }
@@ -2157,7 +1338,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               ]
             }
           >
-            Save sleep log
+            Save
           </Text>
         </View>
       </View>

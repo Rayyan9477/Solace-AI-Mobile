@@ -1,8 +1,8 @@
 /**
  * SleepLogEntryScreen Tests
  * @description Tests for prototype v4.2 #33 sleep log entry screen.
- *   Covers rendering, hero duration, time cards, quality slider, feeling tags,
- *   CTA accessibility/interaction, and decorative StarField.
+ *   Covers rendering, hero duration, time cards, five choices for how it was, feeling tags,
+ *   CTA accessibility/interaction.
  */
 
 import React from "react";
@@ -55,11 +55,11 @@ describe("SleepLogEntryScreen", () => {
   });
 
   // 3. Hero duration text "7h 48m" displayed
-  it('shows hero duration "7h 48m" from 468 minutes', () => {
+  it('says how long that was in bed', () => {
     const { getByTestId } = render(
       <SleepLogEntryScreen {...buildProps()} />,
     );
-    expect(getByTestId("duration-display").props.children).toBe("7h 48m");
+    expect(getByTestId("duration-display").props.children).toBe("7 h 48 min in bed");
   });
 
   // 4. Bedtime card shows "10:42 PM"
@@ -97,21 +97,6 @@ describe("SleepLogEntryScreen", () => {
       expect(onQualityChange).toHaveBeenCalledWith(expectedQuality);
     },
   );
-
-  // 7. Quality change calls onQualityChange with correct level (explicit test)
-  it("calls onQualityChange with 'deep' when slider set to index 3", () => {
-    const onQualityChange = jest.fn();
-    const { getByTestId } = render(
-      <SleepLogEntryScreen {...buildProps({ onQualityChange })} />,
-    );
-    fireEvent(
-      getByTestId("quality-slider", { includeHiddenElements: true }),
-      "onValueChange",
-      3,
-    );
-    expect(onQualityChange).toHaveBeenCalledTimes(1);
-    expect(onQualityChange).toHaveBeenCalledWith("deep");
-  });
 
   // 8. All 6 feeling tags render
   it("renders all 6 feeling tags", () => {
@@ -204,14 +189,6 @@ describe("SleepLogEntryScreen", () => {
     expect(saveBtn).toBeTruthy();
   });
 
-  // 15. StarField rendered as decorative background
-  it("renders the StarField with testID star-field", () => {
-    const { getByTestId } = render(
-      <SleepLogEntryScreen {...buildProps()} />,
-    );
-    expect(getByTestId("star-field")).toBeTruthy();
-  });
-
   // 16. Optional — onBedtimePress / onWokeUpPress invoked when cards tapped
   it("calls onBedtimePress when bedtime card is pressed", () => {
     const onBedtimePress = jest.fn();
@@ -232,17 +209,17 @@ describe("SleepLogEntryScreen", () => {
   });
 
   // Duration formatting edge cases
-  it("formats duration correctly for 1h 00m (60 minutes)", () => {
+  it("formats duration correctly for a whole hour", () => {
     const { getByTestId } = render(
       <SleepLogEntryScreen {...buildProps({ durationMinutes: 60 })} />,
     );
-    expect(getByTestId("duration-display").props.children).toBe("1h 00m");
+    expect(getByTestId("duration-display").props.children).toBe("1 h in bed");
   });
 
-  it("formats duration correctly for 8h 05m (485 minutes)", () => {
+  it("formats duration correctly for hours and minutes", () => {
     const { getByTestId } = render(
       <SleepLogEntryScreen {...buildProps({ durationMinutes: 485 })} />,
     );
-    expect(getByTestId("duration-display").props.children).toBe("8h 05m");
+    expect(getByTestId("duration-display").props.children).toBe("8 h 5 min in bed");
   });
 });
