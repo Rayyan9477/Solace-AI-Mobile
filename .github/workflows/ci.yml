@@ -47,8 +47,9 @@ jobs:
       - name: Lint (errors only)
         # `--quiet` suppresses warnings. Warnings are not zero yet (prettier
         # line-ending noise is being normalised separately), but errors are,
-        # and that is the gate we hold.
-        run: npx eslint src/ --quiet
+        # and that is the gate we hold. The whole repository: App.tsx, the
+        # build scripts and the service worker are shipped or publish too.
+        run: npm run lint
 
       - name: TypeScript
         run: npx tsc --noEmit
