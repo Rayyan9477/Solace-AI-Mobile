@@ -31,7 +31,7 @@ import {
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
-import { useHasTwoColumns } from "@/shared/layout/layout";
+import { useHasTwoColumns, useLayoutWidth } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
 
@@ -163,6 +163,12 @@ export const DEFAULT_ARTICLES: HomeArticle[] = [
   },
 ];
 
+/**
+ * From this width three practices fit in the left column. Narrower, they go
+ * under both columns, or "Meditation" would break in the middle.
+ */
+const PRACTICES_BESIDE = 900;
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -188,6 +194,7 @@ export function HomeDashboardScreen({
 }: HomeDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const twoColumns = useHasTwoColumns();
+  const isBeside = useLayoutWidth() >= PRACTICES_BESIDE;
 
   const resolvedGreeting = greeting ?? computeGreeting();
   const resolvedDateLabel = dateLabel ?? computeDateLabel();
@@ -377,7 +384,7 @@ export function HomeDashboardScreen({
           </View>
         ) : null}
 
-{twoColumns ? practices : null}
+{isBeside ? practices : null}
         </View>
 
         <View style={twoColumns && styles.sideColumn}>
@@ -473,7 +480,7 @@ export function HomeDashboardScreen({
 
         </View>
         </View>
-        {twoColumns ? null : practices}
+        {isBeside ? null : practices}
       </ScrollView>
     </ScreenContainer>
   );

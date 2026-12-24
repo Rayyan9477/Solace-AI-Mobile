@@ -444,6 +444,8 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    // The stars and smoke reach past a narrow window, which then slid sideways.
+    overflow: "hidden",
   },
   cta: {
     marginTop: 24,

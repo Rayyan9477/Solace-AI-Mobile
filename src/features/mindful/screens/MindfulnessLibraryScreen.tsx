@@ -437,6 +437,8 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    // The glow reaches past a narrow window, which then slid sideways.
+    overflow: "hidden",
   },
   featuredCard: {
     borderRadius: 24,
