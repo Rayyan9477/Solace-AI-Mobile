@@ -42,6 +42,7 @@ import type {
   ChatStackParamList,
   RootStackParamList,
 } from "../../../shared/types/navigation";
+import { finishSession } from "./SessionSummary";
 import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
@@ -345,6 +346,7 @@ export function RemoteActiveChat({
       onCrisisSupport={showCrisisSupport}
       onMorePress={() => setIsRemoving(true)}
       moreLabel="Take this conversation off your list"
+      onFinish={(facts) => conversationId && finishSession(navigation, conversationId, facts)}
       onCrisisDetected={showCrisisSupport}
       onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity), navigation)}
       onRetryMessage={toScreenSend(

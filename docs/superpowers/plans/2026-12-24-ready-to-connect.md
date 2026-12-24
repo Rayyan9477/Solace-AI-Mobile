@@ -66,7 +66,7 @@
 - [x] `Retry-After` is respected; a password that was changed although the answer failed says so
 
 ### Task 6: Finish a conversation
-- [ ] "Finish" shows when, how long, what was practised; mood now, a note to the journal, a next step. After a crisis: support first, no praise
+- [x] "Finish" shows when, how long, what was practised; mood now, a note to the journal, a next step. After a crisis: support first, no praise
 
 ### Task 7: Voice sessions, on the device only
 **Files:** new `src/shared/speech/listen.ts` + `listen.web.ts`, `VoiceSessionScreen`, `ChatStack`, `RemoteChat`, `web-headers.js`, `app.json`

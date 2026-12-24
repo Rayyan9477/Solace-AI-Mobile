@@ -165,10 +165,9 @@ export type ChatStackParamList = {
   /** Immersive voice session (S8 #25) */
   VoiceSession: undefined;
 
-  /** Post-session recap (S8 #26) */
+  /** The end of a conversation (prototype 26) */
   SessionSummary: {
-    /** Optional session id to load summary for */
-    sessionId?: string;
+    conversationId?: string;
   };
 
   /** CBT 5-step thought record (S8 #27) */

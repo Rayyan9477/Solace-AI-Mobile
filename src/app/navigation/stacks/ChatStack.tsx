@@ -32,7 +32,6 @@ import {
 } from "../../../features/chat/screens/ActiveChatScreen";
 import type { Conversation as ScreenConversation } from "../../../features/chat/screens/ChatsListScreen";
 import { VoiceSessionScreen } from "../../../features/chat/screens/VoiceSessionScreen";
-import { SessionSummaryScreen } from "../../../features/chat/screens/SessionSummaryScreen";
 import {
   CbtThoughtRecordScreen,
   type CbtField,
@@ -52,6 +51,7 @@ import {
   type ActiveChatProps,
   type ChatsListProps,
 } from "./ChatSplit";
+import { SessionSummaryRoute, finishSession } from "./SessionSummary";
 import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { RemoteActiveChat, RemoteChatsList } from "./RemoteChat";
 import { sendMessage as mockSendMessage } from "../../../features/chat/services/mockChatService";
@@ -290,6 +290,7 @@ function ActiveChatScreenContainer({
         onCrisisSupport={openCrisisSupport}
         onMorePress={() => setIsDeleting(true)}
         moreLabel="Delete this conversation"
+        onFinish={(facts) => finishSession(navigation, conversationId, facts)}
         // Classifier tripwire — open the root-mounted crisis modal.
         // Send is not blocked; modal is additive overlay.
         onCrisisDetected={openCrisisSupport}
@@ -316,16 +317,6 @@ function VoiceSessionScreenContainer(): React.ReactElement {
       onTogglePause={handleToggle}
       onSwitchToKeyboard={noop}
       onEnd={noop}
-    />
-  );
-}
-
-function SessionSummaryScreenContainer(): React.ReactElement {
-  return (
-    <SessionSummaryScreen
-      onShare={noop}
-      onScheduleReminder={noop}
-      onBackToHome={noop}
     />
   );
 }
@@ -413,7 +404,7 @@ export function ChatStack(): React.ReactElement {
       />
       <Stack.Screen
         name="SessionSummary"
-        component={SessionSummaryScreenContainer}
+        component={SessionSummaryRoute}
       />
       <Stack.Screen name="ThoughtRecords" component={ThoughtRecordsRoute} />
       <Stack.Screen

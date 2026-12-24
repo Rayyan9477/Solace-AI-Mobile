@@ -31,6 +31,7 @@ import {
 } from "@/shared/components/organisms/chat";
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
+import { describeSession, type SessionFacts } from "@/features/chat/session";
 import { MAX_MESSAGE_LENGTH } from "@/shared/services/backend";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
 
@@ -89,6 +90,8 @@ export interface ActiveChatScreenProps {
   onClose?: () => void;
   onPhonePress?: () => void;
   onMorePress?: () => void;
+  /** Called with what is known about the talk, once something was said. */
+  onFinish?: (facts: SessionFacts) => void;
   /** What `onMorePress` does, in words. */
   moreLabel?: string;
   /** Status line under the title. Say truthfully what is answering. */
@@ -302,6 +305,7 @@ export function ActiveChatScreen({
   onClose,
   onPhonePress,
   onMorePress,
+  onFinish,
   moreLabel,
   statusLabel,
   notice,
@@ -328,6 +332,8 @@ export function ActiveChatScreen({
   // so a run of flagged replies opens it once. An unflagged reply ends the run.
   // The on-device classifier still opens it for every message that matches.
   const crisisShownRef = useRef<boolean>(false);
+  /** The service saw one at any time since this page was opened. */
+  const sawCrisisRef = useRef<boolean>(false);
   // Open on the latest message and keep up with new ones, including a reply
   // that arrives while the crisis modal covers this screen. Stops once the
   // user scrolls up to read, so the list never pulls them back down.
@@ -399,6 +405,7 @@ export function ActiveChatScreen({
   const reportServiceCrisis = (text: string, crisis: boolean): void => {
     if (crisis && !crisisShownRef.current) onCrisisDetected?.(text);
     crisisShownRef.current = crisis;
+    if (crisis) sawCrisisRef.current = true;
   };
 
   const deliver = async (
@@ -482,6 +489,8 @@ export function ActiveChatScreen({
     [failure?.messageId, handleReactionToggle, isTyping],
   );
 
+  const session = describeSession(messages, sawCrisisRef.current);
+
   const keyExtractor = useCallback((item: ChatMessage): string => item.id, []);
 
   return (
@@ -497,6 +506,7 @@ export function ActiveChatScreen({
         onBack={onClose}
         onPhonePress={onCrisisSupport ?? onPhonePress}
         phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
+        onFinish={session && onFinish ? () => onFinish(session) : undefined}
         onMorePress={onMorePress}
         moreAccessibilityLabel={moreLabel}
       />

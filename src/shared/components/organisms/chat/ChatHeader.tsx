@@ -40,6 +40,8 @@ export interface ChatHeaderProps {
   onPhonePress?: () => void;
   /** Defaults to "Start phone call". */
   phoneAccessibilityLabel?: string;
+  /** Ends the talk. Left out while there is nothing to end. */
+  onFinish?: () => void;
   onMorePress?: () => void;
   moreAccessibilityLabel?: string;
   testID?: string;
@@ -57,6 +59,7 @@ export function ChatHeader({
   onBack,
   onPhonePress,
   phoneAccessibilityLabel = "Start phone call",
+  onFinish,
   onMorePress,
   moreAccessibilityLabel = "More options",
   testID,
@@ -136,6 +139,17 @@ export function ChatHeader({
 
       {/* Right actions */}
       <View style={styles.actions}>
+        {onFinish ? (
+          <TouchableOpacity
+            testID={testID ? `${testID}-finish` : undefined}
+            style={styles.finish}
+            onPress={onFinish}
+            accessibilityRole="button"
+            accessibilityLabel="Finish this conversation"
+          >
+            <Text style={[styles.finishText, { color: palette.sage[300] }]}>Finish</Text>
+          </TouchableOpacity>
+        ) : null}
         {onPhonePress && (
           <TouchableOpacity
             testID={testID ? `${testID}-phone` : undefined}
@@ -196,6 +210,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
+  finish: { justifyContent: "center", minHeight: 44, paddingHorizontal: 8 },
+  finishText: { fontFamily: "Inter_500Medium", fontSize: 14 },
   iconButton: {
     alignItems: "center",
     height: 44,

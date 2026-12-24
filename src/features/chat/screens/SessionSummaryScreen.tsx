@@ -1,505 +1,292 @@
 /**
- * SessionSummaryScreen — prototype v4.2 #26 post-session recap (Sprint 8).
+ * The end of a conversation (prototype 26).
  *
- * Center hero: ConcentricRings cradling a sage-tinted check ring with two
- * small sparkle accents. Bracket date + minutes, big italic "Well done"
- * headline, then a HeroCard topic summary with chip row, a techniques list
- * card, and a peach-bordered HeroCard "small action" CTA. Bottom CTA: full-
- * width primary "Back to home".
- *
- * Maps to `prototypes/screens/26-session-summary.js`.
+ * Shows only what is known: when, for how long, and what was practised in that
+ * time. What it was about is for the person to write down, if they want to.
+ * After a crisis nobody is congratulated, and the way to a person comes first.
  */
-
 import React from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { Button } from "@/shared/components/atoms/buttons/Button";
+import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { ScreenContainer } from "@/shared/components/atoms/layout";
+import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import {
   BracketLabel,
   ConcentricRings,
   GlassCard,
-  HeroCard,
   IconTile,
+  MOOD_LABELS,
+  MOOD_LEVELS,
+  MoodFace,
   type IconTileHue,
+  type MoodLevel,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
-import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yState } from "@/shared/utils/a11y";
 
-// ---------------------------------------------------------------------------
-// Public types
-// ---------------------------------------------------------------------------
-
-export interface SessionTopic {
-  /** Short paragraph summarising what was discussed. */
-  summary: string;
-  /** Tag chips (e.g. "Work stress", "Anxiety"). */
-  tags: string[];
-}
-
-export interface Technique {
-  id: string;
-  /** Lucide icon name (auto-resolved to Ionicons by AppIcon). */
-  iconName: string;
-  /** Hue family for the leading IconTile. */
-  hue: IconTileHue;
-  /** Technique name (Inter 500). */
-  name: string;
-  /** Caption (Inter 400, warm-500). */
-  caption: string;
-}
-
-export interface SmallAction {
-  /** Headline (e.g. "Small action for today"). */
-  title: string;
-  /** Body description. */
-  body: string;
-  /** Reminder CTA label. */
-  ctaLabel: string;
+export interface SummaryRow {
+  readonly id: string;
+  readonly iconName: string;
+  readonly hue: IconTileHue;
+  readonly label: string;
+  /** e.g. "4 min" */
+  readonly detail?: string;
+  readonly onPress?: () => void;
 }
 
 export interface SessionSummaryScreenProps {
-  /** First name to greet at the top. */
   firstName?: string;
-  /** Date label (e.g. "April 9"). */
-  sessionDate?: string;
-  /** Minutes elapsed (rendered in mono "{n} min"). */
-  sessionMinutes?: number;
-  topic?: SessionTopic;
-  techniques?: Technique[];
-  smallAction?: SmallAction;
-  onShare: () => void;
-  onScheduleReminder: () => void;
-  onBackToHome: () => void;
-  testID?: string;
-  style?: StyleProp<ViewStyle>;
+  /** e.g. "Today · 14 min" */
+  when: string;
+  hadCrisis: boolean;
+  /** What was done while talking, besides talking. */
+  practised: readonly SummaryRow[];
+  nextSteps: readonly SummaryRow[];
+  mood: MoodLevel | null;
+  onMoodChange: (level: MoodLevel) => void;
+  note: string;
+  onNoteChange: (note: string) => void;
+  onSaveNote: () => void;
+  isNoteSaved: boolean;
+  onCrisisSupport: () => void;
+  /** Back into the conversation. */
+  onBack: () => void;
+  onDone: () => void;
 }
-
-// ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_TOPIC: SessionTopic = {
-  summary:
-    "You shared about work stress and how anxiety shows up before meetings. We explored thought patterns and practiced a grounding exercise together.",
-  tags: ["Work stress", "Anxiety", "Meetings"],
-};
-
-export const DEFAULT_TECHNIQUES: Technique[] = [
-  {
-    id: "thought-reframing",
-    iconName: "brain",
-    hue: "sage",
-    name: "Thought reframing",
-    caption: "CBT technique",
-  },
-  {
-    id: "breathing",
-    iconName: "wind",
-    hue: "lavender",
-    name: "4-7-8 breathing",
-    caption: "Grounding technique",
-  },
-];
-
-export const DEFAULT_SMALL_ACTION: SmallAction = {
-  title: "Small action for today",
-  body: "Try the 5-minute breathing exercise before your 3pm meeting.",
-  ctaLabel: "Schedule reminder",
-};
-
-// ---------------------------------------------------------------------------
-// Hero check ring
-// ---------------------------------------------------------------------------
-
-function CheckHero(): React.ReactElement {
-  const { palette } = useTheme();
-
-  const tint = palette.sage[300];
-  const innerBg = `${tint}26`;
-  const innerBorder = `${tint}59`;
-
-  return (
-    <View
-      testID="check-hero"
-      style={heroStyles.wrap}
-      accessibilityRole="image"
-      accessibilityLabel="Session completed"
-    >
-      <ConcentricRings size={120} tint="sage" rings={3}>
-        <View
-          style={[
-            heroStyles.inner,
-            { backgroundColor: innerBg, borderColor: innerBorder },
-          ]}
-        >
-          <AppIcon name="check" size={32} color={tint} />
-        </View>
-      </ConcentricRings>
-
-      <View
-        style={[heroStyles.sparklePeach, { backgroundColor: "transparent" }]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <AppIcon name="sparkles" size={12} color={palette.peach[300]} />
-      </View>
-
-      <View
-        style={[heroStyles.sparkleAurora, { backgroundColor: "transparent" }]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <AppIcon name="sparkles" size={10} color={palette.aurora[300]} />
-      </View>
-    </View>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Screen
-// ---------------------------------------------------------------------------
 
 export function SessionSummaryScreen({
-  // Truthfulness contract (Phase 1): every one of these defaulted, so the
-  // screen presented an invented therapy session — the developer's own first
-  // name, a date, a duration, a summary of "what we talked about", the CBT
-  // techniques supposedly used, and a prescribed follow-up action — as the
-  // user's own clinical record. `ChatStack` passes none of them.
-  //
-  // Nothing navigates here today, which is the only reason no user saw it.
   firstName,
-  sessionDate,
-  sessionMinutes,
-  topic,
-  techniques,
-  smallAction,
-  onShare,
-  onScheduleReminder,
-  onBackToHome,
-  testID = "session-summary-screen",
-  style,
+  when,
+  hadCrisis,
+  practised,
+  nextSteps,
+  mood,
+  onMoodChange,
+  note,
+  onNoteChange,
+  onSaveNote,
+  isNoteSaved,
+  onCrisisSupport,
+  onBack,
+  onDone,
 }: SessionSummaryScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
-  useReducedMotion();
-
-  const hasTechniques = (techniques?.length ?? 0) > 0;
-  const hasTiming = sessionDate !== undefined && sessionMinutes !== undefined;
-  /** "Session complete" is only true if we were told about a session at all. */
-  const hasSession =
-    hasTiming ||
-    topic !== undefined ||
-    hasTechniques ||
-    smallAction !== undefined;
-
-  const peachBorder = `${palette.peach[300]}38`;
-  const peachBg = `${palette.peach[300]}29`;
-  const peachBgSoft = `${palette.peach[300]}0F`;
+  const { fontFamily } = typography;
+  const text = { color: palette.warm[200], fontFamily: fontFamily.sans };
+  const heading = { color: palette.warm[50], fontFamily: fontFamily.sansMedium };
 
   return (
-    <ScreenContainer
-      testID={testID}
-      backgroundColor={palette.midnight[950]}
-      style={style as ViewStyle | undefined}
-    >
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Mini-header */}
-        <View style={styles.miniHeader}>
-          <Text
-            testID="mini-header-title"
-            accessibilityRole="header"
-            style={[styles.miniHeaderText, { color: palette.warm[400] }]}
-          >
-            Session complete
-          </Text>
+    <ScreenContainer testID="session-summary-screen" backgroundColor={palette.midnight[950]}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <TouchableOpacity
+          testID="back-button"
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Back to the conversation"
+          style={[
+            styles.back,
+            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+          ]}
+        >
+          <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
+        </TouchableOpacity>
 
-          <TouchableOpacity
-            testID="share-button"
-            onPress={onShare}
-            accessibilityRole="button"
-            accessibilityLabel="Share summary"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={[
-              styles.iconButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-          >
-            <AppIcon name="share-2" size={18} color={palette.warm[400]} />
-          </TouchableOpacity>
-        </View>
-
-        {/* Hero check */}
-        <View style={styles.heroWrap}>
-          <CheckHero />
-        </View>
-
-        {/* Date bracket — only when we know when, and for how long */}
-        {hasTiming ? (
-          <View style={styles.dateRow}>
-            <BracketLabel variant="sage">
-              {`${sessionDate} · ${sessionMinutes} MIN`}
-            </BracketLabel>
+        {hadCrisis ? null : (
+          <View style={styles.hero} testID="check-hero" aria-hidden>
+            <ConcentricRings size={104} tint="sage" rings={3}>
+              <View
+                style={[
+                  styles.check,
+                  { backgroundColor: `${palette.sage[300]}26`, borderColor: `${palette.sage[300]}59` },
+                ]}
+              >
+                <AppIcon name="check" size={28} color={palette.sage[300]} />
+              </View>
+            </ConcentricRings>
           </View>
-        ) : null}
+        )}
 
-        {/* Headline */}
+        <View style={styles.center}>
+          <BracketLabel variant="muted">{when}</BracketLabel>
+        </View>
         <Text
-          testID="well-done-headline"
+          testID="summary-headline"
           accessibilityRole="header"
           style={[
             styles.headline,
-            {
-              color: palette.warm[50],
-              fontFamily: typography.fontFamily.display,
-            },
+            { color: palette.warm[50], fontFamily: fontFamily.displayRegular },
           ]}
         >
-          {firstName ? "Well done,\n" : "Well done."}
-          {firstName ? (
-            <Text
-              style={[
-                styles.headlineItalic,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.displayItalic,
-                },
-              ]}
-            >
-              {`${firstName}.`}
-            </Text>
-          ) : null}
+          {hadCrisis ? "Before you go" : firstName ? `Take care, ${firstName}.` : "Take care."}
         </Text>
 
-        {/* Nothing to summarise */}
-        {!hasSession ? (
-          <View testID="session-summary-empty" style={styles.dateRow}>
-            <BracketLabel variant="muted">No session recorded</BracketLabel>
-            <Text style={[styles.sectionLabel, { color: palette.warm[400] }]}>
-              We don&apos;t have a summary for this one yet.
+        {hadCrisis ? (
+          <Card testID="crisis-first">
+            <Text style={[styles.body, text]}>
+              Some of what you said sounded very heavy. You don&apos;t have to be alone with it. There
+              are people you can talk to right now, day and night.
             </Text>
-          </View>
+            <Button
+              testID="talk-to-someone-button"
+              label="Talk to someone now"
+              fullWidth
+              onPress={onCrisisSupport}
+            />
+          </Card>
         ) : null}
 
-        {/* Topic card */}
-        {topic ? (
-        <HeroCard testID="topic-hero" radius={24} style={styles.topicHero}>
-          <GlassCard variant="strong" radius={23} style={styles.topicCard}>
-            <BracketLabel variant="muted">What we talked about</BracketLabel>
-            <Text
-              testID="topic-summary"
-              style={[styles.topicBody, { color: palette.warm[50] }]}
-            >
-              {topic.summary}
+        {practised.length > 0 ? (
+          <Card testID="practised-card">
+            <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+              What you did in this time
             </Text>
-            <View style={styles.tagRow}>
-              {topic.tags.map((tag) => (
-                <View
-                  key={tag}
-                  testID={`topic-tag-${tag}`}
-                  style={[
-                    styles.tagChip,
-                    { backgroundColor: palette.midnight[700] },
-                  ]}
-                  accessibilityRole="text"
-                  accessibilityLabel={`Topic ${tag}`}
-                >
-                  <Text style={[styles.tagText, { color: palette.warm[200] }]}>
-                    {tag}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </GlassCard>
-        </HeroCard>
+            {practised.map((row) => (
+              <Row key={row.id} row={row} />
+            ))}
+          </Card>
         ) : null}
 
-        {/* Techniques used */}
-        {hasTechniques ? (
-        <GlassCard
-          testID="techniques-card"
-          radius={20}
-          style={styles.techniquesCard}
-        >
-          <Text
-            style={[styles.sectionLabel, { color: palette.warm[50] }]}
-          >
-            Techniques we used
+        <Card testID="mood-card">
+          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+            How do you feel now?
           </Text>
-
-          <View style={styles.techniquesList}>
-            {(techniques ?? []).map((t) => (
-              <View
-                key={t.id}
-                testID={`technique-${t.id}`}
-                style={styles.techniqueRow}
+          <View accessibilityRole="radiogroup" accessibilityLabel="Mood" style={styles.faces}>
+            {MOOD_LEVELS.map((level) => (
+              <TouchableOpacity
+                key={level}
+                testID={`mood-face-${level}`}
+                onPress={() => onMoodChange(level)}
+                accessibilityRole="radio"
+                accessibilityLabel={MOOD_LABELS[level]}
+                {...a11yState({ checked: mood === level }, "radio")}
+                style={[
+                  styles.face,
+                  { borderColor: mood === level ? palette.aurora[300] : "transparent" },
+                ]}
               >
-                <IconTile
-                  iconName={t.iconName}
-                  hue={t.hue}
-                  size={36}
-                  iconSize={18}
-                  variant="soft"
-                />
-                <View style={styles.techniqueText}>
-                  <Text
-                    style={[
-                      styles.techniqueName,
-                      { color: palette.warm[50] },
-                    ]}
-                  >
-                    {t.name}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.techniqueCaption,
-                      { color: palette.warm[500] },
-                    ]}
-                  >
-                    {t.caption}
-                  </Text>
-                </View>
-              </View>
+                <MoodFace level={level} size={44} selected={mood === level} interactive />
+              </TouchableOpacity>
             ))}
           </View>
-        </GlassCard>
-        ) : null}
+          <Text accessibilityLiveRegion="polite" testID="mood-saved" style={[styles.small, text]}>
+            {mood ? `${MOOD_LABELS[mood]}. Saved as a check-in.` : "Only if you want to."}
+          </Text>
+        </Card>
 
-        {/* Small action card */}
-        {smallAction ? (
-        <View
-          testID="small-action-card"
-          style={[
-            styles.smallActionCard,
-            {
-              backgroundColor: palette.midnight[800],
-              borderColor: peachBorder,
-            },
-          ]}
-        >
-          <View style={styles.smallActionHeader}>
-            <IconTile
-              iconName="target"
-              hue="peach"
-              size={36}
-              iconSize={18}
-              variant="soft"
-            />
-            <View style={styles.smallActionText}>
-              <Text
-                style={[
-                  styles.smallActionTitle,
-                  { color: palette.warm[50] },
-                ]}
-              >
-                {smallAction.title}
-              </Text>
-              <Text
-                style={[
-                  styles.smallActionBody,
-                  { color: palette.warm[400] },
-                ]}
-              >
-                {smallAction.body}
-              </Text>
-            </View>
-          </View>
+        <Card testID="note-card">
+          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+            Something you want to keep?
+          </Text>
+          {isNoteSaved ? (
+            <Text accessibilityLiveRegion="polite" testID="note-saved" style={[styles.body, text]}>
+              It&apos;s in your journal.
+            </Text>
+          ) : (
+            <>
+              <GlassInput
+                testID="note"
+                value={note}
+                onChangeText={onNoteChange}
+                placeholder="A thought, a plan, a sentence"
+                accessibilityLabel="A note for your journal"
+              />
+              <Button
+                testID="save-note-button"
+                label="Save to journal"
+                variant="secondary"
+                fullWidth
+                disabled={!note.trim()}
+                onPress={onSaveNote}
+              />
+            </>
+          )}
+        </Card>
 
+        <Card testID="next-steps-card">
+          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+            If you like, next
+          </Text>
+          {nextSteps.map((row) => (
+            <Row key={row.id} row={row} />
+          ))}
+        </Card>
+
+        <Button testID="done-button" label="Done" fullWidth onPress={onDone} />
+        {hadCrisis ? null : (
           <TouchableOpacity
-            testID="schedule-reminder-button"
-            onPress={onScheduleReminder}
+            testID="summary-support-link"
+            onPress={onCrisisSupport}
             accessibilityRole="button"
-            accessibilityLabel={smallAction.ctaLabel}
-            activeOpacity={0.8}
-            style={[
-              styles.smallActionCta,
-              {
-                backgroundColor: peachBg,
-                borderColor: peachBorder,
-              },
-            ]}
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            style={styles.link}
           >
-            <Text
-              style={[
-                styles.smallActionCtaText,
-                { color: palette.peach[300] },
-              ]}
-            >
-              {smallAction.ctaLabel}
+            <Text style={{ color: palette.peach[300], fontFamily: fontFamily.sansMedium }}>
+              Need to talk to someone? Crisis support
             </Text>
           </TouchableOpacity>
-
-          <View
-            style={[styles.smallActionGlow, { backgroundColor: peachBgSoft }]}
-            pointerEvents="none"
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
-          />
-        </View>
-        ) : null}
-
-        {/* Bottom CTA */}
-        <Button
-          testID="back-to-home-button"
-          label="Back to home"
-          variant="primary"
-          fullWidth
-          onPress={onBackToHome}
-          accessibilityLabel="Back to home"
-          style={{
-            ...styles.primaryButton,
-            backgroundColor: palette.sage[300],
-          }}
-          labelStyle={{ color: palette.midnight[950] }}
-        />
+        )}
       </ScrollView>
     </ScreenContainer>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Styles
-// ---------------------------------------------------------------------------
+/** The space between lines has to be set inside: the card has its own layout. */
+function Card({
+  children,
+  testID,
+}: {
+  children: React.ReactNode;
+  testID: string;
+}): React.ReactElement {
+  return (
+    <GlassCard radius={20} testID={testID}>
+      <View style={styles.card}>{children}</View>
+    </GlassCard>
+  );
+}
+
+function Row({ row }: { row: SummaryRow }): React.ReactElement {
+  const { palette, typography } = useTheme();
+  const { detail, hue, iconName, id, label, onPress } = row;
+  const content = (
+    <>
+      <IconTile iconName={iconName} hue={hue} size={36} iconSize={16} />
+      <Text
+        style={[
+          styles.rowLabel,
+          { color: palette.warm[50], fontFamily: typography.fontFamily.sans },
+        ]}
+      >
+        {label}
+      </Text>
+      {detail ? (
+        <Text style={{ color: palette.warm[400], fontFamily: typography.fontFamily.mono }}>
+          {detail}
+        </Text>
+      ) : null}
+      {onPress ? <AppIcon name="chevron-right" size={16} color={palette.warm[400]} /> : null}
+    </>
+  );
+  return onPress ? (
+    <TouchableOpacity
+      testID={`row-${id}`}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={styles.row}
+    >
+      {content}
+    </TouchableOpacity>
+  ) : (
+    <View testID={`row-${id}`} style={styles.row}>
+      {content}
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  dateRow: {
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  headline: {
-    fontSize: 30,
-    fontWeight: "300",
-    lineHeight: 36,
-    marginBottom: 24,
-    textAlign: "center",
-  },
-  headlineItalic: {
-    fontSize: 30,
-    fontStyle: "italic",
-    lineHeight: 36,
-  },
-  heroWrap: {
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  iconButton: {
+  back: {
     alignItems: "center",
     borderRadius: 22,
     borderWidth: 1,
@@ -507,154 +294,25 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44,
   },
-  miniHeader: {
+  body: { fontSize: 15, lineHeight: 22 },
+  card: { gap: 12, padding: 16 },
+  cardTitle: { fontSize: 15, lineHeight: 20 },
+  center: { alignItems: "center" },
+  check: {
     alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 8,
-  },
-  miniHeaderText: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    letterSpacing: 0.4,
-  },
-  primaryButton: {
     borderRadius: 28,
-    marginBottom: 8,
-    marginTop: 8,
-  },
-  scroll: {
-    paddingBottom: 40,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
-  sectionLabel: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    marginBottom: 12,
-  },
-  smallActionBody: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 16,
-    marginTop: 2,
-  },
-  smallActionCard: {
-    borderRadius: 20,
     borderWidth: 1,
-    marginBottom: 16,
-    overflow: "hidden",
-    padding: 16,
-    position: "relative",
-  },
-  smallActionCta: {
-    alignItems: "center",
-    borderRadius: 12,
-    borderWidth: 1,
+    height: 56,
     justifyContent: "center",
-    marginTop: 12,
-    minHeight: 44,
+    width: 56,
   },
-  smallActionCtaText: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 12,
-  },
-  smallActionGlow: {
-    ...StyleSheet.absoluteFillObject,
-    opacity: 0.4,
-  },
-  smallActionHeader: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    gap: 12,
-  },
-  smallActionText: {
-    flex: 1,
-  },
-  smallActionTitle: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    marginBottom: 2,
-  },
-  tagChip: {
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  tagRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 12,
-  },
-  tagText: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 11,
-  },
-  techniqueCaption: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    marginTop: 1,
-  },
-  techniqueName: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 12,
-  },
-  techniqueRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
-  },
-  techniqueText: {
-    flex: 1,
-  },
-  techniquesCard: {
-    marginBottom: 16,
-    padding: 18,
-  },
-  techniquesList: {
-    gap: 10,
-  },
-  topicBody: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 20,
-    marginTop: 8,
-  },
-  topicCard: {
-    padding: 18,
-  },
-  topicHero: {
-    marginBottom: 14,
-  },
+  face: { borderRadius: 28, borderWidth: 2, padding: 2 },
+  faces: { flexDirection: "row", justifyContent: "space-between" },
+  headline: { fontSize: 30, lineHeight: 38, textAlign: "center" },
+  hero: { alignItems: "center" },
+  link: { alignItems: "center", justifyContent: "center", minHeight: 44 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, minHeight: 44 },
+  rowLabel: { flex: 1, fontSize: 15, lineHeight: 20 },
+  scroll: { gap: 16, padding: 24 },
+  small: { fontSize: 13, lineHeight: 18 },
 });
-
-const heroStyles = StyleSheet.create({
-  inner: {
-    alignItems: "center",
-    borderRadius: 32,
-    borderWidth: 1,
-    height: 64,
-    justifyContent: "center",
-    width: 64,
-  },
-  sparkleAurora: {
-    bottom: 18,
-    left: 14,
-    position: "absolute",
-  },
-  sparklePeach: {
-    position: "absolute",
-    right: 18,
-    top: 14,
-  },
-  wrap: {
-    alignItems: "center",
-    height: 120,
-    justifyContent: "center",
-    position: "relative",
-    width: 120,
-  },
-});
-
-export default SessionSummaryScreen;

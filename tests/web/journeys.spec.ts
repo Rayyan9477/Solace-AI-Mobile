@@ -160,3 +160,22 @@ test("a check-in after a practice is saved, and so is the next one", async ({ ap
   }
   await expect(page.getByRole("textbox").last()).toHaveValue("");
 });
+
+test("a conversation can be finished, with a mood and a note to keep", async ({ app, page }) => {
+  await app.openSignedIn("/chat");
+  await app.$("new-conversation-fab").click();
+  await app.$("message-input-field").fill("It was a long day.");
+  await app.$("message-input-send-button").click();
+  await page.getByLabel("Finish this conversation").click();
+  await expect(app.$("session-summary-screen")).toBeVisible();
+  await app.$("mood-face-4").click();
+  await page.getByLabel("A note for your journal").fill("Go outside at lunch");
+  await app.$("save-note-button").click();
+  await expect(app.$("note-saved")).toBeVisible();
+  await app.$("done-button").click();
+  await expect(page).toHaveURL(/\/chat$/);
+  await page.goto("/journal");
+  await expect(page.getByText("Go outside at lunch")).toBeVisible();
+  await page.goto("/mood");
+  await expect(app.$("mood-hero-label")).toHaveText("Content");
+});

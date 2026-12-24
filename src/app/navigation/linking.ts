@@ -86,6 +86,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
             screens: {
               ChatsList: "",
               ActiveChat: ":conversationId",
+              SessionSummary: ":conversationId/finish",
               ThoughtRecords: "thoughts",
               CbtThoughtRecord: "cbt",
             },

@@ -34,7 +34,7 @@ const TITLES: Record<string, string> = {
   ResetPassword: "New password",
   SearchResults: "Search",
   SessionComplete: "Practice complete",
-  SessionSummary: "Session summary",
+  SessionSummary: "Finishing a conversation",
   SignIn: "Sign in",
   SignUp: "Sign up",
   SleepDashboard: "Sleep",
