@@ -217,3 +217,40 @@ describe("searchContent — journal", () => {
     expect(results.journal).toHaveLength(12);
   });
 });
+
+describe("searchContent — beginnings of words, and typing errors", () => {
+  const ids = (query: string, journal: JournalEntry[] = []) =>
+    searchContent(query, { journal }).practices.map((p) => p.id);
+
+  it("does not find letters in the middle of a word", () => {
+    // "entry" is one letter from the middle of "concentration", a word of White noise.
+    expect(ids("entry")).toEqual([]);
+    expect(ids("ration")).toEqual([]);
+  });
+
+  it.each([
+    ["breating", "breath-478"],
+    ["braething", "breath-478"],
+    ["meditaton", "body-scan"],
+    ["slep", "wind-down"],
+  ])("still finds what was meant by %s", (query, id) => {
+    expect(ids(query)).toContain(id);
+  });
+
+  it("puts an exact word before a beginning, and that before a typing error", () => {
+    const journal = [
+      entry({ id: "typo", body: "The rivet held." }),
+      entry({ id: "start", body: "Riverside walk." }),
+      entry({ id: "exact", body: "By the river." }),
+    ];
+    expect(searchContent("river", { journal }).journal.map((j) => j.id)).toEqual([
+      "exact",
+      "start",
+      "typo",
+    ]);
+  });
+
+  it("asks for every word that was typed", () => {
+    expect(ids("body rain")).toEqual([]);
+  });
+});
