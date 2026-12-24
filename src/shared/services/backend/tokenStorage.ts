@@ -5,6 +5,7 @@
  * @module shared/services/backend
  */
 
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 
@@ -28,8 +29,30 @@ export interface TokenStorage {
 
 const KEY = "solace.session";
 
-const secureStorage: TokenStorage = {
-  read: () => SecureStore.getItemAsync(KEY),
+/** Deleted together with the app, which an iPhone's Keychain is not. */
+const INSTALLED = "@solace/installed";
+
+/**
+ * Whoever deletes the app expects to be signed out. Without this, the next one
+ * to install it on that iPhone would open the account of the last.
+ */
+async function forgetFromBefore(): Promise<void> {
+  let isInstalled: string | null;
+  try {
+    isInstalled = await AsyncStorage.getItem(INSTALLED);
+  } catch {
+    return; // Not known, and nobody is signed out for that.
+  }
+  if (isInstalled) return;
+  await SecureStore.deleteItemAsync(KEY);
+  await AsyncStorage.setItem(INSTALLED, "1");
+}
+
+export const secureStorage: TokenStorage = {
+  read: async () => {
+    await forgetFromBefore();
+    return SecureStore.getItemAsync(KEY);
+  },
   write: (value) =>
     SecureStore.setItemAsync(KEY, value, {
       keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,

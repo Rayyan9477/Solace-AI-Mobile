@@ -48,14 +48,14 @@ describe("ContinueCard", () => {
 
   it("uses default ctaLabel of Continue", () => {
     const { getByText } = render(<ContinueCard {...defaultProps} />);
-    expect(getByText("[ CONTINUE ]")).toBeTruthy();
+    expect(getByText("Continue")).toBeTruthy();
   });
 
   it("uses custom ctaLabel when provided", () => {
     const { getByText } = render(
       <ContinueCard {...defaultProps} ctaLabel="Resume" />
     );
-    expect(getByText("[ RESUME ]")).toBeTruthy();
+    expect(getByText("Resume")).toBeTruthy();
   });
 
   it("calls onPress when tapped", () => {

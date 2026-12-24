@@ -35,7 +35,7 @@ describe("ArticleCardV2", () => {
 
   it("says what kind it is", () => {
     const { getByText } = render(<ArticleCardV2 {...defaultProps} />);
-    expect(getByText("Mindfulness")).toBeTruthy();
+    expect(getByText("MINDFULNESS")).toBeTruthy();
   });
 
   it("does not render category when not provided", () => {
