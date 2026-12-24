@@ -26,6 +26,7 @@ const TITLES: Record<string, string> = {
   MoodDashboard: "Mood",
   MoodInsights: "Mood insights",
   MoodSelector: "Check-in",
+  NotFound: "Page not found",
   NotificationSettings: "Reminders",
   NotificationsInbox: "Notifications",
   ProfileDashboard: "Profile",

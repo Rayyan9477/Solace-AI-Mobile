@@ -25,6 +25,8 @@ import { colors } from "../../shared/theme";
 import { DialogFrame } from "../../shared/layout/DialogFrame";
 import { useIsWideWindow } from "../../shared/layout/layout";
 import { useAuth } from "../AuthContext";
+import { CrashBoundary } from "../CrashScreen";
+import { NotFoundRoute } from "./NotFoundRoute";
 import { AccountLinkStack } from "./AccountLinks";
 import { closeFlow } from "./closeFlow";
 import { ConsentAgain, ConsentGate } from "./ConsentFlow";
@@ -62,7 +64,9 @@ function inDialog(
     const dismiss = React.useCallback(() => closeFlow(navigation), [navigation]);
     return (
       <DialogFrame label={label} onDismiss={dismiss}>
-        <Flow {...props} />
+        <CrashBoundary>
+          <Flow {...props} />
+        </CrashBoundary>
       </DialogFrame>
     );
   };
@@ -175,6 +179,9 @@ export function RootNavigator({
           }}
         />
       )}
+
+      {/* Any address the app does not know */}
+      <Stack.Screen name="NotFound" component={NotFoundRoute} />
 
       {/* Reachable from anywhere: dialogs on wide windows, screens on phones */}
       {DIALOGS.map(({ name, component }) => (

@@ -254,27 +254,27 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                   >
                     <RNSVGDefs>
                       <RNSVGRadialGradient
-                        cx="30%"
-                        cy="30%"
-                        fx="30%"
-                        fy="30%"
+                        cx="50%"
+                        cy="50%"
+                        fx="36%"
+                        fy="34%"
                         gradient={
                           [
                             0,
                             -1801730896,
-                            0.35,
+                            0.45,
                             1466667007,
-                            0.6,
-                            866687712,
                             0.75,
+                            866687712,
+                            1,
                             11049696,
                           ]
                         }
                         gradientTransform={null}
                         gradientUnits={0}
                         name="breath-cool-160"
-                        rx="60%"
-                        ry="60%"
+                        rx="50%"
+                        ry="50%"
                       />
                     </RNSVGDefs>
                     <RNSVGEllipse

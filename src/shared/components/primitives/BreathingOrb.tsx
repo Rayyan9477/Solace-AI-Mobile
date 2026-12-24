@@ -111,14 +111,14 @@ export function BreathingOrb({
   const stops = tint === "warm"
     ? [
         { color: palette.peach[300], opacity: 0.5, offset: "0%" },
-        { color: palette.lavender[300], opacity: 0.25, offset: "50%" },
-        { color: palette.lavender[300], opacity: 0, offset: "75%" },
+        { color: palette.lavender[300], opacity: 0.25, offset: "60%" },
+        { color: palette.lavender[300], opacity: 0, offset: "100%" },
       ]
     : [
         { color: palette.sage[300], opacity: 0.58, offset: "0%" },
-        { color: palette.aurora[500], opacity: 0.34, offset: "35%" },
-        { color: palette.lavender[300], opacity: 0.2, offset: "60%" },
-        { color: palette.lavender[300], opacity: 0, offset: "75%" },
+        { color: palette.aurora[500], opacity: 0.34, offset: "45%" },
+        { color: palette.lavender[300], opacity: 0.2, offset: "75%" },
+        { color: palette.lavender[300], opacity: 0, offset: "100%" },
       ];
 
   const gradientId = `breath-${tint}-${size}`;
@@ -137,7 +137,8 @@ export function BreathingOrb({
       <Animated.View style={[StyleSheet.absoluteFill, animStyle]}>
         <Svg width={size} height={size}>
           <Defs>
-            <SvgRadialGradient id={gradientId} cx="30%" cy="30%" rx="60%" ry="60%">
+            {/* Fades out exactly at the rim. Only the bright spot is off-centre. */}
+            <SvgRadialGradient id={gradientId} cx="50%" cy="50%" r="50%" fx="36%" fy="34%">
               {stops.map((s) => (
                 <Stop
                   key={s.offset}

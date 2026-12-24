@@ -34,6 +34,7 @@ import { useTheme } from "@/shared/theme/useTheme";
 export interface NotFound404ScreenProps {
   onBack: () => void;
   onBackHome: () => void;
+  onCrisisSupport?: () => void;
   testID?: string;
 }
 
@@ -42,6 +43,7 @@ export interface NotFound404ScreenProps {
 export function NotFound404Screen({
   onBack,
   onBackHome,
+  onCrisisSupport,
   testID = "not-found-404-screen",
 }: NotFound404ScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -171,6 +173,15 @@ export function NotFound404Screen({
           }}
           labelStyle={{ color: palette.midnight[950] }}
         />
+        {onCrisisSupport ? (
+          <Button
+            testID="crisis-support-link"
+            label="Need help now? Crisis support"
+            variant="ghost"
+            fullWidth
+            onPress={onCrisisSupport}
+          />
+        ) : null}
       </ScrollView>
     </ScreenContainer>
   );

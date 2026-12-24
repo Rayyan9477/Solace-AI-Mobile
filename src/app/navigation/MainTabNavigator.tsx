@@ -18,6 +18,7 @@ import { colors, palette } from "../../shared/theme";
 import type { MainTabParamList } from "../../shared/types/navigation";
 import { NavigationRail } from "./NavigationRail";
 import { ChatStack } from "./stacks/ChatStack";
+import { CrashBoundary } from "../CrashScreen";
 import { DashboardStack } from "./stacks/DashboardStack";
 import { JournalStack } from "./stacks/JournalStack";
 import { MoodStack } from "./stacks/MoodStack";
@@ -38,6 +39,17 @@ const FULLSCREEN_ROUTES = new Set([
 
 // Imported directly, not with React.lazy: Metro's web build made chunks that
 // could not be reached when opening a deep link.
+/** One tab breaking leaves the others working. */
+function withCrashBoundary(Page: React.ComponentType): React.ComponentType {
+  return function SafePage() {
+    return (
+      <CrashBoundary>
+        <Page />
+      </CrashBoundary>
+    );
+  };
+}
+
 const TABS: readonly {
   name: keyof MainTabParamList;
   component: React.ComponentType;
@@ -45,11 +57,11 @@ const TABS: readonly {
   icon: string;
   accessibilityLabel: string;
 }[] = [
-  { name: "DashboardTab", component: DashboardStack, label: "Home", icon: "home", accessibilityLabel: "Home dashboard" },
-  { name: "MoodTab", component: MoodStack, label: "Mood", icon: "heart", accessibilityLabel: "Mood tracking" },
-  { name: "ChatTab", component: ChatStack, label: "Chat", icon: "chatbubbles", accessibilityLabel: "AI therapy chat" },
-  { name: "JournalTab", component: JournalStack, label: "Journal", icon: "book", accessibilityLabel: "Mental health journal" },
-  { name: "ProfileTab", component: ProfileStack, label: "Profile", icon: "person", accessibilityLabel: "User profile and settings" },
+  { name: "DashboardTab", component: withCrashBoundary(DashboardStack), label: "Home", icon: "home", accessibilityLabel: "Home dashboard" },
+  { name: "MoodTab", component: withCrashBoundary(MoodStack), label: "Mood", icon: "heart", accessibilityLabel: "Mood tracking" },
+  { name: "ChatTab", component: withCrashBoundary(ChatStack), label: "Chat", icon: "chatbubbles", accessibilityLabel: "AI therapy chat" },
+  { name: "JournalTab", component: withCrashBoundary(JournalStack), label: "Journal", icon: "book", accessibilityLabel: "Mental health journal" },
+  { name: "ProfileTab", component: withCrashBoundary(ProfileStack), label: "Profile", icon: "person", accessibilityLabel: "User profile and settings" },
 ];
 
 export function MainTabNavigator(): React.ReactElement {

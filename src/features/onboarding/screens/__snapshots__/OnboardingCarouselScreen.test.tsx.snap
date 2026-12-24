@@ -198,25 +198,25 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               >
                 <RNSVGDefs>
                   <RNSVGRadialGradient
-                    cx="40%"
-                    cy="40%"
-                    fx="40%"
-                    fy="40%"
+                    cx="50%"
+                    cy="50%"
+                    fx="42%"
+                    fy="42%"
                     gradient={
                       [
                         0,
                         862687231,
                         0.5,
                         309039103,
-                        0.8,
+                        1,
                         7049215,
                       ]
                     }
                     gradientTransform={null}
                     gradientUnits={0}
                     name="smoke-aurora-280"
-                    rx="60%"
-                    ry="80%"
+                    rx="50%"
+                    ry="50%"
                   />
                 </RNSVGDefs>
                 <RNSVGEllipse
@@ -461,27 +461,27 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                     >
                       <RNSVGDefs>
                         <RNSVGRadialGradient
-                          cx="30%"
-                          cy="30%"
-                          fx="30%"
-                          fy="30%"
+                          cx="50%"
+                          cy="50%"
+                          fx="36%"
+                          fy="34%"
                           gradient={
                             [
                               0,
                               -1801730896,
-                              0.35,
+                              0.45,
                               1466667007,
-                              0.6,
-                              866687712,
                               0.75,
+                              866687712,
+                              1,
                               11049696,
                             ]
                           }
                           gradientTransform={null}
                           gradientUnits={0}
                           name="breath-cool-100"
-                          rx="60%"
-                          ry="60%"
+                          rx="50%"
+                          ry="50%"
                         />
                       </RNSVGDefs>
                       <RNSVGEllipse

@@ -45,11 +45,11 @@
 ### Task 1: Nothing leads to a blank page
 **Files:** create `src/app/CrashScreen.tsx`, `src/shared/platform/useIsOnline.ts`, `src/app/navigation/OfflineBar.tsx`, `src/app/navigation/NotFoundRoute.tsx`; modify `App.tsx`, `RootNavigator.tsx`, `linking.ts`, `RepositoryProvider.tsx`, `NotFound404Screen.tsx`; remove the six unused pages and their tests.
 **Produces:** `useIsOnline(): boolean`; `CrashScreen({ resetErrorBoundary })`; `withCrashScreen(Component)`; `Repositories.failed: boolean`.
-- [ ] Tests: a screen that throws shows the crash page with a working 988 link, and "Try again" recovers; a crash in one tab leaves the other tabs working
-- [ ] Tests: `/no/such/page` shows not-found with a way home and to crisis support; every address in `linking.ts` still resolves
-- [ ] Tests: the bar shows offline and goes away online; its text is true in demo and in remote mode
-- [ ] Tests: when the database cannot open, a notice says nothing is being saved
-- [ ] Build, look at three widths, commit
+- [x] Tests: a screen that throws shows the crash page with a working 988 link, and "Try again" recovers; a crash in one tab leaves the other tabs working
+- [x] Tests: `/no/such/page` shows not-found with a way home and to crisis support; every address in `linking.ts` still resolves
+- [x] Tests: the bar shows offline and goes away online; its text is true in demo and in remote mode
+- [x] Tests: when the database cannot open, a notice says nothing is being saved
+- [x] Build, look at three widths, commit
 
 ### Task 2: Reminders and inbox
 **Files:** create `src/shared/reminders/reminders.ts` (rules, no I/O), `deliver.ts` + `deliver.web.ts`, `migrations/004_notifications.ts`, `repositories/NotificationRepository.ts`, `src/app/ReminderRunner.tsx`, `src/features/notifications/screens/RemindersScreen.tsx`; modify `NotificationsStack`, `ProfileStack`, `DashboardStack`, inbox screen, `personalData.ts`; remove the old notification settings page and primer.

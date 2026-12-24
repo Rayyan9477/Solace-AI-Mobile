@@ -88,25 +88,25 @@ exports[`renders and matches snapshot 1`] = `
         >
           <RNSVGDefs>
             <RNSVGRadialGradient
-              cx="40%"
-              cy="40%"
-              fx="40%"
-              fy="40%"
+              cx="50%"
+              cy="50%"
+              fx="42%"
+              fy="42%"
               gradient={
                 [
                   0,
                   946573311,
                   0.5,
                   342593535,
-                  0.8,
+                  1,
                   7049215,
                 ]
               }
               gradientTransform={null}
               gradientUnits={0}
               name="smoke-aurora-280"
-              rx="60%"
-              ry="80%"
+              rx="50%"
+              ry="50%"
             />
           </RNSVGDefs>
           <RNSVGEllipse

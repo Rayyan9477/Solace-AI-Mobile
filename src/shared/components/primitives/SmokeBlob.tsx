@@ -68,14 +68,15 @@ export function SmokeBlob({
         <Defs>
           <SvgRadialGradient
             id={gradientId}
-            cx="40%"
-            cy="40%"
-            rx="60%"
-            ry="80%"
+            cx="50%"
+            cy="50%"
+            r="50%"
+            fx="42%"
+            fy="42%"
           >
             <Stop offset="0%" stopColor={tintHex} stopOpacity={opacity} />
             <Stop offset="50%" stopColor={tintHex} stopOpacity={opacity * 0.35} />
-            <Stop offset="80%" stopColor={tintHex} stopOpacity={0} />
+            <Stop offset="100%" stopColor={tintHex} stopOpacity={0} />
           </SvgRadialGradient>
         </Defs>
         <Ellipse

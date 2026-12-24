@@ -385,6 +385,9 @@ export type RootStackParamList = {
 
   AccountLinkModal: NavigatorScreenParams<AccountLinkParamList>;
 
+  /** An address the app does not know. */
+  NotFound: undefined;
+
   /** Auth flow */
   AuthFlow: NavigatorScreenParams<AuthStackParamList>;
 

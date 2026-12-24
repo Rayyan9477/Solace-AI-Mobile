@@ -118,6 +118,9 @@ export const linking: LinkingOptions<RootStackParamList> = {
         },
       },
 
+      // Matched last, whatever its place in this list.
+      NotFound: "*",
+
       ConsentFlow: "agree",
       ConsentModal: "agree-again",
 

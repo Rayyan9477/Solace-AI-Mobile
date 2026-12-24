@@ -50,6 +50,7 @@ import {
   createSqliteThoughtRecordRepository,
   type ThoughtRecordRepository,
 } from "../../shared/data/repositories/ThoughtRecordRepository";
+import { logSilentFailure } from "../../shared/utils/logSilentFailure";
 import { erasePersonalData, exportPersonalData } from "../../shared/data/personalData";
 import {
   createNoopSyncQueue,
@@ -72,6 +73,9 @@ export interface Repositories {
   readonly syncQueue: SyncQueue;
   /** True once the SQLite migration has finished. */
   readonly isReady: boolean;
+  /** The storage could not be opened. `isReady` stays false until a retry works. */
+  readonly failed: boolean;
+  readonly retry: () => void;
 }
 
 const NOOP_REPOSITORIES: Repositories = buildNoopRepositories();
@@ -94,6 +98,7 @@ export function RepositoryProvider(
 ): React.ReactElement {
   const { children, databaseName } = props;
   const [repos, setRepos] = useState<Repositories>(NOOP_REPOSITORIES);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -126,19 +131,25 @@ export function RepositoryProvider(
           eraseData: () => erasePersonalData(db),
           syncQueue,
           isReady: true,
+          failed: false,
+          retry: () => undefined,
         });
       } catch (err) {
-        // Booting the DB failed — keep the no-op repos so the app still
-        // renders. Sprint 11+ will surface this via a banner.
-        if (__DEV__) {
-          console.error("[RepositoryProvider] SQLite bootstrap failed:", err);
-        }
+        // Keep the no-op repositories, so that what needs no storage (crisis
+        // support above all) still works. `AppNotices` tells the person.
+        logSilentFailure("openDatabase", err);
+        if (cancelled) return;
+        setRepos({
+          ...NOOP_REPOSITORIES,
+          failed: true,
+          retry: () => setAttempt((count) => count + 1),
+        });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [databaseName]);
+  }, [attempt, databaseName]);
 
   const value = useMemo<Repositories>(() => repos, [repos]);
 
@@ -253,5 +264,7 @@ function buildNoopRepositories(): Repositories {
     eraseData: notReady,
     syncQueue: createNoopSyncQueue(),
     isReady: false,
+    failed: false,
+    retry: () => undefined,
   };
 }

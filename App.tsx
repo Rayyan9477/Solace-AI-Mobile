@@ -5,9 +5,8 @@
  */
 
 import React from "react";
-import { AppRegistry, Platform, SafeAreaView, StatusBar, StyleSheet, View, Text } from "react-native";
+import { AppRegistry, Platform, SafeAreaView, StatusBar, StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
-import { ErrorBoundary } from "react-error-boundary";
 import * as SplashScreen from "expo-splash-screen";
 import {
   useFonts as useFraunces,
@@ -30,6 +29,8 @@ import {
 } from "@expo-google-fonts/fira-code";
 
 import RootNavigatorContainer from "./src/app/navigation/RootNavigator";
+import { AppNotices } from "./src/app/AppNotices";
+import { CrashBoundary } from "./src/app/CrashScreen";
 import { AuthProvider, useAuth } from "./src/app/AuthContext";
 import { RepositoryProvider } from "./src/app/providers/RepositoryProvider";
 import { ThemeProvider } from "./src/shared/theme/useTheme";
@@ -42,15 +43,6 @@ import { palette } from "./src/shared/theme";
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Fine if it fails — splash will just auto-hide normally.
 });
-
-function ErrorFallback({ resetErrorBoundary }: { error: Error; resetErrorBoundary: () => void }): React.ReactElement {
-  return (
-    <View style={styles.errorContainer}>
-      <Text style={styles.errorTitle}>Something went wrong</Text>
-      <Text style={styles.errorAction} onPress={resetErrorBoundary}>Tap to retry</Text>
-    </View>
-  );
-}
 
 /**
  * Gives each account its own on-device database, so a shared browser or phone
@@ -104,12 +96,13 @@ function App(): React.ReactElement | null {
   if (!fontsLoaded && !fontError) return null;
 
   return (
-    <ErrorBoundary FallbackComponent={ErrorFallback}>
+    <CrashBoundary>
       <AuthProvider>
         <AccountRepositories>
           <ThemeProvider>
             <SafeAreaView style={styles.container}>
               <StatusBar barStyle="light-content" backgroundColor={palette.midnight[950]} />
+              <AppNotices />
               <NavigationContainer
                 linking={linking}
                 documentTitle={{ formatter: (_options, route) => documentTitle(route?.name) }}
@@ -120,7 +113,7 @@ function App(): React.ReactElement | null {
           </ThemeProvider>
         </AccountRepositories>
       </AuthProvider>
-    </ErrorBoundary>
+    </CrashBoundary>
   );
 }
 
@@ -128,22 +121,6 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: palette.midnight[950],
     flex: 1,
-  },
-  errorAction: {
-    color: palette.warm[100],
-    fontSize: 16,
-  },
-  errorContainer: {
-    alignItems: "center",
-    backgroundColor: palette.midnight[950],
-    flex: 1,
-    justifyContent: "center",
-  },
-  errorTitle: {
-    color: palette.warm[50],
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 12,
   },
 });
 
