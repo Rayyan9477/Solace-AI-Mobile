@@ -97,6 +97,7 @@
     "lint-staged": "^15.2.10",
     "prettier": "^3.3.3",
     "react-test-renderer": "19.1.0",
+    "subset-font": "^2.10.0",
     "typescript": "^5.3.3"
   },
   "overrides": {
