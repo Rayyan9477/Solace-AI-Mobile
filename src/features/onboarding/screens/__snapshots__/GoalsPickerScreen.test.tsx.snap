@@ -280,7 +280,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            Pick all that apply — we’ll personalize your experience.
+            Pick all that apply. They shape the practices on your home page.
           </Text>
         </View>
         <View

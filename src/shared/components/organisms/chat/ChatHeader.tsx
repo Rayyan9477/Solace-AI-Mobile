@@ -130,7 +130,7 @@ export function ChatHeader({
               styles.status,
               { color: palette.sage[300] },
             ]}
-            numberOfLines={1}
+            numberOfLines={2}
           >
             {status}
           </Text>

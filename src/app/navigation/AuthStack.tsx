@@ -8,7 +8,7 @@
  */
 
 import React from "react";
-import { Platform } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { NavigationProp } from "@react-navigation/native";
 import type {
@@ -17,6 +17,7 @@ import type {
   RootStackParamList,
 } from "../../shared/types/navigation";
 import { isInstalled } from "../../shared/platform/isInstalled";
+import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
 import { colors } from "../../shared/theme";
 import { useAuth } from "../AuthContext";
 
@@ -48,12 +49,32 @@ const DEMO_SIGN_UP_NOTICE =
 const SESSION_EXPIRED_NOTICE =
   "You've been signed out because your session ended. Please sign in again.";
 
+/** The opening pages move on by themselves, but nobody has to wait for help. */
+function Opening({
+  children,
+  navigation,
+}: {
+  children: React.ReactNode;
+  navigation: Pick<NavigationProp<AuthStackParamList>, "getParent">;
+}): React.ReactElement {
+  return (
+    <View style={styles.opening}>
+      {children}
+      <View style={styles.help}>
+        <CrisisLink onPress={() => openCrisisSupport(navigation)} />
+      </View>
+    </View>
+  );
+}
+
 function SplashRoute({ navigation }: AuthScreenProps<"Splash">): React.ReactElement {
   return (
+    <Opening navigation={navigation}>
     <SplashScreen
       delay={DEFAULT_SPLASH_DELAY}
       onComplete={() => navigation.replace("LoadingProgress")}
     />
+    </Opening>
   );
 }
 
@@ -61,20 +82,24 @@ function LoadingProgressRoute({
   navigation,
 }: AuthScreenProps<"LoadingProgress">): React.ReactElement {
   return (
+    <Opening navigation={navigation}>
     <LoadingProgressScreen
       progress={100}
       onComplete={() => navigation.replace("QuoteSplash")}
     />
+    </Opening>
   );
 }
 
 function QuoteSplashRoute({ navigation }: AuthScreenProps<"QuoteSplash">): React.ReactElement {
   return (
+    <Opening navigation={navigation}>
     <QuoteSplashScreen
       author={DEFAULT_QUOTE.author}
       quote={DEFAULT_QUOTE.quote}
       onComplete={() => navigation.replace("WelcomeIntro")}
     />
+    </Opening>
   );
 }
 
@@ -161,7 +186,7 @@ function CheckInbox({
         setSubmitting(false);
         setMessage(
           result.ok
-            ? { isError: false, text: "Sent again. Please check your spam folder too." }
+            ? { isError: false, text: "If this address still needs confirming, another email is on its way." }
             : { isError: true, text: result.message },
         );
       }}
@@ -336,3 +361,8 @@ export function AuthStack(): React.ReactElement {
     </Stack.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  help: { alignItems: "center", bottom: 2, left: 0, position: "absolute", right: 0 },
+  opening: { flex: 1 },
+});

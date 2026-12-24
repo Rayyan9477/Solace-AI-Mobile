@@ -1390,7 +1390,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
         </View>
       </View>
       <View
-        accessibilityLabel="Use system default theme"
+        accessibilityLabel="Use the default theme"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -1451,7 +1451,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             ]
           }
         >
-          Use system default
+          Use the default theme
         </Text>
       </View>
     </View>

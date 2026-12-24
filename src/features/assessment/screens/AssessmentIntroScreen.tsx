@@ -41,7 +41,7 @@ interface MetaChip {
 
 const META_CHIPS: MetaChip[] = [
   { id: "duration", iconName: "clock", label: "About a minute" },
-  { id: "privacy", iconName: "lock", label: "Confidential" },
+  { id: "privacy", iconName: "lock", label: "Stays on this device" },
   { id: "optional", iconName: "check-circle", label: "Optional questions" },
 ];
 
@@ -81,7 +81,7 @@ export function AssessmentIntroScreen({
         </TouchableOpacity>
 
         <BracketLabel variant="peach" style={styles.headerLabel}>
-          ASSESSMENT
+          HOW YOU ARE DOING
         </BracketLabel>
 
         <View style={styles.headerSpacer} />
@@ -101,12 +101,11 @@ export function AssessmentIntroScreen({
             hue="sage"
             variant="soft"
             shape="circle"
-            accessibilityLabel="Assessment shield"
           />
 
           {/* Metadata kicker */}
           <BracketLabel variant="muted" style={styles.metaKicker}>
-            5 QUESTIONS · CONFIDENTIAL · OPTIONAL
+            5 QUESTIONS · ALL OPTIONAL
           </BracketLabel>
 
           {/* Headline */}
@@ -124,7 +123,7 @@ export function AssessmentIntroScreen({
             style={[styles.subtitle, { color: palette.warm[400] }]}
             accessibilityRole="text"
           >
-            A short check-in to help Solace personalize your experience. There are no wrong answers.
+            A few questions about how things are for you. There are no wrong answers.
           </Text>
 
           {/* Metadata chips row */}
@@ -163,11 +162,11 @@ export function AssessmentIntroScreen({
       <View style={styles.bottomActions}>
         <Button
           testID="begin-button"
-          label="Begin assessment"
+          label="Begin"
           variant="primary"
           fullWidth
           onPress={onStart}
-          accessibilityLabel="Begin mental health assessment"
+          accessibilityLabel="Begin the five questions"
           style={{ ...styles.beginButton, backgroundColor: palette.sage[500] }}
           labelStyle={{ color: palette.midnight[950] }}
         />
@@ -178,7 +177,7 @@ export function AssessmentIntroScreen({
             style={styles.skipLink}
             onPress={onSkip}
             accessibilityRole="button"
-            accessibilityLabel="Skip assessment for now"
+            accessibilityLabel="Skip the questions for now"
             hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }}
           >
             <Text style={[styles.skipText, { color: palette.warm[400] }]}>

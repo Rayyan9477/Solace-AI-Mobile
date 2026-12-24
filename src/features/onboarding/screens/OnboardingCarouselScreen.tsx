@@ -59,15 +59,15 @@ const STEPS: StepDefinition[] = [
     titleStart: "Meet Solace, your AI ",
     titleItalic: "companion",
     titleEnd: ".",
-    body: "Somewhere to think out loud, day or night, with ideas from CBT and mindfulness.",
+    body: "Somewhere to think out loud, with ideas from CBT and mindfulness.",
     iconName: "sparkles",
   },
   {
     bracket: "DAILY MOMENTS",
     titleStart: "Quick check-ins, ",
-    titleItalic: "deep insights",
+    titleItalic: "your own patterns",
     titleEnd: ".",
-    body: "Log your mood in 30 seconds. After a week or two, your own patterns start to show.",
+    body: "Log your mood in 30 seconds. After a week or two, patterns start to show.",
     iconName: "heart",
   },
   {

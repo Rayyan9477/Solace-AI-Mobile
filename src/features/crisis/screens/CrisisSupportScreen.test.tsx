@@ -56,7 +56,7 @@ describe("CrisisSupportScreen", () => {
   // 3. Subtitle
   it("renders the supportive subtitle", () => {
     const { getByText } = render(<CrisisSupportScreen {...makeProps()} />);
-    expect(getByText(/Talk to someone right now/)).toBeTruthy();
+    expect(getByText(/talk to someone right now/)).toBeTruthy();
   });
 
   // 4. Bracket label
@@ -249,7 +249,7 @@ describe("CrisisSupportScreen", () => {
       render(<CrisisSupportScreen {...makeProps()} />);
       const spoken = announce.mock.calls[0]?.[0] as string;
       expect(spoken.startsWith("We’re here for you.")).toBe(true);
-      expect(spoken).toMatch(/Talk to someone right now/);
+      expect(spoken).toMatch(/talk to someone right now/);
     });
 
     // 26. No repeat announcement on re-render

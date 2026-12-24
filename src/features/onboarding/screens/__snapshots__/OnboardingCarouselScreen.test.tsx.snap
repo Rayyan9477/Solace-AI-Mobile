@@ -627,7 +627,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               ]
             }
           >
-            Somewhere to think out loud, day or night, with ideas from CBT and mindfulness.
+            Somewhere to think out loud, with ideas from CBT and mindfulness.
           </Text>
         </View>
       </View>

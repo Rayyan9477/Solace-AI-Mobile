@@ -8,6 +8,8 @@ test("signing up, agreeing and setting up leads to Home", async ({ app, page }) 
   await app.$("password-input").fill("Synthetic1pass");
   await app.$("password-input").press("Enter");
   await expect(app.$("accept-button")).toBeDisabled();
+  // The texts speak of servers and a care team. The demo has to say it has neither.
+  await expect(app.$("consent-screen")).toContainText("Demo mode");
   for (const id of ["companion", "privacy", "terms"]) await app.$(`consent-${id}`).click();
   await app.$("accept-button").click();
   await expect(app.$("name-input")).toHaveValue("Sam");
@@ -76,6 +78,12 @@ test("a conversation answers, and is there again", async ({ app, page }) => {
   await app.$("message-input-field").fill("I had a long day");
   await app.$("message-input-send-button").click();
   await expect(app.$("message-input-field")).toHaveValue("");
+  // With "Finish" beside it on a phone, the label of the demo is still whole.
+  const label = page.getByText("Demo · scripted replies").last();
+  await expect(app.$("active-chat-screen-header-finish")).toBeVisible();
+  expect(
+    await label.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight),
+  ).toBe(true);
   await page.reload();
   await expect(page.getByText("I had a long day").last()).toBeVisible();
 });

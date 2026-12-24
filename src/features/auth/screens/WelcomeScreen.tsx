@@ -139,11 +139,11 @@ export function WelcomeScreen({
         {/* Primary CTA */}
         <Button
           testID="get-started-button"
-          label="Get Started →"
+          label="Get started →"
           variant="primary"
           fullWidth
           onPress={onGetStarted}
-          accessibilityLabel="Get Started"
+          accessibilityLabel="Get started"
           style={{
             ...styles.ctaButton,
             backgroundColor: palette.peach[300],
@@ -157,13 +157,13 @@ export function WelcomeScreen({
           style={styles.signInLink}
           onPress={onSignIn}
           accessibilityRole="link"
-          accessibilityLabel="Already have an account? Sign In"
+          accessibilityLabel="Already have an account? Sign in"
           hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }}
         >
           <Text style={[styles.signInText, { color: palette.warm[400] }]}>
             {"Already have an account? "}
             <Text style={[styles.signInHighlight, { color: palette.peach[300] }]}>
-              Sign In.
+              Sign in
             </Text>
           </Text>
         </TouchableOpacity>

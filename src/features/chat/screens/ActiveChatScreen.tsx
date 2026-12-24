@@ -127,6 +127,8 @@ export interface ActiveChatScreenProps {
   voice?: {
     /** Something is in front of this page, so the microphone has to be off. */
     readonly isCovered: boolean;
+    /** Says so where the answers are not real ones. */
+    readonly replyNotice?: string;
   };
   testID?: string;
 }
@@ -540,6 +542,7 @@ export function ActiveChatScreen({
     return (
       <VoiceSessionScreen
         isCovered={voice.isCovered}
+        replyNotice={voice.replyNotice}
         onSend={async (text) => {
           if (text !== offeredFor.current) lookForCrisis(text);
           offeredFor.current = "";

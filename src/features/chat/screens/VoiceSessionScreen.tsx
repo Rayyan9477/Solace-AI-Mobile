@@ -25,6 +25,7 @@ export interface VoiceSessionScreenProps {
   /** Back to the keyboard, with what was said and not sent yet. */
   onType: (unsent: string) => void;
   onCrisisSupport?: () => void;
+  replyNotice?: string;
 }
 
 const HEADLINES: Readonly<Record<VoicePhase, string>> = {
@@ -61,6 +62,7 @@ export function VoiceSessionScreen({
   onUnsent,
   onType,
   onCrisisSupport,
+  replyNotice,
 }: VoiceSessionScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const { fontFamily } = typography;
@@ -87,7 +89,10 @@ export function VoiceSessionScreen({
         >
           <AppIcon name="x" size={18} color={palette.warm[100]} />
         </TouchableOpacity>
-        <BracketLabel variant="muted">On this device only</BracketLabel>
+        <View style={{ alignItems: "center", flexShrink: 1 }}>
+          <BracketLabel variant="muted">On this device only</BracketLabel>
+          {replyNotice ? <BracketLabel variant="peach">{replyNotice}</BracketLabel> : null}
+        </View>
         {onCrisisSupport ? (
           <TouchableOpacity
             testID="voice-support-button"

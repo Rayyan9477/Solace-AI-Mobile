@@ -276,13 +276,13 @@ export function SignInScreen({
           {/* Sign In CTA */}
           <Button
             testID="sign-in-button"
-            label="Sign In"
+            label="Sign in"
             variant="primary"
             fullWidth
             loading={loading}
             disabled={loading || !validation.isValid}
             onPress={handleSignIn}
-            accessibilityLabel="Sign In"
+            accessibilityLabel="Sign in"
             accessibilityHint={validation.isValid ? undefined : DISABLED_CTA_HINT}
             style={{
               ...styles.signInButton,
@@ -297,13 +297,13 @@ export function SignInScreen({
             style={styles.signUpLink}
             onPress={onSignUp}
             accessibilityRole="link"
-            accessibilityLabel="Don't have an account? Sign Up"
+            accessibilityLabel="Don't have an account? Sign up"
             hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }}
           >
             <Text style={[styles.signUpText, { color: palette.warm[400] }]}>
               {"Don't have an account? "}
               <Text style={[styles.signUpHighlight, { color: palette.aurora[300] }]}>
-                Sign Up.
+                Sign up
               </Text>
             </Text>
           </TouchableOpacity>

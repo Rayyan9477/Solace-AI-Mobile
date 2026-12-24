@@ -18,6 +18,7 @@ export interface ConsentScreenProps {
   declineLabel?: string;
   loading?: boolean;
   errorMessage?: string;
+  notice?: string;
 }
 
 export function ConsentScreen({
@@ -27,6 +28,7 @@ export function ConsentScreen({
   declineLabel = "Not now, sign me out",
   loading = false,
   errorMessage,
+  notice,
 }: ConsentScreenProps): React.ReactElement {
   const [accepted, setAccepted] = useState<readonly string[]>([]);
   const [crisisContact, setCrisisContact] = useState(false);
@@ -43,6 +45,7 @@ export function ConsentScreen({
       subtitle="They are short. Please read them, then tick the ones you agree with. You need all three to go on."
       onCrisisSupport={onCrisisSupport}
     >
+      {notice ? <FormMessage>{notice}</FormMessage> : null}
       {LEGAL_DOCUMENTS.map((document) => (
         <Choice
           key={document.id}

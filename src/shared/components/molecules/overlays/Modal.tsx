@@ -293,6 +293,8 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: "row",
+    // Three of them do not fit beside each other on a phone.
+    flexWrap: "wrap",
     gap: 8,
     justifyContent: "flex-end",
     marginTop: 8,

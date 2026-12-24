@@ -309,13 +309,13 @@ export function ThemePickerScreen({
           style={styles.systemDefaultLink}
           onPress={handleSystemDefault}
           accessibilityRole="button"
-          accessibilityLabel="Use system default theme"
+          accessibilityLabel="Use the default theme"
           hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
         >
           <Text
             style={[styles.systemDefaultText, { color: palette.warm[400] }]}
           >
-            Use system default
+            Use the default theme
           </Text>
         </TouchableOpacity>
       </View>

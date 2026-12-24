@@ -222,3 +222,8 @@ it("keeps an earlier, slow answer from talking over a later turn", async () => {
   expect(headline(view)).toBe("Thinking…");
   expect(speak).not.toHaveBeenCalled();
 });
+
+it("says while speaking that the answers are scripted", async () => {
+  const view = await open({ voice: { isCovered: false, replyNotice: "Demo · scripted replies" } });
+  expect(view.getByText(/scripted replies/i)).toBeTruthy();
+});

@@ -46,7 +46,7 @@ import { useTheme } from "@/shared/theme/useTheme";
 const HEADLINE_LEAD = "We’re here";
 const HEADLINE_EMPHASIS = "for you.";
 const SUBTITLE =
-  "Talk to someone right now — completely confidential, available 24/7.";
+  "You can talk to someone right now, at any time of day or night.";
 
 /**
  * What a screen reader speaks when the surface opens. Assembled from the two

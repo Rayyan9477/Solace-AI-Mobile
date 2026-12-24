@@ -17,7 +17,8 @@ npm run build:web -- --demo
 ```
 
 Without either, the build stops. The addresses are part of the built files, so
-every environment needs its own build. They are public; never put a secret in an
+every environment needs its own build. Set them in the shell, as above, or in the
+settings of your build service: this command does not read `.env.local`. They are public; never put a secret in an
 `EXPO_PUBLIC_` variable.
 
 Two more variables are optional. The build says so when they are missing:
@@ -48,12 +49,14 @@ and the same as settings for two hosts:
 5. Keep the files of the last few versions for a day: a page opened before an
    update may still ask for them.
 
-`npm run serve:web` does 1 to 3 on this computer, for checking a build.
+`npm run serve:web` does 2 and 3 on this computer, at http://localhost:8090, for
+checking a build. It has no HTTPS and does not compress.
 
 ## What the servers have to do
 
 - Allow the site's address in `CORS_ALLOWED_ORIGINS`.
 - Use it as the address in emails: they link to `/verify-email` and `/reset-password`.
+  In the user service that is `USER_SERVICE_FRONTEND_URL`.
 
 ## Updates
 
@@ -68,13 +71,15 @@ taken back; repair it forward.
 
 ## Telling people something
 
-Change `status.json` on the host, next to `index.html`:
+Change `status.json` on the host, next to `index.html`. On Vercel files cannot be
+changed in place: edit `dist/status.json` and deploy the folder again. Every new
+build starts with an empty one.
 
 ```json
 { "message": "Chat is off tonight from 22:00 to 23:00. Everything else works." }
 ```
 
-It shows above every page within ten minutes, also where the app opened from its
+It shows above every page within ten minutes (up to 300 characters), also where the app opened from its
 saved copy. Empty it to take it away. Phone apps do not read it.
 
 ## When something breaks

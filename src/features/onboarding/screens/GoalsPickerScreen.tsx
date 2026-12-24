@@ -189,7 +189,7 @@ export function GoalsPickerScreen({
             style={[styles.subtitle, { color: palette.warm[400] }]}
             accessibilityRole="text"
           >
-            {"Pick all that apply — we’ll personalize your experience."}
+            {"Pick all that apply. They shape the practices on your home page."}
           </Text>
         </View>
 

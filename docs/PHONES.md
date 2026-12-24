@@ -27,6 +27,9 @@ settings of both apps and their code are checked in CI (`npm run check:phones`,
 npx eas-cli build --profile pilot --platform all
 ```
 
+An iPhone installs such a build only if it was registered before the build was
+made: `npx eas-cli device:create`, once for each tester.
+
 | Profile | What it is |
 |---|---|
 | `demo` | Without accounts, answers from a script. Says so on its pages |

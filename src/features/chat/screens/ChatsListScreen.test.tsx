@@ -95,9 +95,9 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     expect(getByTestId("chats-list-screen")).toBeTruthy();
   });
 
-  it("renders the editorial title 'Your sessions'", () => {
+  it("renders the editorial title 'Your conversations'", () => {
     const { getByText } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    expect(getByText("Your sessions")).toBeTruthy();
+    expect(getByText("Your conversations")).toBeTruthy();
   });
 
   it("renders the bracket kicker 'Conversations'", () => {
