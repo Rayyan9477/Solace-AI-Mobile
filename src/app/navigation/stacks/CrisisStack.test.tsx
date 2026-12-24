@@ -12,12 +12,13 @@
  */
 
 import React from "react";
-import { Text } from "react-native";
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { Linking, Platform, Text } from "react-native";
+import { fireEvent, render, waitFor, within } from "@testing-library/react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { CrisisStack } from "./CrisisStack";
+import { useAuth } from "@/app/AuthContext";
 import { closeDatabase } from "@/shared/data/db";
 import { renderWithRepos } from "@/test/renderWithRepos";
 
@@ -135,5 +136,57 @@ describe("CrisisStack — closing", () => {
     );
     fireEvent.press(getByTestId("close-button"));
     expect(getByTestId("auth-flow")).toBeTruthy();
+  });
+});
+
+describe("CrisisStack — a device that cannot call", () => {
+  const platform = Platform.OS;
+  const auth = useAuth as jest.Mock;
+  const signedOut = auth();
+  beforeEach(() => jest.spyOn(console, "warn").mockImplementation(() => undefined));
+  afterEach(async () => {
+    Platform.OS = platform;
+    auth.mockReturnValue(signedOut);
+    jest.restoreAllMocks();
+    await closeDatabase();
+  });
+
+  it("shows the number where the phone app would not open", async () => {
+    jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("no handler"));
+    const view = await renderWithRepos(<CrisisStack />, { databaseName: "crisis_dial.db" });
+    expect(view.queryByTestId("number-to-dial")).toBeNull();
+    fireEvent.press(view.getByTestId("call-988-button"));
+    await waitFor(() => expect(view.getByTestId("number-to-dial")).toBeTruthy());
+    fireEvent.press(view.getByTestId("text-line-button"));
+    await waitFor(() =>
+      expect(within(view.getByTestId("number-to-dial")).getByText("741741")).toBeTruthy(),
+    );
+  });
+
+  it("shows it at once in a browser, which never says whether a call started", async () => {
+    Platform.OS = "web";
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const view = await renderWithRepos(<CrisisStack />, { databaseName: "crisis_web.db" });
+    fireEvent.press(view.getByTestId("call-988-button"));
+    expect(openURL).toHaveBeenCalledWith("tel:988");
+    expect(view.getByTestId("number-to-dial")).toBeTruthy();
+    fireEvent.press(view.getByTestId("chat-988-button"));
+    expect(openURL).toHaveBeenLastCalledWith("https://988lifeline.org/chat/");
+  });
+
+  it("offers a conversation and a contact only where there is one's own account", async () => {
+    auth.mockReturnValue({ ...signedOut, isAuthenticated: false });
+    const out = await renderWithRepos(<CrisisStack />, { databaseName: "crisis_out.db" });
+    expect(out.queryByTestId("start-chat-button")).toBeNull();
+    expect(out.queryByTestId("edit-emergency-contact")).toBeNull();
+    expect(out.getByTestId("call-988-button")).toBeTruthy();
+    out.unmount();
+
+    auth.mockReturnValue({ ...signedOut, isAuthenticated: true });
+    const signedIn = await renderWithRepos(<CrisisStack />, { databaseName: "crisis_in.db" });
+    fireEvent.press(signedIn.getByText("Add someone you trust to this page"));
+    await waitFor(() =>
+      expect(signedIn.getByTestId("emergency-contact-screen")).toBeTruthy(),
+    );
   });
 });

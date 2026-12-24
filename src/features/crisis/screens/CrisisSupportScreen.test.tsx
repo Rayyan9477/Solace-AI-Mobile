@@ -15,6 +15,7 @@ const makeProps = (overrides = {}) => ({
   onCallHotline: jest.fn(),
   onTextLine: jest.fn(),
   onInternational: jest.fn(),
+  onChatOnline: jest.fn(),
   onStartChat: jest.fn(),
   onDismiss: jest.fn(),
   ...overrides,

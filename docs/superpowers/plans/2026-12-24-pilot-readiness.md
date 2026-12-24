@@ -66,9 +66,9 @@
 
 ### Task 3: Crisis support that works on a computer
 **Files:** modify `CrisisSupportScreen.tsx`, `CrisisStack.tsx`.
-- [ ] Tests: in a browser, "Call 988" and "Text" also show the number large, selectable, with Copy, because a computer may have nothing to call with; the 988 online chat is offered
-- [ ] Tests: "Add someone you trust" when there is no contact, "Change" when there is; coming back shows the new one
-- [ ] Build, look at three widths, commit
+- [x] Tests: in a browser, "Call 988" and "Text" also show the number large, selectable, with Copy, because a computer may have nothing to call with; the 988 online chat is offered
+- [x] Tests: "Add someone you trust" when there is no contact, "Change" when there is; coming back shows the new one
+- [x] Build, look at three widths, commit
 
 ### Task 4: App lock
 **Files:** create `src/shared/lock/pin.ts`, `src/app/LockProvider.tsx`, `src/features/auth/screens/LockScreen.tsx`, `PinSetupScreen.tsx`; modify `AccountSettingsScreen`, `ProfileStack`, `App.tsx`; remove `FingerprintSetupScreen`.

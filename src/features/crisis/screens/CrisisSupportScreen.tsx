@@ -65,7 +65,26 @@ export interface CrisisEmergencyContact {
   readonly phone: string;
 }
 
+/** A number to dial by hand, shown right below what was pressed. */
+export interface NumberToDial {
+  readonly resource: "call" | "text" | "contact";
+  readonly number: string;
+  /** What to do with it, e.g. "Text HOME to this number". */
+  readonly instruction: string;
+  readonly onCopy?: () => void;
+  readonly isCopied?: boolean;
+}
+
 export interface CrisisSupportScreenProps {
+  /**
+   * Pressing "Call" can do nothing at all: a computer, a tablet without a SIM.
+   * Set once something was pressed, so that there is always a way to go on.
+   */
+  numberToDial?: NumberToDial;
+  /** The 988 Lifeline's own chat, for whoever cannot or does not want to call. */
+  onChatOnline: () => void;
+  /** Add or change the trusted person. Left out where it cannot be saved. */
+  onEditEmergencyContact?: () => void;
   onClose: () => void;
   onCallHotline: () => void;
   /**
@@ -77,7 +96,8 @@ export interface CrisisSupportScreenProps {
   onCallEmergencyContact?: () => void;
   onTextLine: () => void;
   onInternational: () => void;
-  onStartChat: () => void;
+  /** Left out where there is no conversation to go to. */
+  onStartChat?: () => void;
   onDismiss: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
@@ -88,6 +108,9 @@ export interface CrisisSupportScreenProps {
 // ---------------------------------------------------------------------------
 
 export function CrisisSupportScreen({
+  numberToDial,
+  onChatOnline,
+  onEditEmergencyContact,
   onClose,
   onCallHotline,
   emergencyContact,
@@ -280,6 +303,7 @@ export function CrisisSupportScreen({
               </View>
             </TouchableOpacity>
           </HeroCard>
+          {numberToDial?.resource === "call" ? <DialCard {...numberToDial} /> : null}
 
           {/* Text line 741741 */}
           <TouchableOpacity
@@ -329,6 +353,56 @@ export function CrisisSupportScreen({
                     ]}
                   >
                     Crisis Text Line · Free SMS
+                  </Text>
+                </View>
+                <AppIcon
+                  name="arrow-right"
+                  size={16}
+                  color={palette.warm[500]}
+                />
+              </View>
+            </GlassCard>
+          </TouchableOpacity>
+
+          {numberToDial?.resource === "text" ? <DialCard {...numberToDial} /> : null}
+
+          {/* 988 online chat */}
+          <TouchableOpacity
+            testID="chat-988-button"
+            onPress={onChatOnline}
+            accessibilityRole="button"
+            accessibilityLabel="Chat online with the 988 Lifeline"
+            activeOpacity={0.85}
+            style={styles.resourceTouchable}
+          >
+            <GlassCard radius={20} style={styles.glassResource}>
+              <View style={styles.resourceInner}>
+                <IconTile
+                  iconName="message-circle"
+                  hue="lavender"
+                  size={48}
+                  iconSize={20}
+                  style={styles.resourceIcon}
+                />
+                <View style={styles.resourceBody}>
+                  <Text
+                    style={[
+                      styles.resourceTitle,
+                      {
+                        color: palette.warm[50],
+                        fontFamily: typography.fontFamily.sansMedium,
+                      },
+                    ]}
+                  >
+                    Chat online with 988
+                  </Text>
+                  <Text
+                    style={[
+                      styles.resourceCaption,
+                      { color: palette.warm[400] },
+                    ]}
+                  >
+                    In your browser, no phone needed
                   </Text>
                 </View>
                 <AppIcon
@@ -449,9 +523,30 @@ export function CrisisSupportScreen({
               </GlassCard>
             </TouchableOpacity>
           ) : null}
+          {numberToDial?.resource === "contact" ? <DialCard {...numberToDial} /> : null}
+          {onEditEmergencyContact ? (
+            <TouchableOpacity
+              testID="edit-emergency-contact"
+              onPress={onEditEmergencyContact}
+              accessibilityRole="button"
+              style={styles.editContact}
+            >
+              <Text
+                style={{
+                  color: palette.aurora[300],
+                  fontFamily: typography.fontFamily.sansMedium,
+                }}
+              >
+                {emergencyContact
+                  ? "Change your emergency contact"
+                  : "Add someone you trust to this page"}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* Talk to AI fallback */}
+        {onStartChat ? (
         <GlassCard
           testID="talk-to-solace-card"
           radius={20}
@@ -529,6 +624,7 @@ export function CrisisSupportScreen({
             </Text>
           </TouchableOpacity>
         </GlassCard>
+        ) : null}
 
         {/* Dismiss link */}
         <TouchableOpacity
@@ -545,6 +641,56 @@ export function CrisisSupportScreen({
         </TouchableOpacity>
       </ScrollView>
     </ScreenContainer>
+  );
+}
+
+function DialCard({
+  number,
+  instruction,
+  onCopy,
+  isCopied = false,
+}: NumberToDial): React.ReactElement {
+  const { palette, typography } = useTheme();
+  return (
+    <View
+      testID="number-to-dial"
+      accessibilityLiveRegion="polite"
+      style={[styles.dialCard, { borderColor: palette.peach[300] }]}
+    >
+      <Text
+        style={{
+          color: palette.warm[200],
+          fontFamily: typography.fontFamily.sans,
+          fontSize: 14,
+          lineHeight: 20,
+        }}
+      >
+        {instruction}
+      </Text>
+      <Text
+        selectable
+        style={[
+          styles.dialNumber,
+          { color: palette.warm[50], fontFamily: typography.fontFamily.monoMedium },
+        ]}
+      >
+        {number}
+      </Text>
+      {onCopy ? (
+        <TouchableOpacity
+          testID="copy-number"
+          onPress={onCopy}
+          accessibilityRole="button"
+          style={styles.copy}
+        >
+          <Text
+            style={{ color: palette.peach[300], fontFamily: typography.fontFamily.sansMedium }}
+          >
+            {isCopied ? "Copied" : "Copy the number"}
+          </Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
   );
 }
 
@@ -572,6 +718,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44,
   },
+  copy: { justifyContent: "center", minHeight: 44 },
+  dialCard: { borderRadius: 20, borderWidth: 1, padding: 16 },
+  dialNumber: { fontSize: 32, lineHeight: 42 },
   dismissText: {
     fontFamily: "Inter_400Regular",
     fontSize: 11,
@@ -584,6 +733,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingVertical: 10,
   },
+  editContact: { alignItems: "center", justifyContent: "center", minHeight: 44 },
   fallbackBadge: {
     borderRadius: 18,
     height: 36,

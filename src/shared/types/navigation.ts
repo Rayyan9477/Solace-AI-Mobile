@@ -338,7 +338,7 @@ export type MainTabParamList = {
   MoodTab: NavigatorScreenParams<MoodStackParamList>;
 
   /** Chat tab */
-  ChatTab: NavigatorScreenParams<ChatStackParamList>;
+  ChatTab: NavigatorScreenParams<ChatStackParamList> | undefined;
 
   /** Journal tab */
   JournalTab: NavigatorScreenParams<JournalStackParamList>;
@@ -354,7 +354,7 @@ export type MainTabParamList = {
 
 export type CrisisStackParamList = {
   /** Cosmic crisis support hub (prototype #12) */
-  CrisisSupport: undefined;
+  CrisisSupport: { /** Came here by pressing "Call". */ called?: boolean } | undefined;
   /** Legacy crisis-pattern detection alert from journal AI */
   CrisisSupportAlert: undefined;
   /** Emergency contact form */
