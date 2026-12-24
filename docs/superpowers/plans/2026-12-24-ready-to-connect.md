@@ -101,7 +101,7 @@
 - [ ] "Sign out" asks first; "1 words"; the same streak everywhere; dates in one form; blocked notifications say "inbox only"
 
 ### Task 12: Clean up
-- [ ] The 126 files nothing uses, and the 991 tests that only cover them; stale documents; local settings files
+- [x] The 128 files nothing uses, and the tests that only cover them; stale documents; local settings files. Kept: the page for paid plans, which is still to be connected
 
 ### Task 13: Final check
 - [ ] Everything at three widths, all builds, a run against the real backend, a fresh independent review, README and DEPLOY
