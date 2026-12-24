@@ -221,3 +221,17 @@ test.describe("far ahead of UTC", () => {
     await expect(page.getByText("Yesterday").first()).toBeVisible();
   });
 });
+
+test("the browser's Back goes to the page before, also in another tab", async ({ app, page }) => {
+  await app.openSignedIn("/home");
+  // Tabs on a phone, links beside the page on a computer.
+  const menu = (name: RegExp) => page.getByRole("tab", { name }).or(page.getByRole("link", { name })).first();
+  await menu(/^(User profile and settings|Profile)$/).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  await menu(/^(Mental health journal|Journal)$/).click();
+  await expect(page).toHaveURL(/\/journal$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/profile$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/home$/);
+});

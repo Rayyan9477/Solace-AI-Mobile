@@ -73,7 +73,7 @@ function NotificationRow({
 }: NotificationRowProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
-  const a11yLabel = `${item.title}. ${item.description}. ${item.time}${
+  const a11yLabel = `${item.title}. ${item.description.replace(/\.$/, "")}. ${item.time}${
     item.unread ? ", unread" : ""
   }.`;
 

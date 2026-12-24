@@ -173,4 +173,30 @@ describe("MoodStack — a failed write is surfaced, not swallowed", () => {
     });
     expect(queryByTestId("write-failure-toast")).toBeNull();
   });
+
+  it("asks before a changed face on a saved check-in is thrown away", async () => {
+    const { repos, unmount } = await renderWithRepos(<MoodStack />, {
+      databaseName: "moodstack_edit.db",
+      navigationState: { index: 0, routes: [{ name: "MoodDashboard" }] },
+    });
+    const saved = await repos.mood.create({ createdAt: Date.now(), level: 2 });
+    unmount();
+    const view = await renderWithRepos(<MoodStack />, {
+      databaseName: "moodstack_edit.db",
+      navigationState: {
+        index: 1,
+        routes: [
+          { name: "MoodDashboard" },
+          { name: "MoodSelector", params: { entryId: saved.id } },
+        ],
+      } as never,
+    });
+    await waitFor(() =>
+      expect(view.getByTestId("mood-radio-2").props.accessibilityState).toMatchObject({ checked: true }),
+    );
+    fireEvent.press(view.getByTestId("mood-radio-5"));
+    fireEvent.press(view.getByTestId("close-button"));
+    expect(await view.findByText("Don't save")).toBeTruthy();
+    expect(view.queryByTestId("mood-selector-screen")).not.toBeNull();
+  });
 });

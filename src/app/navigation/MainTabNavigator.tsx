@@ -104,6 +104,8 @@ export function MainTabNavigator(): React.ReactElement {
   return (
     <LayoutWidth width={isWide ? width - RAIL_WIDTH : width}>
       <Tab.Navigator
+        // Back goes to the tab before, and not to Home from everywhere.
+        backBehavior="history"
         initialRouteName="DashboardTab"
         sceneContainerStyle={isWide ? { marginLeft: RAIL_WIDTH } : undefined}
         tabBar={(props) =>

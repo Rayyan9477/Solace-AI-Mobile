@@ -111,7 +111,11 @@ function MoodSelectorRoute({
   }, [entry]);
   const { dialog, leave } = useUnsavedGuard(
     navigation,
-    note.trim() !== (entry?.note ?? ""),
+    note.trim() !== (entry?.note ?? "") ||
+      // Of a new one, choosing a face is no work to lose.
+      (!!entry && filledFrom.current === entry.id &&
+        (selectedIndex !== entry.level - 1 ||
+          [...selectedInfluences].sort().join() !== [...(entry.influences ?? [])].sort().join())),
     () => check(note),
   );
   /** Pressed twice is still one check-in. */

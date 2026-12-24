@@ -204,7 +204,7 @@ describe("MoodCalendarScreen", () => {
     );
     const btn = getByTestId("change-view-button");
     expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("Change view");
+    expect(btn.props.accessibilityLabel).toBe("Insights");
   });
 
   it("calls onChangeView when change-view button is tapped", () => {

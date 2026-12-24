@@ -204,7 +204,7 @@ function MiniHeader({ monthLabel, onBack, onChangeView }: MiniHeaderProps): Reac
           testID="change-view-button"
           onPress={onChangeView}
           accessibilityRole="button"
-          accessibilityLabel="Change view"
+          accessibilityLabel="Insights"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           style={[
             styles.iconButton,

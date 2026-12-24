@@ -279,7 +279,13 @@ function createPageGuard(): {
     watch: (transaction) => {
       open.add(transaction);
       // A transaction that is still waiting for its turn can be taken back.
-      const limit = setTimeout(() => transaction.abort(), PATIENCE_MS);
+      const limit = setTimeout(() => {
+        try {
+          transaction.abort();
+        } catch {
+          // It ended in this very moment.
+        }
+      }, PATIENCE_MS);
       const forget = (): void => {
         clearTimeout(limit);
         open.delete(transaction);
