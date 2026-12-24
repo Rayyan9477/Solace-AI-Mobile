@@ -120,3 +120,21 @@ test("the keyboard starts at the heading of a new page, and arrows go from face 
   await page.keyboard.press("Space");
   await expect(page.getByRole("radio", { name: "Down" })).toBeChecked();
 });
+
+test("an iPhone has no reason to zoom in on a field", async ({ app, page }) => {
+  await app.openSignedIn("/chat");
+  await app.$("new-conversation-fab").click();
+  await expect(app.$("message-input-field")).toBeVisible();
+  const small = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("input, textarea")]
+        .filter((field) => parseFloat(getComputedStyle(field).fontSize) < 16)
+        .map((field) => field.getAttribute("data-testid")),
+    );
+  expect(await small()).toEqual([]);
+  for (const path of ["/journal/new", "/search", "/crisis/contact", "/mood/log"]) {
+    await page.goto(path);
+    await expect(page.locator("input:visible, textarea:visible").first()).toBeVisible();
+    expect(await small(), path).toEqual([]);
+  }
+});

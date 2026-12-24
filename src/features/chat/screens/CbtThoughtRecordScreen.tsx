@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 16,
     lineHeight: 20,
     minHeight: 96,
     padding: 12,

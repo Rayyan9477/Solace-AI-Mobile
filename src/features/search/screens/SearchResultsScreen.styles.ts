@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 16,
     minWidth: 0,
     paddingVertical: 0,
   },

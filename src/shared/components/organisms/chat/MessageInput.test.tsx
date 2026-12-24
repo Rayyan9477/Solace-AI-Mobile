@@ -8,7 +8,7 @@ import { render, fireEvent } from "@testing-library/react-native";
 import React from "react";
 import { Text } from "react-native";
 
-import { MessageInput } from "./MessageInput";
+import { linesOf, MessageInput } from "./MessageInput";
 import type { InputAttachment } from "./MessageInput.types";
 import { formatDuration, canSendMessage } from "./MessageInput.types";
 
@@ -482,4 +482,10 @@ describe("MessageInput Helper Functions", () => {
       expect(canSendMessage("", [])).toBe(false);
     });
   });
+});
+
+it("needs a line for every line written, and more for long ones", () => {
+  expect(linesOf("", 30)).toBe(1);
+  expect(linesOf("one\ntwo\n", 30)).toBe(3);
+  expect(linesOf("a".repeat(70), 30)).toBe(3);
 });

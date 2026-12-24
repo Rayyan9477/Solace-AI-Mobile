@@ -22,6 +22,7 @@ import {
   TextInput,
   TouchableOpacity,
   Image,
+  Platform,
   ScrollView,
   StyleSheet,
 } from "react-native";
@@ -33,6 +34,16 @@ import type {
 } from "./MessageInput.types";
 import { formatDuration, canSendMessage } from "./MessageInput.types";
 import { palette } from "../../../theme";
+import { useMeasuredWidth } from "../../primitives/useChart";
+
+const PADDING_X = 12;
+/** On average, in the font of the field. */
+const CHARACTER_WIDTH = 8;
+
+export const linesOf = (text: string, perLine: number): number =>
+  text
+    .split("\n")
+    .reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / Math.max(1, perLine))), 0);
 
 /**
  * Color tokens from theme
@@ -188,6 +199,7 @@ export function MessageInput({
   style,
   inputStyle,
 }: MessageInputProps): React.ReactElement {
+  const { width, onLayout } = useMeasuredWidth(240);
   const isRecording = voiceRecordingState === "recording";
   const canSend = canSendMessage(value, attachments);
 
@@ -247,7 +259,7 @@ export function MessageInput({
         ) : null}
 
         {/* Text Input */}
-        <View style={styles.inputContainer}>
+        <View style={styles.inputContainer} onLayout={onLayout}>
           <TextInput
             testID={`${testID}-field`}
             style={[styles.input, inputStyle]}
@@ -258,7 +270,12 @@ export function MessageInput({
             editable={!disabled}
             maxLength={maxLength}
             multiline={multiline}
-            numberOfLines={maxLines}
+            // Phones let it grow by themselves; a browser keeps the lines it is given.
+            numberOfLines={
+              Platform.OS === "web"
+                ? Math.min(maxLines, linesOf(value, (width - PADDING_X * 2) / CHARACTER_WIDTH))
+                : undefined
+            }
             accessibilityLabel={accessibilityLabel || "Message input field"}
             returnKeyType="default"
           />
@@ -372,10 +389,13 @@ const styles = StyleSheet.create({
   input: {
     color: colors.text,
     flex: 1,
-    fontSize: 15,
-    maxHeight: 120,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    // Below 16, iPhones zoom in on the field.
+    fontSize: 16,
+    lineHeight: 20,
+    maxHeight: 124,
+    minHeight: 44,
+    paddingHorizontal: PADDING_X,
+    paddingVertical: 12,
   },
   inputContainer: {
     backgroundColor: colors.inputBg,

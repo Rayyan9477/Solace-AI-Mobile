@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
   searchInput: {
     borderRadius: 999,
     borderWidth: 1,
-    fontSize: 15,
+    fontSize: 16,
     marginBottom: 16,
     minHeight: 48,
     paddingHorizontal: 20,

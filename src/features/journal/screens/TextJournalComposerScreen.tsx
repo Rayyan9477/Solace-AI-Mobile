@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
   bodyInput: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 15,
+    fontSize: 16,
     lineHeight: 24,
     minHeight: 200,
     paddingBottom: 16,
