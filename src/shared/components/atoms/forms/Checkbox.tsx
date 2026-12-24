@@ -16,6 +16,7 @@ import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import type { CheckboxProps } from "./Checkbox.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -76,10 +77,10 @@ export function Checkbox({
       disabled={disabled}
       accessibilityRole="checkbox"
       accessibilityLabel={accessibilityLabel || label}
-      accessibilityState={{
+      {...a11yState({
         checked: accessibilityChecked,
         disabled,
-      }}
+      }, "checkbox")}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       style={[styles.container, style]}
     >

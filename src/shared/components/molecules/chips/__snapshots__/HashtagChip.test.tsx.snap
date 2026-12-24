@@ -6,7 +6,7 @@ exports[`HashtagChip matches snapshot (default variant) 1`] = `
 >
   <View
     accessibilityLabel="hashtag hopeful"
-    accessibilityRole="button"
+    accessibilityRole="text"
     accessibilityState={
       {
         "selected": false,
@@ -21,7 +21,7 @@ exports[`HashtagChip matches snapshot (default variant) 1`] = `
           "borderRadius": 999,
           "flexDirection": "row",
           "gap": 8,
-          "height": 28,
+          "height": 36,
           "paddingHorizontal": 12,
           "paddingVertical": 6,
         },
@@ -45,8 +45,7 @@ exports[`HashtagChip matches snapshot (default variant) 1`] = `
         ]
       }
     >
-      #
-      hopeful
+      #hopeful
     </Text>
   </View>
 </View>
@@ -58,7 +57,7 @@ exports[`HashtagChip matches snapshot (selected) 1`] = `
 >
   <View
     accessibilityLabel="hashtag hopeful"
-    accessibilityRole="button"
+    accessibilityRole="text"
     accessibilityState={
       {
         "selected": true,
@@ -73,7 +72,7 @@ exports[`HashtagChip matches snapshot (selected) 1`] = `
           "borderRadius": 999,
           "flexDirection": "row",
           "gap": 8,
-          "height": 28,
+          "height": 36,
           "paddingHorizontal": 12,
           "paddingVertical": 6,
         },
@@ -97,8 +96,7 @@ exports[`HashtagChip matches snapshot (selected) 1`] = `
         ]
       }
     >
-      #
-      hopeful
+      #hopeful
     </Text>
   </View>
 </View>

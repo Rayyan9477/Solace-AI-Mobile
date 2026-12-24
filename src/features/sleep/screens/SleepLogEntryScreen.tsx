@@ -26,6 +26,7 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { HashtagChip } from "@/shared/components/molecules/chips/HashtagChip";
 import { BracketLabel, StarField } from "@/shared/components/primitives";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -314,13 +315,10 @@ export function SleepLogEntryScreen({
             {qualityLabel}
           </Text>
 
-          {/* Gradient track + slider stacked */}
+          {/* For dragging. The choices below do the same, for everyone. */}
           <View
+            aria-hidden
             style={styles.sliderContainer}
-            accessibilityRole="adjustable"
-            accessibilityLabel={`Sleep quality: ${qualityLabel}`}
-            accessibilityHint="Swipe left or right to change sleep quality"
-            accessibilityValue={{ max: 4, min: 0, now: sliderIndex }}
           >
             <LinearGradient
               testID="quality-gradient-track"
@@ -342,30 +340,38 @@ export function SleepLogEntryScreen({
               thumbTintColor={
                 reducedMotion ? palette.warm[50] : palette.lavender[100]
               }
-              accessibilityLabel="Sleep quality slider"
-              accessibilityRole="adjustable"
               style={styles.slider}
             />
           </View>
 
           {/* Step labels */}
-          <View style={styles.sliderStepRow}>
+          <View
+            style={styles.sliderStepRow}
+            role="radiogroup"
+            accessibilityLabel="Sleep quality"
+          >
             {QUALITY_STEPS.map((step) => (
-              <Text
+              <TouchableOpacity
                 key={step}
-                style={[
-                  styles.sliderStepLabel,
-                  {
-                    color:
-                      step === quality
-                        ? palette.lavender[300]
-                        : palette.warm[500],
-                    fontFamily: typography.fontFamily.mono,
-                  },
-                ]}
+                testID={`quality-${step}`}
+                onPress={() => onQualityChange(step)}
+                accessibilityRole="radio"
+                accessibilityLabel={QUALITY_LABELS[step]}
+                {...a11yState({ checked: step === quality }, "radio")}
+                style={styles.sliderStep}
               >
-                {QUALITY_LABELS[step]}
-              </Text>
+                <Text
+                  style={[
+                    styles.sliderStepLabel,
+                    {
+                      color: step === quality ? palette.lavender[300] : palette.warm[400],
+                      fontFamily: typography.fontFamily.mono,
+                    },
+                  ]}
+                >
+                  {QUALITY_LABELS[step]}
+                </Text>
+              </TouchableOpacity>
             ))}
           </View>
         </View>
@@ -381,6 +387,7 @@ export function SleepLogEntryScreen({
                 key={id}
                 testID={`feeling-chip-${id}`}
                 label={label}
+                isTag={false}
                 selected={feelings.includes(id)}
                 onPress={() => handleTagToggle(id)}
               />
@@ -503,8 +510,9 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     position: "relative",
   },
+  sliderStep: { justifyContent: "center", minHeight: 44, minWidth: 44 },
   sliderStepLabel: {
-    fontSize: 9,
+    fontSize: 11,
     letterSpacing: 0.2,
     textAlign: "center",
   },

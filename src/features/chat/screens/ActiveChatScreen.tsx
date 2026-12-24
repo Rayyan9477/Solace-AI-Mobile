@@ -520,7 +520,6 @@ export function ActiveChatScreen({
             else if (movedUp) followLatestRef.current = false;
           }}
           scrollEventThrottle={100}
-          accessibilityRole="list"
           accessibilityLabel="Chat messages"
           ListEmptyComponent={<EmptyState />}
         />

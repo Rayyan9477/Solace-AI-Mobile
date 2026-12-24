@@ -99,7 +99,7 @@ exports[`SolaceNoticedCard matches snapshot 1`] = `
           style={
             [
               {
-                "fontSize": 10,
+                "fontSize": 11,
                 "lineHeight": 12,
               },
               {

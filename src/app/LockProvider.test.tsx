@@ -161,6 +161,14 @@ it("with an account: signing in again opens it, erases nothing, and removes the 
   expect(await repos.mood.list()).toHaveLength(1);
 });
 
+it("can be switched on while the storage is still opening", async () => {
+  const view = render(<App name="lock_early.db" />);
+  expect(repos.isReady).toBe(false);
+  await act(async () => lock.turnOn("2468"));
+  await waitFor(() => expect(lock.isOn).toBe(true));
+  expect(isHidden(view)).toBe(false);
+});
+
 it("needs the PIN to be switched off", async () => {
   await mount("lock_turnoff.db");
   await act(async () => lock.turnOn("2468"));

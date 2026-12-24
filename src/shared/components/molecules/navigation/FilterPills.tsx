@@ -17,6 +17,7 @@ import {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useHaptic } from "@/shared/hooks/useHaptic";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -78,7 +79,7 @@ export function FilterPills({
               onPress={() => handlePress(pill.id)}
               accessibilityRole="tab"
               accessibilityLabel={a11yLabel}
-              accessibilityState={{ selected: isActive }}
+              {...a11yState({ selected: isActive }, "tab")}
               hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               style={[
                 styles.underlinePill,
@@ -113,7 +114,7 @@ export function FilterPills({
             onPress={() => handlePress(pill.id)}
             accessibilityRole="tab"
             accessibilityLabel={a11yLabel}
-            accessibilityState={{ selected: isActive }}
+            {...a11yState({ selected: isActive }, "tab")}
             style={[
               styles.pill,
               {

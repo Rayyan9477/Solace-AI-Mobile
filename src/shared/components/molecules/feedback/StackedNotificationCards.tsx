@@ -78,7 +78,6 @@ export function StackedNotificationCards({
   return (
     <View
       testID={testID}
-      accessibilityRole="list"
       style={[styles.container, { width, height: CONTAINER_HEIGHT }]}
     >
       {cards.slice(0, 3).map((card, index) => {
@@ -91,7 +90,7 @@ export function StackedNotificationCards({
             accessible={isTop}
             accessibilityRole={isTop ? "text" : undefined}
             accessibilityLabel={isTop ? topA11yLabel : undefined}
-            accessibilityElementsHidden={!isTop}
+            accessibilityElementsHidden={!isTop} aria-hidden={!isTop}
             importantForAccessibility={isTop ? "yes" : "no-hide-descendants"}
             style={[
               styles.cardWrapper,

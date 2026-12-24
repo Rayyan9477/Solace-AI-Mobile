@@ -129,7 +129,7 @@ export function SettingsRow({
       ) : null}
 
       {resolvedShowChevron ? (
-        <View style={styles.chevron} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View style={styles.chevron} accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
           <AppIcon name="chevron-forward" size={20} color={palette.warm[400]} />
         </View>
       ) : null}

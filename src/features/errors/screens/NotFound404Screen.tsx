@@ -59,7 +59,7 @@ export function NotFound404Screen({
       <View
         style={styles.ambientOrbWrap}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
         testID="not-found-ambient-orb-wrap"
       >
@@ -105,7 +105,7 @@ export function NotFound404Screen({
           <Text
             testID="not-found-ghost-404"
             style={[styles.ghost404, { color: palette.warm[50] }]}
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             404
@@ -114,7 +114,7 @@ export function NotFound404Screen({
           <View
             style={styles.compassWrap}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             <BreathingOrb

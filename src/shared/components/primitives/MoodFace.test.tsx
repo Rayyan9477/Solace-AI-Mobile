@@ -59,13 +59,10 @@ describe("MoodFace", () => {
       expect(node.props.accessibilityRole).toBe("image");
     });
 
-    it("becomes a button with accessibilityState when interactive", () => {
-      const { getByLabelText } = render(
-        <MoodFace level={2} interactive selected />,
-      );
-      const node = getByLabelText("Down mood");
-      expect(node.props.accessibilityRole).toBe("button");
-      expect(node.props.accessibilityState).toEqual({ selected: true });
+    it("leaves the name and state to the control it is drawn in", () => {
+      const { queryByLabelText, toJSON } = render(<MoodFace level={2} interactive selected />);
+      expect(queryByLabelText("Down mood")).toBeNull();
+      expect(JSON.stringify(toJSON())).toContain('"aria-hidden":true');
     });
 
     it("does not emit accessibilityState for non-interactive renders", () => {

@@ -120,7 +120,7 @@ export function WelcomeScreen({
             >
               <View
                 style={[styles.trustDot, { backgroundColor: palette.sage[300] }]}
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               />
               <BracketLabel variant="sage" announceAsLabel={false}>

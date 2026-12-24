@@ -27,6 +27,7 @@ import { ScreenContainer } from "../../../shared/components/atoms/layout";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { useRepositories } from "../../../app/providers/RepositoryProvider";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { a11yState } from "@/shared/utils/a11y";
 
 const STORAGE_KEY = "emergencyContact";
 
@@ -201,7 +202,7 @@ export function EmergencyContactScreen({
                       }))
                     }
                     accessibilityRole="button"
-                    accessibilityState={{ selected }}
+                    {...a11yState({ selected }, "button")}
                     accessibilityLabel={`Relationship: ${preset}`}
                   >
                     <Text
@@ -251,7 +252,7 @@ export function EmergencyContactScreen({
           disabled={!canSave || saving}
           accessibilityRole="button"
           accessibilityLabel="Save emergency contact"
-          accessibilityState={{ disabled: !canSave || saving }}
+          {...a11yState({ disabled: !canSave || saving }, "button")}
         >
           <Text style={styles.saveButtonText}>
             {saving ? "Saving…" : "Save contact"}

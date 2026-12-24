@@ -93,10 +93,10 @@
 
 ### Task 7: Browser tests and accessibility
 **Files:** replace the outdated `tests/*.spec.js` with `tests/web/*.spec.ts`; modify `playwright.config.js`, `ci.yml`.
-- [ ] Journeys at 390, 768, 1440: sign up to Home; mood; journal; sleep; practice; thought record; chat; reminders; lock; export and erase; crisis from everywhere
-- [ ] axe on every page at every width: no serious or critical finding; fix what it finds
-- [ ] Keyboard only: reach and use every control; focus is visible and returns after a dialog; text at 200%
-- [ ] Runs in CI against the production build in under 5 minutes; commit
+- [x] Journeys at 390, 768, 1440: sign up to Home; mood; journal; sleep; practice; thought record; chat; reminders; lock; export and erase; crisis from everywhere
+- [x] axe on every page at every width: no serious or critical finding; fix what it finds
+- [x] Keyboard only: reach and use every control; focus is visible and returns after a dialog; text at 200%
+- [x] Runs in CI against the production build in under 5 minutes; commit
 
 ### Task 8: Charts that use a wide screen
 - [ ] Mood and sleep insights and the calendar fill the width at 1440 with readable axes and a text alternative; commit

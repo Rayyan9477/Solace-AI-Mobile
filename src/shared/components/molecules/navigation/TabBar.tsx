@@ -29,6 +29,7 @@ import type {
   TabBarSize,
 } from "./TabBar.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -251,10 +252,10 @@ export function TabBar({
         disabled={isDisabled}
         accessibilityRole="tab"
         accessibilityLabel={tab.accessibilityLabel || tab.label}
-        accessibilityState={{
+        {...a11yState({
           selected: isActive,
           disabled: isDisabled,
-        }}
+        }, "tab")}
         style={getTabStyle(isActive, isDisabled)}
       >
         <Text style={getTextStyle(isActive, isDisabled)} numberOfLines={1}>
@@ -300,7 +301,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: colors.badgeText,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: "700",
   },
 });

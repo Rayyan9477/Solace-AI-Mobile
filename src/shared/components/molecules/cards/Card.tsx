@@ -32,6 +32,7 @@ import type {
   CardSize,
 } from "./Card.types";
 import { palette, applyShadow } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -221,10 +222,10 @@ export function Card({
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
-          accessibilityState={{
+          {...a11yState({
             disabled,
             selected,
-          }}
+          }, "button")}
           style={({ pressed }) => [
             containerStyle,
             pressed && !disabled && styles.pressed,

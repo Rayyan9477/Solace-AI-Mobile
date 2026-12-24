@@ -103,7 +103,7 @@ function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
 
         <View
           style={styles.trendDateRow}
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         >
           {[trend.startLabel, trend.endLabel].map((label, index) => (
@@ -144,7 +144,7 @@ function EntryRow({
       <GlassCard radius={20} style={styles.entryCard}>
         <View
           style={{ ...styles.entryAccent, backgroundColor: accentColor }}
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         />
         <View style={styles.entryBody}>
@@ -156,7 +156,7 @@ function EntryRow({
                   ...styles.dotSeparator,
                   backgroundColor: palette.warm[500],
                 }}
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               />
             ) : null}
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
   },
   entryMood: {
     fontFamily: "Inter_500Medium",
-    fontSize: 10,
+    fontSize: 11,
     letterSpacing: 0.5,
     textTransform: "uppercase",
   },
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
   },
   trendDateLabel: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 9,
+    fontSize: 11,
   },
   trendDateRow: {
     flexDirection: "row",
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
   },
   trendSubtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   trendTitle: {

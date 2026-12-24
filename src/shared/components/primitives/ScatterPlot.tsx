@@ -174,14 +174,14 @@ const styles = StyleSheet.create({
   xLabel: {
     bottom: 0,
     fontFamily: "Inter_500Medium",
-    fontSize: 10,
+    fontSize: 11,
     position: "absolute",
     right: 8,
     textAlign: "right",
   },
   yLabel: {
     fontFamily: "Inter_500Medium",
-    fontSize: 10,
+    fontSize: 11,
     left: 0,
     position: "absolute",
     textAlign: "left",

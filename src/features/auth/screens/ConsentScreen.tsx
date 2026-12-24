@@ -8,6 +8,7 @@ import { Modal } from "@/shared/components/molecules/overlays/Modal";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/shared/content/legal";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AuthForm, FormMessage } from "../components/AuthForm";
+import { a11yState } from "@/shared/utils/a11y";
 
 export interface ConsentScreenProps {
   onAccept: (choices: { crisisContact: boolean }) => void;
@@ -149,7 +150,7 @@ function Choice({
         onPress={onToggle}
         accessibilityRole="checkbox"
         accessibilityLabel={`${title}. ${text}`}
-        accessibilityState={{ checked: isChecked }}
+        {...a11yState({ checked: isChecked }, "checkbox")}
         style={styles.choiceRow}
       >
         <View

@@ -44,7 +44,7 @@ export function SettingsSection({
   return (
     <View
       testID={testID}
-      accessibilityRole="list"
+      role="group"
       accessibilityLabel={title}
       style={[
         styles.container,

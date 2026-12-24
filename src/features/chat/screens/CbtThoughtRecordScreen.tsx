@@ -33,6 +33,7 @@ import {
 import { CbtStepper } from "@/shared/components/organisms/chat/CbtStepper";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -159,7 +160,7 @@ function DistortionChip({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`Cognitive distortion ${label}`}
-      accessibilityState={{ selected }}
+      {...a11yState({ selected }, "button")}
       activeOpacity={0.85}
       hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
       style={[

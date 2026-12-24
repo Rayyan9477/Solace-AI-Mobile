@@ -3,10 +3,11 @@
  * on wide windows.
  */
 import React from "react";
-import { useWindowDimensions } from "react-native";
+import { Platform, TouchableOpacity, useWindowDimensions } from "react-native";
 import {
   BottomTabBar,
   createBottomTabNavigator,
+  type BottomTabBarButtonProps,
   type BottomTabNavigationOptions,
 } from "@react-navigation/bottom-tabs";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
@@ -48,6 +49,27 @@ function withCrashBoundary(Page: React.ComponentType): React.ComponentType {
       </CrashBoundary>
     );
   };
+}
+
+/** React Navigation makes these links inside a tab list, where only tabs belong. */
+function WebTabButton({
+  accessibilityLabel,
+  accessibilityState,
+  children,
+  onPress,
+  style,
+}: BottomTabBarButtonProps): React.ReactElement {
+  return (
+    <TouchableOpacity
+      accessibilityLabel={accessibilityLabel}
+      aria-selected={accessibilityState?.selected ?? false}
+      onPress={onPress ?? undefined}
+      role="tab"
+      style={style}
+    >
+      {children}
+    </TouchableOpacity>
+  );
 }
 
 const TABS: readonly {
@@ -103,6 +125,7 @@ export function MainTabNavigator(): React.ReactElement {
               tabBarIcon: ({ color, size }) => (
                 <Icon name={tab.icon} size={size} color={color} />
               ),
+              tabBarButton: Platform.OS === "web" ? WebTabButton : undefined,
               tabBarLabel: tab.label,
               tabBarStyle: FULLSCREEN_ROUTES.has(
                 getFocusedRouteNameFromRoute(route) ?? "",

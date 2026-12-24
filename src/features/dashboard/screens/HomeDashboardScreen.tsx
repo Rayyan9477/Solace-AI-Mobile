@@ -26,6 +26,7 @@ import {
 import {
   BracketLabel,
   GlassCard,
+  MOOD_LABELS,
   MoodFace,
   IconTile,
   MOOD_LEVELS,
@@ -34,6 +35,7 @@ import {
 } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -241,7 +243,6 @@ export function HomeDashboardScreen({
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.practiceScroll}
           testID="practice-scroll"
-          accessibilityRole="list"
         >
           {articles.map((article) => (
             <ArticleCardV2
@@ -299,7 +300,7 @@ export function HomeDashboardScreen({
             <View
               testID="notification-dot"
               style={[styles.notifDot, { backgroundColor: palette.peach[300] }]}
-              accessibilityElementsHidden
+              accessibilityElementsHidden aria-hidden
               importantForAccessibility="no-hide-descendants"
             />
             ) : null}
@@ -363,8 +364,8 @@ export function HomeDashboardScreen({
                   testID={`mood-face-${level}`}
                   onPress={() => onMoodChange(level)}
                   accessibilityRole="radio"
-                  accessibilityLabel={`Mood level ${level}`}
-                  accessibilityState={{ checked: isSelected }}
+                  accessibilityLabel={MOOD_LABELS[level]}
+                  {...a11yState({ checked: isSelected }, "radio")}
                   style={[
                     styles.moodTouchable,
                     { borderColor: isSelected ? palette.aurora[300] : palette.midnight[950] },
@@ -647,7 +648,7 @@ const styles = StyleSheet.create({
   sideColumn: { width: 320 },
   statsDelta: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 6,
   },
   statsNumber: {

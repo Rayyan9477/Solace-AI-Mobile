@@ -11,7 +11,7 @@
  */
 
 import React from "react";
-import { fireEvent, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, waitFor } from "@testing-library/react-native";
 
 import { JournalStack } from "./JournalStack";
 import { closeDatabase } from "@/shared/data/db";
@@ -96,5 +96,44 @@ describe("JournalStack — a failed write is surfaced, not swallowed", () => {
       expect(queryByTestId("text-journal-composer-screen")).toBeNull();
     });
     expect(queryByTestId("write-failure-toast")).toBeNull();
+  });
+});
+
+describe("JournalStack — what is being written", () => {
+  afterEach(async () => {
+    await closeDatabase();
+  });
+
+  const write = async (databaseName: string) => {
+    const view = await renderWithRepos(<JournalStack />, {
+      databaseName,
+      navigationState: {
+        index: 1,
+        routes: [{ name: "JournalList" }, { name: "CreateJournalEntry" }],
+      },
+    });
+    await waitFor(() => expect(view.getByTestId("body-input")).toBeTruthy());
+    return view;
+  };
+
+  it("saves the newest text even when Save is pressed before the page has caught up", async () => {
+    const view = await write("journal_quick.db");
+    // The button as it was drawn before anything was typed.
+    const { onPress, onClick } = view.getByTestId("save-button").props;
+    fireEvent.changeText(view.getByTestId("body-input"), "typed just now");
+    await act(async () => (onPress ?? onClick)({ nativeEvent: {}, stopPropagation: () => undefined }));
+    await waitFor(async () => expect(await view.repos.journal.list()).toHaveLength(1));
+  });
+
+  it("asks before throwing it away", async () => {
+    const view = await write("journal_discard.db");
+    fireEvent.changeText(view.getByTestId("body-input"), "half a thought");
+    fireEvent.press(view.getByTestId("close-button"));
+    fireEvent.press(view.getByText("Keep writing"));
+    expect(view.getByTestId("body-input").props.value).toBe("half a thought");
+    fireEvent.press(view.getByTestId("close-button"));
+    fireEvent.press(view.getByText("Don't save"));
+    await waitFor(() => expect(view.queryByTestId("body-input")).toBeNull());
+    expect(await view.repos.journal.list()).toHaveLength(0);
   });
 });

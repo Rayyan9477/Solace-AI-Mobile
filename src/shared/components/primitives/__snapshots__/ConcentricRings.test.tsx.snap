@@ -3,6 +3,7 @@
 exports[`ConcentricRings renders a stable snapshot (default props) 1`] = `
 <View
   accessibilityElementsHidden={true}
+  aria-hidden={true}
   importantForAccessibility="no-hide-descendants"
   style={
     [
@@ -150,6 +151,7 @@ exports[`ConcentricRings renders a stable snapshot (default props) 1`] = `
 exports[`ConcentricRings renders a stable snapshot with children 1`] = `
 <View
   accessibilityElementsHidden={true}
+  aria-hidden={true}
   importantForAccessibility="no-hide-descendants"
   style={
     [

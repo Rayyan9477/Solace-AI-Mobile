@@ -62,7 +62,7 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
           style={
             [
               {
-                "fontSize": 10,
+                "fontSize": 11,
                 "lineHeight": 12,
               },
               {
@@ -195,7 +195,7 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
       style={
         [
           {
-            "fontSize": 10,
+            "fontSize": 11,
             "lineHeight": 12,
           },
           {

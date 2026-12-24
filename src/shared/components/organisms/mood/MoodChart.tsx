@@ -33,6 +33,7 @@ import {
   calculateBarHeight,
 } from "./MoodChart.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Get full day name from label
@@ -82,7 +83,7 @@ function PeriodOption({
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={`Select ${PERIOD_LABELS[period]} period`}
-      accessibilityState={{ selected: isSelected }}
+      {...a11yState({ selected: isSelected }, "button")}
       style={[
         styles.periodOption,
         isSelected && styles.periodOptionSelected,

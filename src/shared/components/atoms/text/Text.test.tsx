@@ -172,14 +172,14 @@ describe("Text Component", () => {
         );
       });
 
-      it("overline should have fontSize 10, fontWeight 500, lineHeight 14", () => {
+      it("overline should have fontSize 11, fontWeight 500, lineHeight 14", () => {
         const { getByTestId } = render(
           <Text variant="overline" testID="overline-text">Overline</Text>
         );
         const element = getByTestId("overline-text");
         expect(element.props.style).toEqual(
           expect.objectContaining({
-            fontSize: 10,
+            fontSize: 11,
             fontWeight: "500",
             lineHeight: 14,
           })

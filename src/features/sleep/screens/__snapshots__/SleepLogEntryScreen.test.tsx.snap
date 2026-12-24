@@ -47,6 +47,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
         style={
@@ -696,7 +697,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -772,6 +773,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               accessibilityElementsHidden={true}
               accessibilityRole="none"
               allowFontScaling={false}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               selectable={false}
               style={
@@ -908,7 +910,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontSize": 10,
+                    "fontSize": 11,
                     "lineHeight": 12,
                   },
                   {
@@ -994,7 +996,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontSize": 10,
+                    "fontSize": 11,
                     "lineHeight": 12,
                   },
                   {
@@ -1053,7 +1055,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -1091,16 +1093,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             Okay
           </Text>
           <View
-            accessibilityHint="Swipe left or right to change sleep quality"
-            accessibilityLabel="Sleep quality: Okay"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 4,
-                "min": 0,
-                "now": 2,
-              }
-            }
+            aria-hidden={true}
             style={
               {
                 "alignItems": "center",
@@ -1162,8 +1155,6 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               }
             >
               <RNCSlider
-                accessibilityLabel="Sleep quality slider"
-                accessibilityRole="adjustable"
                 disabled={false}
                 inverted={false}
                 lowerLimit={-9007199254740991}
@@ -1203,6 +1194,8 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             </View>
           </View>
           <View
+            accessibilityLabel="Sleep quality"
+            role="radiogroup"
             style={
               {
                 "flexDirection": "row",
@@ -1211,91 +1204,296 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               }
             }
           >
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 9,
-                    "letterSpacing": 0.2,
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
+            <View
+              accessibilityLabel="Restless"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
               }
-            >
-              Restless
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontSize": 9,
-                    "letterSpacing": 0.2,
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
               }
-            >
-              Light
-            </Text>
-            <Text
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
-                [
-                  {
-                    "fontSize": 9,
-                    "letterSpacing": 0.2,
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#A89AE0",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                }
               }
+              testID="quality-restless"
             >
-              Okay
-            </Text>
-            <Text
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "letterSpacing": 0.2,
+                      "textAlign": "center",
+                    },
+                    {
+                      "color": "#8B95A8",
+                      "fontFamily": "FiraCode_400Regular",
+                    },
+                  ]
+                }
+              >
+                Restless
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Light"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
-                [
-                  {
-                    "fontSize": 9,
-                    "letterSpacing": 0.2,
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                }
               }
+              testID="quality-light"
             >
-              Deep
-            </Text>
-            <Text
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "letterSpacing": 0.2,
+                      "textAlign": "center",
+                    },
+                    {
+                      "color": "#8B95A8",
+                      "fontFamily": "FiraCode_400Regular",
+                    },
+                  ]
+                }
+              >
+                Light
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Okay"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": true,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
-                [
-                  {
-                    "fontSize": 9,
-                    "letterSpacing": 0.2,
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#7C8AA6",
-                    "fontFamily": "FiraCode_400Regular",
-                  },
-                ]
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                }
               }
+              testID="quality-okay"
             >
-              Restorative
-            </Text>
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "letterSpacing": 0.2,
+                      "textAlign": "center",
+                    },
+                    {
+                      "color": "#A89AE0",
+                      "fontFamily": "FiraCode_400Regular",
+                    },
+                  ]
+                }
+              >
+                Okay
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Deep"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                }
+              }
+              testID="quality-deep"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "letterSpacing": 0.2,
+                      "textAlign": "center",
+                    },
+                    {
+                      "color": "#8B95A8",
+                      "fontFamily": "FiraCode_400Regular",
+                    },
+                  ]
+                }
+              >
+                Deep
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Restorative"
+              accessibilityRole="radio"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": false,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                }
+              }
+              testID="quality-restorative"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontSize": 11,
+                      "letterSpacing": 0.2,
+                      "textAlign": "center",
+                    },
+                    {
+                      "color": "#8B95A8",
+                      "fontFamily": "FiraCode_400Regular",
+                    },
+                  ]
+                }
+              >
+                Restorative
+              </Text>
+            </View>
           </View>
         </View>
         <View
@@ -1311,7 +1509,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -1338,7 +1536,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             }
           >
             <View
-              accessibilityLabel="hashtag Refreshed"
+              accessibilityLabel="Refreshed"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1392,7 +1590,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1416,13 +1614,12 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Refreshed
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Groggy"
+              accessibilityLabel="Groggy"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1476,7 +1673,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1500,13 +1697,12 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Groggy
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Tired"
+              accessibilityLabel="Tired"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1560,7 +1756,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1584,13 +1780,12 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Tired
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Energized"
+              accessibilityLabel="Energized"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1644,7 +1839,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1668,13 +1863,12 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Energized
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Foggy"
+              accessibilityLabel="Foggy"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1728,7 +1922,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1752,13 +1946,12 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Foggy
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Calm"
+              accessibilityLabel="Calm"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1812,7 +2005,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1836,7 +2029,6 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                     ]
                   }
                 >
-                  #
                   Calm
                 </Text>
               </View>

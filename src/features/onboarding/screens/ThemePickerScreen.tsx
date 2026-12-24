@@ -24,6 +24,7 @@ import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { presetList } from "@/shared/theme/presets";
 import type { ThemeId, ThemePreset } from "@/shared/theme/presets";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -72,7 +73,7 @@ function ColorSwatch({ preset }: ColorSwatchProps): React.ReactElement {
   const { palette: p } = preset;
 
   return (
-    <View style={styles.swatchContainer} accessibilityElementsHidden>
+    <View style={styles.swatchContainer} accessibilityElementsHidden aria-hidden>
       <View style={styles.swatchRow}>
         <View
           style={[styles.swatchCell, { backgroundColor: p.midnight[950] }]}
@@ -229,7 +230,7 @@ export function ThemePickerScreen({
                 onPress={() => handleCardPress(preset.id)}
                 accessibilityRole="radio"
                 accessibilityLabel={`${preset.label}: ${preset.description}`}
-                accessibilityState={{ checked: isSelected }}
+                {...a11yState({ checked: isSelected }, "radio")}
                 activeOpacity={0.8}
               >
                 {/* Selected checkmark badge — purely visual, card announces selected state */}

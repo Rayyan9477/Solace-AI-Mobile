@@ -17,6 +17,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -61,7 +62,7 @@ export function ToggleRow({
       activeOpacity={disabled ? 1 : 0.85}
       accessibilityRole="switch"
       accessibilityLabel={label}
-      accessibilityState={{ checked: value, disabled }}
+      {...a11yState({ checked: value, disabled }, "switch")}
       style={[
         styles.row,
         {

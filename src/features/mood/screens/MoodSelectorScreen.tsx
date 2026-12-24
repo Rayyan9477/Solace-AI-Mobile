@@ -34,6 +34,7 @@ import {
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -136,7 +137,7 @@ export function MoodSelectorScreen({
       {/* Ambient orb — absolute, decorative */}
       <View
         style={styles.orbWrapper}
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
       >
@@ -239,7 +240,6 @@ export function MoodSelectorScreen({
           testID="mood-intensity-radiogroup"
           style={styles.radioStrip}
           accessibilityRole="radiogroup"
-          accessible
           accessibilityLabel="Mood intensity"
         >
           {MOOD_LEVELS.map((level) => {
@@ -252,7 +252,7 @@ export function MoodSelectorScreen({
                 onPress={() => onMoodChange(idx)}
                 accessibilityRole="radio"
                 accessibilityLabel={MOOD_LABELS[level]}
-                accessibilityState={{ checked: isSelected }}
+                {...a11yState({ checked: isSelected }, "radio")}
                 style={[
                   styles.radioButton,
                   { borderColor: isSelected ? palette.aurora[300] : "rgba(0,0,0,0)" },
@@ -278,7 +278,7 @@ export function MoodSelectorScreen({
           <View
             testID="influence-chips-grid"
             style={styles.chipsGrid}
-            accessible
+            role="group"
             accessibilityLabel="What's influencing you? Select all that apply."
           >
             {INFLUENCES.map((item) => {
@@ -288,6 +288,7 @@ export function MoodSelectorScreen({
                   key={item.id}
                   testID={`influence-chip-${item.id}`}
                   label={item.label}
+                  isTag={false}
                   selected={isSelected}
                   onPress={() => handleInfluenceToggle(item.id)}
                 />

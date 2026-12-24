@@ -82,7 +82,7 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
       style={
         [
           {
-            "fontSize": 10,
+            "fontSize": 11,
             "lineHeight": 12,
           },
           {
@@ -127,6 +127,7 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         style={
           [
@@ -146,12 +147,13 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
             [
               {
-                "color": "#7C8AA6",
+                "color": "#161D3D",
                 "fontSize": 10,
               },
               undefined,

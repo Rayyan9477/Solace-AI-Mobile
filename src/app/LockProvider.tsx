@@ -87,9 +87,16 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const [isLocked, setIsLocked] = React.useState(false);
   const [isAway, setIsAway] = React.useState(false);
   const hasForgotten = React.useRef(false);
+  /** Switched on since this database was asked for: no need to ask at once. */
+  const isNew = React.useRef(false);
+  const current = React.useRef(repositories);
+  current.current = repositories;
 
   React.useEffect(() => {
-    if (!isReady) return undefined;
+    if (!isReady) {
+      isNew.current = false;
+      return undefined;
+    }
     let cancelled = false;
     void (async () => {
       let lock: SavedLock | null = null;
@@ -106,7 +113,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       }
       if (cancelled) return;
       // Whoever has just typed the account's password has proven enough.
-      setIsLocked(lock !== null && !hasFreshPassword);
+      setIsLocked(lock !== null && !hasFreshPassword && !isNew.current);
       setLoaded({ from: repositories, lock });
     })();
     return () => {
@@ -136,9 +143,11 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const save = React.useCallback(
     async (next: SavedLock | null): Promise<void> => {
       await settings.set({ key: LOCK_KEY, value: next ? JSON.stringify(next) : "" });
-      setLoaded({ from: repositories, lock: next });
+      // The storage may have finished opening while this was waiting for it.
+      isNew.current = true;
+      setLoaded({ from: current.current, lock: next });
     },
-    [repositories, settings],
+    [settings],
   );
 
   const value = React.useMemo<LockContextValue>(
@@ -166,15 +175,19 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const isChecking = isAuthenticated && isReady && loaded?.from !== repositories;
   const showLock = isOn && isLocked;
   // Phones show the last picture of the app when switching between apps.
-  const isCovered = showLock || isChecking || (isOn && isAway && Platform.OS !== "web");
+  const isCovered = showLock || (isOn && isAway && Platform.OS !== "web");
 
   return (
     <LockContext.Provider value={value}>
+      <View role="main" style={styles.fill}>
       <CoveredProvider value={isCovered}>
         {/* Stays mounted, so that nothing half-written is lost. */}
         <View style={isCovered ? styles.hidden : styles.fill}>{children}</View>
       </CoveredProvider>
       {isCovered && !showLock ? <View style={[styles.fill, styles.blank]} /> : null}
+      {/* On top instead of hidden, for the moment it takes: hiding the page
+          takes the focus away, and swallows what is being typed. */}
+      {isChecking ? <View pointerEvents="none" style={[styles.over, styles.blank]} /> : null}
       {showLock && lock ? (
         <LockGate
           canErase={mode !== "remote"}
@@ -192,6 +205,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
           }}
         />
       ) : null}
+      </View>
     </LockContext.Provider>
   );
 }
@@ -248,4 +262,5 @@ const styles = StyleSheet.create({
   blank: { backgroundColor: palette.midnight[950] },
   fill: { flex: 1 },
   hidden: { display: "none" },
+  over: { ...StyleSheet.absoluteFillObject, zIndex: 1 },
 });

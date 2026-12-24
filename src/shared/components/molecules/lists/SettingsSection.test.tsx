@@ -83,7 +83,7 @@ describe("SettingsSection", () => {
           <SettingsRow iconName="user" label="Profile" />
         </SettingsSection>,
       );
-      expect(getByTestId("section").props.accessibilityRole).toBe("list");
+      expect(getByTestId("section").props.role).toBe("group");
     });
 
     it("has accessibilityLabel equal to title", () => {

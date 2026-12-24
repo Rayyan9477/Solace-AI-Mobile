@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  avgText: { fontSize: 10 },
+  avgText: { fontSize: 11 },
   chartEmpty: { alignItems: "center", justifyContent: "center", minHeight: 140, paddingHorizontal: 8 },
   column: { flex: 1 },
   columns: { alignItems: "stretch", flexDirection: "row", gap: 16 },

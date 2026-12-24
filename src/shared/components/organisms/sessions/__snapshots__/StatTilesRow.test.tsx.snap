@@ -32,6 +32,7 @@ exports[`StatTilesRow matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         [
@@ -53,12 +54,13 @@ exports[`StatTilesRow matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
           [
             {
-              "color": "#9BC4B0",
+              "color": "#161D3D",
               "fontSize": 14,
             },
             undefined,
@@ -152,6 +154,7 @@ exports[`StatTilesRow matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         [
@@ -173,12 +176,13 @@ exports[`StatTilesRow matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
           [
             {
-              "color": "#8AA3FF",
+              "color": "#161D3D",
               "fontSize": 14,
             },
             undefined,
@@ -254,6 +258,7 @@ exports[`StatTilesRow matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         [
@@ -275,12 +280,13 @@ exports[`StatTilesRow matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
           [
             {
-              "color": "#F4A77E",
+              "color": "#161D3D",
               "fontSize": 14,
             },
             undefined,

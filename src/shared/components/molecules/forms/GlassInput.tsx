@@ -9,7 +9,7 @@
  */
 
 import React, { useState } from "react";
-import {
+import { Platform, type TextStyle,
   View,
   TextInput,
   Text,
@@ -20,6 +20,7 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useHaptic } from "@/shared/hooks/useHaptic";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { a11yState } from "@/shared/utils/a11y";
 
 export interface GlassInputProps {
   value: string;
@@ -47,6 +48,9 @@ export interface GlassInputProps {
   testID?: string;
 }
 
+/** The whole field shows the focus, not just the text part of it. */
+const NO_OUTLINE = (Platform.OS === "web" ? { outlineStyle: "none" } : null) as TextStyle | null;
+
 export function GlassInput({
   value,
   onChangeText,
@@ -66,6 +70,7 @@ export function GlassInput({
   const haptic = useHaptic();
   // Never "Sam@Example.com" or a corrected password. Notes are written normally.
   const isCredential = autoComplete === "email" || Boolean(autoComplete?.includes("password"));
+  const [isFocused, setIsFocused] = useState(false);
   const [hidden, setHidden] = useState(secureTextEntry);
 
   const toggleHidden = () => {
@@ -80,12 +85,12 @@ export function GlassInput({
           styles.container,
           {
             backgroundColor: palette.midnight[700],
-            borderColor: "rgba(255,255,255,0.08)",
+            borderColor: isFocused ? palette.aurora[300] : "rgba(255,255,255,0.08)",
           },
         ]}
       >
         {iconName ? (
-          <View style={styles.prefixIcon} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <View style={styles.prefixIcon} accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
             <AppIcon name={iconName} size={24} color={palette.warm[400]} />
           </View>
         ) : null}
@@ -105,9 +110,11 @@ export function GlassInput({
           autoFocus={autoFocus}
           onSubmitEditing={onSubmitEditing}
           accessibilityLabel={accessibilityLabel}
-          accessibilityState={{ selected: false }}
+          onBlur={() => setIsFocused(false)}
+          onFocus={() => setIsFocused(true)}
           style={[
             styles.input,
+            NO_OUTLINE,
             {
               color: palette.warm[50],
             },

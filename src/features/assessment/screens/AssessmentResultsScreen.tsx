@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
   },
   scoreUnit: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   scroll: {

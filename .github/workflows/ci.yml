@@ -66,3 +66,39 @@ jobs:
           path: coverage/
           retention-days: 7
           if-no-files-found: ignore
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the demo as it would be published
+        run: npm run build:web -- --demo
+
+      - name: Journeys, reliability and accessibility at three widths
+        run: npm run test:web
+
+      - name: Upload what went wrong
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-tests
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -25,6 +25,7 @@ import type {
   IconButtonSize,
 } from "./IconButton.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Size specifications
@@ -176,9 +177,9 @@ export function IconButton({
       hitSlop={hitSlop}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{
+      {...a11yState({
         disabled,
-      }}
+      }, "button")}
       style={({ pressed }) => [buttonStyle, getPressedBackgroundStyle(pressed), style]}
     >
       <Animated.View style={[styles.animatedContent, animatedStyle]}>

@@ -18,6 +18,7 @@ import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import type { ChipProps, ChipVariant, ChipSize } from "./Chip.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -156,10 +157,10 @@ export function Chip({
       disabled={disabled && !onDismiss}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || label}
-      accessibilityState={{
+      {...a11yState({
         selected,
         disabled,
-      }}
+      }, "button")}
       hitSlop={{
         top: Math.max(0, Math.ceil((44 - config.height) / 2)),
         bottom: Math.max(0, Math.ceil((44 - config.height) / 2)),

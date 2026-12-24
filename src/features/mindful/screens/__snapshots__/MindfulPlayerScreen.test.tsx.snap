@@ -59,7 +59,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -124,6 +124,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               accessibilityElementsHidden={true}
               accessibilityRole="none"
               allowFontScaling={false}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               selectable={false}
               style={
@@ -191,6 +192,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               pointerEvents="none"
               style={
@@ -315,7 +317,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -358,7 +360,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -550,6 +552,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               accessibilityElementsHidden={true}
               accessibilityRole="none"
               allowFontScaling={false}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               selectable={false}
               style={
@@ -643,6 +646,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                 accessibilityElementsHidden={true}
                 accessibilityRole="none"
                 allowFontScaling={false}
+                aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
                 selectable={false}
                 style={
@@ -712,6 +716,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               accessibilityElementsHidden={true}
               accessibilityRole="none"
               allowFontScaling={false}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               selectable={false}
               style={

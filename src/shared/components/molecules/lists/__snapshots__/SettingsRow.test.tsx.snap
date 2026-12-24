@@ -44,6 +44,7 @@ exports[`SettingsRow destructive variant matches snapshot in destructive mode 1`
 >
   <View
     accessibilityElementsHidden={true}
+    aria-hidden={true}
     importantForAccessibility="no-hide-descendants"
     style={
       [
@@ -66,12 +67,13 @@ exports[`SettingsRow destructive variant matches snapshot in destructive mode 1`
       accessibilityElementsHidden={true}
       accessibilityRole="none"
       allowFontScaling={false}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       selectable={false}
       style={
         [
           {
-            "color": "#F4A77E",
+            "color": "#161D3D",
             "fontSize": 18,
           },
           undefined,
@@ -114,6 +116,7 @@ exports[`SettingsRow destructive variant matches snapshot in destructive mode 1`
   </View>
   <View
     accessibilityElementsHidden={true}
+    aria-hidden={true}
     importantForAccessibility="no-hide-descendants"
     style={
       {
@@ -125,6 +128,7 @@ exports[`SettingsRow destructive variant matches snapshot in destructive mode 1`
       accessibilityElementsHidden={true}
       accessibilityRole="none"
       allowFontScaling={false}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       selectable={false}
       style={
@@ -193,6 +197,7 @@ exports[`SettingsRow matches snapshot 1`] = `
 >
   <View
     accessibilityElementsHidden={true}
+    aria-hidden={true}
     importantForAccessibility="no-hide-descendants"
     style={
       [
@@ -215,12 +220,13 @@ exports[`SettingsRow matches snapshot 1`] = `
       accessibilityElementsHidden={true}
       accessibilityRole="none"
       allowFontScaling={false}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       selectable={false}
       style={
         [
           {
-            "color": "#9BC4B0",
+            "color": "#161D3D",
             "fontSize": 18,
           },
           undefined,
@@ -263,6 +269,7 @@ exports[`SettingsRow matches snapshot 1`] = `
   </View>
   <View
     accessibilityElementsHidden={true}
+    aria-hidden={true}
     importantForAccessibility="no-hide-descendants"
     style={
       {
@@ -274,6 +281,7 @@ exports[`SettingsRow matches snapshot 1`] = `
       accessibilityElementsHidden={true}
       accessibilityRole="none"
       allowFontScaling={false}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       selectable={false}
       style={

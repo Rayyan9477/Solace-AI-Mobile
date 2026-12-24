@@ -35,6 +35,7 @@ exports[`renders and matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       style={
@@ -201,7 +202,7 @@ exports[`renders and matches snapshot 1`] = `
         style={
           [
             {
-              "fontSize": 10,
+              "fontSize": 11,
               "lineHeight": 12,
             },
             {
@@ -319,6 +320,7 @@ exports[`renders and matches snapshot 1`] = `
               >
                 <View
                   accessibilityElementsHidden={true}
+                  aria-hidden={true}
                   importantForAccessibility="no-hide-descendants"
                   style={
                     {
@@ -330,16 +332,13 @@ exports[`renders and matches snapshot 1`] = `
                 </View>
                 <TextInput
                   accessibilityLabel="Email address"
-                  accessibilityState={
-                    {
-                      "selected": false,
-                    }
-                  }
                   autoCapitalize="none"
                   autoComplete="email"
                   autoCorrect={false}
                   keyboardType="email-address"
+                  onBlur={[Function]}
                   onChangeText={[Function]}
+                  onFocus={[Function]}
                   onSubmitEditing={[Function]}
                   placeholder="you@example.com"
                   placeholderTextColor="#7C8AA6"
@@ -352,6 +351,7 @@ exports[`renders and matches snapshot 1`] = `
                         "fontSize": 16,
                         "paddingVertical": 14,
                       },
+                      null,
                       {
                         "color": "#F5F1EA",
                       },
@@ -393,6 +393,7 @@ exports[`renders and matches snapshot 1`] = `
               >
                 <View
                   accessibilityElementsHidden={true}
+                  aria-hidden={true}
                   importantForAccessibility="no-hide-descendants"
                   style={
                     {
@@ -404,16 +405,13 @@ exports[`renders and matches snapshot 1`] = `
                 </View>
                 <TextInput
                   accessibilityLabel="Password"
-                  accessibilityState={
-                    {
-                      "selected": false,
-                    }
-                  }
                   autoCapitalize="none"
                   autoComplete="current-password"
                   autoCorrect={false}
                   keyboardType="default"
+                  onBlur={[Function]}
                   onChangeText={[Function]}
+                  onFocus={[Function]}
                   onSubmitEditing={[Function]}
                   placeholder="Password"
                   placeholderTextColor="#7C8AA6"
@@ -426,6 +424,7 @@ exports[`renders and matches snapshot 1`] = `
                         "fontSize": 16,
                         "paddingVertical": 14,
                       },
+                      null,
                       {
                         "color": "#F5F1EA",
                       },

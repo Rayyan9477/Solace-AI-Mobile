@@ -25,6 +25,7 @@ import Svg, {
   Path,
   Stop,
 } from "react-native-svg";
+import { a11yState } from "@/shared/utils/a11y";
 
 export type MoodLevel = 1 | 2 | 3 | 4 | 5;
 
@@ -164,7 +165,10 @@ export interface MoodFaceProps {
   level: MoodLevel;
   /** Diameter in dp. Defaults to 72. */
   size?: number;
-  /** When true, mark as `selected` — interactive consumers show a ring outside. */
+  /**
+   * Drawn inside a control that carries the name and the state itself, so the
+   * face says nothing: a button within a button confuses screen readers.
+   */
   selected?: boolean;
   /**
    * When true, announce as a `button` and expect external Pressable wrapping.
@@ -183,15 +187,15 @@ export function MoodFace({
   accessibilityLabel,
 }: MoodFaceProps): React.ReactElement {
   const face = FACES[level];
-  const role: AccessibilityRole = interactive ? "button" : "image";
+
   const label = accessibilityLabel ?? `${face.label} mood`;
   const gradientId = `moodFace-grad-${level}`;
 
   return (
     <View
-      accessibilityRole={role}
-      accessibilityLabel={label}
-      accessibilityState={interactive ? { selected } : undefined}
+      {...(interactive
+        ? { "aria-hidden": true }
+        : { accessibilityLabel: label, accessibilityRole: "image" as const })}
       style={[
         styles.container,
         { width: size, height: size, borderRadius: size / 2 },

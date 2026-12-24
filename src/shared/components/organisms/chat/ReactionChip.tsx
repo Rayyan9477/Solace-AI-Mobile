@@ -21,6 +21,7 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -76,7 +77,7 @@ export function ReactionChip({
       activeOpacity={0.75}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      {...a11yState({ selected }, "button")}
       style={[
         styles.pill,
         borderStyle,

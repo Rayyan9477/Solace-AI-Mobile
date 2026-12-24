@@ -498,7 +498,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   footer: {
-    fontSize: 9,
+    fontSize: 11,
     marginTop: 16,
     textAlign: "center",
   },
@@ -548,7 +548,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   profileEmail: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   profileInner: {

@@ -70,7 +70,14 @@ export async function openWebDatabase(
   const files = await openFileStore();
   const inOrder = createQueue();
 
-  let db = new sql.Database();
+  const load = (bytes: Uint8Array | null): SqlJsDatabase => {
+    const loaded = new sql.Database(bytes);
+    // Overwrites what is deleted, instead of only marking the space as free.
+    loaded.run("PRAGMA secure_delete = ON");
+    return loaded;
+  };
+
+  let db = load(null);
   let revision = 0;
   let inTransaction = false;
 
@@ -78,7 +85,7 @@ export async function openWebDatabase(
     const saved = await files.get(name);
     if ((saved?.revision ?? 0) === revision) return;
     db.close();
-    db = new sql.Database(saved?.bytes ?? null);
+    db = load(saved?.bytes ?? null);
     revision = saved?.revision ?? 0;
   };
 

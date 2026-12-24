@@ -16,6 +16,7 @@ import { View, StyleSheet, Animated, Easing, DimensionValue } from "react-native
 import type { SkeletonProps, SkeletonShape } from "./Skeleton.types";
 import { palette } from "../../../theme";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -120,7 +121,7 @@ export function Skeleton({
     <Animated.View
       testID={testID}
       accessibilityRole="none"
-      accessibilityState={{ busy: true }}
+      {...a11yState({ busy: true }, "none")}
       style={[
         styles.skeleton,
         {

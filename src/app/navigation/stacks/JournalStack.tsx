@@ -26,7 +26,11 @@ import type {
   JournalStackParamList,
   RootStackParamList,
 } from "../../../shared/types/navigation";
+import { Text } from "react-native";
+
 import type { MoodLevel } from "../../../shared/components/primitives";
+import { Modal } from "../../../shared/components/molecules/overlays/Modal";
+import { useTheme } from "../../../shared/theme/useTheme";
 
 import { JournalDashboardScreen } from "../../../features/journal/screens/JournalDashboardScreen";
 import { JournalEntryDetailScreen } from "../../../features/journal/screens/JournalEntryDetailScreen";
@@ -57,6 +61,15 @@ const MOOD_LABELS: Record<number, string> = {
   5: "Overjoyed",
 };
 
+interface Draft {
+  readonly title: string;
+  readonly body: string;
+  readonly moodLevel: MoodLevel | null;
+  readonly hashtags: string[];
+}
+
+const EMPTY_DRAFT: Draft = { body: "", hashtags: [], moodLevel: null, title: "" };
+
 /**
  * Composer adapter — owns local draft state and persists via the repo on
  * save. Edit mode hydrates the draft from the repository when given a route
@@ -71,12 +84,25 @@ function TextJournalComposerScreenAdapter({
 >): React.ReactElement {
   const { journal, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const { palette } = useTheme();
   const editingId = (route.params as any)?.entryId as string | undefined;
-  // A suggested prompt becomes the title, which can still be changed.
-  const [title, setTitle] = useState<string>((route.params as any)?.prompt ?? "");
-  const [body, setBody] = useState("");
-  const [moodLevel, setMoodLevel] = useState<MoodLevel | null>(null);
-  const [hashtags, setHashtags] = useState<string[]>([]);
+  const [draft, setDraft] = useState<Draft>({
+    ...EMPTY_DRAFT,
+    // A suggested prompt becomes the title, which can still be changed.
+    title: (route.params as any)?.prompt ?? "",
+  });
+  /**
+   * The newest text, also before the page has been drawn with it. Pressing
+   * "Save" right after typing would otherwise save what was there before.
+   */
+  const latest = React.useRef(draft);
+  const change = React.useCallback((part: Partial<Draft>): void => {
+    latest.current = { ...latest.current, ...part };
+    setDraft(latest.current);
+  }, []);
+  /** What is stored already, so that closing only asks when something is lost. */
+  const stored = React.useRef("");
+  const [isAsking, setIsAsking] = useState(false);
   const [hydrated, setHydrated] = useState(!editingId);
 
   React.useEffect(() => {
@@ -86,26 +112,36 @@ function TextJournalComposerScreenAdapter({
       const existing = await journal.byId(editingId);
       if (cancelled) return;
       if (existing) {
-        setTitle(existing.title ?? "");
-        setBody(existing.body);
-        setMoodLevel((existing.moodLevel as MoodLevel | undefined) ?? null);
-        setHashtags(existing.hashtags ? Array.from(existing.hashtags) : []);
+        change({
+          body: existing.body,
+          hashtags: existing.hashtags ? Array.from(existing.hashtags) : [],
+          moodLevel: (existing.moodLevel as MoodLevel | undefined) ?? null,
+          title: existing.title ?? "",
+        });
+        stored.current = existing.body;
       }
       setHydrated(true);
     })();
     return () => {
       cancelled = true;
     };
-  }, [editingId, isReady, journal]);
+  }, [change, editingId, isReady, journal]);
+
+  const handleClose = (): void => {
+    const { body } = latest.current;
+    if (body.trim().length > 0 && body !== stored.current) setIsAsking(true);
+    else navigation.goBack();
+  };
 
   const handleSave = React.useCallback(() => {
+    const { body, hashtags, moodLevel, title } = latest.current;
     // An empty body is not a failed save — there is nothing to keep, so close
     // as before. Anything the user typed, we either persist or hold on to.
     if (body.trim().length === 0) {
       navigation.goBack();
       return;
     }
-    const draft = {
+    const entry = {
       title: title.trim().length > 0 ? title.trim() : undefined,
       body: body.trim(),
       moodLevel: moodLevel ?? undefined,
@@ -114,9 +150,9 @@ function TextJournalComposerScreenAdapter({
     void (async () => {
       try {
         if (editingId) {
-          await journal.update(editingId, draft);
+          await journal.update(editingId, entry);
         } else {
-          await journal.create(draft);
+          await journal.create(entry);
         }
         navigation.goBack();
       } catch (error) {
@@ -133,16 +169,7 @@ function TextJournalComposerScreenAdapter({
         });
       }
     })();
-  }, [
-    body,
-    editingId,
-    hashtags,
-    journal,
-    moodLevel,
-    navigation,
-    reportWriteFailure,
-    title,
-  ]);
+  }, [editingId, journal, navigation, reportWriteFailure]);
 
   if (!hydrated) {
     return (
@@ -153,15 +180,15 @@ function TextJournalComposerScreenAdapter({
   return (
     <>
       <TextJournalComposerScreen
-        title={title}
-        onTitleChange={setTitle}
-        body={body}
-        onBodyChange={setBody}
-        moodLevel={moodLevel}
-        onMoodLevelChange={setMoodLevel}
-        hashtags={hashtags}
-        onHashtagsChange={setHashtags}
-        onClose={() => navigation.goBack()}
+        title={draft.title}
+        onTitleChange={(title) => change({ title })}
+        body={draft.body}
+        onBodyChange={(body) => change({ body })}
+        moodLevel={draft.moodLevel}
+        onMoodLevelChange={(moodLevel) => change({ moodLevel })}
+        hashtags={draft.hashtags}
+        onHashtagsChange={(hashtags) => change({ hashtags })}
+        onClose={handleClose}
         onSave={handleSave}
         onCrisisDetected={() => {
           // Classifier tripwire — open the root-mounted crisis modal.
@@ -171,6 +198,30 @@ function TextJournalComposerScreenAdapter({
             ?.navigate("CrisisModal", { screen: "CrisisSupport" });
         }}
       />
+      <Modal
+        visible={isAsking}
+        isAlert
+        testID="discard-dialog"
+        title="Leave without saving?"
+        onDismiss={() => setIsAsking(false)}
+        actions={[
+          {
+            label: "Don't save",
+            onPress: () => {
+              setIsAsking(false);
+              navigation.goBack();
+            },
+            variant: "secondary",
+          },
+          {
+            label: "Keep writing",
+            onPress: () => setIsAsking(false),
+            variant: "primary",
+          },
+        ]}
+      >
+        <Text style={{ color: palette.warm[200] }}>What you wrote will be gone.</Text>
+      </Modal>
       {failureToast}
     </>
   );

@@ -3,6 +3,7 @@
 exports[`BreathingOrb renders a stable snapshot 1`] = `
 <View
   accessibilityElementsHidden={true}
+  aria-hidden={true}
   importantForAccessibility="no-hide-descendants"
   pointerEvents="none"
   style={

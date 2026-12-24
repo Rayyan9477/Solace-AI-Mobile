@@ -455,7 +455,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 9,
+    fontSize: 11,
     marginTop: 12,
     textAlign: "center",
   },
@@ -513,7 +513,7 @@ const styles = StyleSheet.create({
   },
   statUnit: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
   },
   statValue: {
     fontFamily: "Fraunces_400Regular",

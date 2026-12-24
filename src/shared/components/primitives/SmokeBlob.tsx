@@ -60,7 +60,7 @@ export function SmokeBlob({
     <View
       testID={testID}
       pointerEvents="none"
-      accessibilityElementsHidden
+      accessibilityElementsHidden aria-hidden
       importantForAccessibility="no-hide-descendants"
       style={[{ width: size, height: size }, style]}
     >

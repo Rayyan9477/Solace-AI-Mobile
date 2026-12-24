@@ -29,6 +29,7 @@ import {
   IconTile,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -315,7 +316,7 @@ export function MoodCalendarScreen({
             disabled={!onNextMonth}
             accessibilityRole="button"
             accessibilityLabel="Next month"
-            accessibilityState={{ disabled: !onNextMonth }}
+            {...a11yState({ disabled: !onNextMonth }, "button")}
             style={[
               styles.monthNavButton,
               { borderColor: palette.midnight[600], opacity: onNextMonth ? 1 : 0.35 },
@@ -406,7 +407,7 @@ const styles = StyleSheet.create({
   iconButtonSpacer: { height: 44, width: 44 },
   legendCard: { gap: 12, marginBottom: 16, padding: 14 },
   legendItem: { alignItems: "center", gap: 6 },
-  legendLabel: { fontSize: 10 },
+  legendLabel: { fontSize: 11 },
   legendRow: {
     alignItems: "center",
     flexDirection: "row",
@@ -438,7 +439,7 @@ const styles = StyleSheet.create({
   summaryTitle: { fontSize: 30, lineHeight: 34 },
   weekdayRow: { flexDirection: "row", marginBottom: 8, width: 280 },
   weekdayText: {
-    fontSize: 9,
+    fontSize: 11,
     letterSpacing: 1.5,
     textAlign: "center",
     textTransform: "uppercase",

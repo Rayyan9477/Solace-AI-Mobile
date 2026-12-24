@@ -78,7 +78,6 @@ describe("SleepLogEntryScreen", () => {
     expect(getByTestId("woke-up-value").props.children).toBe("6:30 AM");
   });
 
-  // 6. All 5 quality slider levels selectable via onValueChange
   it.each([
     [0, "restless"],
     [1, "light"],
@@ -86,15 +85,15 @@ describe("SleepLogEntryScreen", () => {
     [3, "deep"],
     [4, "restorative"],
   ] as const)(
-    "slider index %i maps to quality %s",
-    (index, expectedQuality) => {
+    "choice %i is the quality %s",
+    (_index, expectedQuality) => {
       const onQualityChange = jest.fn();
       const { getByTestId } = render(
         <SleepLogEntryScreen
           {...buildProps({ onQualityChange })}
         />,
       );
-      fireEvent(getByTestId("quality-slider"), "onValueChange", index);
+      fireEvent.press(getByTestId(`quality-${expectedQuality}`));
       expect(onQualityChange).toHaveBeenCalledWith(expectedQuality);
     },
   );
@@ -105,7 +104,11 @@ describe("SleepLogEntryScreen", () => {
     const { getByTestId } = render(
       <SleepLogEntryScreen {...buildProps({ onQualityChange })} />,
     );
-    fireEvent(getByTestId("quality-slider"), "onValueChange", 3);
+    fireEvent(
+      getByTestId("quality-slider", { includeHiddenElements: true }),
+      "onValueChange",
+      3,
+    );
     expect(onQualityChange).toHaveBeenCalledTimes(1);
     expect(onQualityChange).toHaveBeenCalledWith("deep");
   });

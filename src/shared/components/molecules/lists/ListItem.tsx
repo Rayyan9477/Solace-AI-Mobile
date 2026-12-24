@@ -29,6 +29,7 @@ import type {
   ListItemVariant,
 } from "./ListItem.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -224,10 +225,10 @@ export function ListItem({
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel || title}
-          accessibilityState={{
+          {...a11yState({
             disabled,
             selected,
-          }}
+          }, "button")}
           style={({ pressed }) => [
             containerStyle,
             pressed && !disabled && styles.pressed,

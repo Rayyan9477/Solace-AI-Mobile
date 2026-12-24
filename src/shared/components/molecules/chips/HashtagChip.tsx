@@ -20,14 +20,17 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useHaptic } from "@/shared/hooks/useHaptic";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
 export interface HashtagChipProps {
-  /** Tag label without the "#" prefix — component prepends it. */
+  /** Without the "#", which is added to tags. */
   label: string;
+  /** False for other choices in the same look, which then have no "#". */
+  isTag?: boolean;
   selected?: boolean;
   onPress?: () => void;
   /** When provided, shows a 16px × icon with a separate touch target. */
@@ -41,6 +44,7 @@ export interface HashtagChipProps {
 
 export function HashtagChip({
   label,
+  isTag = true,
   selected = false,
   onPress,
   onRemove,
@@ -48,6 +52,8 @@ export function HashtagChip({
 }: HashtagChipProps): React.ReactElement {
   const { palette } = useTheme();
   const haptic = useHaptic();
+
+  const name = isTag ? `hashtag ${label}` : label;
 
   const handlePress = () => {
     haptic.selection();
@@ -69,19 +75,19 @@ export function HashtagChip({
     <View
       style={[styles.inner, { backgroundColor }]}
       accessible={!onPress}
-      accessibilityRole={!onPress ? "button" : undefined}
-      accessibilityLabel={!onPress ? `hashtag ${label}` : undefined}
-      accessibilityState={!onPress ? { selected } : undefined}
+      accessibilityRole={!onPress ? "text" : undefined}
+      accessibilityLabel={!onPress ? name : undefined}
+      {...a11yState(!onPress ? { selected } : undefined, !onPress ? "text" : undefined)}
     >
       <Text style={[styles.label, { color: textColor }]}>
-        #{label}
+        {isTag ? `#${label}` : label}
       </Text>
       {onRemove && (
         <TouchableOpacity
           testID={testID ? `${testID}-remove` : undefined}
           onPress={handleRemove}
           accessibilityRole="button"
-          accessibilityLabel={`Remove hashtag ${label}`}
+          accessibilityLabel={`Remove ${name}`}
           hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
           style={styles.removeButton}
         >
@@ -97,8 +103,8 @@ export function HashtagChip({
         testID={testID}
         onPress={handlePress}
         accessibilityRole="button"
-        accessibilityLabel={`hashtag ${label}`}
-        accessibilityState={{ selected }}
+        accessibilityLabel={name}
+        {...a11yState({ selected }, "button")}
         hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
         activeOpacity={0.75}
       >
@@ -121,7 +127,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     flexDirection: "row",
     gap: 8,
-    height: 28,
+    height: 36,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },

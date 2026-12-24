@@ -36,6 +36,7 @@ import {
   getSelectionLabel,
 } from "./DropdownSelect.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -170,7 +171,7 @@ function OptionItem({
       onPress={handlePress}
       disabled={option.disabled}
       accessibilityRole="button"
-      accessibilityState={{ selected: isSelected, disabled: option.disabled }}
+      {...a11yState({ selected: isSelected, disabled: option.disabled }, "button")}
       accessibilityLabel={option.label}
     >
       {/* Checkbox for multiple mode */}
@@ -367,7 +368,7 @@ export function DropdownSelect({
         disabled={disabled}
         accessibilityRole="combobox"
         accessibilityLabel={accessibilityLabel || label || placeholder}
-        accessibilityState={{ expanded: isOpen, disabled }}
+        {...a11yState({ expanded: isOpen, disabled }, "combobox")}
       >
         {/* Left Icon */}
         {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}

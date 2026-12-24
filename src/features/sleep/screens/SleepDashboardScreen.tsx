@@ -165,7 +165,7 @@ export function SleepDashboardScreen({
         testID="star-field"
         style={styles.starField}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <StarField count={24} width={380} height={320} seed={11} />
@@ -173,7 +173,7 @@ export function SleepDashboardScreen({
       <View
         style={styles.smokeWrap}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob size={200} tint="lavender" opacity={0.5} />
@@ -224,7 +224,7 @@ export function SleepDashboardScreen({
               <View
                 style={styles.heroBlobWrap}
                 pointerEvents="none"
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               >
                 <SmokeBlob size={180} tint="lavender" opacity={0.45} />
@@ -264,7 +264,7 @@ export function SleepDashboardScreen({
             <View
               style={styles.heroBlobWrap}
               pointerEvents="none"
-              accessibilityElementsHidden
+              accessibilityElementsHidden aria-hidden
               importantForAccessibility="no-hide-descendants"
             >
               <SmokeBlob size={180} tint="lavender" opacity={0.45} />
@@ -486,13 +486,13 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   heroSchedule: {
-    fontSize: 10,
+    fontSize: 11,
   },
   heroUnit: {
     fontSize: 28,
   },
   historyAvg: {
-    fontSize: 10,
+    fontSize: 11,
   },
   historyBarsWrap: {
     alignItems: "center",
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     width: 6,
   },
   stageDotLabel: {
-    fontSize: 9,
+    fontSize: 11,
   },
   stageDotRow: {
     alignItems: "center",

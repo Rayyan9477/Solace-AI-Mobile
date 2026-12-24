@@ -164,7 +164,7 @@ export function WaveformBars({
       testID={testID}
       accessibilityRole={isAnnounced ? "image" : undefined}
       accessibilityLabel={accessibilityLabel}
-      accessibilityElementsHidden={!isAnnounced}
+      accessibilityElementsHidden={!isAnnounced} aria-hidden={!isAnnounced}
       importantForAccessibility={isAnnounced ? "yes" : "no"}
       style={[
         {

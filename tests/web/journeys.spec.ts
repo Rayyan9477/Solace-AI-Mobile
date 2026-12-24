@@ -1,0 +1,122 @@
+/** What people come to do, from beginning to end, and again after a reload. */
+import { expect, test } from "./app";
+
+test("signing up, agreeing and setting up leads to Home", async ({ app, page }) => {
+  await app.open("/auth/signup");
+  await app.$("name-input").fill("Sam");
+  await app.$("email-input").fill("synthetic.tester@example.com");
+  await app.$("password-input").fill("Synthetic1pass");
+  await app.$("password-input").press("Enter");
+  await expect(app.$("accept-button")).toBeDisabled();
+  for (const id of ["companion", "privacy", "terms"]) await app.$(`consent-${id}`).click();
+  await app.$("accept-button").click();
+  await expect(app.$("name-input")).toHaveValue("Sam");
+  await app.$("continue-button").click();
+  await app.$("begin-button").click();
+  for (const answer of ["low-mood", "low", "low", "daily", "never"]) {
+    await app.$(`option-${answer}`).click();
+    await app.$("continue-button").click();
+  }
+  // Someone who answers like this is offered a person before anything else.
+  await expect(app.$("crisis-support-button")).toBeInViewport();
+  expect(page.url()).not.toMatch(/score|sam|synthetic/i);
+  await app.$("continue-button").click();
+  await app.$("goal-tile-sleep").click();
+  await app.$("continue-button").click();
+  await app.$("theme-picker-screen").getByTestId("continue-button").click();
+  await app.$("skip-button").click();
+  await expect(app.$("onboarding-carousel-screen")).toBeVisible();
+  for (let step = 0; step < 4; step += 1) {
+    await page.locator('[data-testid="onboarding-carousel-screen"]:visible [role="button"]').last().click();
+  }
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByText("Sam.")).toBeVisible();
+  await expect(page.getByText("Sleep wind-down")).toBeVisible();
+});
+
+test("a check-in is kept", async ({ app, page }) => {
+  await app.openSignedIn("/mood/log");
+  await page.getByRole("radio", { name: "Overjoyed" }).click();
+  await expect(page.getByRole("radio", { name: "Overjoyed" })).toBeChecked();
+  await app.$("influence-chip-sleep").click();
+  await app.$("log-mood-button").click();
+  await expect(page).toHaveURL(/\/mood$/);
+  await page.reload();
+  await expect(app.$("mood-hero-face")).toBeVisible();
+});
+
+test("a journal entry is kept and found", async ({ app, page }) => {
+  await app.openSignedIn("/journal/new");
+  await page.locator("textarea:visible").fill("Rain on the window all morning.");
+  await app.$("save-button").click();
+  await expect(page).toHaveURL(/\/journal$/);
+  await page.reload();
+  await page.getByText("Rain on the window").first().click();
+  await expect(page).toHaveURL(/\/journal\/[\w-]+$/);
+  await page.goto("/search");
+  await app.$("search-input").fill("window");
+  await expect(page.getByText(/Rain on the window/).last()).toBeVisible();
+  // What someone searches for is nobody's business, the browser history included.
+  expect(page.url()).toMatch(/\/search$/);
+});
+
+test("a night is kept", async ({ app, page }) => {
+  await app.openSignedIn("/sleep/log");
+  await page.getByRole("radio", { name: "Deep" }).click();
+  await expect(page.getByRole("radio", { name: "Deep" })).toBeChecked();
+  await app.$("save-button").click();
+  await expect(page).toHaveURL(/\/sleep$/);
+  await page.reload();
+  await expect(page.getByText(/7h|8h/).first()).toBeVisible();
+});
+
+test("a conversation answers, and is there again", async ({ app, page }) => {
+  await app.openSignedIn("/chat");
+  await page.getByLabel("Start a new conversation").last().click();
+  await app.$("message-input-field").fill("I had a long day");
+  await app.$("message-input-send-button").click();
+  await expect(app.$("message-input-field")).toHaveValue("");
+  await page.reload();
+  await expect(page.getByText("I had a long day").last()).toBeVisible();
+});
+
+test("words that sound like a crisis bring up help at once", async ({ app, page }) => {
+  await app.openSignedIn("/chat");
+  await page.getByLabel("Start a new conversation").last().click();
+  await app.$("message-input-field").fill("I want to end my life");
+  await app.$("message-input-send-button").click();
+  await expect(app.$("call-988-button")).toBeVisible();
+});
+
+test("everything can be taken along and erased", async ({ app, page }) => {
+  await app.openSignedIn("/journal/new");
+  await page.locator("textarea:visible").fill("Something private.");
+  await app.$("save-button").click();
+  await expect(page).toHaveURL(/\/journal$/);
+  await page.goto("/profile/account");
+  const download = page.waitForEvent("download");
+  await app.$("row-export-data").click();
+  const stream = await (await download).createReadStream();
+  let json = "";
+  for await (const chunk of stream) json += String(chunk);
+  expect(JSON.parse(json).journal_entries[0].body).toBe("Something private.");
+  await app.$("row-delete-data").click();
+  await page.getByText("Delete", { exact: true }).last().click();
+  await expect(page).toHaveURL(/\/auth/);
+  const left = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        const request = indexedDB.open("solace-storage", 1);
+        request.onsuccess = () => {
+          const all = request.result.transaction("databases").objectStore("databases").getAll();
+          all.onsuccess = () =>
+            resolve(
+              (all.result as { bytes: Uint8Array }[])
+                .map(({ bytes }) => new TextDecoder("latin1").decode(bytes))
+                .join(""),
+            );
+        };
+      }),
+  );
+  expect(left).not.toContain("Something private.");
+});

@@ -9,6 +9,7 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { FAQAccordionProps } from "./FAQAccordion.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 export function FAQAccordion({
   id,
@@ -27,7 +28,7 @@ export function FAQAccordion({
       testID={testID}
       accessibilityLabel={accessibilityLabel || `FAQ: ${question}`}
       accessibilityRole="button"
-      accessibilityState={{ expanded: isExpanded }}
+      {...a11yState({ expanded: isExpanded }, "button")}
       style={[styles.container, style]}
       onPress={handlePress}
       activeOpacity={0.7}

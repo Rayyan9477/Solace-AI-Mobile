@@ -17,6 +17,7 @@ import {
   type IconTileHue,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 export const SLEEP_RANGES = [
   { days: 7, label: "7 days" },
@@ -102,7 +103,7 @@ export function SleepInsightsScreen({
                 testID={`range-${days}`}
                 onPress={() => onRangeChange(days)}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: selected }}
+                {...a11yState({ checked: selected }, "radio")}
                 accessibilityLabel={label}
                 style={[
                   styles.range,

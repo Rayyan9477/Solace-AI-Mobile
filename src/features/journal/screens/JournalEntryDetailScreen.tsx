@@ -174,7 +174,6 @@ export function JournalEntryDetailScreen({
           <View
             style={styles.tagRow}
             testID="tag-row"
-            accessibilityRole="list"
             accessibilityLabel="Tags"
           >
             {entry.tags.map((tag) => (
@@ -274,7 +273,7 @@ const styles = StyleSheet.create({
   },
   metadataAccent: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
   },
   metadataDivider: {
     marginTop: 24,
@@ -287,7 +286,7 @@ const styles = StyleSheet.create({
   },
   metadataText: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
   },
   miniHeader: {
     alignItems: "center",
@@ -307,7 +306,7 @@ const styles = StyleSheet.create({
   },
   moodTime: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
   },
   paragraph: {
     fontFamily: "Inter_400Regular",

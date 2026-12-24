@@ -41,6 +41,7 @@ import { useRepositories } from "../../providers/RepositoryProvider";
 import { closeFlow } from "../closeFlow";
 import { practiceRoute } from "../practiceRoute";
 import { useStoredData } from "../useStoredData";
+import { a11yState } from "@/shared/utils/a11y";
 
 type Props<Route extends keyof MindfulStackParamList> = NativeStackScreenProps<
   MindfulStackParamList,
@@ -272,7 +273,7 @@ function PatternChoice({
             testID={`pattern-${id}`}
             onPress={() => onSelect(id)}
             accessibilityRole="radio"
-            accessibilityState={{ checked }}
+            {...a11yState({ checked }, "radio")}
             style={[
               styles.choice,
               { borderColor: checked ? palette.aurora[300] : palette.midnight[600] },

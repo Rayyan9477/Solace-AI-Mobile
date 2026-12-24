@@ -131,6 +131,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
       <View>
         <View
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           style={
             {
@@ -144,6 +145,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
         >
           <View
             accessibilityElementsHidden={true}
+            aria-hidden={true}
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
             style={
@@ -241,6 +243,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
           </View>
           <View
             accessibilityElementsHidden={true}
+            aria-hidden={true}
             importantForAccessibility="no-hide-descendants"
             style={
               [
@@ -397,6 +400,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             >
               <View
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
                 pointerEvents="none"
                 style={
@@ -520,6 +524,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               >
                 <View
                   accessibilityElementsHidden={true}
+                  aria-hidden={true}
                   importantForAccessibility="no-hide-descendants"
                   style={
                     [
@@ -557,7 +562,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {

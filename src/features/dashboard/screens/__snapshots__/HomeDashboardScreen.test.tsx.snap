@@ -58,7 +58,7 @@ exports[`2. matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -129,6 +129,7 @@ exports[`2. matches snapshot 1`] = `
               accessibilityElementsHidden={true}
               accessibilityRole="none"
               allowFontScaling={false}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               selectable={false}
               style={
@@ -326,7 +327,7 @@ exports[`2. matches snapshot 1`] = `
                   testID="mood-selector"
                 >
                   <View
-                    accessibilityLabel="Mood level 1"
+                    accessibilityLabel="Struggling"
                     accessibilityRole="radio"
                     accessibilityState={
                       {
@@ -371,13 +372,7 @@ exports[`2. matches snapshot 1`] = `
                     testID="mood-face-1"
                   >
                     <View
-                      accessibilityLabel="Struggling mood"
-                      accessibilityRole="button"
-                      accessibilityState={
-                        {
-                          "selected": false,
-                        }
-                      }
+                      aria-hidden={true}
                       style={
                         [
                           {
@@ -603,7 +598,7 @@ exports[`2. matches snapshot 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityLabel="Mood level 2"
+                    accessibilityLabel="Down"
                     accessibilityRole="radio"
                     accessibilityState={
                       {
@@ -648,13 +643,7 @@ exports[`2. matches snapshot 1`] = `
                     testID="mood-face-2"
                   >
                     <View
-                      accessibilityLabel="Down mood"
-                      accessibilityRole="button"
-                      accessibilityState={
-                        {
-                          "selected": false,
-                        }
-                      }
+                      aria-hidden={true}
                       style={
                         [
                           {
@@ -850,7 +839,7 @@ exports[`2. matches snapshot 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityLabel="Mood level 3"
+                    accessibilityLabel="Neutral"
                     accessibilityRole="radio"
                     accessibilityState={
                       {
@@ -895,13 +884,7 @@ exports[`2. matches snapshot 1`] = `
                     testID="mood-face-3"
                   >
                     <View
-                      accessibilityLabel="Neutral mood"
-                      accessibilityRole="button"
-                      accessibilityState={
-                        {
-                          "selected": false,
-                        }
-                      }
+                      aria-hidden={true}
                       style={
                         [
                           {
@@ -1096,7 +1079,7 @@ exports[`2. matches snapshot 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityLabel="Mood level 4"
+                    accessibilityLabel="Content"
                     accessibilityRole="radio"
                     accessibilityState={
                       {
@@ -1141,13 +1124,7 @@ exports[`2. matches snapshot 1`] = `
                     testID="mood-face-4"
                   >
                     <View
-                      accessibilityLabel="Content mood"
-                      accessibilityRole="button"
-                      accessibilityState={
-                        {
-                          "selected": false,
-                        }
-                      }
+                      aria-hidden={true}
                       style={
                         [
                           {
@@ -1335,7 +1312,7 @@ exports[`2. matches snapshot 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityLabel="Mood level 5"
+                    accessibilityLabel="Overjoyed"
                     accessibilityRole="radio"
                     accessibilityState={
                       {
@@ -1380,13 +1357,7 @@ exports[`2. matches snapshot 1`] = `
                     testID="mood-face-5"
                   >
                     <View
-                      accessibilityLabel="Overjoyed mood"
-                      accessibilityRole="button"
-                      accessibilityState={
-                        {
-                          "selected": false,
-                        }
-                      }
+                      aria-hidden={true}
                       style={
                         [
                           {
@@ -1707,7 +1678,7 @@ exports[`2. matches snapshot 1`] = `
                       style={
                         [
                           {
-                            "fontSize": 10,
+                            "fontSize": 11,
                             "lineHeight": 12,
                           },
                           {
@@ -1785,7 +1756,7 @@ exports[`2. matches snapshot 1`] = `
                       [
                         {
                           "fontFamily": "FiraCode_400Regular",
-                          "fontSize": 10,
+                          "fontSize": 11,
                           "marginTop": 6,
                         },
                         {
@@ -1917,7 +1888,7 @@ exports[`2. matches snapshot 1`] = `
                       style={
                         [
                           {
-                            "fontSize": 10,
+                            "fontSize": 11,
                             "lineHeight": 12,
                           },
                           {
@@ -2081,7 +2052,6 @@ exports[`2. matches snapshot 1`] = `
           </View>
         </View>
         <RCTScrollView
-          accessibilityRole="list"
           contentContainerStyle={
             {
               "paddingRight": 8,
@@ -2173,7 +2143,7 @@ exports[`2. matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontSize": 10,
+                        "fontSize": 11,
                         "lineHeight": 12,
                       },
                       {
@@ -2218,6 +2188,7 @@ exports[`2. matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [
@@ -2237,12 +2208,13 @@ exports[`2. matches snapshot 1`] = `
                       accessibilityElementsHidden={true}
                       accessibilityRole="none"
                       allowFontScaling={false}
+                      aria-hidden={true}
                       importantForAccessibility="no-hide-descendants"
                       selectable={false}
                       style={
                         [
                           {
-                            "color": "#7C8AA6",
+                            "color": "#161D3D",
                             "fontSize": 10,
                           },
                           undefined,
@@ -2358,7 +2330,7 @@ exports[`2. matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontSize": 10,
+                        "fontSize": 11,
                         "lineHeight": 12,
                       },
                       {
@@ -2403,6 +2375,7 @@ exports[`2. matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [
@@ -2422,12 +2395,13 @@ exports[`2. matches snapshot 1`] = `
                       accessibilityElementsHidden={true}
                       accessibilityRole="none"
                       allowFontScaling={false}
+                      aria-hidden={true}
                       importantForAccessibility="no-hide-descendants"
                       selectable={false}
                       style={
                         [
                           {
-                            "color": "#7C8AA6",
+                            "color": "#161D3D",
                             "fontSize": 10,
                           },
                           undefined,
@@ -2543,7 +2517,7 @@ exports[`2. matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontSize": 10,
+                        "fontSize": 11,
                         "lineHeight": 12,
                       },
                       {
@@ -2588,6 +2562,7 @@ exports[`2. matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [
@@ -2607,12 +2582,13 @@ exports[`2. matches snapshot 1`] = `
                       accessibilityElementsHidden={true}
                       accessibilityRole="none"
                       allowFontScaling={false}
+                      aria-hidden={true}
                       importantForAccessibility="no-hide-descendants"
                       selectable={false}
                       style={
                         [
                           {
-                            "color": "#7C8AA6",
+                            "color": "#161D3D",
                             "fontSize": 10,
                           },
                           undefined,

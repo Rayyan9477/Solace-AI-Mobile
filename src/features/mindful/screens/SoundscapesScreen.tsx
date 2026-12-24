@@ -29,6 +29,7 @@ import {
   GlassCard,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -139,7 +140,7 @@ export function SoundscapesScreen({
       <View
         style={styles.smokeWrap}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob size={180} tint="lavender" opacity={0.5} />
@@ -196,7 +197,7 @@ export function SoundscapesScreen({
             <View style={styles.nowRow}>
               <View
                 style={styles.nowArt}
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               >
                 <LinearGradient
@@ -254,7 +255,7 @@ export function SoundscapesScreen({
         ) : null}
 
         {/* Sound grid */}
-        <View testID="soundscapes-grid" style={styles.grid} accessibilityRole="list">
+        <View testID="soundscapes-grid" style={styles.grid}>
           {sounds.map((sound) => {
             const isActive = nowPlaying?.id === sound.id;
             const colors = gradientFor(sound.gradient);
@@ -265,7 +266,7 @@ export function SoundscapesScreen({
                 onPress={() => onSelectSound(sound.id)}
                 accessibilityRole="button"
                 accessibilityLabel={`${sound.title}, ${sound.duration}`}
-                accessibilityState={{ selected: isActive }}
+                {...a11yState({ selected: isActive }, "button")}
                 activeOpacity={0.85}
                 style={[
                   styles.tile,
@@ -287,7 +288,7 @@ export function SoundscapesScreen({
                     { backgroundColor: `${palette.warm[50]}${palette.alpha[10]}` },
                   ]}
                   pointerEvents="none"
-                  accessibilityElementsHidden
+                  accessibilityElementsHidden aria-hidden
                   importantForAccessibility="no-hide-descendants"
                 />
 
@@ -320,7 +321,7 @@ export function SoundscapesScreen({
                   <View
                     testID={`sound-active-indicator-${sound.id}`}
                     style={styles.activeIcon}
-                    accessibilityElementsHidden
+                    accessibilityElementsHidden aria-hidden
                     importantForAccessibility="no-hide-descendants"
                   >
                     <AppIcon name="volume-2" size={14} color={palette.warm[50]} />
@@ -405,7 +406,7 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   nowMeta: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   nowPlayBtn: {
@@ -448,7 +449,7 @@ const styles = StyleSheet.create({
     width: "48%",
   },
   tileDuration: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   tileFooter: {

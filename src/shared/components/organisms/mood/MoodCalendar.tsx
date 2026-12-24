@@ -33,6 +33,7 @@ import {
   getStatusColor,
 } from "./MoodCalendar.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Get month name from date
@@ -75,7 +76,7 @@ function DayCell({
       activeOpacity={0.7}
       accessibilityRole="button"
       accessibilityLabel={`${monthName} ${day.dayOfMonth}, ${statusLabel}`}
-      accessibilityState={{ selected: isSelected }}
+      {...a11yState({ selected: isSelected }, "button")}
       style={[
         styles.dayCell,
         { backgroundColor },

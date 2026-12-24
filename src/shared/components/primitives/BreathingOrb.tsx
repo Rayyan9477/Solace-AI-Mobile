@@ -130,7 +130,7 @@ export function BreathingOrb({
       pointerEvents="none"
       accessibilityRole={isAnnounced ? "image" : undefined}
       accessibilityLabel={accessibilityLabel}
-      accessibilityElementsHidden={!isAnnounced}
+      accessibilityElementsHidden={!isAnnounced} aria-hidden={!isAnnounced}
       importantForAccessibility={isAnnounced ? "yes" : "no-hide-descendants"}
       style={[{ width: size, height: size }, style]}
     >

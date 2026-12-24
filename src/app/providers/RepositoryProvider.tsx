@@ -109,7 +109,15 @@ export function RepositoryProvider(
     let cancelled = false;
 
     // Drop the previous account's data at once, not when the next one is ready.
-    setRepos(NOOP_REPOSITORIES);
+    let open: (repositories: Repositories) => void = () => undefined;
+    let giveUp: (reason: Error) => void = () => undefined;
+    const opened = new Promise<Repositories>((resolve, reject) => {
+      open = resolve;
+      giveUp = reject;
+    });
+    // Whoever waits for it hears of a failure. If nobody does, that is fine.
+    opened.catch(() => undefined);
+    setRepos(createWaitingRepositories(opened));
 
     (async () => {
       try {
@@ -124,7 +132,7 @@ export function RepositoryProvider(
           // launch.
         }
         if (cancelled) return;
-        setRepos({
+        const repositories: Repositories = {
           mood: createSqliteMoodRepository(db),
           journal: createSqliteJournalRepository(db),
           sleep: createSqliteSleepRepository(db),
@@ -139,11 +147,14 @@ export function RepositoryProvider(
           isReady: true,
           failed: false,
           retry: () => undefined,
-        });
+        };
+        open(repositories);
+        setRepos(repositories);
       } catch (err) {
         // Keep the no-op repositories, so that what needs no storage (crisis
         // support above all) still works. `AppNotices` tells the person.
         logSilentFailure("openDatabase", err);
+        giveUp(new Error("The storage could not be opened"));
         if (cancelled) return;
         setRepos({
           ...NOOP_REPOSITORIES,
@@ -154,6 +165,8 @@ export function RepositoryProvider(
     })();
     return () => {
       cancelled = true;
+      // What was meant for one account must not end up in the next one's.
+      giveUp(new Error("Another account's storage was opened"));
     };
   }, [attempt, databaseName]);
 
@@ -178,6 +191,35 @@ export function useRepositories(): Repositories {
 /** Exported for tests + other providers that need the bare no-op surface. */
 export function getNoopRepositories(): Repositories {
   return NOOP_REPOSITORIES;
+}
+
+const WAITING = ["mood", "journal", "sleep", "chat", "settings", "mindful", "thoughts", "inbox"] as const;
+/** Reads answer "nothing yet" at once; pages load again when it is ready. */
+const WRITES = /^(create|update|delete|set|save|append|add|mark)/;
+
+/**
+ * Stands in while the storage opens, which can take seconds on a slow phone.
+ * Something saved meanwhile is saved as soon as it can be, instead of failing.
+ */
+function createWaitingRepositories(opened: Promise<Repositories>): Repositories {
+  const waiting = { ...NOOP_REPOSITORIES } as Record<string, unknown>;
+  for (const name of WAITING) {
+    waiting[name] = new Proxy(NOOP_REPOSITORIES[name], {
+      get(target, method) {
+        if (typeof method !== "string" || !WRITES.test(method)) {
+          return Reflect.get(target, method);
+        }
+        return async (...args: unknown[]) => {
+          const repository = (await opened)[name] as unknown as Record<
+            string,
+            (...values: unknown[]) => unknown
+          >;
+          return repository[method]!(...args);
+        };
+      },
+    });
+  }
+  return waiting as unknown as Repositories;
 }
 
 function buildNoopRepositories(): Repositories {

@@ -40,6 +40,7 @@ import {
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -295,7 +296,7 @@ export function VoiceSessionScreen({
           onPress={onTogglePause}
           accessibilityRole="button"
           accessibilityLabel={pauseLabel}
-          accessibilityState={{ selected: isPaused }}
+          {...a11yState({ selected: isPaused }, "button")}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           style={[
             styles.controlButton,

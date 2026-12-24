@@ -486,7 +486,7 @@ export function SearchResultsScreen({
                         sectionStyles.accentBar,
                         { backgroundColor: palette.lavender[300] },
                       ]}
-                      accessibilityElementsHidden
+                      accessibilityElementsHidden aria-hidden
                       importantForAccessibility="no-hide-descendants"
                     />
                     <View style={sectionStyles.journalBody}>

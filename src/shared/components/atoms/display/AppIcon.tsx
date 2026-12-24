@@ -47,6 +47,8 @@ export const AppIcon: React.FC<AppIconProps> = ({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={accessibilityLabel ? "image" : "none"}
       accessibilityElementsHidden={!accessibilityLabel}
+      // A glyph from an icon font, which would be read out as a strange letter.
+      aria-hidden={accessibilityLabel ? undefined : true}
       importantForAccessibility={accessibilityLabel ? "yes" : "no-hide-descendants"}
     />
   );

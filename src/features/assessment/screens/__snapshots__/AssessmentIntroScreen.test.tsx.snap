@@ -105,7 +105,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
         style={
           [
             {
-              "fontSize": 10,
+              "fontSize": 11,
               "lineHeight": 12,
             },
             {
@@ -154,6 +154,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             accessibilityElementsHidden={false}
             accessibilityLabel="Assessment shield"
             accessibilityRole="image"
+            aria-hidden={false}
             importantForAccessibility="yes"
             style={
               [
@@ -178,7 +179,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -279,6 +280,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             >
               <View
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
                 style={
                   [
@@ -337,6 +339,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             >
               <View
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
                 style={
                   [
@@ -395,6 +398,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             >
               <View
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no-hide-descendants"
                 style={
                   [

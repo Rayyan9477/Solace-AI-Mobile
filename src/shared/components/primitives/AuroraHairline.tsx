@@ -46,7 +46,7 @@ export function AuroraHairline({
   return (
     <View
       testID={testID}
-      accessibilityElementsHidden
+      accessibilityElementsHidden aria-hidden
       importantForAccessibility="no-hide-descendants"
       style={[styles.container, { height: thickness, marginHorizontal: inset }, style]}
     >

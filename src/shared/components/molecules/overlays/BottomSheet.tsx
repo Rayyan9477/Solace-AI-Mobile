@@ -149,7 +149,6 @@ export function BottomSheet({
         <View
           testID={testID ? `${testID}-container` : "sheet-container"}
           style={[styles.sheet, sheetHeightStyle, style]}
-          accessible
           accessibilityLabel={sheetAccessibilityLabel}
           accessibilityViewIsModal
           {...WEB_ARIA_MODAL}

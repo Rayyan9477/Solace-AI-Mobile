@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.midnight[600],
     borderRadius: 8,
     color: palette.warm[50],
-    fontSize: 10,
+    fontSize: 11,
     paddingHorizontal: 6,
     paddingVertical: 2,
   },

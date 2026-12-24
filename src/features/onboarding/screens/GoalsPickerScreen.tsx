@@ -28,6 +28,7 @@ import {
   IconTile,
 } from "@/shared/components/primitives";
 import type { IconTileHue } from "@/shared/components/primitives";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -209,7 +210,7 @@ export function GoalsPickerScreen({
                 onPress={() => handleTilePress(goal.id)}
                 accessibilityRole="checkbox"
                 accessibilityLabel={goal.label}
-                accessibilityState={{ checked: isSelected }}
+                {...a11yState({ checked: isSelected }, "checkbox")}
                 activeOpacity={0.8}
               >
                 <GlassCard

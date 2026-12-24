@@ -28,6 +28,7 @@ import {
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yValue } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -150,7 +151,7 @@ export function OnboardingCarouselScreen({
         {/* Hero illustration */}
         <View
           style={styles.heroArea}
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         >
           {/* Ambient SmokeBlob */}
@@ -214,7 +215,7 @@ export function OnboardingCarouselScreen({
         <View
           style={styles.dotsRow}
           accessibilityRole="progressbar"
-          accessibilityValue={{ min: 0, max: STEP_COUNT - 1, now: currentStep }}
+          {...a11yValue({ min: 0, max: STEP_COUNT - 1, now: currentStep })}
           accessibilityLabel={`Step ${currentStep + 1} of ${STEP_COUNT}`}
         >
           {STEPS.map((_, i) => {

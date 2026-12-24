@@ -31,6 +31,7 @@ import Svg, {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yValue } from "@/shared/utils/a11y";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -93,7 +94,7 @@ export function ScoreRing({
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={{ min: 0, max: 100, now: clamped }}
+      {...a11yValue({ min: 0, max: 100, now: clamped })}
       style={[{ width: size, height: size }, styles.container, style]}
     >
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>

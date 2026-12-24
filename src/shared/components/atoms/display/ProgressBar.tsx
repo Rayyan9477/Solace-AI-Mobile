@@ -18,6 +18,7 @@ import { View, Text, StyleSheet, Animated, Easing } from "react-native";
 import type { ProgressBarProps, ProgressBarVariant, ProgressBarSize } from "./ProgressBar.types";
 import { palette } from "../../../theme";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
+import { a11yValue } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -126,11 +127,11 @@ export function ProgressBar({
         testID={testID}
         accessibilityRole="progressbar"
         accessibilityLabel={accessibilityLabel}
-        accessibilityValue={{
+        {...a11yValue({
           min: 0,
           max: 100,
           now: Math.round(clampedValue),
-        }}
+        })}
         style={[
           styles.track,
           {

@@ -30,6 +30,7 @@ import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 export interface SkeletonShimmerProps {
   width: number | "100%";
@@ -92,7 +93,7 @@ export function SkeletonShimmer({
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ busy: true }}
+      {...a11yState({ busy: true }, "progressbar")}
       style={[
         {
           width,

@@ -73,7 +73,7 @@ export function ConcentricRings({
       testID={testID}
       accessibilityRole={isAnnounced ? "image" : undefined}
       accessibilityLabel={accessibilityLabel}
-      accessibilityElementsHidden={!isAnnounced}
+      accessibilityElementsHidden={!isAnnounced} aria-hidden={!isAnnounced}
       importantForAccessibility={isAnnounced ? "yes" : "no-hide-descendants"}
       style={[{ width: size, height: size }, styles.container, style]}
     >

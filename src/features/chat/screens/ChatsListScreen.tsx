@@ -32,6 +32,7 @@ import {
 import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -105,7 +106,7 @@ function ConversationRow({
       onPress={() => onPress(item.id)}
       accessibilityRole="button"
       accessibilityLabel={a11yLabel}
-      accessibilityState={{ selected }}
+      {...a11yState({ selected }, "button")}
       activeOpacity={0.85}
       style={rowStyles.touchable}
       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
@@ -116,7 +117,7 @@ function ConversationRow({
       >
         <View
           style={[rowStyles.accentBar, { backgroundColor: accentBar }]}
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         />
 
@@ -127,7 +128,7 @@ function ConversationRow({
               rowStyles.iconTile,
               { backgroundColor: tileBg, borderColor: tileBorder },
             ]}
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             <View style={[rowStyles.iconBg, { backgroundColor: accentBg }]} />
@@ -344,7 +345,6 @@ export function ChatsListScreen({
         {/* Conversation list */}
         <View
           testID="conversation-list"
-          accessibilityRole="list"
           accessibilityLabel="Conversation list"
           style={styles.list}
         >
@@ -495,7 +495,7 @@ const rowStyles = StyleSheet.create({
   },
   dot: {
     fontFamily: "Inter_400Regular",
-    fontSize: 9,
+    fontSize: 11,
     opacity: 0.5,
   },
   footerRow: {
@@ -525,7 +525,7 @@ const rowStyles = StyleSheet.create({
   },
   meta: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 9,
+    fontSize: 11,
   },
   metaRight: {
     marginLeft: "auto",
@@ -538,7 +538,7 @@ const rowStyles = StyleSheet.create({
   },
   tag: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: "500",
     letterSpacing: 1,
   },

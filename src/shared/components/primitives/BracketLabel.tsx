@@ -74,7 +74,7 @@ const COLOR_FOR_VARIANT: Readonly<
 
 const styles = StyleSheet.create({
   base: {
-    fontSize: 10,
+    fontSize: 11,
     lineHeight: 12,
   },
 });

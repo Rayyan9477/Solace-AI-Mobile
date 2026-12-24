@@ -30,6 +30,7 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import {
   AuroraHairline,
   BracketLabel,
+  MOOD_LABELS,
   MoodFace,
   MOOD_LEVELS,
   type MoodLevel,
@@ -37,6 +38,7 @@ import {
 import { HashtagChip } from "@/shared/components/molecules/chips/HashtagChip";
 import { SuggestionCard } from "@/shared/components/molecules/cards/SuggestionCard";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -72,7 +74,7 @@ export interface TextJournalComposerScreenProps {
    * `CrisisModal`. Save is NOT blocked — both happen.
    */
   onCrisisDetected?: (body: string) => void;
-  /** Toolbar handlers (optional — buttons render disabled if not provided) */
+  /** Each button is only there with something to do. */
   onBoldPress?: () => void;
   onItalicPress?: () => void;
   onListPress?: () => void;
@@ -221,8 +223,8 @@ export function TextJournalComposerScreen({
                   testID={`mood-level-${level}`}
                   onPress={() => handleMoodPress(level)}
                   accessibilityRole="radio"
-                  accessibilityLabel={`Mood level ${level}`}
-                  accessibilityState={{ checked: isSelected }}
+                  accessibilityLabel={MOOD_LABELS[level]}
+                  {...a11yState({ checked: isSelected }, "radio")}
                   style={[
                     styles.moodButton,
                     isSelected && styles.moodButtonSelected,
@@ -325,60 +327,65 @@ export function TextJournalComposerScreen({
         accessibilityRole="none"
         accessibilityLabel="Formatting toolbar"
       >
+        {onBoldPress ? (
         <TouchableOpacity
           testID="toolbar-bold"
           onPress={onBoldPress}
-          disabled={!onBoldPress}
           accessibilityRole="button"
           accessibilityLabel="Bold"
           style={styles.toolbarButton}
         >
           <AppIcon name="bold" size={18} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : null}
 
+        {onItalicPress ? (
         <TouchableOpacity
           testID="toolbar-italic"
           onPress={onItalicPress}
-          disabled={!onItalicPress}
           accessibilityRole="button"
           accessibilityLabel="Italic"
           style={styles.toolbarButton}
         >
           <AppIcon name="italic" size={18} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : null}
 
+        {onListPress ? (
         <TouchableOpacity
           testID="toolbar-list"
           onPress={onListPress}
-          disabled={!onListPress}
           accessibilityRole="button"
           accessibilityLabel="List"
           style={styles.toolbarButton}
         >
           <AppIcon name="list" size={18} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : null}
 
+        {onImagePress ? (
         <TouchableOpacity
           testID="toolbar-image"
           onPress={onImagePress}
-          disabled={!onImagePress}
           accessibilityRole="button"
           accessibilityLabel="Insert image"
           style={styles.toolbarButton}
         >
           <AppIcon name="image" size={18} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : null}
 
+        {onMicPress ? (
         <TouchableOpacity
           testID="toolbar-mic"
           onPress={onMicPress}
-          disabled={!onMicPress}
           accessibilityRole="button"
           accessibilityLabel="Voice to text"
           style={styles.toolbarButton}
         >
           <AppIcon name="mic" size={18} color={palette.warm[400]} />
         </TouchableOpacity>
+        ) : null}
 
         <View style={styles.toolbarSpacer} />
 
@@ -550,7 +557,7 @@ const styles = StyleSheet.create({
   },
   wordCount: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     paddingRight: 4,
   },
 });

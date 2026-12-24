@@ -42,6 +42,7 @@ exports[`MetricGrid renders snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         style={
           [
@@ -61,12 +62,13 @@ exports[`MetricGrid renders snapshot 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
             [
               {
-                "color": "#8AA3FF",
+                "color": "#161D3D",
                 "fontSize": 16,
               },
               undefined,
@@ -247,6 +249,7 @@ exports[`MetricGrid renders snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         style={
           [
@@ -266,12 +269,13 @@ exports[`MetricGrid renders snapshot 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
             [
               {
-                "color": "#F4A77E",
+                "color": "#161D3D",
                 "fontSize": 16,
               },
               undefined,
@@ -452,6 +456,7 @@ exports[`MetricGrid renders snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         style={
           [
@@ -471,12 +476,13 @@ exports[`MetricGrid renders snapshot 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
             [
               {
-                "color": "#9BC4B0",
+                "color": "#161D3D",
                 "fontSize": 16,
               },
               undefined,
@@ -583,6 +589,7 @@ exports[`MetricGrid renders snapshot 1`] = `
     >
       <View
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         style={
           [
@@ -602,12 +609,13 @@ exports[`MetricGrid renders snapshot 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
             [
               {
-                "color": "#A89AE0",
+                "color": "#161D3D",
                 "fontSize": 16,
               },
               undefined,

@@ -30,6 +30,7 @@ import type {
   HeaderAction,
 } from "./Header.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -227,7 +228,7 @@ export function Header({
         disabled={action.disabled}
         accessibilityRole="button"
         accessibilityLabel={action.accessibilityLabel}
-        accessibilityState={{ disabled: action.disabled }}
+        {...a11yState({ disabled: action.disabled }, "button")}
         hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
         style={({ pressed }) => [
           styles.actionButton,
@@ -332,7 +333,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: colors.badgeText,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: "700",
   },
   centerContent: {

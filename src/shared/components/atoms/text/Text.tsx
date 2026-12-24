@@ -37,7 +37,7 @@ const variantStyles: Record<TextVariant, VariantStyle> = {
   body1: { fontSize: 16, fontWeight: "400", lineHeight: 24 },
   body2: { fontSize: 14, fontWeight: "400", lineHeight: 20 },
   caption: { fontSize: 12, fontWeight: "400", lineHeight: 16 },
-  overline: { fontSize: 10, fontWeight: "500", lineHeight: 14 },
+  overline: { fontSize: 11, fontWeight: "500", lineHeight: 14 },
   button: { fontSize: 14, fontWeight: "600", lineHeight: 20 },
   link: { fontSize: 14, fontWeight: "500", lineHeight: 20 },
 };

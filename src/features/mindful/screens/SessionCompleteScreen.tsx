@@ -94,7 +94,7 @@ export function SessionCompleteScreen({
       <View
         style={[styles.decoBlobWrap, styles.decoBlobLeft]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <BreathingOrb size={260} tint="cool" />
@@ -102,7 +102,7 @@ export function SessionCompleteScreen({
       <View
         style={[styles.decoBlobWrap, styles.decoBlobRight]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob size={180} tint="peach" opacity={0.5} />
@@ -132,7 +132,7 @@ export function SessionCompleteScreen({
           testID="wave-illustration"
           style={styles.waveWrap}
           pointerEvents="none"
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         >
           {[0.6, 0.85, 1, 0.85, 0.6].map((h, i) => (
@@ -173,7 +173,7 @@ export function SessionCompleteScreen({
           <View
             style={[styles.sparkle, styles.sparkleTopRight]}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             <AppIcon name="sparkles" size={14} color={palette.peach[300]} />
@@ -181,7 +181,7 @@ export function SessionCompleteScreen({
           <View
             style={[styles.sparkle, styles.sparkleBottomLeft]}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             <AppIcon name="sparkles" size={12} color={palette.aurora[300]} />
@@ -189,7 +189,7 @@ export function SessionCompleteScreen({
           <View
             style={[styles.sparkle, styles.sparkleMidRight]}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           >
             <AppIcon name="sparkles" size={10} color={palette.lavender[300]} />
@@ -415,12 +415,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   statLabel: {
-    fontSize: 9,
+    fontSize: 11,
     marginTop: 4,
     textAlign: "center",
   },
   statUnit: {
-    fontSize: 10,
+    fontSize: 11,
   },
   statValue: {
     fontSize: 22,

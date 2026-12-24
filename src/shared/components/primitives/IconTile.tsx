@@ -43,8 +43,8 @@ export interface IconTileProps {
   /** Palette hue family. Default "sage". */
   hue?: IconTileHue;
   /**
-   * `soft`  — palette[hue][100] background (light wash, icon uses [300] color).
-   * `solid` — palette[hue][300] background (full color, icon uses warm[50]).
+   * `soft`  — palette[hue][100] background (light wash).
+   * `solid` — palette[hue][300] background (full color).
    * Default "soft".
    */
   variant?: "soft" | "solid";
@@ -95,24 +95,16 @@ export function IconTile({
     midnight: palette.midnight[600],
   };
 
-  const ICON_SOFT: Record<IconTileHue, string> = {
-    sage: palette.sage[300],
-    aurora: palette.aurora[300],
-    peach: palette.peach[300],
-    lavender: palette.lavender[300],
-    warm: palette.warm[500],
-    midnight: palette.warm[50],
-  };
-
   const backgroundColor = variant === "solid" ? BG_SOLID[hue] : BG_SOFT[hue];
-  const iconColor = variant === "solid" ? palette.warm[50] : ICON_SOFT[hue];
+  // Dark on the light tiles. A tint on its own tint could hardly be seen.
+  const iconColor = hue === "midnight" ? palette.warm[50] : palette.midnight[700];
 
   return (
     <View
       testID={testID}
       accessibilityRole={isAnnounced ? "image" : undefined}
       accessibilityLabel={accessibilityLabel}
-      accessibilityElementsHidden={!isAnnounced}
+      accessibilityElementsHidden={!isAnnounced} aria-hidden={!isAnnounced}
       importantForAccessibility={isAnnounced ? "yes" : "no-hide-descendants"}
       style={[
         {

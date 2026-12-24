@@ -25,6 +25,7 @@ import { LinearGradient } from "expo-linear-gradient";
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { a11yValue } from "@/shared/utils/a11y";
 
 export type StatBarVariant = "sage" | "peach" | "aurora" | "lavender";
 
@@ -72,7 +73,7 @@ export function StatBar({
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={{ min: 0, max: 100, now: clamped }}
+      {...a11yValue({ min: 0, max: 100, now: clamped })}
       style={[
         styles.track,
         { height, borderRadius: height / 2 },

@@ -136,6 +136,7 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
           accessibilityElementsHidden={false}
           accessibilityLabel="4-7-8 Breathing"
           accessibilityRole="image"
+          aria-hidden={false}
           importantForAccessibility="yes"
           style={
             [
@@ -155,12 +156,13 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
             accessibilityElementsHidden={true}
             accessibilityRole="none"
             allowFontScaling={false}
+            aria-hidden={true}
             importantForAccessibility="no-hide-descendants"
             selectable={false}
             style={
               [
                 {
-                  "color": "#8AA3FF",
+                  "color": "#161D3D",
                   "fontSize": 22,
                 },
                 undefined,
@@ -393,6 +395,7 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
           accessibilityElementsHidden={false}
           accessibilityLabel="4-7-8 Breathing"
           accessibilityRole="image"
+          aria-hidden={false}
           importantForAccessibility="yes"
           style={
             [
@@ -412,12 +415,13 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
             accessibilityElementsHidden={true}
             accessibilityRole="none"
             allowFontScaling={false}
+            aria-hidden={true}
             importantForAccessibility="no-hide-descendants"
             selectable={false}
             style={
               [
                 {
-                  "color": "#8AA3FF",
+                  "color": "#161D3D",
                   "fontSize": 22,
                 },
                 undefined,

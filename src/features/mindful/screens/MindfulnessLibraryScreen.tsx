@@ -29,6 +29,7 @@ import {
   GlassCard,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { a11yState } from "@/shared/utils/a11y";
 
 export type SessionHue = "sage" | "aurora" | "peach" | "lavender";
 
@@ -137,7 +138,7 @@ export function MindfulnessLibraryScreen({
       <View
         style={styles.glowWrap}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob size={320} tint="aurora" opacity={0.4} />
@@ -213,7 +214,7 @@ export function MindfulnessLibraryScreen({
               { backgroundColor: `${palette.warm[50]}${palette.alpha[5]}` },
             ]}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           />
 
@@ -262,7 +263,7 @@ export function MindfulnessLibraryScreen({
 
           <View
             testID="featured-play-button"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
             style={[styles.featuredPlay, { backgroundColor: palette.warm[50] }]}
           >
@@ -288,7 +289,7 @@ export function MindfulnessLibraryScreen({
                 onPress={() => onCategoryChange(cat.id)}
                 accessibilityRole="tab"
                 accessibilityLabel={cat.label}
-                accessibilityState={{ selected: active }}
+                {...a11yState({ selected: active }, "tab")}
                 style={[
                   styles.categoryPill,
                   active
@@ -342,7 +343,7 @@ export function MindfulnessLibraryScreen({
         </TouchableOpacity>
 
         {/* Sessions grid */}
-        <View testID="sessions-grid" style={styles.sessionsGrid} accessibilityRole="list">
+        <View testID="sessions-grid" style={styles.sessionsGrid}>
           {sessions.map((session) => {
             const tint = hueColor(session.hue);
             return (
@@ -433,7 +434,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   featuredChipText: {
-    fontSize: 10,
+    fontSize: 11,
   },
   featuredContent: {
     bottom: 0,
@@ -512,7 +513,7 @@ const styles = StyleSheet.create({
     width: "48%",
   },
   sessionDuration: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 2,
   },
   sessionIcon: {

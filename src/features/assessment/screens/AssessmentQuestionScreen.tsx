@@ -26,6 +26,7 @@ import {
   GlassCard,
   RingProgress,
 } from "@/shared/components/primitives";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -195,7 +196,7 @@ export function AssessmentQuestionScreen({
                 onPress={() => handleSelect(option.id)}
                 accessibilityRole="radio"
                 accessibilityLabel={option.label}
-                accessibilityState={{ checked: isSelected }}
+                {...a11yState({ checked: isSelected }, "radio")}
                 activeOpacity={0.8}
                 hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }}
               >

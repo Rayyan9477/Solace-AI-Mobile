@@ -15,13 +15,6 @@
     "test:ci": "jest --ci --coverage",
     "test:e2e": "detox test -c ios.sim.debug",
     "test:all": "npm run test:coverage",
-    "test:playwright": "playwright test",
-    "test:playwright:headed": "playwright test --headed",
-    "test:playwright:debug": "playwright test --debug",
-    "test:playwright:mobile": "playwright test --project=iphone-14-pro --project=samsung-galaxy-s21 --project=pixel-7",
-    "test:playwright:desktop": "playwright test --project=chromium-desktop --project=firefox-desktop --project=webkit-desktop",
-    "test:playwright:report": "playwright show-report",
-    "test:playwright:frontend": "cross-env SOLACE_BASE_URL=http://localhost:8081 playwright test tests/comprehensive-app-test.spec.js",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "typecheck": "tsc --noEmit",
@@ -30,7 +23,8 @@
     "prebuild": "expo prebuild",
     "prepare": "husky",
     "build:web": "node scripts/build-web.js",
-    "serve:web": "node scripts/serve-web.js"
+    "serve:web": "node scripts/serve-web.js",
+    "test:web": "playwright test"
   },
   "dependencies": {
     "@expo-google-fonts/fira-code": "^0.4.1",
@@ -74,6 +68,7 @@
     "sql.js": "1.17.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
     "@babel/core": "^7.25.9",
     "@playwright/test": "^1.54.1",
     "@testing-library/jest-native": "^5.4.3",

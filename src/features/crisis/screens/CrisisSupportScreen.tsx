@@ -154,14 +154,14 @@ export function CrisisSupportScreen({
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
         style={StyleSheet.absoluteFill}
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       />
 
       <View
         pointerEvents="none"
         style={styles.blobWrap}
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob
@@ -296,7 +296,7 @@ export function CrisisSupportScreen({
                   styles.peachFab,
                   { backgroundColor: palette.peach[300] },
                 ]}
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               >
                 <AppIcon name="phone" size={18} color={palette.midnight[950]} />
@@ -555,7 +555,7 @@ export function CrisisSupportScreen({
           <View style={styles.fallbackRow}>
             <View
               style={styles.fallbackBadgeWrap}
-              accessibilityElementsHidden
+              accessibilityElementsHidden aria-hidden
               importantForAccessibility="no-hide-descendants"
             >
               <LinearGradient
@@ -803,7 +803,7 @@ const styles = StyleSheet.create({
   },
   resourceCaption: {
     fontFamily: "Inter_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     lineHeight: 14,
     marginTop: 2,
   },

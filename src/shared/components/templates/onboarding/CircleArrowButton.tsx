@@ -7,6 +7,7 @@ import React from "react";
 import { Pressable, StyleSheet, type ViewStyle } from "react-native";
 import type { CircleArrowButtonProps } from "./OnboardingCarouselCard.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Simple arrow icon using Unicode characters
@@ -102,9 +103,9 @@ export function CircleArrowButton({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={direction === "right" ? "Double tap to go to next step" : "Double tap to go back"}
-      accessibilityState={{
+      {...a11yState({
         disabled,
-      }}
+      }, "button")}
       style={({ pressed }) => [buttonStyle, getPressedStyle(pressed), style]}
     >
       <ArrowIcon direction={direction} color={iconColor} />

@@ -7,7 +7,7 @@ exports[`BracketLabel snapshot renders a stable tree with defaults 1`] = `
   style={
     [
       {
-        "fontSize": 10,
+        "fontSize": 11,
         "lineHeight": 12,
       },
       {

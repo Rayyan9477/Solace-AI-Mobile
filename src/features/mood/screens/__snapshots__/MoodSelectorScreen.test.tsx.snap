@@ -35,6 +35,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       style={
@@ -115,6 +116,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           accessibilityElementsHidden={true}
           accessibilityRole="none"
           allowFontScaling={false}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           selectable={false}
           style={
@@ -273,7 +275,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
         <View
           accessibilityLabel="Mood intensity"
           accessibilityRole="radiogroup"
-          accessible={true}
           style={
             {
               "alignItems": "center",
@@ -605,7 +606,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           </Text>
           <View
             accessibilityLabel="What's influencing you? Select all that apply."
-            accessible={true}
+            role="group"
             style={
               {
                 "flexDirection": "row",
@@ -616,7 +617,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="influence-chips-grid"
           >
             <View
-              accessibilityLabel="hashtag Sleep"
+              accessibilityLabel="Sleep"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -670,7 +671,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -694,13 +695,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Sleep
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Work"
+              accessibilityLabel="Work"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -754,7 +754,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -778,13 +778,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Work
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Family"
+              accessibilityLabel="Family"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -838,7 +837,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -862,13 +861,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Family
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Exercise"
+              accessibilityLabel="Exercise"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -922,7 +920,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -946,13 +944,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Exercise
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Food"
+              accessibilityLabel="Food"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1006,7 +1003,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1030,13 +1027,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Food
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Weather"
+              accessibilityLabel="Weather"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1090,7 +1086,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1114,13 +1110,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Weather
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Friends"
+              accessibilityLabel="Friends"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1174,7 +1169,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1198,13 +1193,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Friends
                 </Text>
               </View>
             </View>
             <View
-              accessibilityLabel="hashtag Health"
+              accessibilityLabel="Health"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1258,7 +1252,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "borderRadius": 999,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 28,
+                      "height": 36,
                       "paddingHorizontal": 12,
                       "paddingVertical": 6,
                     },
@@ -1282,7 +1276,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     ]
                   }
                 >
-                  #
                   Health
                 </Text>
               </View>
@@ -1312,13 +1305,10 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           >
             <TextInput
               accessibilityLabel="Add a note about how you're feeling"
-              accessibilityState={
-                {
-                  "selected": false,
-                }
-              }
               keyboardType="default"
+              onBlur={[Function]}
               onChangeText={[Function]}
+              onFocus={[Function]}
               placeholder="What's on your mind?"
               placeholderTextColor="#7C8AA6"
               secureTextEntry={false}
@@ -1330,6 +1320,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "fontSize": 16,
                     "paddingVertical": 14,
                   },
+                  null,
                   {
                     "color": "#F5F1EA",
                   },

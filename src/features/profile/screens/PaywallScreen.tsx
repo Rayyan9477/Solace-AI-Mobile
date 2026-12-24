@@ -23,6 +23,7 @@ import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { BracketLabel, BreathingOrb, IconTile } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -225,7 +226,7 @@ export function PaywallScreen({
                 onPress={() => onPlanChange(plan.id)}
                 accessibilityRole="radio"
                 accessibilityLabel={`${plan.bracket} plan, ${plan.price}${plan.subPrice ? `, ${plan.subPrice}` : ""}`}
-                accessibilityState={{ checked: isSelected }}
+                {...a11yState({ checked: isSelected }, "radio")}
               >
                 <View style={styles.planLeft}>
                   <BracketLabel
@@ -373,7 +374,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontFamily: "FiraCode_700Bold",
-    fontSize: 9,
+    fontSize: 11,
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },

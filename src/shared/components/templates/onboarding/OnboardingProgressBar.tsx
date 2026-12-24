@@ -7,6 +7,7 @@ import React from "react";
 import { View, StyleSheet } from "react-native";
 import type { OnboardingProgressBarProps } from "./OnboardingCarouselCard.types";
 import { palette } from "../../../theme";
+import { a11yValue } from "@/shared/utils/a11y";
 
 /**
  * OnboardingProgressBar Component
@@ -39,11 +40,11 @@ export function OnboardingProgressBar({
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={`Step ${currentStep} of ${totalSteps}`}
-      accessibilityValue={{
+      {...a11yValue({
         min: 1,
         max: totalSteps,
         now: currentStep,
-      }}
+      })}
       style={[styles.container, style]}
     >
       {Array.from({ length: totalSteps }, (_, index) => {

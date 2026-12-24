@@ -60,7 +60,7 @@ function getTextColor(variant: BadgeVariant): string {
  * Size configurations
  */
 const sizeConfig: Record<BadgeSize, { height: number; paddingHorizontal: number; fontSize: number; dotSize: number }> = {
-  sm: { height: 16, paddingHorizontal: 6, fontSize: 10, dotSize: 6 },
+  sm: { height: 16, paddingHorizontal: 6, fontSize: 11, dotSize: 6 },
   md: { height: 20, paddingHorizontal: 8, fontSize: 12, dotSize: 8 },
   lg: { height: 24, paddingHorizontal: 10, fontSize: 14, dotSize: 10 },
 };

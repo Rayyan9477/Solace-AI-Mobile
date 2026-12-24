@@ -29,6 +29,7 @@ import { useIsCovered } from "../../../lock/covered";
 import Icon from "react-native-vector-icons/Ionicons";
 import type { ModalProps, ModalSize } from "./Modal.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // React-native-web silently drops `accessibilityViewIsModal`; pass the W3C
 // `aria-modal` attribute on web so screen readers honor the trap.
@@ -192,10 +193,8 @@ export function Modal({
         <View
           testID={testID ? `${testID}-container` : "modal-container"}
           style={[containerStyle, style]}
-          accessible
           accessibilityLabel={modalAccessibilityLabel}
           accessibilityViewIsModal
-          accessibilityState={{ expanded: true }}
           {...WEB_ARIA_MODAL}
         >
           {/* Header */}
@@ -249,7 +248,7 @@ export function Modal({
                     disabled={isDisabled}
                     accessibilityRole="button"
                     accessibilityLabel={action.label}
-                    accessibilityState={{ disabled: isDisabled }}
+                    {...a11yState({ disabled: isDisabled }, "button")}
                     style={({ pressed }) => [
                       styles.actionButton,
                       isPrimary ? styles.primaryButton : styles.secondaryButton,

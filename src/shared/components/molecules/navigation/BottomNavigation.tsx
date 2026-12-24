@@ -26,6 +26,7 @@ import type {
   NavTab,
 } from "./BottomNavigation.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -134,10 +135,10 @@ export function BottomNavigation({
         disabled={isDisabled}
         accessibilityRole="tab"
         accessibilityLabel={tab.accessibilityLabel || tab.label}
-        accessibilityState={{
+        {...a11yState({
           selected: isActive,
           disabled: isDisabled,
-        }}
+        }, "tab")}
         style={({ pressed }) => [
           styles.tab,
           pressed && !isDisabled && styles.tabPressed,
@@ -202,7 +203,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: colors.badgeText,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: "700",
   },
   iconContainer: {
@@ -214,7 +215,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.labelInactive,
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 4,
     textAlign: "center",
   },

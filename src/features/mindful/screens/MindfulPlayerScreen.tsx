@@ -29,6 +29,7 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { TransportControls } from "@/shared/components/molecules/controls/TransportControls";
 import { BracketLabel, BreathingOrb } from "@/shared/components/primitives";
+import { a11yState, a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -216,7 +217,7 @@ export function MindfulPlayerScreen({
             style={[styles.progressTrack, { backgroundColor: palette.midnight[700] }]}
             accessibilityRole="progressbar"
             accessibilityLabel="Playback progress"
-            accessibilityValue={{ min: 0, max: 100, now: Math.round(progressRatio * 100) }}
+            {...a11yValue({ min: 0, max: 100, now: Math.round(progressRatio * 100) })}
           >
             <LinearGradient
               testID="progress-fill"
@@ -264,7 +265,7 @@ export function MindfulPlayerScreen({
             onPress={onReadAloudToggle}
             accessibilityRole="switch"
             accessibilityLabel="Read aloud"
-            accessibilityState={{ checked: isReadAloud }}
+            {...a11yState({ checked: isReadAloud }, "switch")}
           >
             <AppIcon
               name="volume-2"

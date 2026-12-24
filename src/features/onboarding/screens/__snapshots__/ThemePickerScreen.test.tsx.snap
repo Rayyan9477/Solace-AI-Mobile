@@ -108,7 +108,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           style={
             [
               {
-                "fontSize": 10,
+                "fontSize": 11,
                 "lineHeight": 12,
               },
               {
@@ -216,7 +216,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -365,6 +365,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             </View>
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               style={
                 {
                   "borderRadius": 8,
@@ -455,7 +456,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 style={
                   [
                     {
-                      "fontSize": 10,
+                      "fontSize": 11,
                       "lineHeight": 12,
                     },
                     {
@@ -557,6 +558,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               style={
                 {
                   "borderRadius": 8,
@@ -647,7 +649,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 style={
                   [
                     {
-                      "fontSize": 10,
+                      "fontSize": 11,
                       "lineHeight": 12,
                     },
                     {
@@ -749,6 +751,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               style={
                 {
                   "borderRadius": 8,
@@ -839,7 +842,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 style={
                   [
                     {
-                      "fontSize": 10,
+                      "fontSize": 11,
                       "lineHeight": 12,
                     },
                     {
@@ -941,6 +944,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               style={
                 {
                   "borderRadius": 8,
@@ -1031,7 +1035,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 style={
                   [
                     {
-                      "fontSize": 10,
+                      "fontSize": 11,
                       "lineHeight": 12,
                     },
                     {
@@ -1133,6 +1137,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               style={
                 {
                   "borderRadius": 8,
@@ -1223,7 +1228,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 style={
                   [
                     {
-                      "fontSize": 10,
+                      "fontSize": 11,
                       "lineHeight": 12,
                     },
                     {

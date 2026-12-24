@@ -37,6 +37,7 @@ import type {
 } from "./Button.types";
 import { shadows, palette } from "../../../theme";
 import { useHaptic } from "../../../hooks/useHaptic";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Size specifications
@@ -240,11 +241,11 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{
+      {...a11yState({
         disabled: isDisabled,
         busy: loading,
         ...externalA11yState,
-      }}
+      }, "button")}
       style={({ pressed }) => [
         buttonStyle,
         getPressedBackgroundStyle(pressed),

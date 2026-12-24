@@ -175,7 +175,7 @@ export function EmptyStateScreen({
         {/* Decorative illustration */}
         <View
           style={styles.illustrationWrap}
-          accessibilityElementsHidden
+          accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
           testID="empty-illustration-wrap"
         >
@@ -224,7 +224,6 @@ export function EmptyStateScreen({
         {prompts && prompts.length > 0 ? (
           <View
             style={styles.promptList}
-            accessibilityRole="list"
             testID="empty-prompts"
           >
             {prompts.map((prompt, index) => (

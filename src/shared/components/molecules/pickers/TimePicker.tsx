@@ -30,6 +30,7 @@ import type {
 } from "./TimePicker.types";
 import { to12Hour } from "./TimePicker.types";
 import { palette } from "../../../theme";
+import { a11yState, a11yValue } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -114,7 +115,7 @@ function WheelItem({
         disabled && styles.wheelItemDisabled,
       ]}
       accessibilityRole="button"
-      accessibilityState={{ selected: isSelected, disabled }}
+      {...a11yState({ selected: isSelected, disabled }, "button")}
     >
       <Text
         style={[
@@ -161,11 +162,11 @@ function Wheel({
       style={styles.wheel}
       accessibilityRole="adjustable"
       accessibilityLabel="Select value"
-      accessibilityValue={{
+      {...a11yValue({
         now: selectedValue,
         min: Math.min(...values),
         max: Math.max(...values),
-      }}
+      })}
     >
       <ScrollView
         ref={scroller}
@@ -377,7 +378,7 @@ export function TimePicker({
               onPress={() => handlePeriodChange("AM")}
               disabled={disabled}
               accessibilityRole="button"
-              accessibilityState={{ selected: selectedPeriod === "AM" }}
+              {...a11yState({ selected: selectedPeriod === "AM" }, "button")}
             >
               <Text
                 style={[
@@ -397,7 +398,7 @@ export function TimePicker({
               onPress={() => handlePeriodChange("PM")}
               disabled={disabled}
               accessibilityRole="button"
-              accessibilityState={{ selected: selectedPeriod === "PM" }}
+              {...a11yState({ selected: selectedPeriod === "PM" }, "button")}
             >
               <Text
                 style={[

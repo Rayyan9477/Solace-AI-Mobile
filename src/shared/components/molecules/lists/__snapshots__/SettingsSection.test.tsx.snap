@@ -3,7 +3,7 @@
 exports[`SettingsSection matches snapshot 1`] = `
 <View
   accessibilityLabel="Account"
-  accessibilityRole="list"
+  role="group"
   style={
     [
       {
@@ -31,7 +31,7 @@ exports[`SettingsSection matches snapshot 1`] = `
       style={
         [
           {
-            "fontSize": 10,
+            "fontSize": 11,
             "lineHeight": 12,
           },
           {
@@ -88,6 +88,7 @@ exports[`SettingsSection matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         [
@@ -110,12 +111,13 @@ exports[`SettingsSection matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
           [
             {
-              "color": "#9BC4B0",
+              "color": "#161D3D",
               "fontSize": 18,
             },
             undefined,
@@ -158,6 +160,7 @@ exports[`SettingsSection matches snapshot 1`] = `
     </View>
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         {
@@ -169,6 +172,7 @@ exports[`SettingsSection matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
@@ -193,6 +197,7 @@ exports[`SettingsSection matches snapshot 1`] = `
   </View>
   <View
     accessibilityElementsHidden={true}
+    aria-hidden={true}
     importantForAccessibility="no-hide-descendants"
     style={
       [
@@ -280,6 +285,7 @@ exports[`SettingsSection matches snapshot 1`] = `
   >
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         [
@@ -302,12 +308,13 @@ exports[`SettingsSection matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={
           [
             {
-              "color": "#9BC4B0",
+              "color": "#161D3D",
               "fontSize": 18,
             },
             undefined,
@@ -350,6 +357,7 @@ exports[`SettingsSection matches snapshot 1`] = `
     </View>
     <View
       accessibilityElementsHidden={true}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       style={
         {
@@ -361,6 +369,7 @@ exports[`SettingsSection matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={

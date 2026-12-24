@@ -62,6 +62,42 @@ describe("RepositoryProvider", () => {
     });
   });
 
+  it("keeps what is saved while the storage is still opening", async () => {
+    let repos: Repositories | undefined;
+    const { getByText } = render(
+      <RepositoryProvider databaseName="provider_early.db">
+        <Probe
+          capture={(current) => {
+            if (!current.isReady) repos = current;
+          }}
+        />
+      </RepositoryProvider>,
+    );
+    expect(repos?.isReady).toBe(false);
+    const entry = await repos!.journal.create({ body: "early bird", hashtags: [] });
+    await waitFor(() => expect(getByText("ready")).toBeTruthy());
+    expect(entry.body).toBe("early bird");
+  });
+
+  it("does not put it into the next account's storage", async () => {
+    const seen: Repositories[] = [];
+    const view = render(
+      <RepositoryProvider databaseName="provider_first.db">
+        <Probe capture={(current) => seen.push(current)} />
+      </RepositoryProvider>,
+    );
+    const early = seen.at(-1)!.journal.create({ body: "mine", hashtags: [] });
+    const outcome = early.then(() => "saved", () => "refused");
+    view.rerender(
+      <RepositoryProvider databaseName="provider_second.db">
+        <Probe capture={(current) => seen.push(current)} />
+      </RepositoryProvider>,
+    );
+    expect(await outcome).toBe("refused");
+    await waitFor(() => expect(seen.at(-1)!.isReady).toBe(true));
+    expect(await seen.at(-1)!.journal.list()).toEqual([]);
+  });
+
   it("exposes all five repositories + sync queue once ready", async () => {
     const captures: Repositories[] = [];
     render(

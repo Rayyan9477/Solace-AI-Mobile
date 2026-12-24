@@ -24,13 +24,10 @@ exports[`GlassInput matches snapshot 1`] = `
   >
     <TextInput
       accessibilityLabel="Email address"
-      accessibilityState={
-        {
-          "selected": false,
-        }
-      }
       keyboardType="default"
+      onBlur={[Function]}
       onChangeText={[MockFunction]}
+      onFocus={[Function]}
       placeholder="Enter email"
       placeholderTextColor="#7C8AA6"
       secureTextEntry={false}
@@ -42,6 +39,7 @@ exports[`GlassInput matches snapshot 1`] = `
             "fontSize": 16,
             "paddingVertical": 14,
           },
+          null,
           {
             "color": "#F5F1EA",
           },

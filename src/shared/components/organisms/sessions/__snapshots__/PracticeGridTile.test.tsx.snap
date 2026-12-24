@@ -85,6 +85,7 @@ exports[`PracticeGridTile matches snapshot 1`] = `
       accessibilityElementsHidden={true}
       accessibilityRole="none"
       allowFontScaling={false}
+      aria-hidden={true}
       importantForAccessibility="no-hide-descendants"
       selectable={false}
       style={
@@ -131,7 +132,7 @@ exports[`PracticeGridTile matches snapshot 1`] = `
       style={
         [
           {
-            "fontSize": 10,
+            "fontSize": 11,
             "lineHeight": 12,
           },
           {
@@ -140,7 +141,7 @@ exports[`PracticeGridTile matches snapshot 1`] = `
             "letterSpacing": 1.5,
           },
           {
-            "fontSize": 10,
+            "fontSize": 11,
             "marginBottom": 2,
           },
         ]
@@ -177,6 +178,7 @@ exports[`PracticeGridTile matches snapshot 1`] = `
         accessibilityElementsHidden={true}
         accessibilityRole="none"
         allowFontScaling={false}
+        aria-hidden={true}
         importantForAccessibility="no-hide-descendants"
         selectable={false}
         style={

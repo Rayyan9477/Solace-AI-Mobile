@@ -26,6 +26,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -173,7 +174,7 @@ function StepCircle({
     <View
       testID={testID}
       style={styles.stepContainer}
-      accessibilityElementsHidden
+      accessibilityElementsHidden aria-hidden
     >
       {circleInner}
       {labelEl}
@@ -199,11 +200,11 @@ export function CbtStepper({
     <View
       testID={testID}
       accessibilityRole="progressbar"
-      accessibilityValue={{
+      {...a11yValue({
         now: currentIndex + 1,
         min: 1,
         max: steps.length,
-      }}
+      })}
       accessibilityLabel={`Step ${currentIndex + 1} of ${steps.length}: ${steps[currentIndex]?.label ?? ""}`}
       style={[styles.container, style]}
     >
@@ -225,7 +226,7 @@ export function CbtStepper({
             {index > 0 && (
               <View
                 style={[styles.connectorLine, { backgroundColor: lineColor }]}
-                accessibilityElementsHidden
+                accessibilityElementsHidden aria-hidden
               />
             )}
 

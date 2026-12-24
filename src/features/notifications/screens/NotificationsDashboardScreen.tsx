@@ -20,6 +20,7 @@ import {
   type IconTileHue,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -82,7 +83,6 @@ function NotificationRow({
       onPress={() => onPress(item.id)}
       accessibilityRole="button"
       accessibilityLabel={a11yLabel}
-      accessibilityState={{ selected: false }}
       activeOpacity={0.85}
       style={rowStyles.touchable}
     >
@@ -94,7 +94,7 @@ function NotificationRow({
               rowStyles.unreadDot,
               { backgroundColor: palette.peach[300] },
             ]}
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           />
         ) : null}
@@ -385,7 +385,7 @@ const rowStyles = StyleSheet.create({
   },
   description: {
     fontFamily: "Inter_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     lineHeight: 14,
     marginTop: 2,
   },
@@ -398,7 +398,7 @@ const rowStyles = StyleSheet.create({
     flexDirection: "row",
   },
   time: {
-    fontSize: 9,
+    fontSize: 11,
     marginTop: 6,
   },
   title: {

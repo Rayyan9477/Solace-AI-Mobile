@@ -146,6 +146,27 @@ describe("browser database", () => {
     expect(Object.values(rest).filter(Array.isArray).flat()).toEqual([]);
   });
 
+  it("leaves nothing readable in the file, neither after one deletion nor after all", async () => {
+    const name = uniqueName();
+    const db = await open(name);
+    const journal = createSqliteJournalRepository(db);
+    const file = () =>
+      new Promise<string>((resolve) => {
+        const request = indexedDB.open("solace-storage", 1);
+        request.onsuccess = () => {
+          const saved = request.result.transaction("databases").objectStore("databases").get(name);
+          saved.onsuccess = () => resolve(Buffer.from(saved.result.bytes).toString("latin1"));
+        };
+      });
+    const { id } = await journal.create({ body: "first secret", hashtags: [] });
+    await journal.create({ body: "second secret", hashtags: [] });
+    expect(await file()).toContain("first secret");
+    await journal.delete(id);
+    expect(await file()).not.toContain("first secret");
+    await erasePersonalData(db);
+    expect(await file()).not.toContain("second secret");
+  });
+
   it("exports every table that holds what people wrote", async () => {
     // A new table that is forgotten in the export should fail here.
     const db = await open(uniqueName());

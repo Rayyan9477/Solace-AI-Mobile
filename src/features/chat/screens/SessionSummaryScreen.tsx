@@ -149,7 +149,7 @@ function CheckHero(): React.ReactElement {
       <View
         style={[heroStyles.sparklePeach, { backgroundColor: "transparent" }]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <AppIcon name="sparkles" size={12} color={palette.peach[300]} />
@@ -158,7 +158,7 @@ function CheckHero(): React.ReactElement {
       <View
         style={[heroStyles.sparkleAurora, { backgroundColor: "transparent" }]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <AppIcon name="sparkles" size={10} color={palette.aurora[300]} />
@@ -449,7 +449,7 @@ export function SessionSummaryScreen({
           <View
             style={[styles.smallActionGlow, { backgroundColor: peachBgSoft }]}
             pointerEvents="none"
-            accessibilityElementsHidden
+            accessibilityElementsHidden aria-hidden
             importantForAccessibility="no-hide-descendants"
           />
         </View>
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
   },
   techniqueCaption: {
     fontFamily: "Inter_400Regular",
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 1,
   },
   techniqueName: {

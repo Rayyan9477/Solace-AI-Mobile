@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   category: {
-    fontSize: 10,
+    fontSize: 11,
     marginBottom: 2,
   },
   duration: {

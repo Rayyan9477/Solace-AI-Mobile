@@ -232,7 +232,7 @@ exports[`ScatterPlot renders a stable snapshot 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 10,
+            "fontSize": 11,
             "left": 0,
             "position": "absolute",
             "textAlign": "left",
@@ -253,7 +253,7 @@ exports[`ScatterPlot renders a stable snapshot 1`] = `
           {
             "bottom": 0,
             "fontFamily": "Inter_500Medium",
-            "fontSize": 10,
+            "fontSize": 11,
             "position": "absolute",
             "right": 8,
             "textAlign": "right",

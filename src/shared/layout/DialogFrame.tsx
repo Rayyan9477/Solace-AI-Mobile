@@ -38,6 +38,9 @@ export function DialogFrame({
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [isWide, onDismiss]);
 
+  const content = React.useRef<View>(null);
+  useFocusInside(content, isWide);
+
   // The tree keeps its shape at both sizes. Resizing the window would
   // otherwise remount the flow and lose what was typed into it.
   return (
@@ -53,10 +56,12 @@ export function DialogFrame({
       ) : null}
       <View
         key="content"
+        ref={content}
+        tabIndex={isWide ? -1 : undefined}
         testID="dialog-content"
         aria-label={isWide ? label : undefined}
         role={isWide ? "dialog" : undefined}
-        aria-modal={isWide}
+        aria-modal={isWide || undefined}
         style={
           isWide
             ? [styles.dialog, { height: Math.min(DIALOG_HEIGHT, height - MARGIN * 2) }]
@@ -68,6 +73,55 @@ export function DialogFrame({
     </View>
   );
 }
+
+/**
+ * Moves the keyboard into the dialog, keeps it there, and puts it back after.
+ * Without this Tab went on through the page behind, which cannot be seen.
+ */
+function useFocusInside(content: React.RefObject<View | null>, isActive: boolean): void {
+  React.useEffect(() => {
+    if (Platform.OS !== "web" || !isActive) return undefined;
+    // In a browser the ref is the element itself.
+    const dialog = content.current as unknown as HTMLElement | null;
+    if (!dialog) return undefined;
+    const before = document.activeElement as HTMLElement | null;
+    // A field that asked for the focus keeps it.
+    if (!dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+
+    const keepInside = (event: KeyboardEvent): void => {
+      const active = document.activeElement as HTMLElement | null;
+      // A dialog opened from this one is elsewhere in the page, with its own rules.
+      const other = active?.closest('[aria-modal="true"]');
+      if (event.key !== "Tab" || (other && other !== dialog)) return;
+      const stops = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((element) =>
+        element.checkVisibility(),
+      );
+      const first = stops[0];
+      const last = stops.at(-1);
+      if (!first || !last) {
+        // Still loading: nothing to go to yet, and nowhere else to go.
+        event.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+      const isLeaving =
+        !active ||
+        !dialog.contains(active) ||
+        (event.shiftKey ? active === first || active === dialog : active === last);
+      if (!isLeaving) return;
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    };
+    document.addEventListener("keydown", keepInside);
+    return () => {
+      document.removeEventListener("keydown", keepInside);
+      if (before?.isConnected) before.focus({ preventScroll: true });
+    };
+  }, [content, isActive]);
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
 
 const styles = StyleSheet.create({
   backdrop: { alignItems: "center", flex: 1, justifyContent: "center" },

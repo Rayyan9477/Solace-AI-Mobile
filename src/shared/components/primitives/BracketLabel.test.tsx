@@ -25,14 +25,14 @@ describe("BracketLabel", () => {
     expect(getByText("[ TUESDAY, APRIL 9 ]")).toBeTruthy();
   });
 
-  it("uses the Fira Code medium font family and 10px size", () => {
+  it("uses the Fira Code medium font family and 11px size", () => {
     const { getByText } = renderWithTheme(<BracketLabel>Your streak</BracketLabel>);
     const node = getByText("[ YOUR STREAK ]");
     const style = Array.isArray(node.props.style)
       ? Object.assign({}, ...node.props.style.filter(Boolean))
       : node.props.style;
     expect(style.fontFamily).toBe("FiraCode_500Medium");
-    expect(style.fontSize).toBe(10);
+    expect(style.fontSize).toBe(11);
     expect(style.letterSpacing).toBe(1.5); // typography.letterSpacing.ultraWide
   });
 

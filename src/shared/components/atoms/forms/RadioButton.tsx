@@ -16,6 +16,7 @@ import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import type { RadioButtonProps } from "./RadioButton.types";
 import { palette } from "../../../theme";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -72,10 +73,10 @@ export function RadioButton({
       disabled={disabled}
       accessibilityRole="radio"
       accessibilityLabel={accessibilityLabel || label}
-      accessibilityState={{
+      {...a11yState({
         checked: selected,
         disabled,
-      }}
+      }, "radio")}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       style={[styles.container, style]}
     >

@@ -85,6 +85,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
       <View>
         <View
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           style={
             {
@@ -106,6 +107,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
           >
             <View
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               importantForAccessibility="no-hide-descendants"
               pointerEvents="none"
               style={
@@ -225,7 +227,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontSize": 10,
+                  "fontSize": 11,
                   "lineHeight": 12,
                 },
                 {
@@ -297,7 +299,6 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
           No need for perfect words. Write one sentence — we'll take it from there.
         </Text>
         <View
-          accessibilityRole="list"
           style={
             {
               "gap": 8,
@@ -465,6 +466,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [
@@ -663,6 +665,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [
@@ -861,6 +864,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                 >
                   <View
                     accessibilityElementsHidden={true}
+                    aria-hidden={true}
                     importantForAccessibility="no-hide-descendants"
                     style={
                       [

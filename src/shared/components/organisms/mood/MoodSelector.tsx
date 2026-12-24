@@ -33,6 +33,7 @@ import {
 } from "./MoodSelector.types";
 import { palette } from "../../../theme";
 import { useHaptic } from "../../../hooks/useHaptic";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Slider Point Component
@@ -63,7 +64,7 @@ function SliderPoint({
       accessibilityRole="button"
       accessibilityLabel={`Select ${MOOD_CONFIGS[mood].label} mood`}
       accessibilityHint={`Double tap to set your mood to ${MOOD_CONFIGS[mood].label}`}
-      accessibilityState={{ selected: isSelected }}
+      {...a11yState({ selected: isSelected }, "button")}
       style={[
         styles.sliderPoint,
         isSelected && styles.sliderPointSelected,
@@ -177,7 +178,7 @@ export function MoodSelector({
         activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel={`${confirmButtonText} - ${MOOD_CONFIGS[currentMood].label}`}
-        accessibilityState={{ disabled: isDisabled }}
+        {...a11yState({ disabled: isDisabled }, "button")}
         style={[
           styles.confirmButton,
           isDisabled && styles.confirmButtonDisabled,

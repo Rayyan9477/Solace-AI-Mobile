@@ -88,7 +88,7 @@ export function StarField({
     <View
       testID={testID}
       style={[{ width, height }, style]}
-      accessibilityElementsHidden
+      accessibilityElementsHidden aria-hidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
     >

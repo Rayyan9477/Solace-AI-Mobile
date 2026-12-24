@@ -39,6 +39,7 @@ import {
   ConcentricRings,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { a11yState, a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -146,7 +147,7 @@ export function BreathingExerciseActiveScreen({
       <View
         style={[styles.smokeWrap, styles.smokeTopLeft]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <SmokeBlob size={320} tint="sage" opacity={0.6} />
@@ -154,7 +155,7 @@ export function BreathingExerciseActiveScreen({
       <View
         style={[styles.smokeWrap, styles.smokeBottomRight]}
         pointerEvents="none"
-        accessibilityElementsHidden
+        accessibilityElementsHidden aria-hidden
         importantForAccessibility="no-hide-descendants"
       >
         <BreathingOrb size={260} tint="cool" pulsing={!reducedMotion} />
@@ -261,7 +262,7 @@ export function BreathingExerciseActiveScreen({
           testID="cycle-progress"
           accessibilityRole="progressbar"
           accessibilityLabel="Breathing cycle progress"
-          accessibilityValue={{ min: 0, max: cycleCount, now: currentCycle }}
+          {...a11yValue({ min: 0, max: cycleCount, now: currentCycle })}
           style={styles.pipsRow}
         >
           {cyclePips.map((on, i) => (
@@ -307,7 +308,7 @@ export function BreathingExerciseActiveScreen({
           onPress={onTogglePause}
           accessibilityRole="button"
           accessibilityLabel={isPaused ? "Resume breathing exercise" : "Pause breathing exercise"}
-          accessibilityState={{ selected: !isPaused }}
+          {...a11yState({ selected: !isPaused }, "button")}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <AppIcon
@@ -360,7 +361,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   cycleText: {
-    fontSize: 10,
+    fontSize: 11,
     letterSpacing: 0.5,
     marginTop: 4,
   },

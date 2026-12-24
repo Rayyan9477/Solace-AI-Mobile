@@ -49,4 +49,6 @@ export async function erasePersonalData(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
     for (const table of tables) await db.runAsync(`DELETE FROM ${table}`);
   });
+  // Deleted rows stay readable in the file until it is written anew.
+  await db.execAsync("VACUUM");
 }

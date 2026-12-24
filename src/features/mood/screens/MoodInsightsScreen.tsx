@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  patternChipText: { fontSize: 10 },
+  patternChipText: { fontSize: 11 },
   patternGradient: { borderRadius: 24 },
   patternHero: {
     borderRadius: 24,
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   patternOrbWrapper: { opacity: 0.6, position: "absolute", right: -40, top: -40 },
   patternText: { fontSize: 11, lineHeight: 18, marginTop: 10 },
   patternTitle: { fontSize: 20, fontStyle: "italic", lineHeight: 26 },
-  scatterCaption: { fontSize: 10, marginBottom: 12 },
+  scatterCaption: { fontSize: 11, marginBottom: 12 },
   scatterCard: { marginBottom: 16, padding: 20 },
   scatterHeader: {
     alignItems: "baseline",

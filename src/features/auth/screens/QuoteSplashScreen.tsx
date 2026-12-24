@@ -22,6 +22,7 @@ import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { BracketLabel } from "@/shared/components/primitives";
+import { a11yValue } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -126,7 +127,7 @@ export function QuoteSplashScreen({
         ]}
         accessibilityRole="progressbar"
         accessibilityLabel="Loading progress"
-        accessibilityValue={{ min: 0, max: 100, now: 0 }}
+        {...a11yValue({ min: 0, max: 100, now: 0 })}
       >
         <Animated.View style={[styles.progressBarFill, progressBarStyle]}>
           <LinearGradient
