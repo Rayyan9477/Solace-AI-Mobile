@@ -5,7 +5,7 @@
  *   npm run build:web -- --test-accounts
  *   npm run test:web
  */
-const { defineConfig } = require("@playwright/test");
+const { defineConfig, devices } = require("@playwright/test");
 
 const PORT = Number(process.env.WEB_TEST_PORT ?? 8091);
 const ACCOUNTS_PORT = PORT + 1;
@@ -29,6 +29,12 @@ module.exports = defineConfig({
     at("phone", 390, 844),
     at("tablet", 768, 1024),
     at("desktop", 1440, 900),
+    // A phone with a finger instead of a mouse. In Chromium: its engine is tested apart.
+    {
+      name: "touch",
+      testMatch: "**/journeys.spec.ts",
+      use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" },
+    },
     {
       name: "accounts",
       testMatch: ACCOUNTS,
