@@ -170,7 +170,7 @@ export function SoundscapesScreen({
           <View style={styles.headerSpacer} />
         </View>
 
-        <BracketLabel variant="default" style={styles.kicker}>
+        <BracketLabel variant="default" style={[styles.kicker, { color: palette.warm[100] }]}>
           Ambient
         </BracketLabel>
         <Text

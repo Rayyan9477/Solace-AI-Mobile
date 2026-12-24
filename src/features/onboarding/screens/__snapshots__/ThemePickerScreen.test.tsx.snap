@@ -693,7 +693,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#8B95A8",
+                      "color": "#A9B3C8",
                     },
                   ]
                 }
@@ -886,7 +886,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#8B95A8",
+                      "color": "#A9B3C8",
                     },
                   ]
                 }
@@ -1079,7 +1079,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#8B95A8",
+                      "color": "#A9B3C8",
                     },
                   ]
                 }
@@ -1272,7 +1272,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                       "lineHeight": 16,
                     },
                     {
-                      "color": "#8B95A8",
+                      "color": "#A9B3C8",
                     },
                   ]
                 }

@@ -318,7 +318,7 @@ export function SleepDashboardScreen({
                   testID="quality-text"
                   style={[
                     styles.qualityChipText,
-                    { color: palette.sage[300], fontFamily: typography.fontFamily.sansMedium },
+                    { color: palette.sage[100], fontFamily: typography.fontFamily.sansMedium },
                   ]}
                 >
                   Quality
@@ -329,7 +329,7 @@ export function SleepDashboardScreen({
               <Text
                 style={[
                   styles.heroSchedule,
-                  { color: palette.warm[500], fontFamily: typography.fontFamily.mono },
+                  { color: palette.warm[400], fontFamily: typography.fontFamily.mono },
                 ]}
               >
                 {`${lastNight?.bedtime ?? ""} — ${lastNight?.wakeTime ?? ""}`}
@@ -403,7 +403,7 @@ export function SleepDashboardScreen({
             <Text
               style={[
                 styles.historyAvg,
-                { color: palette.warm[500], fontFamily: typography.fontFamily.sans },
+                { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
               ]}
             >
               Avg

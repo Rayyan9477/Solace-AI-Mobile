@@ -87,7 +87,7 @@ function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
             <Text style={[styles.trendTitle, { color: palette.warm[50] }]}>
               Mood in your entries
             </Text>
-            <Text style={[styles.trendSubtitle, { color: palette.warm[500] }]}>
+            <Text style={[styles.trendSubtitle, { color: palette.warm[200] }]}>
               Past 30 days
             </Text>
           </View>
@@ -112,7 +112,7 @@ function TrendChartCard({ trend }: { trend: MoodTrend }): React.ReactElement {
           {[trend.startLabel, trend.endLabel].map((label, index) => (
             <Text
               key={index}
-              style={[styles.trendDateLabel, { color: palette.warm[500] }]}
+              style={[styles.trendDateLabel, { color: palette.warm[400] }]}
             >
               {label}
             </Text>
