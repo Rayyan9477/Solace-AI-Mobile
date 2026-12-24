@@ -12,13 +12,24 @@ export interface SessionFacts {
 const PAUSE_MS = 30 * 60 * 1000;
 
 /**
+ * When help was last offered in a conversation, for as long as the app is open
+ * and nowhere else. The service's word, and words never sent, are in no history.
+ */
+const crisisSeen = new Map<string, number>();
+export const noteCrisis = (conversationId = ""): void => {
+  crisisSeen.set(conversationId, Date.now());
+};
+export const crisisSeenAt = (conversationId = ""): number | undefined =>
+  crisisSeen.get(conversationId);
+
+/**
  * @param messages - oldest first
- * @param sawCrisis - the service noticed one, which the words may not show
+ * @param seenAt - see `crisisSeenAt`
  * @returns null when nothing was said yet
  */
 export function describeSession(
   messages: readonly { readonly role: "user" | "ai"; readonly text: string; readonly timestamp: number }[],
-  sawCrisis = false,
+  seenAt?: number,
 ): SessionFacts | null {
   const last = messages[messages.length - 1];
   if (!last || !messages.some(({ role }) => role === "user")) return null;
@@ -30,7 +41,8 @@ export function describeSession(
   return {
     endedAt: last.timestamp,
     hadCrisis:
-      sawCrisis ||
+      // Words too long to send come before the shorter ones that start the talk.
+      (seenAt !== undefined && seenAt >= session[0]!.timestamp - PAUSE_MS) ||
       session.some(({ role, text }) => role === "user" && detectCrisisSignals(text).matched),
     startedAt: session[0]!.timestamp,
   };

@@ -32,7 +32,7 @@ import {
 } from "@/shared/components/organisms/chat";
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
-import { describeSession, type SessionFacts } from "@/features/chat/session";
+import { crisisSeenAt, describeSession, noteCrisis, type SessionFacts } from "@/features/chat/session";
 import { announce } from "@/shared/platform/announce";
 import { joinWords } from "@/shared/speech/types";
 import { MAX_MESSAGE_LENGTH } from "@/shared/services/backend";
@@ -327,7 +327,7 @@ function MessageRow({
 // ---------------------------------------------------------------------------
 
 export function ActiveChatScreen({
-  conversationId: _conversationId,
+  conversationId,
   initialMessages = DEFAULT_INITIAL_MESSAGES,
   onClose,
   onPhonePress,
@@ -361,8 +361,6 @@ export function ActiveChatScreen({
   // so a run of flagged replies opens it once. An unflagged reply ends the run.
   // The on-device classifier still opens it for every message that matches.
   const crisisShownRef = useRef<boolean>(false);
-  /** The service saw one at any time since this page was opened. */
-  const sawCrisisRef = useRef<boolean>(false);
   // Open on the latest message and keep up with new ones, including a reply
   // that arrives while the crisis modal covers this screen. Stops once the
   // user scrolls up to read, so the list never pulls them back down.
@@ -405,7 +403,15 @@ export function ActiveChatScreen({
   const lookForCrisis = (text: string): void => {
     if (!onCrisisDetected || !detectCrisisSignals(text).matched) return;
     crisisShownRef.current = true;
+    noteCrisis(conversationId);
     onCrisisDetected(text);
+  };
+  /** Spoken words help was already offered for, before they were sent. */
+  const offeredFor = useRef("");
+  const lookAtUnsent = (words: string): void => {
+    if (words === offeredFor.current) return;
+    offeredFor.current = words;
+    lookForCrisis(words);
   };
 
   /** Typed or spoken. @returns the answer, or null when it did not go through */
@@ -438,7 +444,7 @@ export function ActiveChatScreen({
   const reportServiceCrisis = (text: string, crisis: boolean): void => {
     if (crisis && !crisisShownRef.current) onCrisisDetected?.(text);
     crisisShownRef.current = crisis;
-    if (crisis) sawCrisisRef.current = true;
+    if (crisis) noteCrisis(conversationId);
   };
 
   const deliver = async (
@@ -526,7 +532,7 @@ export function ActiveChatScreen({
     [failure?.messageId, handleReactionToggle, isTyping, onReportReply],
   );
 
-  const session = describeSession(messages, sawCrisisRef.current);
+  const session = describeSession(messages, crisisSeenAt(conversationId));
 
   const keyExtractor = useCallback((item: ChatMessage): string => item.id, []);
 
@@ -535,7 +541,8 @@ export function ActiveChatScreen({
       <VoiceSessionScreen
         isCovered={voice.isCovered}
         onSend={async (text) => {
-          lookForCrisis(text);
+          if (text !== offeredFor.current) lookForCrisis(text);
+          offeredFor.current = "";
           if (text.length <= MAX_MESSAGE_LENGTH) return post(text);
           // Nothing is cut off: the field says what is wrong, and it can be shortened there.
           setIsTalking(false);
@@ -547,7 +554,9 @@ export function ActiveChatScreen({
           deliver(failure.text, failure.messageId, onRetryMessage ?? onSendMessage)
         }
         onCrisisSupport={onCrisisSupport}
+        onUnsent={lookAtUnsent}
         onType={(unsent) => {
+          if (unsent) lookAtUnsent(unsent);
           setIsTalking(false);
           setInputValue((typed) => joinWords(typed, unsent));
         }}

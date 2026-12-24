@@ -19,7 +19,7 @@ it("is about the last talk, not one from yesterday in the same conversation", ()
 
 it("remembers a crisis, whether the words or the service showed it", () => {
   expect(describeSession([say(0, "I want to end my life"), say(1, "ok")])?.hadCrisis).toBe(true);
-  expect(describeSession([say(0, "it is all a bit much")], true)?.hadCrisis).toBe(true);
+  expect(describeSession([say(0, "it is all a bit much")], Date.now())?.hadCrisis).toBe(true);
   // What Solace says about help is no sign of one.
   expect(describeSession([say(0, "hi"), say(1, "if you want to die, call 988", "ai")])?.hadCrisis).toBe(false);
 });

@@ -430,4 +430,43 @@ describe("ActiveChatScreen", () => {
     expect(onCrisisDetected).toHaveBeenCalled();
     expect(getByTestId("message-input-field").props.value).toBe(long);
   });
+
+  it("still knows of a crisis after the conversation is opened again", async () => {
+    const onFinish = jest.fn();
+    const calm: ChatMessage[] = [{ id: "u1", role: "user", text: "It is all a bit much", timestamp: Date.now() }];
+    const screen = (more: Partial<ActiveChatScreenProps> = {}) =>
+      renderWithTheme(
+        <ActiveChatScreen conversationId="seen-1" initialMessages={calm} onFinish={onFinish} {...more} />,
+      );
+    // Only the service noticed it, and no history says so later.
+    const first = screen({ onSendMessage: async () => ({ reply: "Call or text 988", crisis: true }) });
+    fireEvent.changeText(first.getByTestId("message-input-field"), "hm");
+    fireEvent.press(first.getByTestId("message-input-send-button"));
+    await first.findByText("Call or text 988", {}, { timeout: 3000 });
+    first.unmount();
+    fireEvent.press(screen().getByLabelText("Finish this conversation"));
+    expect(onFinish.mock.calls[0]![0]).toMatchObject({ hadCrisis: true });
+  });
+
+  it("counts a crisis in words that were too long to send", async () => {
+    const onFinish = jest.fn();
+    const view = renderWithTheme(
+      <ActiveChatScreen
+        conversationId="seen-2"
+        initialMessages={[]}
+        onCrisisDetected={jest.fn()}
+        onFinish={onFinish}
+        onSendMessage={async () => ({ reply: "I hear you" })}
+      />,
+    );
+    const send = (text: string) => {
+      fireEvent.changeText(view.getByTestId("message-input-field"), text);
+      fireEvent.press(view.getByTestId("message-input-send-button"));
+    };
+    send(`I want to kill myself ${"a".repeat(4_000)}`);
+    send("shorter now");
+    await view.findByText("I hear you", {}, { timeout: 3000 });
+    fireEvent.press(view.getByLabelText("Finish this conversation"));
+    expect(onFinish.mock.calls[0]![0]).toMatchObject({ hadCrisis: true });
+  });
 });

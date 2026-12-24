@@ -1,5 +1,6 @@
 /** Speaking with Solace, from the button in a conversation. */
 import React from "react";
+import { AppState } from "react-native";
 import { act, fireEvent, render } from "@testing-library/react-native";
 
 import { recognizer } from "@/shared/speech/listen";
@@ -165,4 +166,59 @@ it("asks before it downloads, and says when it cannot work", async () => {
   view.unmount();
   jest.mocked(recognizer.check).mockResolvedValueOnce("unavailable");
   expect(headline(await open())).toMatch(/isn.t possible/);
+});
+
+it("sends what was said before a pause, without needing another word", async () => {
+  const view = await open();
+  await say("I had a long day");
+  fireEvent.press(view.getByLabelText("Pause"));
+  fireEvent.press(view.getByLabelText("Continue speaking"));
+  await settle(SILENCE_MS);
+  expect(view.onSendMessage.mock.calls.map(([text]) => text)).toEqual(["I had a long day"]);
+});
+
+it("offers help for words that were heard but not sent, once", async () => {
+  const onCrisisDetected = jest.fn();
+  const view = await open({ onCrisisDetected });
+  await say("I want to end my life");
+  fireEvent.press(view.getByLabelText("Pause"));
+  expect(onCrisisDetected).toHaveBeenCalledWith("I want to end my life");
+  fireEvent.press(view.getByLabelText("Continue speaking"));
+  await settle(SILENCE_MS + 5_000);
+  expect(view.onSendMessage).toHaveBeenCalledTimes(1);
+  expect(onCrisisDetected).toHaveBeenCalledTimes(1);
+});
+
+it("offers help when someone goes back to typing before it was sent", async () => {
+  const onCrisisDetected = jest.fn();
+  const view = await open({ onCrisisDetected });
+  await say("I want to end my life");
+  fireEvent.press(view.getByLabelText("Back to typing"));
+  expect(onCrisisDetected).toHaveBeenCalledWith("I want to end my life");
+});
+
+it("does not listen when the app was put away while it got ready", async () => {
+  const before = AppState.currentState;
+  AppState.currentState = "background";
+  const view = await open();
+  AppState.currentState = before;
+  expect(recognizer.start).not.toHaveBeenCalled();
+  expect(headline(view)).toBe("Paused");
+});
+
+it("keeps an earlier, slow answer from talking over a later turn", async () => {
+  const view = await open();
+  let answer: (value: { reply: string }) => void = () => undefined;
+  view.onSendMessage.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+  view.onSendMessage.mockImplementationOnce(() => new Promise(() => undefined));
+  await say("first");
+  await settle(SILENCE_MS);
+  fireEvent.press(view.getByLabelText("Pause"));
+  fireEvent.press(view.getByLabelText("Continue speaking"));
+  await say("second");
+  await settle(SILENCE_MS);
+  await act(async () => answer({ reply: "To the first" }));
+  await settle(5_000);
+  expect(headline(view)).toBe("Thinking…");
+  expect(speak).not.toHaveBeenCalled();
 });

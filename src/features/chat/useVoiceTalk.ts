@@ -57,19 +57,24 @@ export function useVoiceTalk({
   send,
   sendAgain,
   isCovered,
+  onUnsent,
 }: {
   send: (text: string) => Promise<string | null>;
   /** The last message that failed. */
   sendAgain: () => Promise<string | null>;
   isCovered: boolean;
+  /** Listening stopped, and these words may never be sent. */
+  onUnsent: (words: string) => void;
 }): VoiceTalk {
   const [phase, setPhase] = React.useState<VoicePhase>("checking");
   const [words, setWords] = React.useState("");
   const [reply, setReply] = React.useState("");
   /** Goes up to listen again after the system stopped by itself. */
   const [round, setRound] = React.useState(0);
-  const latest = React.useRef({ send, sendAgain, words });
-  latest.current = { send, sendAgain, words };
+  const latest = React.useRef({ onUnsent, send, sendAgain, words });
+  latest.current = { onUnsent, send, sendAgain, words };
+  /** Goes up with every message sent: only the latest answer moves things on. */
+  const turn = React.useRef(0);
   /** When to stop waiting for someone to speak. */
   const quietAt = React.useRef<number | null>(null);
   const isMounted = React.useRef(true);
@@ -104,12 +109,19 @@ export function useVoiceTalk({
       quietAt.current = null;
       return undefined;
     }
+    // It may have been put away while this was being got ready.
+    if (AppState.currentState === "background" || AppState.currentState === "inactive") {
+      setPhase("paused");
+      return undefined;
+    }
     // What was said before a pause, or before the system stopped.
     const before = latest.current.words;
     let silence: ReturnType<typeof setTimeout> | undefined;
     let restart: ReturnType<typeof setTimeout> | undefined;
     quietAt.current ??= Date.now() + QUIET_MS;
     const quiet = setTimeout(() => setPhase("paused"), quietAt.current - Date.now());
+    // Said before a pause: that is answered too, without another word.
+    if (before) silence = setTimeout(() => setPhase("thinking"), SILENCE_MS);
     const stop = recognizer.start({
       onEnd: (reason) => {
         if (reason === "ended") {
@@ -140,13 +152,20 @@ export function useVoiceTalk({
     setWords("");
     setReply("");
     const { send: sendNew, sendAgain: sendOld } = latest.current;
+    const mine = ++turn.current;
     // Nothing new was said: this is another try.
     void (said ? sendNew(said) : sendOld()).then((answer) => {
-      if (!isMounted.current) return;
+      if (!isMounted.current || mine !== turn.current) return;
       if (answer) setReply(answer);
       // Paused meanwhile: then the answer is there to read, and that is all.
       setPhase((now) => (now === "thinking" ? (answer ? "speaking" : "notSent") : now));
     });
+  }, [phase]);
+
+  React.useEffect(() => {
+    if (phase !== "paused" && phase !== "notHeard" && phase !== "denied") return;
+    const { onUnsent: tell, words: unsent } = latest.current;
+    if (unsent.trim()) tell(unsent);
   }, [phase]);
 
   React.useEffect(() => {

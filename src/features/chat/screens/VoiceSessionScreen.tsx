@@ -20,6 +20,8 @@ export interface VoiceSessionScreenProps {
   /** Resolves to the answer, or null when it did not go through. */
   onSend: (text: string) => Promise<string | null>;
   onSendAgain: () => Promise<string | null>;
+  /** Heard, but not sent: help is for these words too. */
+  onUnsent: (words: string) => void;
   /** Back to the keyboard, with what was said and not sent yet. */
   onType: (unsent: string) => void;
   onCrisisSupport?: () => void;
@@ -56,12 +58,13 @@ export function VoiceSessionScreen({
   isCovered,
   onSend,
   onSendAgain,
+  onUnsent,
   onType,
   onCrisisSupport,
 }: VoiceSessionScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const { fontFamily } = typography;
-  const talk = useVoiceTalk({ isCovered, send: onSend, sendAgain: onSendAgain });
+  const talk = useVoiceTalk({ isCovered, onUnsent, send: onSend, sendAgain: onSendAgain });
   const { phase, reply, words } = talk;
   const isRunning = phase === "listening" || phase === "thinking" || phase === "speaking";
   const canContinue =
