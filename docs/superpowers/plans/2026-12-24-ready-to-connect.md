@@ -1,0 +1,115 @@
+# Ready to connect: implementation plan
+
+> **For agentic workers:** use superpowers:executing-plans, task by task. Steps use checkboxes.
+
+**Goal:** the front end is complete and correct on its own, so that going live means only: put in the server addresses, and the approved texts.
+
+**Architecture:** unchanged. Screens in `src/features/*` take props only; routes in `src/app/navigation` connect them to repositories; platform differences in `name.ts` / `name.web.ts`; everything stored stays in the per-account database.
+
+**Stack:** Expo SDK 54, React Native 0.81 / react-native-web, React Navigation 6, sql.js, Jest, Playwright, axe-core.
+
+**Basis:** six independent reviews of commit `251d5a4` (screens, backend connection, feature code, tests, real use, going live). Replaces the open tasks of `2026-12-24-voice-summary-contracts.md`; its decisions still hold.
+
+## Global constraints
+- Never show data the user did not create, a control that does nothing, or a promise the code does not keep.
+- Crisis support is reachable from every screen and state. Words that open it in one place open it in all.
+- Nothing someone typed is lost without a question. Nothing is called saved that is not.
+- No audio, diary text or personal data leaves the device, except chat messages to the Solace server.
+- A failing test first, then the fix. No test skipped. One commit per task, after unit tests, types, lint and a look at 390, 768 and 1440 px.
+
+## Tasks
+
+### Task 1: Nothing written is lost
+**Files:** `MoodStack`, `JournalStack`, `SleepStack`, `MindfulStack`, `DashboardStack`, `SearchStack`, `ThoughtRecords`, `JournalRepository`; new `src/app/navigation/useUnsavedGuard.ts`
+**Produces:** `useUnsavedGuard(isDirty: boolean): { dialog }`, for Back, swipe and closing the tab
+- [ ] After a practice, "How do you feel now?" and a second check-in both save; every save resets the form
+- [ ] Removing title, mood or all tags of an entry is kept (`null` / `[]`, not `undefined`)
+- [ ] Back, swipe, X and closing the tab ask first in journal and thought records, for any changed field
+- [ ] A journal entry with only a title is saved; an emptied entry says that it cannot be empty
+- [ ] Several taps on the faces at home are one check-in, which can be corrected; home shows the newest mood
+- [ ] Logging a night shows its date and asks before it replaces another
+- [ ] Practice time counts when the player is left by Back or the pattern changes
+- [ ] A search result opens with its own list behind it, so Back works
+
+### Task 2: Safety
+**Files:** `MoodSelectorScreen`, `CbtThoughtRecordScreen`, `CrisisStack`, `scoreCalculator`, crisis screens, `AppNotices`, `tests/web/reliability.spec.ts`, `a11y-validation.test.tsx`
+- [ ] The crisis page says to call the local emergency number when someone is in danger now
+- [ ] The crisis check runs on mood notes and thought records; "Struggling" offers support
+- [ ] Low-mood answers in the first-day check always show the help button, whatever the total
+- [ ] The "Our AI noticed patterns in your journal" page goes: nothing does that
+- [ ] Storage failure: a real page with "try again" and crisis support, not endless grey blocks
+- [ ] The two tests that prove nothing check the shipped page, and fail when help is taken off a page
+
+### Task 3: History, correcting and deleting
+**Files:** mood calendar and new day view, `SleepStack`, journal detail, chat list, repositories
+- [ ] Mood: tap a day to see its check-ins and notes, change or delete them
+- [ ] Sleep: list of nights; add a missed one, correct or delete one
+- [ ] Journal entry and conversation: delete, after a question
+- [ ] First-day check: dated, can be done again, or later if it was skipped
+
+### Task 4: Only true statements, and small faults
+- [ ] "Saved" and minutes come from what was recorded; pages opened with an unknown id say not found
+- [ ] An old mood has its date and is not "now"; patterns need more days and a clearer difference
+- [ ] Real counts for entries, conversations, minutes; "now ago", "Step 1 of undefined", "New Entry" while editing
+- [ ] Gone: Archived tab, Articles, "share with the community", a sleep goal nobody set, a question whose answer is not used, unused buttons
+- [ ] Search finds two-letter words and all entries; chat search looks through all messages
+- [ ] Screen readers: no "Trending up" without a trend; breathing says "Breathe in / out"
+- [ ] Tab bar and onboarding follow the chosen theme; the bell counts across tabs; one real version number
+
+### Task 5: Connection
+**Files:** `AuthContext`, `authSession`, `chatApi`, `ActiveChatScreen`, `linking`
+- [ ] After sign-up: "check your inbox", and sign in only if the server returned an account (201)
+- [ ] The message box stops at the server's limit and says so
+- [ ] Wait longer than the slowest server turn; a retry never sends a message twice
+- [ ] `REAUTH_REQUIRED` asks for the password again and does not end the session
+- [ ] `/login` opens sign-in; a new conversation without messages opens empty; crisis support also opens for a reply that was recovered by a retry
+- [ ] `Retry-After` is respected; a password that was changed although the answer failed says so
+
+### Task 6: Finish a conversation
+- [ ] "Finish" shows when, how long, what was practised; mood now, a note to the journal, a next step. After a crisis: support first, no praise
+
+### Task 7: Voice sessions, on the device only
+**Files:** new `src/shared/speech/listen.ts` + `listen.web.ts`, `VoiceSessionScreen`, `ChatStack`, `RemoteChat`, `web-headers.js`, `app.json`
+- [ ] Web: `SpeechRecognition` with `processLocally`, `available()`, `install()`. Phones: `expo-speech-recognition` 3.1.3 with `requiresOnDeviceRecognition`. Neither available: no microphone button
+- [ ] Same sending, crisis check and failure handling as typing; microphone off when left, covered, locked or in a crisis
+
+### Task 8: Running it
+- [ ] Downloaded data has no PIN or lock settings; signing out offers to erase this device
+- [ ] Errors can be reported without personal content, to an address set at build time; none set, none sent
+- [ ] Support address and feedback set at build time; version shown; a maintenance notice that also reaches saved copies
+- [ ] Ready-made settings for a web host (headers, addresses, going back to the last version)
+- [ ] The freeze through a crafted link: reproduce, then override `decode-uri-component` or guard
+
+### Task 9: Phone app ready for a first test build
+- [ ] Diary out of Android and iCloud backups; no unneeded permissions; privacy manifest; background sound
+- [ ] A build without server addresses fails, and never becomes the demo; `eas.json`; email links open the app
+- [ ] Export as a file; report an AI reply; both phone bundles are built in CI
+
+### Task 10: Tests that would notice
+- [ ] Browser, with accounts: chat (reply, failure, retry, reload), confirm email, reset and change password, delete account, expired session, agreeing in the middle of a chat, back online
+- [ ] Safari and Firefox engines, phone emulation, two time zones
+- [ ] Update from each older database; a year of entries; fingerprint; phone reminders; export and erase; build guards
+- [ ] `servers.ts` is checked against the backend's own interface description
+
+### Task 11: Real use (layout, load, accessibility, wording)
+- [ ] Small and sideways phones (320x568, 844x390): tour text, breathing, mood faces at home and in the check-in, calendar, practice complete, crisis page (988 first), sticky footers, side rail
+- [ ] Saving says so, also to screen readers; chat replies are announced; focus goes somewhere sensible; one logical order of headings; arrow keys on the mood faces
+- [ ] Readable: disabled buttons, featured practice, thought-record steps, small labels; forced colours; the browser's larger text setting
+- [ ] Long words and long entries; the search field; home on wide screens
+- [ ] First visit on a slow connection: something useful with the crisis numbers at once, not a blank page for 14 seconds; files sent compressed
+- [ ] The first-day result is no verdict: no large "0 out of 100" (the scoring itself stays with the clinician)
+- [ ] "Sign out" asks first; "1 words"; the same streak everywhere; dates in one form; blocked notifications say "inbox only"
+
+### Task 12: Clean up
+- [ ] The 126 files nothing uses, and the 991 tests that only cover them; stale documents; local settings files
+
+### Task 13: Final check
+- [ ] Everything at three widths, all builds, a run against the real backend, a fresh independent review, README and DEPLOY
+
+## Needs someone else
+| Who | What |
+|---|---|
+| Backend | Land the held work (confirmation links, 60-minute session, error headers, deletion, consents); build password reset and erasing of conversations; name the AI provider |
+| Owner | Support address, web address and host, where error reports go, store identifier, Expo / Apple / Google accounts, licence of `ui-designs/` |
+| Lawyer | Legal texts, which health-privacy and AI laws apply, age limit |
+| Clinician | Crisis words, first-day score, practice texts |
