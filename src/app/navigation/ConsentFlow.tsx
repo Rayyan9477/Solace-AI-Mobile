@@ -10,6 +10,10 @@ import type { RootStackParamList } from "../../shared/types/navigation";
 import { useAuth } from "../AuthContext";
 import { closeFlow } from "./closeFlow";
 
+/** The texts below speak of servers and a care team; the demo has neither. */
+const DEMO_NOTICE =
+  "Demo mode. There are no accounts here and replies are scripted. These texts describe the full service, not this demo.";
+
 function useConsentForm(onAccepted?: () => void): {
   loading: boolean;
   errorMessage?: string;
@@ -37,7 +41,7 @@ function useConsentForm(onAccepted?: () => void): {
 export function ConsentGate({
   navigation,
 }: NativeStackScreenProps<RootStackParamList, "ConsentFlow">): React.ReactElement {
-  const { isCheckingConsent, signOut } = useAuth();
+  const { isCheckingConsent, mode, signOut } = useAuth();
   const { accept, ...form } = useConsentForm();
   const openCrisisSupport = (): void =>
     navigation.navigate("CrisisModal", { screen: "CrisisSupport" });
@@ -52,6 +56,7 @@ export function ConsentGate({
   return (
     <ConsentScreen
       {...form}
+      notice={mode === "demo" ? DEMO_NOTICE : undefined}
       onAccept={accept}
       onDecline={signOut}
       onCrisisSupport={openCrisisSupport}

@@ -166,3 +166,8 @@ it("asks before it downloads, and says when it cannot work", async () => {
   jest.mocked(recognizer.check).mockResolvedValueOnce("unavailable");
   expect(headline(await open())).toMatch(/isn.t possible/);
 });
+
+it("says while speaking that the answers are scripted", async () => {
+  const view = await open({ voice: { isCovered: false, replyNotice: "Demo · scripted replies" } });
+  expect(view.getByText(/scripted replies/i)).toBeTruthy();
+});

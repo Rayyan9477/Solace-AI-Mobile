@@ -285,7 +285,7 @@ function ActiveChatScreenContainer({
         statusLabel="Demo · scripted replies"
         onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
         onCrisisSupport={openCrisisSupport}
-        voice={voice}
+        voice={voice && { ...voice, replyNotice: "Demo · scripted replies" }}
         onMorePress={() => setIsDeleting(true)}
         moreLabel="Delete this conversation"
         onFinish={(facts) => finishSession(navigation, conversationId, facts)}
