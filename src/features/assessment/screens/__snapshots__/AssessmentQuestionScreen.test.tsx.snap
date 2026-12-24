@@ -226,6 +226,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                     "stroke",
                     "strokeWidth",
                     "strokeDasharray",
+                    "strokeDashoffset",
                     "strokeLinecap",
                   ]
                 }
@@ -242,6 +243,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                     100.53096491487338,
                   ]
                 }
+                strokeDashoffset={75.39822368615503}
                 strokeLinecap={1}
                 strokeWidth={4}
               />
@@ -1282,21 +1284,18 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
         testID="continue-button"
       >
         <View
+          collapsable={false}
           style={
-            [
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              },
-              {
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            }
           }
         >
           <Text

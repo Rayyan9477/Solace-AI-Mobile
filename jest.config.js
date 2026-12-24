@@ -10,7 +10,7 @@ module.exports = {
     "tests/web/",
   ],
   transformIgnorePatterns: [
-    "node_modules/(?!(jest-)?react-native|@react-native|react-redux|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|native-base|@react-native-firebase/.*|react-native-worklets)",
+    "node_modules/(?!(jest-)?react-native|@react-native|react-redux|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|native-base|@react-native-firebase/.*)",
   ],
   moduleNameMapper: {
     "\\.svg": "<rootDir>/__mocks__/svgMock.js",

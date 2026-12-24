@@ -1,6 +1,6 @@
 /**
  * Easing Curves
- * @description Reanimated-dependent easing curves, separated to avoid import side effects
+ * @description Easing curves, separated to avoid import side effects
  *
  * Import directly when needed:
  * ```tsx
@@ -8,19 +8,14 @@
  * ```
  */
 
-import {
-  Easing,
-  type EasingFunction,
-  type EasingFunctionFactory,
-} from "react-native-reanimated";
+import { Easing, type EasingFunction } from "react-native";
 
 import type { EasingKey, SpringConfig } from "./animationTimings";
 
 /**
- * Standard easing curves using Reanimated's Easing
- * EasingFunction for in/out curves, EasingFunctionFactory for bezier curves
+ * Standard easing curves
  */
-export const easingCurves: Record<EasingKey, EasingFunction | EasingFunctionFactory> = {
+export const easingCurves: Record<EasingKey, EasingFunction> = {
   /** Ease in - accelerating from zero velocity */
   easeIn: Easing.in(Easing.ease),
   /** Ease out - decelerating to zero velocity */

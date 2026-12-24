@@ -19,18 +19,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
   }
 >
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-0"
   >
@@ -66,18 +63,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-1"
   >
@@ -113,18 +107,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-2"
   >
@@ -160,18 +151,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-3"
   >
@@ -207,18 +195,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-4"
   >
@@ -254,18 +239,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-5"
   >
@@ -301,18 +283,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-6"
   >
@@ -348,18 +327,15 @@ exports[`WaveformBars renders a stable snapshot 1`] = `
     />
   </View>
   <View
+    collapsable={false}
     style={
-      [
-        {
-          "alignSelf": "flex-end",
-          "borderRadius": 1,
-          "overflow": "hidden",
-          "width": 38.25,
-        },
-        {
-          "height": 12.8,
-        },
-      ]
+      {
+        "alignSelf": "flex-end",
+        "borderRadius": 1,
+        "height": 12.8,
+        "overflow": "hidden",
+        "width": 38.25,
+      }
     }
     testID="bar-7"
   >

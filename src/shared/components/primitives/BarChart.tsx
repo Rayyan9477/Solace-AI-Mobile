@@ -13,15 +13,11 @@
  *   />
  */
 import React from "react";
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { Animated, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Line } from "react-native-svg";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useGlide } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 
 import { useChartPointer, useMeasuredWidth } from "./useChart";
@@ -256,11 +252,7 @@ function Bar({
   isFaded: boolean;
   reduced: boolean;
 }): React.ReactElement {
-  const grown = useSharedValue(0);
-  React.useEffect(() => {
-    grown.value = withTiming(height, { duration: reduced ? 0 : 600 });
-  }, [grown, height, reduced]);
-  const grownStyle = useAnimatedStyle(() => ({ height: grown.value }));
+  const grown = useGlide(height, { from: reduced ? height : 0, duration: reduced ? 0 : 600 });
   const radius = Math.min(4, width / 2);
   return (
     <Animated.View
@@ -277,7 +269,7 @@ function Bar({
           opacity: isFaded ? 0.4 : 1,
           width,
         },
-        grownStyle,
+        { height: grown },
       ]}
     />
   );

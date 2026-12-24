@@ -302,19 +302,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   testID="breakdown-bar-mood"
                 >
                   <View
+                    collapsable={false}
                     style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "72%",
-                        },
-                      ]
+                      {
+                        "borderRadius": 2,
+                        "height": "100%",
+                        "overflow": "hidden",
+                        "width": "72%",
+                      }
                     }
                   >
                     <ViewManagerAdapter_ExpoLinearGradient
@@ -430,19 +425,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   testID="breakdown-bar-stress"
                 >
                   <View
+                    collapsable={false}
                     style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "58%",
-                        },
-                      ]
+                      {
+                        "borderRadius": 2,
+                        "height": "100%",
+                        "overflow": "hidden",
+                        "width": "57.99999999999999%",
+                      }
                     }
                   >
                     <ViewManagerAdapter_ExpoLinearGradient
@@ -558,19 +548,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   testID="breakdown-bar-sleep"
                 >
                   <View
+                    collapsable={false}
                     style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "81%",
-                        },
-                      ]
+                      {
+                        "borderRadius": 2,
+                        "height": "100%",
+                        "overflow": "hidden",
+                        "width": "81%",
+                      }
                     }
                   >
                     <ViewManagerAdapter_ExpoLinearGradient
@@ -686,19 +671,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   testID="breakdown-bar-social"
                 >
                   <View
+                    collapsable={false}
                     style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "62%",
-                        },
-                      ]
+                      {
+                        "borderRadius": 2,
+                        "height": "100%",
+                        "overflow": "hidden",
+                        "width": "62%",
+                      }
                     }
                   >
                     <ViewManagerAdapter_ExpoLinearGradient
@@ -1234,21 +1214,18 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
         testID="continue-button"
       >
         <View
+          collapsable={false}
           style={
-            [
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              },
-              {
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            }
           }
         >
           <Text

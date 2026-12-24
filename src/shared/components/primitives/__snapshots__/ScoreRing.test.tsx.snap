@@ -120,6 +120,7 @@ exports[`ScoreRing renders a stable snapshot 1`] = `
             "stroke",
             "strokeWidth",
             "strokeDasharray",
+            "strokeDashoffset",
             "strokeLinecap",
           ]
         }
@@ -136,6 +137,7 @@ exports[`ScoreRing renders a stable snapshot 1`] = `
             584.3362335677015,
           ]
         }
+        strokeDashoffset={163.61414539895645}
         strokeLinecap={1}
         strokeWidth={14}
       />

@@ -10,15 +10,11 @@
  */
 
 import React, { useEffect, useRef } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useGlide } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { BracketLabel } from "@/shared/components/primitives";
@@ -48,17 +44,10 @@ export function QuoteSplashScreen({
   const reduced = useReducedMotion();
 
   // Progress bar: width fraction 0 → 1 over `delay` ms (or instant when reduced)
-  const progressFraction = useSharedValue(reduced ? 1 : 0);
-
-  useEffect(() => {
-    progressFraction.value = withTiming(1, {
-      duration: reduced ? 0 : delay,
-    });
-  }, [reduced, delay, progressFraction]);
-
-  const progressBarStyle = useAnimatedStyle(() => ({
-    width: `${progressFraction.value * 100}%` as unknown as number,
-  }));
+  const progress = useGlide(1, { from: reduced ? 1 : 0, duration: reduced ? 0 : delay });
+  const progressBarStyle = {
+    width: progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
+  };
 
   // Guard: onComplete called exactly once
   const called = useRef(false);
@@ -73,16 +62,13 @@ export function QuoteSplashScreen({
   }, [delay, onComplete]);
 
   // Content fade-in entrance
-  const contentOpacity = useSharedValue(reduced ? 1 : 0);
-  useEffect(() => {
-    if (!reduced) {
-      contentOpacity.value = withTiming(1, { duration: 600 });
-    }
-  }, [reduced, contentOpacity]);
-
-  const contentStyle = useAnimatedStyle(() => ({
-    opacity: contentOpacity.value,
-  }));
+  const contentStyle = {
+    opacity: useGlide(1, {
+      from: reduced ? 1 : 0,
+      duration: reduced ? 0 : 600,
+      native: true,
+    }),
+  };
 
   return (
     <ScreenContainer

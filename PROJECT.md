@@ -24,7 +24,7 @@ A React Native mental wellness app (iOS, Android, Web-later) built with Expo. Th
 | React / React DOM | | `19.1.0` |
 | Language | TypeScript (`strict: true`) | `^5.3.3` |
 | Navigation | React Navigation | `v6` (native, native-stack, bottom-tabs) |
-| Animations | `react-native-reanimated` + `react-native-worklets` | `~4.1.1` / `^0.7.2` |
+| Animations | React Native's own `Animated` (`src/shared/motion/`) | — |
 | State | **React Context + AsyncStorage** — no Redux | — |
 | Storage | `@react-native-async-storage/async-storage`, `expo-sqlite` (installed, wired Sprint 8), `expo-secure-store` | — |
 | Auth | Solace user-service when configured, otherwise a labelled local demo (see [Backend](#backend)) | — |

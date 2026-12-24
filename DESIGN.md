@@ -244,14 +244,11 @@ breathing-orb-pulse · concentric-ring-pulse · typing-dots-cascade · waveform-
 
 ### Reduced-motion rule
 
-Every Reanimated loop reads `AccessibilityInfo.isReduceMotionEnabled()` (or wraps in `useReducedMotion` hook) and collapses to static. **No exceptions.**
+Every animation loop reads `AccessibilityInfo.isReduceMotionEnabled()` (or wraps in `useReducedMotion` hook) and collapses to static. **No exceptions.**
 
 ```ts
 const reduce = useReducedMotion();
-useEffect(() => {
-  if (reduce) return;
-  scale.value = withRepeat(/* ... */);
-}, [reduce]);
+const scale = useLoop(!reduce, { from: 1, to: 1.08, duration: 3000, andBack: true });
 ```
 
 ### Never-do list
@@ -445,10 +442,9 @@ src/
 ```ts
 // 1. React + RN core
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { Animated, View, StyleSheet } from 'react-native';
 
 // 2. External deps
-import Animated, { useSharedValue } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 
 // 3. Internal aliases — @/app, @/features, @/shared

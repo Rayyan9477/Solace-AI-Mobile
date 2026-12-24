@@ -19,13 +19,6 @@
 
 import React from "react";
 import { View, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
-import Animated, {
-  useSharedValue,
-  useAnimatedProps,
-  withRepeat,
-  withTiming,
-  withSequence,
-} from "react-native-reanimated";
 import Svg, {
   Path,
   Defs,
@@ -36,9 +29,10 @@ import Svg, {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { animatedSvg, useLoop } from "@/shared/motion";
 import { useSvgId } from "./useSvgId";
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const AnimatedCircle = animatedSvg(Circle);
 
 export interface LineChartPoint {
   x: number; // 0-1 normalized
@@ -69,26 +63,7 @@ export function LineChart({
   const { palette } = useTheme();
   const reduced = useReducedMotion();
 
-  const pulseRadius = useSharedValue(5);
-
-  React.useEffect(() => {
-    if (reduced) {
-      pulseRadius.value = 5;
-      return;
-    }
-    pulseRadius.value = withRepeat(
-      withSequence(
-        withTiming(7, { duration: 750 }),
-        withTiming(5, { duration: 750 }),
-      ),
-      -1,
-      false,
-    );
-  }, [reduced, pulseRadius]);
-
-  const animatedCircleProps = useAnimatedProps(() => ({
-    r: pulseRadius.value,
-  }));
+  const pulseRadius = useLoop(!reduced, { from: 5, to: 7, duration: 750, andBack: true });
 
   const [colorA, colorB] = GRADIENT_FOR_VARIANT[variant](palette);
   const strokeGradId = useSvgId("LineChart-line");
@@ -156,7 +131,7 @@ export function LineChart({
             cy={lastPoint[1]}
             fill={colorB}
             opacity={0.9}
-            animatedProps={animatedCircleProps}
+            r={pulseRadius}
           />
         ) : null}
       </Svg>
