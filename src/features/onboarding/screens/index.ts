@@ -5,11 +5,9 @@
  * password / OTP / verification screens.
  */
 
-export { FingerprintSetupScreen } from "./FingerprintSetupScreen";
 export { GoalsPickerScreen } from "./GoalsPickerScreen";
 export { OnboardingCarouselScreen } from "./OnboardingCarouselScreen";
 export { ThemePickerScreen } from "./ThemePickerScreen";
-export type { FingerprintSetupScreenProps } from "./FingerprintSetupScreen";
 export type { GoalsPickerScreenProps, GoalId } from "./GoalsPickerScreen";
 export type {
   OnboardingCarouselScreenProps,

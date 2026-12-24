@@ -70,6 +70,8 @@ interface AuthContextType {
   user: BackendUser | null;
   /** The server ended the last session; cleared by the next sign-in. */
   sessionExpired: boolean;
+  /** The account's password was typed since the app was opened. */
+  hasFreshPassword: boolean;
   signIn: (credentials: SignInCredentials) => Promise<SignInResult>;
   /** The name given while signing up, to greet someone with in the demo. */
   signUpName: string | null;
@@ -182,6 +184,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<BackendUser | null>(null);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [hasFreshPassword, setHasFreshPassword] = useState(false);
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
   const [signUpName, setSignUpName] = useState<string | null>(null);
 
@@ -295,6 +298,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         readOnboarded(signedIn.id),
         readConsented(backend, signedIn.id),
       ]);
+      setHasFreshPassword(true);
       setUser(signedIn);
       setSessionExpired(false);
       setSessionNotice(null);
@@ -422,6 +426,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   }, [backend, endSession]);
 
   const signOut = useCallback(() => {
+    setHasFreshPassword(false);
     setSignUpName(null);
     setSessionNotice(null);
     if (backend.mode !== "remote") {
@@ -453,6 +458,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     changePassword,
     completeOnboarding,
     deleteAccount,
+    hasFreshPassword,
     isLoading,
     mode: backend.mode,
     sessionExpired,
@@ -463,7 +469,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     signUpName,
     updateDisplayName,
     user,
-  }), [acceptConsents, authState, backend.mode, changePassword, completeOnboarding, deleteAccount, isLoading, sessionExpired, sessionNotice, signIn, signOut, signUp, signUpName, updateDisplayName, user]);
+  }), [acceptConsents, authState, backend.mode, changePassword, completeOnboarding, deleteAccount, hasFreshPassword, isLoading, sessionExpired, sessionNotice, signIn, signOut, signUp, signUpName, updateDisplayName, user]);
 
   return (
     <AuthContext.Provider value={contextValue}>

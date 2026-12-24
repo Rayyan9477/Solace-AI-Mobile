@@ -112,6 +112,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
               ChangePassword: "password",
               Agreements: "agreements",
               Goals: "goals",
+              AppLock: "lock",
             },
           },
         },

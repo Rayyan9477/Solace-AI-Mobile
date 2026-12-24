@@ -14,6 +14,7 @@ jest.mock("expo-sqlite", () => {
   const { openDatabaseAsync } = require("./src/test/expoSqliteMock");
   return { openDatabaseAsync: jest.fn(openDatabaseAsync) };
 });
+beforeEach(() => require("./src/test/expoSqliteMock").forgetAll());
 
 // Mock react-native-worklets (required by Reanimated v4)
 jest.mock("react-native-worklets", () => ({
@@ -294,6 +295,7 @@ jest.mock("./src/app/AuthContext", () => ({
     mode: "demo",
     user: null,
     sessionExpired: false,
+    hasFreshPassword: false,
     sessionNotice: null,
     signUpName: null,
     hasConsented: true,
@@ -394,3 +396,15 @@ jest.mock("expo-notifications", () => ({
   setNotificationChannelAsync: jest.fn(() => Promise.resolve(null)),
   setNotificationHandler: jest.fn(),
 }));
+
+// The stub that comes with jest-expo answers "" to every hash.
+jest.mock("expo-crypto", () => {
+  const crypto = require("crypto");
+  return {
+    CryptoDigestAlgorithm: { SHA256: "SHA-256" },
+    digestStringAsync: async (_algorithm, text) =>
+      crypto.createHash("sha256").update(text).digest("hex"),
+    getRandomBytesAsync: async (count) => new Uint8Array(crypto.randomBytes(count)),
+    randomUUID: () => crypto.randomUUID(),
+  };
+});

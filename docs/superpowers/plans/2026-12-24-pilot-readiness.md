@@ -73,10 +73,10 @@
 ### Task 4: App lock
 **Files:** create `src/shared/lock/pin.ts`, `src/app/LockProvider.tsx`, `src/features/auth/screens/LockScreen.tsx`, `PinSetupScreen.tsx`; modify `AccountSettingsScreen`, `ProfileStack`, `App.tsx`; remove `FingerprintSetupScreen`.
 **Produces:** `hashPin(pin, salt): Promise<string>`; `useLock(): { isLocked; isOn; turnOn(pin); turnOff(pin): Promise<boolean>; unlock(pin): Promise<boolean>; unlockWithBiometrics() }`.
-- [ ] Tests: locked on start and after 2 minutes away, not after a short switch; nothing of the app is on screen or read aloud while locked
-- [ ] Tests: wrong PINs are slowed down after 5, also after a reload; the PIN is never stored
-- [ ] Tests: crisis support opens from the lock without showing anything private; forgotten PIN leads to sign-in, or to erasing in the demo
-- [ ] Build, look at three widths, commit
+- [x] Tests: locked on start and after 2 minutes away, not after a short switch; nothing of the app is on screen or read aloud while locked
+- [x] Tests: wrong PINs are slowed down after 5, also after a reload; the PIN is never stored
+- [x] Tests: crisis support opens from the lock without showing anything private; forgotten PIN leads to sign-in, or to erasing in the demo
+- [x] Build, look at three widths, commit
 
 ### Task 5: Installable, works offline
 **Files:** create `public/` (`index.html`, `manifest.json`, `sw.js`, icons), `scripts/build-web.js`, `docs/DEPLOY.md`; modify `app.json`, `package.json`.

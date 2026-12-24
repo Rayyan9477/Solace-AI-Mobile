@@ -6,6 +6,7 @@
 
 import React from "react";
 import { AppRegistry, Platform, SafeAreaView, StatusBar, StyleSheet } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer } from "@react-navigation/native";
 import * as SplashScreen from "expo-splash-screen";
 import {
@@ -30,6 +31,7 @@ import {
 
 import RootNavigatorContainer from "./src/app/navigation/RootNavigator";
 import { AppNotices } from "./src/app/AppNotices";
+import { LockProvider } from "./src/app/LockProvider";
 import { CrashBoundary } from "./src/app/CrashScreen";
 import { AuthProvider, useAuth } from "./src/app/AuthContext";
 import { RepositoryProvider } from "./src/app/providers/RepositoryProvider";
@@ -100,16 +102,20 @@ function App(): React.ReactElement | null {
       <AuthProvider>
         <AccountRepositories>
           <ThemeProvider>
+            <SafeAreaProvider>
             <SafeAreaView style={styles.container}>
               <StatusBar barStyle="light-content" backgroundColor={palette.midnight[950]} />
               <AppNotices />
+              <LockProvider>
               <NavigationContainer
                 linking={linking}
                 documentTitle={{ formatter: (_options, route) => documentTitle(route?.name) }}
               >
                 <RootNavigatorContainer />
               </NavigationContainer>
+              </LockProvider>
             </SafeAreaView>
+            </SafeAreaProvider>
           </ThemeProvider>
         </AccountRepositories>
       </AuthProvider>

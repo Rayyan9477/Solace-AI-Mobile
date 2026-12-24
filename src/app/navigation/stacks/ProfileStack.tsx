@@ -33,6 +33,7 @@ import { AccountSettingsScreen } from "../../../features/profile/screens/Account
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
+import { useLock } from "../../LockProvider";
 import { GlassInput } from "../../../shared/components/molecules/forms/GlassInput";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { PROFILE_KEYS, useAccountProfile } from "../useAccountProfile";
@@ -41,6 +42,7 @@ import { ThemePickerScreen } from "../../../features/onboarding/screens/ThemePic
 import { useTheme } from "../../../shared/theme/useTheme";
 import {
   AgreementsRoute,
+  AppLockRoute,
   ChangePasswordRoute,
   DeleteAccountDialog,
   GoalsRoute,
@@ -112,6 +114,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
   const { signOut } = useAuth();
   const profile = useAccountProfile();
   const { preset } = useTheme();
+  const lock = useLock();
   const { exportData, askToErase, dialogs } = useDataSettings();
   const { user } = useAuth();
   const [newName, setNewName] = React.useState<string>();
@@ -130,6 +133,8 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
         onPersonalInfo={() => setEditing(true)}
         onChangePassword={user ? () => navigation.navigate("ChangePassword") : undefined}
         onGoals={() => navigation.navigate("Goals")}
+        isLockOn={lock.isOn}
+        onAppLock={() => navigation.navigate("AppLock")}
         onAgreements={() => navigation.navigate("Agreements")}
         onReminders={() =>
           navigation.getParent()?.navigate("NotificationsModal", {
@@ -262,6 +267,7 @@ export function ProfileStack(): React.ReactElement {
       <Stack.Screen name="AccountSettings" component={AccountSettingsRoute} />
       <Stack.Screen name="ChangePassword" component={ChangePasswordRoute} />
       <Stack.Screen name="Agreements" component={AgreementsRoute} />
+      <Stack.Screen name="AppLock" component={AppLockRoute} />
       <Stack.Screen name="Goals" component={GoalsRoute} />
       <Stack.Screen name="Appearance" component={AppearanceRoute} />
     </Stack.Navigator>

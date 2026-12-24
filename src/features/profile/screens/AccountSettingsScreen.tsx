@@ -13,7 +13,6 @@ import React from "react";
 import {
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   TouchableOpacity,
   View,
@@ -45,7 +44,7 @@ export interface AccountSettingsScreenProps {
   themeLabel?: string;
   languageLabel?: string;
   checkInTime?: string;
-  faceIdEnabled?: boolean;
+  isLockOn?: boolean;
 
   onBack: () => void;
   onPersonalInfo?: () => void;
@@ -57,7 +56,7 @@ export interface AccountSettingsScreenProps {
   onLanguage?: () => void;
   onCheckInTime?: () => void;
   onPrivacy?: () => void;
-  onFaceIdToggle?: (enabled: boolean) => void;
+  onAppLock?: () => void;
   onEmergencyContact?: () => void;
   onExportData?: () => void;
   onGoals?: () => void;
@@ -77,13 +76,6 @@ export interface AccountSettingsScreenProps {
 // ---------------------------------------------------------------------------
 
 export function AccountSettingsScreen({
-  // Truthfulness contract (Phase 1): these defaulted to "Rayyan Ahmed",
-  // "rayyan@solace.ai", "Plus Annual", a 9:00 AM check-in and Face ID *on* —
-  // none of it supplied by the stack, none of it backed by anything real.
-  //
-  // `faceIdEnabled` is the one that mattered most: `expo-local-authentication`
-  // is not installed and no biometric gate exists, so the screen promised a
-  // protection the app cannot provide. It now defaults off.
   userName,
   userEmail,
   userInitial,
@@ -91,7 +83,7 @@ export function AccountSettingsScreen({
   themeLabel = "Dark",
   languageLabel = "English",
   checkInTime,
-  faceIdEnabled = false,
+  isLockOn = false,
 
   onBack,
   onPersonalInfo,
@@ -103,7 +95,7 @@ export function AccountSettingsScreen({
   onLanguage,
   onCheckInTime,
   onPrivacy,
-  onFaceIdToggle,
+  onAppLock,
   onEmergencyContact,
   onExportData,
   onGoals,
@@ -119,10 +111,6 @@ export function AccountSettingsScreen({
 
   const initial =
     userInitial ?? (userName ? userName.charAt(0).toUpperCase() : null);
-
-  const handleFaceIdToggle = (value: boolean): void => {
-    onFaceIdToggle?.(value);
-  };
 
   return (
     <ScreenContainer
@@ -391,27 +379,14 @@ export function AccountSettingsScreen({
             onPress={onPrivacy}
           />
           ) : null}
-          {onFaceIdToggle ? (
+          {onAppLock ? (
           <SettingsRow
-            testID="row-face-id"
-            iconName="scan-face"
-            iconHue="sage"
-            label="Face ID"
-            rightSlot={
-              <Switch
-                testID="face-id-switch"
-                value={faceIdEnabled}
-                onValueChange={handleFaceIdToggle}
-                accessibilityLabel="Toggle Face ID"
-                accessibilityRole="switch"
-                accessibilityState={{ checked: faceIdEnabled }}
-                trackColor={{
-                  false: palette.midnight[600],
-                  true: palette.sage[300],
-                }}
-                thumbColor={palette.warm[50]}
-              />
-            }
+            testID="row-app-lock"
+            iconName="lock"
+            iconHue="lavender"
+            label="App lock"
+            value={isLockOn ? "On" : "Off"}
+            onPress={onAppLock}
           />
           ) : null}
           {onEmergencyContact ? (

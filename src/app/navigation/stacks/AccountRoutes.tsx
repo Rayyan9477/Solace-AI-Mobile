@@ -6,6 +6,7 @@ import type { NavigationProp } from "@react-navigation/native";
 
 import { AuthForm } from "../../../features/auth/components/AuthForm";
 import { LegalText } from "../../../features/auth/screens/ConsentScreen";
+import { AppLockScreen } from "../../../features/auth/screens/AppLockScreen";
 import { NewPasswordScreen } from "../../../features/auth/screens/NewPasswordScreen";
 import {
   GoalsPickerScreen,
@@ -24,7 +25,9 @@ import type {
 } from "../../../shared/types/navigation";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { hasBiometrics } from "../../../shared/lock/biometrics";
 import { useAuth } from "../../AuthContext";
+import { useLock } from "../../LockProvider";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
 
@@ -143,6 +146,51 @@ export function GoalsRoute({ navigation }: Props<"Goals">): React.ReactElement {
         onContinue={() => void save()}
         ctaLabel="Save"
         stepLabel="Goals"
+      />
+      {failureToast}
+    </>
+  );
+}
+
+export function AppLockRoute({ navigation }: Props<"AppLock">): React.ReactElement {
+  const { mode } = useAuth();
+  const lock = useLock();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [canUseBiometrics, setCanUseBiometrics] = React.useState(false);
+  React.useEffect(() => {
+    hasBiometrics().then(setCanUseBiometrics, (error: unknown) =>
+      logSilentFailure("lock.hasBiometrics", error),
+    );
+  }, []);
+  return (
+    <>
+      <AppLockScreen
+        isOn={lock.isOn}
+        onTurnOn={lock.turnOn}
+        onTurnOff={lock.turnOff}
+        onLockNow={lock.lockNow}
+        biometrics={
+          canUseBiometrics
+            ? {
+                isOn: lock.useBiometrics,
+                onChange: (use) =>
+                  void lock.setUseBiometrics(use).catch((error: unknown) =>
+                    reportWriteFailure({
+                      operation: "settings.set",
+                      error,
+                      message: "We couldn't save that. Please try again.",
+                    }),
+                  ),
+              }
+            : undefined
+        }
+        forgottenNote={
+          mode === "remote"
+            ? "If you forget the PIN, sign in again with your password."
+            : "If you forget the PIN in this demo, the only way back in is to erase everything."
+        }
+        onBack={() => navigation.navigate("AccountSettings")}
+        onCrisisSupport={() => openCrisisSupport(navigation)}
       />
       {failureToast}
     </>

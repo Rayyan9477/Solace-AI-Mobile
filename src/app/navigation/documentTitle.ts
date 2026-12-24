@@ -3,6 +3,7 @@ const TITLES: Record<string, string> = {
   AccountSettings: "Account",
   ActiveChat: "Conversation",
   Agreements: "Agreements",
+  AppLock: "App lock",
   Appearance: "Appearance",
   BreathingExerciseActive: "Breathing",
   CbtThoughtRecord: "Thought record",

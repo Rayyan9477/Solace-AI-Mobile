@@ -16,11 +16,11 @@ const makeProps = (overrides = {}) => ({
   onChangePassword: jest.fn(),
   onSubscription: jest.fn(),
   onReminders: jest.fn(),
+  onAppLock: jest.fn(),
   onAppearance: jest.fn(),
   onLanguage: jest.fn(),
   onCheckInTime: jest.fn(),
   onPrivacy: jest.fn(),
-  onFaceIdToggle: jest.fn(),
   onExportData: jest.fn(),
   onDeleteAccount: jest.fn(),
   onSignOut: jest.fn(),
@@ -73,9 +73,11 @@ describe("AccountSettingsScreen — truthfulness with no account data", () => {
     expect(getByText("Free")).toBeTruthy();
   });
 
-  it("does not claim Face ID protects an account with no biometric gate", () => {
-    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByTestId("face-id-switch").props.value).toBe(false);
+  it("does not say there is a lock when there is none", () => {
+    const { getByText } = render(
+      <AccountSettingsScreen onBack={jest.fn()} onAppLock={jest.fn()} />,
+    );
+    expect(getByText("Off")).toBeTruthy();
   });
 
   it("does not invent a daily check-in time", () => {
@@ -220,7 +222,7 @@ describe("AccountSettingsScreen", () => {
   it("renders all Privacy & safety rows", () => {
     const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
     expect(getByTestId("row-privacy")).toBeTruthy();
-    expect(getByTestId("row-face-id")).toBeTruthy();
+    expect(getByTestId("row-app-lock")).toBeTruthy();
     expect(getByTestId("row-export-data")).toBeTruthy();
     expect(getByTestId("row-delete-account")).toBeTruthy();
   });
@@ -243,14 +245,14 @@ describe("AccountSettingsScreen", () => {
     expect(getByText("Plus Annual")).toBeTruthy();
   });
 
-  // 17. Face ID toggle fires
-  it("calls onFaceIdToggle with new value when switch pressed", () => {
-    const onFaceIdToggle = jest.fn();
-    const { getByTestId } = render(
-      <AccountSettingsScreen {...makeProps({ onFaceIdToggle })} />,
+  it("says whether the app lock is on", () => {
+    const onAppLock = jest.fn();
+    const { getByTestId, getByText } = render(
+      <AccountSettingsScreen {...makeProps()} isLockOn onAppLock={onAppLock} />,
     );
-    fireEvent(getByTestId("face-id-switch"), "valueChange", false);
-    expect(onFaceIdToggle).toHaveBeenCalledWith(false);
+    expect(getByText("On")).toBeTruthy();
+    fireEvent.press(getByTestId("row-app-lock"));
+    expect(onAppLock).toHaveBeenCalledTimes(1);
   });
 
   // 18. Delete account press

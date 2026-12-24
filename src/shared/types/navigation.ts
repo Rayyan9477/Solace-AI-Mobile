@@ -298,6 +298,8 @@ export type ProfileStackParamList = {
   Agreements: undefined;
 
   Goals: undefined;
+
+  AppLock: undefined;
 };
 
 // ============================================================================

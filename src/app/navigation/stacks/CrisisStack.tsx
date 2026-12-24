@@ -29,6 +29,7 @@ import { useStoredData } from "../useStoredData";
 import { closeFlow } from "../closeFlow";
 import type {
   CrisisEmergencyContact,
+  CrisisSupportScreenProps,
   NumberToDial,
 } from "../../../features/crisis/screens/CrisisSupportScreen";
 
@@ -120,6 +121,25 @@ const LIFELINE = {
   resource: "call",
 } as const;
 
+const publicResources = (
+  dial: ReturnType<typeof useDialing>["dial"],
+): Pick<
+  CrisisSupportScreenProps,
+  "onCallHotline" | "onChatOnline" | "onInternational" | "onTextLine"
+> => ({
+  onCallHotline: () => dial("tel:988", LIFELINE),
+  onChatOnline: () =>
+    void openCrisisResource("https://988lifeline.org/chat/", "lifeline-chat"),
+  onInternational: () =>
+    void openCrisisResource("https://findahelpline.com", "findahelpline"),
+  onTextLine: () =>
+    dial("sms:741741?&body=HOME", {
+      instruction: "If no message has opened, text HOME from any US phone to:",
+      number: "741741",
+      resource: "text",
+    }),
+});
+
 function CrisisSupportRoute({
   navigation,
   route,
@@ -151,20 +171,7 @@ function CrisisSupportRoute({
         isAuthenticated ? () => navigation.navigate("EmergencyContact") : undefined
       }
       onClose={() => closeFlow(navigation)}
-      onCallHotline={() => dial("tel:988", LIFELINE)}
-      onTextLine={() =>
-        dial("sms:741741?&body=HOME", {
-          instruction: "If no message has opened, text HOME from any US phone to:",
-          number: "741741",
-          resource: "text",
-        })
-      }
-      onChatOnline={() =>
-        void openCrisisResource("https://988lifeline.org/chat/", "lifeline-chat")
-      }
-      onInternational={() =>
-        void openCrisisResource("https://findahelpline.com", "findahelpline")
-      }
+      {...publicResources(dial)}
       onStartChat={
         isInApp && root
           ? () => {
@@ -175,6 +182,19 @@ function CrisisSupportRoute({
           : undefined
       }
       onDismiss={() => closeFlow(navigation)}
+    />
+  );
+}
+
+/** Over the lock: every way to reach a person, and nothing about the owner. */
+export function PublicCrisisSupport({ onClose }: { onClose: () => void }): React.ReactElement {
+  const { dial, numberToDial } = useDialing();
+  return (
+    <CrisisSupportScreen
+      numberToDial={numberToDial}
+      onClose={onClose}
+      onDismiss={onClose}
+      {...publicResources(dial)}
     />
   );
 }

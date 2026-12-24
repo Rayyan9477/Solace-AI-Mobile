@@ -24,6 +24,8 @@ import {
   type ViewStyle,
   type TextStyle,
 } from "react-native";
+
+import { useIsCovered } from "../../../lock/covered";
 import Icon from "react-native-vector-icons/Ionicons";
 import type { ModalProps, ModalSize } from "./Modal.types";
 import { palette } from "../../../theme";
@@ -131,6 +133,7 @@ export function Modal({
   // Determine accessibility label
   const modalAccessibilityLabel = accessibilityLabel || title || "Modal";
 
+  const isCovered = useIsCovered();
   // Keep the RN Modal mounted until its exit animation completes.
   // `internalVisible` stays true after `visible` turns false, and is only
   // cleared once the RN Modal fires onDismiss after the animation finishes.
@@ -163,6 +166,7 @@ export function Modal({
     return null;
   }
 
+  if (isCovered) return null;
   return (
     <RNModal
       visible={visible}

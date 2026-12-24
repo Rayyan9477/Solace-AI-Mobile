@@ -3,12 +3,14 @@
  *
  * It used to be a hand-written imitation that knew some statements and got
  * others wrong. This is the same engine the web app uses (sql.js), so a query
- * that passes here works. Every open starts empty, and nothing is kept.
+ * that passes here works. What was in a database is there again when the same
+ * name is opened later in the same test.
  */
 const fs = require("fs");
 const util = require("util");
 
 let engine;
+const files = new Map();
 
 function loadEngine() {
   if (engine) return engine;
@@ -36,9 +38,9 @@ const toSqlValue = (value) => {
 const toParams = (rest) =>
   (rest.length === 1 && Array.isArray(rest[0]) ? rest[0] : rest).map(toSqlValue);
 
-async function openDatabaseAsync() {
+async function openDatabaseAsync(name) {
   const sql = await loadEngine();
-  const db = new sql.Database();
+  const db = new sql.Database(files.get(name));
 
   const select = (source, params) => {
     const statement = db.prepare(source);
@@ -54,6 +56,7 @@ async function openDatabaseAsync() {
 
   return {
     async closeAsync() {
+      files.set(name, db.export());
       db.close();
     },
     async execAsync(source) {
@@ -84,4 +87,4 @@ async function openDatabaseAsync() {
   };
 }
 
-module.exports = { openDatabaseAsync };
+module.exports = { forgetAll: () => files.clear(), openDatabaseAsync };

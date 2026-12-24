@@ -29,7 +29,7 @@ export interface GlassInputProps {
   iconName?: string;
   /** Password mode; auto-shows eye/eye-off toggle */
   secureTextEntry?: boolean;
-  keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
+  keyboardType?: "default" | "email-address" | "numeric" | "number-pad" | "phone-pad";
   autoComplete?:
     | "email"
     | "password"
@@ -38,6 +38,7 @@ export interface GlassInputProps {
     | "name"
     | "off";
   maxLength?: number;
+  autoFocus?: boolean;
   /** Enter, or the keyboard's return key. */
   onSubmitEditing?: () => void;
   /** Shown below input in peach[300] when set */
@@ -55,6 +56,7 @@ export function GlassInput({
   keyboardType = "default",
   autoComplete,
   maxLength,
+  autoFocus,
   onSubmitEditing,
   errorText,
   accessibilityLabel,
@@ -100,6 +102,7 @@ export function GlassInput({
           autoCapitalize={isCredential ? "none" : autoComplete === "name" ? "words" : undefined}
           autoCorrect={isCredential ? false : undefined}
           maxLength={maxLength}
+          autoFocus={autoFocus}
           onSubmitEditing={onSubmitEditing}
           accessibilityLabel={accessibilityLabel}
           accessibilityState={{ selected: false }}
