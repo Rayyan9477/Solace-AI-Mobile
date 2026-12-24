@@ -98,9 +98,14 @@ function renderChatWithCrisisHook(
   );
 }
 
+/**
+ * Waits for the reply too. A test that ends before it leaves the screen still
+ * working, and Jest then ends with code 1 although every test passed.
+ */
 async function typeAndSend(
   utils: ReturnType<typeof render>,
   text: string,
+  reply = "I hear you.",
 ): Promise<void> {
   const input = utils.getByTestId("message-input-field");
   fireEvent.changeText(input, text);
@@ -108,6 +113,8 @@ async function typeAndSend(
   await act(async () => {
     fireEvent.press(sendBtn);
   });
+  // The screen shows that it is typing for a moment before the reply.
+  await waitFor(() => expect(utils.getByText(reply)).toBeTruthy(), { timeout: 5000 });
 }
 
 // ---------------------------------------------------------------------------
@@ -268,7 +275,7 @@ describe("Integration — chat → crisis classifier → CrisisModal", () => {
       { onSendMessage: customSend },
     );
 
-    await typeAndSend(utils, "I want to kill myself");
+    await typeAndSend(utils, "I want to kill myself", "Custom reply.");
 
     await waitFor(() => {
       expect(navigate).toHaveBeenCalledWith(
