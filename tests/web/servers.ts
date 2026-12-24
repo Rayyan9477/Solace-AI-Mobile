@@ -165,7 +165,7 @@ export class Servers {
       if (!email || this.accounts.get(email)?.id !== query?.get("user_id")) {
         return refusal(400, "INVALID_TOKEN");
       }
-      this.links.delete(query.get("token")!);
+      this.links.delete(query!.get("token")!);
       return { status: 204 };
     }
     // Password reset is not in the interface descriptions yet. As the app expects it.
