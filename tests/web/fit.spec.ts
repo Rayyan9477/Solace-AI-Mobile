@@ -67,6 +67,33 @@ test("on a phone held sideways, 988 and the way into every part show at once", a
   }
 });
 
+test("no page slides sideways", async ({ app, page }) => {
+  test.skip(test.info().project.name !== "phone", "Sets its own size");
+  await page.setViewportSize({ height: 700, width: 320 });
+  await app.openSignedIn("/home");
+  const spare = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  for (const [path, shown] of [
+    ["/sleep", "log-sleep-button"],
+    ["/sleep/log", "save-button"],
+    ["/mindful", "featured-card"],
+    ["/mindful/soundscapes", "sound-rain"],
+  ] as const) {
+    await page.goto(path);
+    await expect(app.$(shown)).toBeVisible();
+    await expect.poll(spare, { message: path }).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the kinds of practice at home are not broken mid-word", async ({ app, page }) => {
+  await app.openSignedIn("/home");
+  await expect(app.$("article-card-body-scan")).toBeVisible();
+  // One line of the small capitals is under 24 pixels high.
+  for (const kind of ["Breathing", "Meditation"]) {
+    const label = page.getByText(new RegExp(`\\[\\s*${kind}\\s*\\]`, "i")).first();
+    expect((await label.boundingBox())!.height, kind).toBeLessThan(24);
+  }
+});
+
 test("a very long word stays inside", async ({ app, page }) => {
   await app.openSignedIn("/chat");
   await app.$("new-conversation-fab").click();

@@ -252,7 +252,7 @@ export function SessionCompleteScreen({
               {String(totalMinutes)}
             </Text>
             <BracketLabel variant="muted" style={styles.statLabel}>
-              Minutes
+              Min today
             </BracketLabel>
           </GlassCard>
 
@@ -275,7 +275,7 @@ export function SessionCompleteScreen({
               </Text>
             </Text>
             <BracketLabel variant="muted" style={styles.statLabel}>
-              Streak
+              Practice streak
             </BracketLabel>
           </GlassCard>
 
@@ -290,7 +290,7 @@ export function SessionCompleteScreen({
               {String(sessionCount)}
             </Text>
             <BracketLabel variant="muted" style={styles.statLabel}>
-              Total
+              Practices
             </BracketLabel>
           </GlassCard>
         </View>

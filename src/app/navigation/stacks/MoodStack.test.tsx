@@ -62,6 +62,16 @@ describe("MoodStack — truthfulness with an empty repository", () => {
     });
   });
 
+  it("says that nothing is logged, not 'From 0 days', on the patterns page", async () => {
+    const { findByText, queryByText } = await renderWithRepos(<MoodStack />, {
+      databaseName: "moodstack_empty_insights.db",
+      navigationState: { index: 1, routes: [{ name: "MoodDashboard" }, { name: "MoodInsights" }] },
+    });
+
+    expect(await findByText("Nothing logged yet")).toBeTruthy();
+    expect(queryByText(/From 0 days/)).toBeNull();
+  });
+
   it("shows real data once an entry exists", async () => {
     // Seed through the provider, then mount fresh: the dashboard hydrates on
     // mount (no focus-refresh yet — that lands in Phase 2.4).

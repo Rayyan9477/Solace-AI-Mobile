@@ -502,7 +502,11 @@ function describePatterns(
     : false;
   return {
     pageSubtitle:
-      daysLogged === 1 ? "From 1 day you logged" : `From ${daysLogged} days you logged`,
+      daysLogged === 0
+        ? "Nothing logged yet"
+        : daysLogged === 1
+          ? "From 1 day you logged"
+          : `From ${daysLogged} days you logged`,
     pattern: sleepDifference
       ? {
           title: longerIsBetter

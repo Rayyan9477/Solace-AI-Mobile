@@ -36,6 +36,16 @@ beforeEach(() => {
 });
 
 describe("JournalEntryDetailScreen", () => {
+  it("names no reading time for an entry that is only a title", () => {
+    const { getByText, queryByText } = render(
+      <JournalEntryDetailScreen
+        {...makeProps({ entry: { ...ENTRY, paragraphs: [], readMinutes: 0, wordCount: 0 } })}
+      />,
+    );
+    expect(getByText("2:45 PM")).toBeTruthy();
+    expect(queryByText(/min read/)).toBeNull();
+  });
+
   // 1. Render
   it("renders the screen container", () => {
     const { getByTestId } = render(

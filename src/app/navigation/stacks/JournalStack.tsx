@@ -393,6 +393,7 @@ function toScreenEntry(entry: JournalEntry): ScreenJournalEntry {
 
 function toDetailEntry(entry: JournalEntry): DetailJournalEntry {
   const date = new Date(entry.createdAt);
+  const wordCount = entry.body.trim().split(/\s+/).filter(Boolean).length;
   return {
     id: entry.id,
     date: formatDay(date),
@@ -402,8 +403,9 @@ function toDetailEntry(entry: JournalEntry): DetailJournalEntry {
     title: entry.title ?? "Untitled",
     paragraphs: entry.body.split(/\n\n+/),
     tags: entry.hashtags ? Array.from(entry.hashtags) : [],
-    wordCount: entry.body.trim().split(/\s+/).filter(Boolean).length,
-    readMinutes: Math.max(1, Math.round(entry.body.length / 600)),
+    wordCount,
+    // A title alone takes no minute to read.
+    readMinutes: wordCount === 0 ? 0 : Math.max(1, Math.round(entry.body.length / 600)),
   };
 }
 

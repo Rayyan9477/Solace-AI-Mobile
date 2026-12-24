@@ -135,9 +135,11 @@ export function JournalEntryDetailScreen({
             ) : null}
             <Text
               style={[styles.moodTime, { color: palette.warm[500] }]}
-              accessibilityLabel={`${entry.time}, ${entry.readMinutes} minute read`}
+              accessibilityLabel={
+                entry.readMinutes > 0 ? `${entry.time}, ${entry.readMinutes} minute read` : entry.time
+              }
             >
-              {`${entry.time} · ${entry.readMinutes} min read`}
+              {entry.readMinutes > 0 ? `${entry.time} · ${entry.readMinutes} min read` : entry.time}
             </Text>
           </View>
         </View>

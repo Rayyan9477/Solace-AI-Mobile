@@ -226,8 +226,7 @@ export function ProfileDashboardScreen({
             testID="stat-mindful"
             iconName="wind"
             iconColor={palette.aurora[300]}
-            value={mindfulHours.toFixed(mindfulHours > 0 && mindfulHours < 10 ? 1 : 0)}
-            unit="h"
+            {...timeFigure(mindfulHours)}
             label="Mindful"
           />
         </View>
@@ -374,6 +373,14 @@ interface StatTileProps {
   value: string;
   unit: string;
   label: string;
+}
+
+/** Under an hour in minutes: "0.0h" reads as if a practice had not counted. */
+function timeFigure(hours: number): { value: string; unit: string } {
+  if (hours > 0 && hours < 1) {
+    return { value: String(Math.max(1, Math.round(hours * 60))), unit: "min" };
+  }
+  return { value: hours.toFixed(hours > 0 && hours < 10 ? 1 : 0), unit: "h" };
 }
 
 function StatTile({

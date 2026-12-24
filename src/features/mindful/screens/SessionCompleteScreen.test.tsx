@@ -118,6 +118,14 @@ describe("SessionCompleteScreen", () => {
     expect(findText(UNSAFE_root, "stat-streak-value")).toContain("23");
   });
 
+  // Home's "Streak" counts check-ins, so this one has to say what it counts.
+  it("says what each figure counts", () => {
+    const { getByText } = renderScreen();
+    for (const label of [/Min today/i, /Practice streak/i, /Practices/i]) {
+      expect(getByText(label)).toBeTruthy();
+    }
+  });
+
   it("renders the primary check-in button", () => {
     const { getByTestId } = renderScreen();
     expect(getByTestId("check-in-button")).toBeTruthy();
