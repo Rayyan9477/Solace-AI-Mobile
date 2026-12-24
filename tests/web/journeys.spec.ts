@@ -32,7 +32,7 @@ test("signing up, agreeing and setting up leads to Home", async ({ app, page }) 
     await page.locator('[data-testid="onboarding-carousel-screen"]:visible [role="button"]').last().click();
   }
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByText("Sam.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /, Sam$/ })).toBeVisible();
   await expect(page.getByText("Sleep wind-down")).toBeVisible();
 });
 
@@ -74,13 +74,13 @@ test("a night is kept", async ({ app, page }) => {
 
 test("a conversation answers, and is there again", async ({ app, page }) => {
   await app.openSignedIn("/chat");
-  await page.getByLabel("Start a new conversation").last().click();
+  await app.$("new-conversation-fab").click();
   await app.$("message-input-field").fill("I had a long day");
   await app.$("message-input-send-button").click();
   await expect(app.$("message-input-field")).toHaveValue("");
-  // With "Finish" beside it on a phone, the label of the demo is still whole.
-  const label = page.getByText("Demo · scripted replies").last();
-  await expect(app.$("active-chat-screen-header-finish")).toBeVisible();
+  // With "More" beside it on a phone, the label of the demo is still whole.
+  const label = page.getByText("Demo, scripted replies").last();
+  await expect(app.$("active-chat-screen-header-more")).toBeVisible();
   expect(
     await label.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight),
   ).toBe(true);
@@ -90,7 +90,7 @@ test("a conversation answers, and is there again", async ({ app, page }) => {
 
 test("words that sound like a crisis bring up help at once", async ({ app, page }) => {
   await app.openSignedIn("/chat");
-  await page.getByLabel("Start a new conversation").last().click();
+  await app.$("new-conversation-fab").click();
   await app.$("message-input-field").fill("I want to end my life");
   await app.$("message-input-send-button").click();
   await expect(app.$("call-988-button")).toBeVisible();
@@ -174,6 +174,7 @@ test("a conversation can be finished, with a mood and a note to keep", async ({ 
   await app.$("new-conversation-fab").click();
   await app.$("message-input-field").fill("It was a long day.");
   await app.$("message-input-send-button").click();
+  await app.$("active-chat-screen-header-more").click();
   await page.getByLabel("Finish this conversation").click();
   await expect(app.$("session-summary-screen")).toBeVisible();
   await app.$("mood-face-4").click();

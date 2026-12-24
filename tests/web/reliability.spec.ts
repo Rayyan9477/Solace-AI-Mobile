@@ -53,7 +53,7 @@ test("the lock is for every tab", async ({ app, context, page }) => {
   await app.openSignedIn("/profile/lock");
   const second = await context.newPage();
   await second.goto("/journal");
-  const journal = second.getByText(/Your story/).first();
+  const journal = second.locator('[data-testid="journal-header"]:visible');
   await expect(journal).toBeVisible();
   await app.$("pin-input").fill("2468");
   await app.$("pin-again-input").fill("2468");
@@ -215,9 +215,9 @@ test("a reminder comes at its time, once, and opens the right page", async ({ ap
   await expect(page.getByTestId("announcements")).toHaveText("Saved");
   await page.goto("/home");
   await expect(app.$("notifications-button")).toBeVisible();
-  await expect(app.$("notification-dot")).toBeHidden();
+  await expect(app.$("notifications-button-dot")).toBeHidden();
   await page.clock.fastForward(11 * 60_000);
-  await expect(app.$("notification-dot")).toBeVisible();
+  await expect(app.$("notifications-button-dot")).toBeVisible();
   await page.clock.fastForward(5 * 60_000);
   await app.$("notifications-button").click();
   await expect(page.getByText("1 new")).toBeVisible();

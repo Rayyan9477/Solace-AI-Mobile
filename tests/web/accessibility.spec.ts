@@ -141,7 +141,7 @@ test("a dialog has a name, and the keyboard lands on something that has one", as
 
   // One without buttons of its own has a way out that can be found.
   await page.goto("/mindful/breathing");
-  await page.getByRole("button", { name: "Exercise settings" }).click();
+  await page.getByRole("button", { name: "Pattern" }).click();
   const patterns = page.getByRole("dialog", { name: "Pattern" });
   await patterns.getByRole("button", { name: "Close" }).press("Enter");
   await expect(patterns).toBeHidden();
@@ -149,7 +149,7 @@ test("a dialog has a name, and the keyboard lands on something that has one", as
 
 test("the headings, the names and the titles say what is there", async ({ app, page }) => {
   await app.openSignedIn("/chat");
-  await page.getByRole("button", { name: "Start a new conversation" }).click();
+  await page.getByRole("button", { name: "New chat" }).click();
   // The bar with all its buttons was one heading.
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Solace" })).toBeVisible();
 
@@ -176,7 +176,7 @@ test("the search field shows that typing goes there", async ({ app, page }) => {
 test("the main tabs are large enough to hit", async ({ app, page }, info) => {
   test.skip(info.project.name !== "phone", "Wider screens have a rail");
   await app.openSignedIn("/home");
-  const tab = page.getByRole("tab", { name: "Mood tracking" });
+  const tab = page.getByRole("tab", { name: "Mood" });
   expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 

@@ -56,7 +56,12 @@ export function RoundButton({
       style={[styles.round, { backgroundColor: palette.midnight[700] }]}
     >
       <AppIcon name={icon} size={20} color={palette.warm[100]} />
-      {hasDot ? <View style={[styles.dot, { backgroundColor: palette.peach[300] }]} /> : null}
+      {hasDot ? (
+        <View
+          testID={testID ? `${testID}-dot` : undefined}
+          style={[styles.dot, { backgroundColor: palette.peach[300] }]}
+        />
+      ) : null}
     </TouchableOpacity>
   );
 }

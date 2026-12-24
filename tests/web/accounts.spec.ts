@@ -108,7 +108,7 @@ test("two people on one browser see only their own", async ({ app, context, page
   await signIn(page, "bob@example.com");
   await expect(page).toHaveURL(/\/home$/);
   await page.goto("/journal");
-  await expect(page.getByText(/Your story/).first()).toBeVisible();
+  await expect(app.$("journal-header")).toBeVisible();
   await expect(page.getByText("Ann's secret.")).toHaveCount(0);
 });
 
