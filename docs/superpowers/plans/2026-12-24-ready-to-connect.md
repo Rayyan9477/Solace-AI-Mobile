@@ -104,7 +104,7 @@
 - [x] The 128 files nothing uses, and the tests that only cover them; stale documents; local settings files. Kept: the page for paid plans, which is still to be connected
 
 ### Task 13: Final check
-- [ ] Everything at three widths, all builds, a run against the real backend, a fresh independent review, README and DEPLOY
+- [x] Everything at three widths, all builds, a run against the real backend, a fresh independent review, README and DEPLOY
 
 ## Needs someone else
 | Who | What |
@@ -123,6 +123,7 @@ The list in `src/features/chat/services/crisisClassifier.ts` was not changed.
 ### Left for after the pilot
 - On a slow phone and connection the app takes about 11 seconds to be usable the first time (crisis numbers: half a second). The largest part that could go is the animation library.
 - `npm audit` reports 29 packages, most of them build tools. The one in the app needs the next major version of React Navigation.
+- The "Check" tile at home means the five questions, and says "Not yet" beside a mood that was just chosen.
 - From some pages it takes three presses to call a crisis line.
 - An unsent message is lost when the session ends.
 - iPhones probably keep the sign-in when the app is deleted.
