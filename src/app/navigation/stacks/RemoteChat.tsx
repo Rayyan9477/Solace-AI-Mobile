@@ -96,6 +96,10 @@ function describeFailure(error: unknown, action: string): string {
   if (needsConsent(error)) {
     return `The agreements have changed, so ${action}. Please read them and try again.`;
   }
+  // Trying again cannot help here.
+  if (error instanceof ApiError && error.code === "THREAD_NOT_FOUND") {
+    return `Solace no longer has this conversation, so ${action}. Please start a new one from your chats.`;
+  }
   switch (error instanceof ApiError ? error.kind : undefined) {
     case "network":
       return `We can't reach Solace right now, so ${action}. Check your connection and try again.`;

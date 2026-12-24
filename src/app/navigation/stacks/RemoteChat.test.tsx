@@ -170,6 +170,15 @@ it("opens crisis support when the server refuses a message but sees a crisis", a
 
 const refusal = (crisis: boolean) => new ApiError("forbidden", 403, crisis, "CONSENT_REQUIRED");
 
+it("says to start a new conversation when the server no longer has this one", async () => {
+  chat.sendMessage.mockRejectedValue(
+    new ApiError("rejected", 404, false, "THREAD_NOT_FOUND"),
+  );
+  const view = await openSaved();
+  await send(view, "hello");
+  expect(await view.findByText(/start a new one/)).toBeTruthy();
+});
+
 it("asks for the agreements again when the server wants them", async () => {
   chat.sendMessage.mockRejectedValue(refusal(false));
   const view = await openSaved();
