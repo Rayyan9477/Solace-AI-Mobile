@@ -22,3 +22,34 @@ it("erases every table", async () => {
   await erasePersonalData(db);
   expect(await db.getAllAsync("SELECT * FROM settings")).toEqual([]);
 });
+
+/** A row in every table there is, written directly. */
+async function everywhere() {
+  const db = await openDatabase("personal.db");
+  const tables = await db.getAllAsync<{ name: string }>(
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+  );
+  for (const { name } of tables) {
+    const columns = await db.getAllAsync<{ name: string; type: string }>(`PRAGMA table_info(${name})`);
+    await db.runAsync(
+      `INSERT INTO ${name} (${columns.map((column) => column.name).join(", ")})
+         VALUES (${columns.map(() => "?").join(", ")})`,
+      columns.map((column) => (column.type === "INTEGER" ? 1 : `in ${name}`)),
+    );
+  }
+  return { db, names: tables.map(({ name }) => name) };
+}
+
+it("takes every table along that has something in it, but its own bookkeeping", async () => {
+  const { db, names } = await everywhere();
+  const file = JSON.parse(await exportPersonalData(db)) as Record<string, unknown[]>;
+  expect(names.filter((name) => !file[name]?.length)).toEqual(["sync_queue"]);
+});
+
+it("erases every table, the bookkeeping too", async () => {
+  const { db, names } = await everywhere();
+  await erasePersonalData(db);
+  for (const name of names) {
+    expect([name, await db.getAllAsync(`SELECT * FROM ${name}`)]).toEqual([name, []]);
+  }
+});
