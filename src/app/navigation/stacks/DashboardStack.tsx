@@ -28,6 +28,7 @@ import {
   HomeDashboardScreen,
 } from "../../../features/dashboard/screens/HomeDashboardScreen";
 import type { MoodLevel } from "../../../shared/components/primitives";
+import type { MoodEntry } from "../../../shared/data/types";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
@@ -40,6 +41,15 @@ import { useStoredData } from "../useStoredData";
 
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
+/** Trying out the faces is one answer, not five. */
+const SAME_ANSWER_MS = 10 * 60 * 1000;
+
+const isStillBeingAnswered = ({ createdAt, influences, note }: MoodEntry): boolean =>
+  Date.now() - createdAt < SAME_ANSWER_MS &&
+  localDateKey(createdAt) === localDateKey(Date.now()) &&
+  !note &&
+  !influences?.length;
+
 function HomeDashboardScreenContainer(): React.ReactElement {
   const { mood } = useRepositories();
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
@@ -48,6 +58,10 @@ function HomeDashboardScreenContainer(): React.ReactElement {
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   // The face just tapped, or null to show what the database has.
   const [pendingMood, setPendingMood] = useState<MoodLevel | null>(null);
+  /** Goes up when a check-in was saved, to read everything again. */
+  const [saved, setSaved] = useState(0);
+  /** One after the other, or two quick taps would not know of each other. */
+  const lastWrite = React.useRef<Promise<void>>(Promise.resolve());
   const data = useStoredData(async ({ mood: moods, settings }) => {
     const [latest, streakDays, score, goals] = await Promise.all([
       moods.list({ limit: 1 }),
@@ -65,7 +79,9 @@ function HomeDashboardScreenContainer(): React.ReactElement {
       // Zero is a score too, and not the same as never having answered.
       solaceScore: parseScore(score),
     };
-  });
+  }, saved);
+  // What was read is newer than what was tapped.
+  React.useEffect(() => setPendingMood(null), [data]);
 
   const handleMoodChange = useCallback(
     (m: MoodLevel | null) => {
@@ -73,8 +89,14 @@ function HomeDashboardScreenContainer(): React.ReactElement {
       // waiting on SQLite to confirm it would feel broken.
       setPendingMood(m);
       if (m === null) return;
-      void mood
-        .create({ level: m })
+      const write = async (): Promise<void> => {
+        const [latest] = await mood.list({ limit: 1 });
+        if (latest && isStillBeingAnswered(latest)) await mood.update(latest.id, { level: m });
+        else await mood.create({ level: m });
+      };
+      lastWrite.current = lastWrite.current
+        .then(write)
+        .then(() => setSaved((count) => count + 1))
         .catch((error: unknown) => {
           // Roll the optimistic overlay back to nothing so the displayed mood
           // falls through to `data.todayMood` — the last value the

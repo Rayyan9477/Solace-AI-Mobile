@@ -47,7 +47,7 @@ test("a check-in is kept", async ({ app, page }) => {
 
 test("a journal entry is kept and found", async ({ app, page }) => {
   await app.openSignedIn("/journal/new");
-  await page.locator("textarea:visible").fill("Rain on the window all morning.");
+  await page.getByRole("textbox").last().fill("Rain on the window all morning.");
   await app.$("save-button").click();
   await expect(page).toHaveURL(/\/journal$/);
   await page.reload();
@@ -90,7 +90,7 @@ test("words that sound like a crisis bring up help at once", async ({ app, page 
 
 test("everything can be taken along and erased", async ({ app, page }) => {
   await app.openSignedIn("/journal/new");
-  await page.locator("textarea:visible").fill("Something private.");
+  await page.getByRole("textbox").last().fill("Something private.");
   await app.$("save-button").click();
   await expect(page).toHaveURL(/\/journal$/);
   await page.goto("/profile/account");
@@ -130,4 +130,33 @@ test("a chart fills its card, and gives its numbers as a list", async ({ app, pa
   expect(chart!.width).toBeGreaterThan(card!.width - 60);
   await app.$("sleep-table-toggle").click();
   await expect(app.$("sleep-table").getByRole("listitem")).toHaveCount(1);
+});
+
+test("the browser's Back button does not throw away what was written", async ({ app, page }) => {
+  await app.openSignedIn("/journal");
+  await page.getByText("What's one small win from today?").click();
+  await app.$("body-input").fill("half a thought");
+  await page.goBack();
+  await expect(app.$("discard-dialog")).toBeVisible();
+  await page.getByText("Keep writing").click();
+  await expect(app.$("body-input")).toHaveValue("half a thought");
+  await expect(page).toHaveURL(/journal\/new/);
+
+  await page.goBack();
+  await page.getByText("Don't save").click();
+  await expect(app.$("journal-empty")).toBeVisible();
+  await expect(page).toHaveURL(/\/journal$/);
+});
+
+test("a check-in after a practice is saved, and so is the next one", async ({ app, page }) => {
+  await app.openSignedIn("/mindful/complete");
+  await page.getByText(/how do you feel now/i).click();
+  for (const note of ["after the practice", "a little later"]) {
+    await page.getByRole("textbox").last().fill(note);
+    await app.$("log-mood-button").click();
+    // Somewhere else than the form, or the next press would do nothing.
+    await expect(app.$("mood-note-input")).toBeHidden();
+    await app.$("log-mood-fab").click();
+  }
+  await expect(page.getByRole("textbox").last()).toHaveValue("");
 });

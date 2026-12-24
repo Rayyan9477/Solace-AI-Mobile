@@ -19,7 +19,9 @@ import type { ChatStackParamList } from "../../../shared/types/navigation";
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { formatDay } from "../../../shared/utils/dates";
 import { useStoredData } from "../useStoredData";
+import { useUnsavedGuard } from "../useUnsavedGuard";
 
 type Props<Route extends keyof ChatStackParamList> = NativeStackScreenProps<
   ChatStackParamList,
@@ -93,7 +95,7 @@ export function ThoughtRecordsRoute({
           >
             <GlassCard radius={20} style={styles.card}>
               <BracketLabel variant="muted">
-                {new Date(record.createdAt).toLocaleDateString()}
+                {formatDay(record.createdAt)}
               </BracketLabel>
               <Text
                 numberOfLines={2}
@@ -111,6 +113,10 @@ export function ThoughtRecordsRoute({
     </ScreenContainer>
   );
 }
+
+const isSameRecord = (a: ThoughtRecordContent, b: ThoughtRecordContent): boolean =>
+  Object.values(FIELD_BY_STEP).every((field) => a[field].trim() === b[field].trim()) &&
+  [...a.distortions].sort().join() === [...b.distortions].sort().join();
 
 export function ThoughtRecordRoute({
   navigation,
@@ -138,8 +144,9 @@ export function ThoughtRecordRoute({
     setDraft(record);
   }, [record]);
   const isSaving = React.useRef(false);
+  const { dialog, leave } = useUnsavedGuard(navigation, !isSameRecord(draft, record ?? EMPTY));
 
-  const finish = (): void => navigation.navigate("ThoughtRecords");
+  const finish = (): void => leave(() => navigation.navigate("ThoughtRecords"));
   const save = async (): Promise<void> => {
     if (isSaving.current) return;
     isSaving.current = true;
@@ -214,6 +221,7 @@ export function ThoughtRecordRoute({
       >
         <Text style={{ color: palette.warm[200] }}>It cannot be brought back.</Text>
       </Modal>
+      {dialog}
       {failureToast}
     </>
   );

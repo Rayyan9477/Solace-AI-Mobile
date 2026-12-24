@@ -53,7 +53,7 @@ function SearchResultsRoute({ navigation }: any): React.ReactElement {
     if (type === "journal") {
       navigation.navigate("MainFlow", {
         screen: "JournalTab",
-        params: { screen: "JournalEntryDetail", params: { entryId: id } },
+        params: { initial: false, screen: "JournalEntryDetail", params: { entryId: id } },
       });
       return;
     }

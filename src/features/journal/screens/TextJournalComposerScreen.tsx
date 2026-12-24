@@ -61,6 +61,8 @@ export interface TextJournalComposerScreenProps {
   hashtagOptions?: string[];
   /** Optional date label, defaults to "Today" */
   dateLabel?: string;
+  /** An entry that is there already, not a new one. */
+  isEditing?: boolean;
   /** Optional weather suffix, e.g., "64°F ☀️" */
   weatherLabel?: string;
   /** Suggestion to show — null hides the suggestion card */
@@ -107,6 +109,7 @@ export function TextJournalComposerScreen({
   onHashtagsChange,
   hashtagOptions = DEFAULT_HASHTAG_OPTIONS,
   dateLabel = "Today",
+  isEditing = false,
   weatherLabel,
   suggestion,
   onSuggestionDismiss,
@@ -180,7 +183,7 @@ export function TextJournalComposerScreen({
           <AppIcon name="x" size={20} color={palette.warm[400]} />
         </TouchableOpacity>
 
-        <BracketLabel variant="muted">New Entry</BracketLabel>
+        <BracketLabel variant="muted">{isEditing ? "Edit entry" : "New Entry"}</BracketLabel>
 
         <TouchableOpacity
           testID="header-save-button"

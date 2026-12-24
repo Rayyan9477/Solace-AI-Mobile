@@ -4,6 +4,8 @@
  * @module App
  */
 
+// Before anything else: it has to hear of the Back button before the navigator.
+import "./src/shared/platform/leavingPage";
 import React from "react";
 import { AppRegistry, Platform, SafeAreaView, StatusBar, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";

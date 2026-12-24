@@ -2056,7 +2056,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
       }
     >
       <View
-        accessibilityHint="Saves your sleep entry for last night"
+        accessibilityHint="Saves this night"
         accessibilityLabel="Save sleep log"
         accessibilityRole="button"
         accessibilityState={

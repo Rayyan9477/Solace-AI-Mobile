@@ -89,6 +89,24 @@ function useRecordPractice(): (type: MindfulSessionType, seconds: number) => Pro
   );
 }
 
+/** Leaving early counts as well, by whichever way. */
+function useRecordOnLeaving(type: MindfulSessionType, practised: () => number): () => void {
+  const record = useRecordPractice();
+  const isRecorded = React.useRef(false);
+  const latest = React.useRef({ practised, record, type });
+  latest.current = { practised, record, type };
+  React.useEffect(
+    () => () => {
+      if (isRecorded.current) return;
+      void latest.current.record(latest.current.type, latest.current.practised());
+    },
+    [],
+  );
+  return React.useCallback(() => {
+    isRecorded.current = true;
+  }, []);
+}
+
 function MindfulnessLibraryRoute({
   navigation,
 }: Props<"MindfulnessLibrary">): React.ReactElement {
@@ -134,6 +152,7 @@ function MindfulPlayerRoute({
 
   const clock = usePracticeClock(length, () => {
     const seconds = clock.practised();
+    hasRecorded();
     void record("meditation", seconds).then(() =>
       navigation.replace("SessionComplete", {
         sessionMinutes: Math.max(1, Math.round(seconds / 60)),
@@ -141,6 +160,8 @@ function MindfulPlayerRoute({
       }),
     );
   });
+
+  const hasRecorded = useRecordOnLeaving("meditation", clock.practised);
 
   const lines = guidanceFor(sessionId ?? "");
   const line = lineAt(lines, clock.elapsed, length);
@@ -152,11 +173,6 @@ function MindfulPlayerRoute({
     return () => void Speech.stop();
   }, [clock.isRunning, isReadAloud, words]);
 
-  const close = (): void => {
-    void record("meditation", clock.practised());
-    navigation.goBack();
-  };
-
   return (
     <MindfulPlayerScreen
       title={title}
@@ -167,7 +183,7 @@ function MindfulPlayerRoute({
       guidance={words}
       isReadAloud={isReadAloud}
       onReadAloudToggle={() => setIsReadAloud((on) => !on)}
-      onClose={close}
+      onClose={() => navigation.goBack()}
       onPlayPause={clock.toggle}
       onRewind={() => clock.skip(-SKIP_SECONDS)}
       onForward={() => clock.skip(SKIP_SECONDS)}
@@ -221,6 +237,7 @@ function Breathing({
   const clock = usePracticeClock(
     length,
     () => {
+      hasRecorded();
       void record("breathing", clock.practised()).then(() =>
         navigation.replace("SessionComplete", {
           sessionMinutes: Math.max(1, Math.round(length / 60)),
@@ -230,6 +247,7 @@ function Breathing({
     },
     true,
   );
+  const hasRecorded = useRecordOnLeaving("breathing", clock.practised);
   const breath = breathAt(pattern, clock.elapsed);
 
   return (
@@ -241,10 +259,7 @@ function Breathing({
       phaseSeconds={breath.phaseSeconds}
       secondsRemaining={breath.remaining}
       isPaused={!clock.isRunning}
-      onClose={() => {
-        void record("breathing", clock.practised());
-        navigation.goBack();
-      }}
+      onClose={() => navigation.goBack()}
       onTogglePause={clock.toggle}
       onRestart={clock.restart}
       onSettings={() => {
@@ -317,7 +332,8 @@ function SessionCompleteRoute({
         navigation
           .getParent<NavigationProp<RootStackParamList>>()
           ?.navigate("MainFlow", {
-            params: { params: {}, screen: "MoodSelector" },
+            // With the overview underneath, so that saving has somewhere to go.
+            params: { initial: false, params: {}, screen: "MoodSelector" },
             screen: "MoodTab",
           })
       }

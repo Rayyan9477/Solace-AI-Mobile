@@ -104,6 +104,34 @@ describe("SleepStack — logging a night", () => {
     });
   });
 
+  it("adds a night that was missed, and leaves the others alone", async () => {
+    const { findByTestId, getByTestId, repos } = await renderWithRepos(<SleepStack />);
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("save-button"));
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("earlier-night-button"));
+    fireEvent.press(getByTestId("feeling-chip-tired"));
+    fireEvent.press(getByTestId("save-button"));
+    await waitFor(async () => expect(await repos.sleep.list()).toHaveLength(2));
+    const [last, before] = await repos.sleep.list();
+    expect(last?.date > before!.date).toBe(true);
+    expect(last?.feelings ?? []).toEqual([]);
+    expect(before?.feelings).toEqual(["tired"]);
+  });
+
+  it("deletes a night after asking", async () => {
+    const { findByTestId, findByText, getByTestId, queryByTestId, repos } =
+      await renderWithRepos(<SleepStack />);
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    await findByTestId("save-button");
+    expect(queryByTestId("delete-night-button")).toBeNull();
+    fireEvent.press(getByTestId("save-button"));
+    fireEvent.press(await findByTestId("log-sleep-button"));
+    fireEvent.press(await findByTestId("delete-night-button"));
+    fireEvent.press(await findByText("Delete"));
+    await waitFor(async () => expect(await repos.sleep.list()).toHaveLength(0));
+  });
+
   it("keeps the form open when saving fails", async () => {
     const { findByTestId, repos } = await renderWithRepos(<SleepStack />, {
       databaseName: "sleepstack_fail.db",

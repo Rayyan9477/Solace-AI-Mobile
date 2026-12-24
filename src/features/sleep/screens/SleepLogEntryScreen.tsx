@@ -40,6 +40,14 @@ export type SleepQuality =
   | "restorative";
 
 export interface SleepLogEntryScreenProps {
+  /** Which night this is, in words. */
+  nightLabel?: string;
+  isLastNight?: boolean;
+  onEarlier?: () => void;
+  onLater?: () => void;
+  /** Why it cannot be saved as it is. */
+  problem?: string;
+  onDelete?: () => void;
   /** Total sleep duration in minutes — e.g. 468 for 7h 48m */
   durationMinutes: number;
   /** Formatted display string e.g. "10:42 PM" */
@@ -107,6 +115,12 @@ const sliderIndexToQuality = (idx: number): SleepQuality =>
 // ---------------------------------------------------------------------------
 
 export function SleepLogEntryScreen({
+  nightLabel,
+  isLastNight = true,
+  onEarlier,
+  onLater,
+  problem,
+  onDelete,
   durationMinutes,
   bedtime,
   wokeUp,
@@ -196,8 +210,44 @@ export function SleepLogEntryScreen({
             },
           ]}
         >
-          Last night you slept
+          {isLastNight ? "Last night you slept" : "That night you slept"}
         </Text>
+        {nightLabel ? (
+          <View style={styles.nightRow}>
+            <TouchableOpacity
+              testID="earlier-night-button"
+              style={styles.nightStep}
+              onPress={onEarlier}
+              accessibilityRole="button"
+              accessibilityLabel="Earlier night"
+            >
+              <AppIcon name="chevron-left" size={20} color={palette.warm[200]} />
+            </TouchableOpacity>
+            <Text
+              testID="night-label"
+              accessibilityLiveRegion="polite"
+              style={[
+                styles.nightLabel,
+                { color: palette.warm[200], fontFamily: typography.fontFamily.sans },
+              ]}
+            >
+              {nightLabel}
+            </Text>
+            {onLater ? (
+              <TouchableOpacity
+                testID="later-night-button"
+                style={styles.nightStep}
+                onPress={onLater}
+                accessibilityRole="button"
+                accessibilityLabel="Later night"
+              >
+                <AppIcon name="chevron-right" size={20} color={palette.warm[200]} />
+              </TouchableOpacity>
+            ) : (
+              <View style={styles.nightStep} />
+            )}
+          </View>
+        ) : null}
 
         {/* Hero duration */}
         <View style={styles.heroBlock}>
@@ -394,6 +444,14 @@ export function SleepLogEntryScreen({
             ))}
           </View>
         </View>
+        {onDelete ? (
+          <Button
+            testID="delete-night-button"
+            label="Delete this night"
+            variant="ghost"
+            onPress={onDelete}
+          />
+        ) : null}
       </ScrollView>
 
       {/* Sticky CTA */}
@@ -403,6 +461,18 @@ export function SleepLogEntryScreen({
           { backgroundColor: palette.midnight[950] },
         ]}
       >
+        {problem ? (
+          <Text
+            testID="night-problem"
+            accessibilityRole="alert"
+            style={[
+              styles.problem,
+              { color: palette.peach[300], fontFamily: typography.fontFamily.sans },
+            ]}
+          >
+            {problem}
+          </Text>
+        ) : null}
         <Button
           testID="save-button"
           label="Save sleep log"
@@ -410,7 +480,8 @@ export function SleepLogEntryScreen({
           fullWidth
           onPress={onSave}
           accessibilityLabel="Save sleep log"
-          accessibilityHint="Saves your sleep entry for last night"
+          disabled={Boolean(problem)}
+          accessibilityHint="Saves this night"
           style={styles.saveButton}
         />
       </View>
@@ -476,6 +547,14 @@ const styles = StyleSheet.create({
     lineHeight: 56,
     textAlign: "center",
   },
+  nightLabel: { fontSize: 14, lineHeight: 20, textAlign: "center" },
+  nightRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  nightStep: { alignItems: "center", height: 44, justifyContent: "center", width: 44 },
+  problem: { fontSize: 14, lineHeight: 20, marginBottom: 8, textAlign: "center" },
   qualityActiveLabel: {
     fontSize: 14,
     letterSpacing: 0.5,

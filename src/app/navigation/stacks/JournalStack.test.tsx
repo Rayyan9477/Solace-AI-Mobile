@@ -145,4 +145,89 @@ describe("JournalStack — what is being written", () => {
     await waitFor(() => expect(view.queryByTestId("body-input")).toBeNull());
     expect(await view.repos.journal.list()).toHaveLength(0);
   });
+
+  it("saves an entry that is only a title", async () => {
+    const view = await write("journal_title.db");
+    fireEvent.changeText(view.getByTestId("title-input"), "A good day");
+    fireEvent.press(view.getByTestId("save-button"));
+    await waitFor(async () =>
+      expect(await view.repos.journal.list()).toMatchObject([{ body: "", title: "A good day" }]),
+    );
+  });
+
+  it("does not close on a mood without any words, but says what is missing", async () => {
+    const view = await write("journal_moodonly.db");
+    fireEvent.press(view.getByTestId("mood-level-2"));
+    fireEvent.press(view.getByTestId("save-button"));
+    expect(await view.findByTestId("entry-empty-toast")).toBeTruthy();
+    expect(view.getByTestId("body-input")).toBeTruthy();
+  });
+});
+
+describe("JournalStack — changing an entry", () => {
+  afterEach(closeDatabase);
+
+  const open = async (databaseName: string) => {
+    const first = await renderWithRepos(<JournalStack />, { databaseName });
+    let id = "";
+    await act(async () => {
+      ({ id } = await first.repos.journal.create({
+        body: "It rained.",
+        hashtags: ["calm"],
+        moodLevel: 2,
+        title: "Tuesday",
+      }));
+    });
+    first.unmount();
+    const view = await renderWithRepos(<JournalStack />, {
+      databaseName,
+      navigationState: {
+        index: 1,
+        routes: [{ name: "JournalList" }, { name: "EditJournalEntry", params: { entryId: id } }],
+      },
+    });
+    await waitFor(() => expect(view.getByTestId("body-input").props.value).toBe("It rained."));
+    return { id, view };
+  };
+
+  it("takes a title, a mood and tags away when they are removed", async () => {
+    const { id, view } = await open("journal_clear.db");
+    fireEvent.changeText(view.getByTestId("title-input"), "");
+    fireEvent.press(view.getByTestId("mood-level-2"));
+    fireEvent.press(view.getByTestId("hashtag-chip-calm"));
+    fireEvent.press(view.getByTestId("save-button"));
+    await waitFor(() => expect(view.queryByTestId("body-input")).toBeNull());
+    const entry = await view.repos.journal.byId(id);
+    expect(entry?.title).toBeUndefined();
+    expect(entry?.moodLevel).toBeUndefined();
+    expect(entry?.hashtags ?? []).toEqual([]);
+  });
+
+  it.each([
+    ["title", (view: Awaited<ReturnType<typeof open>>["view"]) =>
+      fireEvent.changeText(view.getByTestId("title-input"), "Wednesday")],
+    ["mood", (view: Awaited<ReturnType<typeof open>>["view"]) =>
+      fireEvent.press(view.getByTestId("mood-level-5"))],
+  ])("asks before a changed %s is lost", async (name, change) => {
+    const { view } = await open(`journal_ask_${name}.db`);
+    change(view);
+    fireEvent.press(view.getByTestId("close-button"));
+    expect(view.getByText("Keep writing")).toBeTruthy();
+  });
+
+  it("does not ask when nothing was changed", async () => {
+    const { view } = await open("journal_noask.db");
+    fireEvent.press(view.getByTestId("close-button"));
+    await waitFor(() => expect(view.queryByTestId("body-input")).toBeNull());
+  });
+
+  it("says so when the entry is not there", async () => {
+    const view = await renderWithRepos(<JournalStack />, {
+      navigationState: {
+        index: 1,
+        routes: [{ name: "JournalList" }, { name: "EditJournalEntry", params: { entryId: "nope" } }],
+      },
+    });
+    expect(await view.findByTestId("journal-entry-missing")).toBeTruthy();
+  });
 });

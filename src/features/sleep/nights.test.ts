@@ -1,24 +1,26 @@
 import type { SleepEntry } from "@/shared/data/types";
-import { averageBedtime, lastNight, minutesSlept } from "./nights";
+import { averageBedtime, minutesSlept, nightEnding, nightToLog } from "./nights";
 
-const now = new Date(2026, 5, 10, 9, 0);
 const h = (hours: number, minutes = 0) => ({ hours, minutes });
+const DATE = "2026-06-10";
 
 it("puts an evening bedtime on the day before", () => {
-  const night = lastNight(h(23), h(7), now);
+  const night = nightEnding(DATE, h(23), h(7));
   expect(new Date(night.bedtime)).toEqual(new Date(2026, 5, 9, 23, 0));
-  expect(night.date).toBe("2026-06-10");
+  expect(night.date).toBe(DATE);
   expect(minutesSlept(night)).toBe(480);
 });
 
 it("keeps a bedtime after midnight on the same day", () => {
-  expect(minutesSlept(lastNight(h(1, 30), h(7), now))).toBe(330);
+  expect(minutesSlept(nightEnding(DATE, h(1, 30), h(7)))).toBe(330);
 });
 
-it("never records a morning that has not happened", () => {
-  const night = lastNight(h(23), h(10), now);
-  expect(night.date).toBe("2026-06-09");
-  expect(night.wokeUp).toBeLessThan(now.getTime());
+it("starts with the night that is just over, and a morning that has been", () => {
+  const at = (hours: number, minutes = 0) => nightToLog(new Date(2026, 5, 10, hours, minutes));
+  expect(at(9)).toEqual({ date: DATE, wokeUp: h(7) });
+  expect(at(6, 33)).toEqual({ date: DATE, wokeUp: h(6, 30) });
+  // Still up from the day before.
+  expect(at(1)).toEqual({ date: "2026-06-09", wokeUp: h(7) });
 });
 
 it("averages bedtimes either side of midnight", () => {

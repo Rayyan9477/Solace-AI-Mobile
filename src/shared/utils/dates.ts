@@ -21,3 +21,29 @@ export function countStreak(times: readonly number[], now = new Date()): number 
   }
   return streak;
 }
+
+/** Noon of the day `YYYY-MM-DD`: an hour more or less never changes the day. */
+export function dayFromKey(key: string): Date {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(year!, month! - 1, day!, 12);
+}
+
+/** The day `days` later, or earlier when negative, as `YYYY-MM-DD`. */
+export function addDays(key: string, days: number): string {
+  const day = dayFromKey(key);
+  day.setDate(day.getDate() + days);
+  return localDateKey(day);
+}
+
+/** One way to write a day everywhere: Today, Yesterday, Dec 24, Dec 24, 2025. */
+export function formatDay(time: number | Date, now = new Date()): string {
+  const date = new Date(time);
+  const key = localDateKey(date);
+  if (key === localDateKey(now)) return "Today";
+  if (key === addDays(localDateKey(now), -1)) return "Yesterday";
+  return date.toLocaleDateString([], {
+    day: "numeric",
+    month: "short",
+    ...(date.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }),
+  });
+}

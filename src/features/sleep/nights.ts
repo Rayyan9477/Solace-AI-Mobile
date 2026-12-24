@@ -1,6 +1,6 @@
 /** Turns clock times into nights, and nights into the figures shown. */
 import type { SleepEntry } from "@/shared/data/types";
-import { localDateKey } from "@/shared/utils/dates";
+import { addDays, dayFromKey, localDateKey } from "@/shared/utils/dates";
 
 export interface ClockTime {
   /** 0–23 */
@@ -17,19 +17,35 @@ export interface Night {
 
 const MINUTE_MS = 60_000;
 
-const at = (day: Date, time: ClockTime): Date =>
-  new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.hours, time.minutes);
+const at = (key: string, time: ClockTime): Date => {
+  const day = dayFromKey(key);
+  day.setHours(time.hours, time.minutes, 0, 0);
+  return day;
+};
 
-const previousDay = (day: Date): Date =>
-  new Date(day.getFullYear(), day.getMonth(), day.getDate() - 1, day.getHours(), day.getMinutes());
+/** The night that ended on the morning of `date`. */
+export function nightEnding(date: string, bedtime: ClockTime, wokeUp: ClockTime): Night {
+  const woke = at(date, wokeUp);
+  let bed = at(date, bedtime);
+  if (bed >= woke) bed = at(addDays(date, -1), bedtime);
+  return { bedtime: bed.getTime(), wokeUp: woke.getTime(), date };
+}
 
-/** The latest night with these times that is already over. */
-export function lastNight(bedtime: ClockTime, wokeUp: ClockTime, now = new Date()): Night {
-  let woke = at(now, wokeUp);
-  if (woke > now) woke = previousDay(woke);
-  let bed = at(woke, bedtime);
-  if (bed >= woke) bed = previousDay(bed);
-  return { bedtime: bed.getTime(), wokeUp: woke.getTime(), date: localDateKey(woke) };
+const USUAL_WAKE: ClockTime = { hours: 7, minutes: 0 };
+/** Before this, someone who opens the page has not slept yet. */
+const NIGHT_ENDS_AT = 4;
+
+/** The night most likely meant, and a time of waking up that has been. */
+export function nightToLog(now = new Date()): { date: string; wokeUp: ClockTime } {
+  const today = localDateKey(now);
+  if (now.getHours() < NIGHT_ENDS_AT) return { date: addDays(today, -1), wokeUp: USUAL_WAKE };
+  const isBeforeUsual = now.getHours() < USUAL_WAKE.hours;
+  return {
+    date: today,
+    wokeUp: isBeforeUsual
+      ? { hours: now.getHours(), minutes: now.getMinutes() - (now.getMinutes() % 5) }
+      : USUAL_WAKE,
+  };
 }
 
 export const clockTime = (time: number): ClockTime => {

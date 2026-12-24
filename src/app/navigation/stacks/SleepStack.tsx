@@ -1,5 +1,6 @@
 /** Sleep: last night, logging a night, and averages over time. */
 import React from "react";
+import { Text } from "react-native";
 import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
@@ -9,8 +10,9 @@ import {
   averageBedtime,
   averageMinutes,
   clockTime,
-  lastNight,
   minutesSlept,
+  nightEnding,
+  nightToLog,
   type ClockTime,
 } from "../../../features/sleep/nights";
 import {
@@ -33,7 +35,8 @@ import type { SleepHistoryDay } from "../../../shared/components/organisms/sleep
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
-import { localDateKey } from "../../../shared/utils/dates";
+import { addDays, dayFromKey, localDateKey } from "../../../shared/utils/dates";
+import { useTheme } from "../../../shared/theme/useTheme";
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
@@ -49,7 +52,6 @@ const Stack = createNativeStackNavigator<SleepStackParamList>();
 const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 const DAY_MS = 86_400_000;
 const DEFAULT_BEDTIME: ClockTime = { hours: 23, minutes: 0 };
-const DEFAULT_WAKE: ClockTime = { hours: 7, minutes: 0 };
 /** In order, so that index + 1 is the stored 1–5 quality. */
 const QUALITIES: readonly QualityName[] = [
   "restless",
@@ -58,6 +60,19 @@ const QUALITIES: readonly QualityName[] = [
   "deep",
   "restorative",
 ];
+
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** "Wed 23 to Thu 24 Dec", so that nobody has to work out which night it is. */
+function nightLabel(date: string): string {
+  const evening = dayFromKey(addDays(date, -1)).toLocaleDateString([], { weekday: "short" });
+  const morning = dayFromKey(date).toLocaleDateString([], {
+    day: "numeric",
+    month: "short",
+    weekday: "short",
+  });
+  return `${evening} night to ${morning}`;
+}
 
 function SleepDashboardRoute({
   navigation,
@@ -72,7 +87,7 @@ function SleepDashboardRoute({
       // With nothing logged this would be seven empty days posing as a week.
       weekHistory={latest ? history(nights, 7) : undefined}
       onBack={() => navigation.goBack()}
-      onLogSleep={() => navigation.navigate("SleepLogEntry")}
+      onLogSleep={() => navigation.navigate("SleepLogEntry", {})}
       onMore={() => navigation.navigate("SleepInsights")}
     />
   );
@@ -80,22 +95,34 @@ function SleepDashboardRoute({
 
 function SleepLogEntryRoute({
   navigation,
+  route,
 }: Props<"SleepLogEntry">): React.ReactElement {
   const { sleep } = useRepositories();
+  const { palette } = useTheme();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [guess] = React.useState(() => nightToLog());
+  const today = localDateKey(Date.now());
+  const wanted = route.params?.date;
+  const [date, setDate] = React.useState(
+    wanted && DATE_KEY.test(wanted) && wanted <= today ? wanted : guess.date,
+  );
   const [bedtime, setBedtime] = React.useState(DEFAULT_BEDTIME);
-  const [wokeUp, setWokeUp] = React.useState(DEFAULT_WAKE);
+  const [wokeUp, setWokeUp] = React.useState(guess.wokeUp);
   const [quality, setQuality] = React.useState<QualityName>("okay");
   const [feelings, setFeelings] = React.useState<string[]>([]);
   const [picking, setPicking] = React.useState<"bedtime" | "wokeUp" | null>(null);
   const [saving, setSaving] = React.useState(false);
-  const night = lastNight(bedtime, wokeUp);
+  const [deleting, setDeleting] = React.useState(false);
+  const night = nightEnding(date, bedtime, wokeUp);
+  const isOver = night.wokeUp <= Date.now();
 
-  // Logging the same night twice corrects it, starting from what was saved.
-  const saved = useStoredData(async (stored) => ({
-    entry: await stored.sleep.byDate(lastNight(DEFAULT_BEDTIME, DEFAULT_WAKE).date),
-  }));
-  const savedEntry = saved?.entry;
+  // A night that is there already is shown and corrected, never replaced unseen.
+  const saved = useStoredData(
+    async (stored) => ({ date, entry: await stored.sleep.byDate(date) }),
+    date,
+  );
+  const isRead = saved?.date === date;
+  const savedEntry = isRead ? saved.entry : null;
   const filledFrom = React.useRef<string>(undefined);
   React.useEffect(() => {
     // Once, so that coming back to this page does not undo what was changed.
@@ -107,8 +134,34 @@ function SleepLogEntryRoute({
     setFeelings([...(savedEntry.feelings ?? [])]);
   }, [savedEntry]);
 
+  const moveTo = (day: string): void => {
+    if (filledFrom.current) {
+      // What another night was like says nothing about this one.
+      filledFrom.current = undefined;
+      setBedtime(DEFAULT_BEDTIME);
+      setWokeUp(guess.wokeUp);
+      setQuality("okay");
+      setFeelings([]);
+    }
+    setDate(day);
+  };
+
+  const remove = async (): Promise<void> => {
+    setDeleting(false);
+    try {
+      if (savedEntry) await sleep.delete(savedEntry.id);
+      navigation.goBack();
+    } catch (error) {
+      reportWriteFailure({
+        operation: "sleep.delete",
+        error,
+        message: "We couldn't delete this night. Please try again.",
+      });
+    }
+  };
+
   const handleSave = async (): Promise<void> => {
-    if (saving) return;
+    if (saving || !isOver) return;
     setSaving(true);
     const entry = {
       ...night,
@@ -117,6 +170,11 @@ function SleepLogEntryRoute({
     };
     try {
       const existing = await sleep.byDate(night.date);
+      if (existing && existing.id !== filledFrom.current) {
+        // Pressed before that night was on screen. It is about to be.
+        setSaving(false);
+        return;
+      }
       if (existing) await sleep.update(existing.id, entry);
       else await sleep.create(entry);
       keepStorage();
@@ -136,6 +194,14 @@ function SleepLogEntryRoute({
   return (
     <>
       <SleepLogEntryScreen
+        nightLabel={nightLabel(date)}
+        isLastNight={date === today}
+        onEarlier={() => moveTo(addDays(date, -1))}
+        onLater={date < today ? () => moveTo(addDays(date, 1)) : undefined}
+        problem={
+          isOver ? undefined : "That time has not come yet. Change when you woke up, or pick an earlier night."
+        }
+        onDelete={savedEntry ? () => setDeleting(true) : undefined}
         durationMinutes={minutesSlept(night)}
         bedtime={formatClock(bedtime)}
         wokeUp={formatClock(wokeUp)}
@@ -165,6 +231,18 @@ function SleepLogEntryRoute({
             setPicking(null);
           }}
         />
+      </Modal>
+      <Modal
+        visible={deleting}
+        isAlert
+        title="Delete this night?"
+        onDismiss={() => setDeleting(false)}
+        actions={[
+          { label: "Keep it", onPress: () => setDeleting(false), variant: "secondary" },
+          { label: "Delete", onPress: () => void remove(), variant: "primary" },
+        ]}
+      >
+        <Text style={{ color: palette.warm[200] }}>It cannot be brought back.</Text>
       </Modal>
       {failureToast}
     </>
@@ -205,7 +283,7 @@ function SleepInsightsRoute({
       suggestions={suggestionsFor(nights, minutes)}
       onBack={() => navigation.goBack()}
       onRangeChange={setRange}
-      onLogSleep={() => navigation.navigate("SleepLogEntry")}
+      onLogSleep={() => navigation.navigate("SleepLogEntry", {})}
     />
   );
 }

@@ -210,7 +210,10 @@ export type SleepStackParamList = {
   /** Sleep dashboard */
   SleepDashboard: undefined;
 
-  SleepLogEntry: undefined;
+  SleepLogEntry: {
+    /** The morning the night ended, `YYYY-MM-DD`. Without it, the last one. */
+    date?: string;
+  };
 
   /** Sleep insights */
   SleepInsights: undefined;

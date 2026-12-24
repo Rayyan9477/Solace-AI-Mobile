@@ -28,7 +28,7 @@ describe("JournalRepository", () => {
   });
 
   it("create rejects an empty body", async () => {
-    await expect(repo.create({ body: "" })).rejects.toThrow(/non-empty string/);
+    await expect(repo.create({ body: "" })).rejects.toThrow(/needs a title or a text/);
   });
 
   it("create stores hashtags as JSON", async () => {

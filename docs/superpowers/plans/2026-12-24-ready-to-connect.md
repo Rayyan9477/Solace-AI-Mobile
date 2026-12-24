@@ -22,14 +22,14 @@
 ### Task 1: Nothing written is lost
 **Files:** `MoodStack`, `JournalStack`, `SleepStack`, `MindfulStack`, `DashboardStack`, `SearchStack`, `ThoughtRecords`, `JournalRepository`; new `src/app/navigation/useUnsavedGuard.ts`
 **Produces:** `useUnsavedGuard(isDirty: boolean): { dialog }`, for Back, swipe and closing the tab
-- [ ] After a practice, "How do you feel now?" and a second check-in both save; every save resets the form
-- [ ] Removing title, mood or all tags of an entry is kept (`null` / `[]`, not `undefined`)
-- [ ] Back, swipe, X and closing the tab ask first in journal and thought records, for any changed field
-- [ ] A journal entry with only a title is saved; an emptied entry says that it cannot be empty
-- [ ] Several taps on the faces at home are one check-in, which can be corrected; home shows the newest mood
-- [ ] Logging a night shows its date and asks before it replaces another
-- [ ] Practice time counts when the player is left by Back or the pattern changes
-- [ ] A search result opens with its own list behind it, so Back works
+- [x] After a practice, "How do you feel now?" and a second check-in both save; every save resets the form
+- [x] Removing title, mood or all tags of an entry is kept (`null` / `[]`, not `undefined`)
+- [x] Back, swipe, X and closing the tab ask first in journal and thought records, for any changed field
+- [x] A journal entry with only a title is saved; an emptied entry says that it cannot be empty
+- [x] Several taps on the faces at home are one check-in, which can be corrected; home shows the newest mood
+- [x] Logging a night shows which one it is; another can be picked, and one that is there is shown before it is changed
+- [x] Practice time counts when the player is left by Back or the pattern changes
+- [x] A search result opens with its own list behind it, so Back works
 
 ### Task 2: Safety
 **Files:** `MoodSelectorScreen`, `CbtThoughtRecordScreen`, `CrisisStack`, `scoreCalculator`, crisis screens, `AppNotices`, `tests/web/reliability.spec.ts`, `a11y-validation.test.tsx`

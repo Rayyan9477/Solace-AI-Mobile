@@ -37,12 +37,21 @@ export interface JournalListFilter {
   readonly limit?: number;
 }
 
+export type JournalEntryPatch = Partial<Omit<NewJournalEntry, "title" | "moodLevel">> & {
+  readonly title?: string | null;
+  readonly moodLevel?: MoodLevel | null;
+};
+
+const hasText = (title: string | null | undefined, body: string): boolean =>
+  Boolean(title?.trim() || body.trim());
+
 /** Public surface of the journal repository. */
 export interface JournalRepository {
   list(filter?: JournalListFilter): Promise<JournalEntry[]>;
   byId(id: string): Promise<JournalEntry | null>;
   create(input: NewJournalEntry): Promise<JournalEntry>;
-  update(id: string, patch: Partial<NewJournalEntry>): Promise<JournalEntry>;
+  /** Only what is named changes. `null` takes a title or mood away. */
+  update(id: string, patch: JournalEntryPatch): Promise<JournalEntry>;
   delete(id: string): Promise<void>;
   /** Total number of entries on disk. */
   count(): Promise<number>;
@@ -117,8 +126,8 @@ export function createSqliteJournalRepository(
     },
 
     async create(input) {
-      if (typeof input.body !== "string" || input.body.length === 0) {
-        throw new Error("Journal entry body must be a non-empty string.");
+      if (!hasText(input.title, input.body)) {
+        throw new Error("A journal entry needs a title or a text.");
       }
       const now = Date.now();
       const createdAt = input.createdAt ?? now;
@@ -173,6 +182,9 @@ export function createSqliteJournalRepository(
         sync_status: "pending",
         updated_at: now,
       };
+      if (!hasText(next.title, next.body)) {
+        throw new Error("A journal entry needs a title or a text.");
+      }
       await db.runAsync(
         `UPDATE journal_entries SET
            title = ?, body = ?, mood_level = ?, hashtags = ?, created_at = ?,

@@ -55,3 +55,15 @@ it("keeps what was changed when someone looks at another page and comes back", a
   await act(async () => undefined);
   expect(view.getByTestId("thought-input").props.value).toBe("changed since");
 });
+
+it("asks before a changed record is lost, whichever way someone leaves", async () => {
+  const view = await openRecord();
+  fireEvent.changeText(view.getByTestId("thought-input"), "changed since");
+  act(() => navigation.goBack());
+  fireEvent.press(await view.findByText("Keep writing"));
+  expect(view.getByTestId("thought-input").props.value).toBe("changed since");
+  act(() => navigation.goBack());
+  fireEvent.press(await view.findByText("Don't save"));
+  expect(await view.findByText("records")).toBeTruthy();
+  expect((await repos.thoughts.list())[0]?.situation).toBe("as saved");
+});

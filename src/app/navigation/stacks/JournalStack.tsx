@@ -26,11 +26,9 @@ import type {
   JournalStackParamList,
   RootStackParamList,
 } from "../../../shared/types/navigation";
-import { Text } from "react-native";
 
 import type { MoodLevel } from "../../../shared/components/primitives";
-import { Modal } from "../../../shared/components/molecules/overlays/Modal";
-import { useTheme } from "../../../shared/theme/useTheme";
+import { Toast } from "../../../shared/components/molecules/feedback/Toast";
 
 import { JournalDashboardScreen } from "../../../features/journal/screens/JournalDashboardScreen";
 import { JournalEntryDetailScreen } from "../../../features/journal/screens/JournalEntryDetailScreen";
@@ -44,9 +42,10 @@ import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkel
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
-import { countStreak, localDateKey } from "../../../shared/utils/dates";
+import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
+import { useUnsavedGuard } from "../useUnsavedGuard";
 import type { JournalEntry } from "../../../shared/data/types";
 
 const Stack = createNativeStackNavigator<JournalStackParamList>();
@@ -69,6 +68,13 @@ interface Draft {
   readonly hashtags: string[];
 }
 
+/** Spaces at the ends and the order of tags are no change worth asking about. */
+const isSameDraft = (a: Draft, b: Draft): boolean =>
+  a.title.trim() === b.title.trim() &&
+  a.body.trim() === b.body.trim() &&
+  a.moodLevel === b.moodLevel &&
+  [...a.hashtags].sort().join("\n") === [...b.hashtags].sort().join("\n");
+
 const EMPTY_DRAFT: Draft = { body: "", hashtags: [], moodLevel: null, title: "" };
 
 /**
@@ -85,7 +91,6 @@ function TextJournalComposerScreenAdapter({
 >): React.ReactElement {
   const { journal, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
-  const { palette } = useTheme();
   const editingId = (route.params as any)?.entryId as string | undefined;
   const [draft, setDraft] = useState<Draft>({
     ...EMPTY_DRAFT,
@@ -101,9 +106,12 @@ function TextJournalComposerScreenAdapter({
     latest.current = { ...latest.current, ...part };
     setDraft(latest.current);
   }, []);
-  /** What is stored already, so that closing only asks when something is lost. */
-  const stored = React.useRef("");
-  const [isAsking, setIsAsking] = useState(false);
+  /** What is stored already, so that leaving only asks when something is lost. */
+  const [stored, setStored] = useState<Draft>(draft);
+  const [createdAt, setCreatedAt] = useState<number>();
+  const [isMissing, setIsMissing] = useState(false);
+  const [isTooEmpty, setIsTooEmpty] = useState(false);
+  const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored));
   /** Pressed twice is still one entry. */
   const isSaving = React.useRef(false);
   const [hydrated, setHydrated] = useState(!editingId);
@@ -115,13 +123,17 @@ function TextJournalComposerScreenAdapter({
       const existing = await journal.byId(editingId);
       if (cancelled) return;
       if (existing) {
-        change({
+        const saved: Draft = {
           body: existing.body,
           hashtags: existing.hashtags ? Array.from(existing.hashtags) : [],
           moodLevel: (existing.moodLevel as MoodLevel | undefined) ?? null,
           title: existing.title ?? "",
-        });
-        stored.current = existing.body;
+        };
+        change(saved);
+        setStored(saved);
+        setCreatedAt(existing.createdAt);
+      } else {
+        setIsMissing(true);
       }
       setHydrated(true);
     })();
@@ -130,37 +142,29 @@ function TextJournalComposerScreenAdapter({
     };
   }, [change, editingId, isReady, journal]);
 
-  const handleClose = (): void => {
-    const { body } = latest.current;
-    if (body.trim().length > 0 && body !== stored.current) setIsAsking(true);
-    else navigation.goBack();
-  };
-
   const handleSave = React.useCallback(() => {
     const { body, hashtags, moodLevel, title } = latest.current;
-    // An empty body is not a failed save — there is nothing to keep, so close
-    // as before. Anything the user typed, we either persist or hold on to.
-    if (body.trim().length === 0) {
-      navigation.goBack();
+    if (body.trim().length === 0 && title.trim().length === 0) {
+      if (isSameDraft(latest.current, stored)) navigation.goBack();
+      else setIsTooEmpty(true);
       return;
     }
-    const entry = {
-      title: title.trim().length > 0 ? title.trim() : undefined,
-      body: body.trim(),
-      moodLevel: moodLevel ?? undefined,
-      hashtags: hashtags.length > 0 ? hashtags : undefined,
-    };
+    const entry = { body: body.trim(), hashtags };
     if (isSaving.current) return;
     isSaving.current = true;
     void (async () => {
       try {
         if (editingId) {
-          await journal.update(editingId, entry);
+          await journal.update(editingId, { ...entry, moodLevel, title: title.trim() || null });
         } else {
-          await journal.create(entry);
+          await journal.create({
+            ...entry,
+            moodLevel: moodLevel ?? undefined,
+            title: title.trim() || undefined,
+          });
         }
         keepStorage();
-        navigation.goBack();
+        leave();
       } catch (error) {
         isSaving.current = false;
         // The draft only exists in this component's state. Closing the screen
@@ -176,17 +180,20 @@ function TextJournalComposerScreenAdapter({
         });
       }
     })();
-  }, [editingId, journal, navigation, reportWriteFailure]);
+  }, [editingId, journal, leave, navigation, reportWriteFailure, stored]);
 
   if (!hydrated) {
     return (
       <ScreenSkeleton testID="journal-composer-skeleton" />
     );
   }
+  if (isMissing) return <EntryMissing onBack={() => navigation.navigate("JournalList")} />;
 
   return (
     <>
       <TextJournalComposerScreen
+        isEditing={Boolean(editingId)}
+        dateLabel={createdAt ? formatDay(createdAt) : undefined}
         title={draft.title}
         onTitleChange={(title) => change({ title })}
         body={draft.body}
@@ -195,7 +202,7 @@ function TextJournalComposerScreenAdapter({
         onMoodLevelChange={(moodLevel) => change({ moodLevel })}
         hashtags={draft.hashtags}
         onHashtagsChange={(hashtags) => change({ hashtags })}
-        onClose={handleClose}
+        onClose={() => navigation.goBack()}
         onSave={handleSave}
         onCrisisDetected={() => {
           // Classifier tripwire — open the root-mounted crisis modal.
@@ -205,30 +212,15 @@ function TextJournalComposerScreenAdapter({
             ?.navigate("CrisisModal", { screen: "CrisisSupport" });
         }}
       />
-      <Modal
-        visible={isAsking}
-        isAlert
-        testID="discard-dialog"
-        title="Leave without saving?"
-        onDismiss={() => setIsAsking(false)}
-        actions={[
-          {
-            label: "Don't save",
-            onPress: () => {
-              setIsAsking(false);
-              navigation.goBack();
-            },
-            variant: "secondary",
-          },
-          {
-            label: "Keep writing",
-            onPress: () => setIsAsking(false),
-            variant: "primary",
-          },
-        ]}
-      >
-        <Text style={{ color: palette.warm[200] }}>What you wrote will be gone.</Text>
-      </Modal>
+      {dialog}
+      <Toast
+        visible={isTooEmpty}
+        testID="entry-empty-toast"
+        variant="info"
+        position="bottom"
+        message="Write a title or a few words first. There is nothing to save yet."
+        onDismiss={() => setIsTooEmpty(false)}
+      />
       {failureToast}
     </>
   );
@@ -287,6 +279,21 @@ function JournalDashboardScreenAdapter({
   );
 }
 
+function EntryMissing({ onBack }: { onBack: () => void }): React.ReactElement {
+  return (
+    <EmptyStateScreen
+      headerTitle="Journal"
+      bracketLabel="Not found"
+      headline={{ first: "This entry", second: "isn't here." }}
+      subtitle="It may have been deleted, or written on another device. Entries stay on the device they were written on."
+      prompts={[]}
+      ctaLabel="Back to journal"
+      onCta={onBack}
+      testID="journal-entry-missing"
+    />
+  );
+}
+
 /** Adapter — hydrates a journal entry by id and renders its detail view. */
 function JournalEntryDetailScreenAdapter({
   navigation,
@@ -311,16 +318,7 @@ function JournalEntryDetailScreenAdapter({
   const { entry } = found;
   if (!entry) {
     return (
-      <EmptyStateScreen
-        headerTitle="Journal"
-        bracketLabel="Not found"
-        headline={{ first: "This entry", second: "isn't here." }}
-        subtitle="It may have been deleted, or written on another device. Entries stay on the device they were written on."
-        prompts={[]}
-        ctaLabel="Back to journal"
-        onCta={() => navigation.navigate("JournalList")}
-        testID="journal-entry-missing"
-      />
+<EntryMissing onBack={() => navigation.navigate("JournalList")} />
     );
   }
 
@@ -350,11 +348,10 @@ const HUE_BY_LEVEL: Record<number, JournalMoodHue> = {
 };
 
 function toScreenEntry(entry: JournalEntry): ScreenJournalEntry {
-  const date = new Date(entry.createdAt);
   const { moodLevel } = entry;
   return {
     id: entry.id,
-    date: formatRelativeDate(date),
+    date: formatDay(entry.createdAt),
     mood: moodLevel ? MOOD_LABELS[moodLevel] : undefined,
     moodHue: (moodLevel && HUE_BY_LEVEL[moodLevel]) || "aurora",
     title: entry.title ?? "Untitled",
@@ -366,7 +363,7 @@ function toDetailEntry(entry: JournalEntry): DetailJournalEntry {
   const date = new Date(entry.createdAt);
   return {
     id: entry.id,
-    date: date.toLocaleDateString(),
+    date: formatDay(date),
     time: date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     moodLevel: entry.moodLevel,
     moodLabel: entry.moodLevel ? MOOD_LABELS[entry.moodLevel] : undefined,
@@ -408,19 +405,6 @@ function toMoodTrend(
     startLabel: label(first.time),
     endLabel: label(last.time),
   };
-}
-
-function formatRelativeDate(date: Date): string {
-  const now = new Date();
-  const startOfToday = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate(),
-  ).getTime();
-  const ms = date.getTime();
-  if (ms >= startOfToday) return "Today";
-  if (ms >= startOfToday - 86_400_000) return "Yesterday";
-  return date.toLocaleDateString();
 }
 
 export function JournalStack(): React.ReactElement {

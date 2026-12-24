@@ -108,7 +108,7 @@ function ProfileDashboardRoute({
       mindfulHours={data.mindfulHours}
       onSettings={() => navigation.navigate("AccountSettings")}
       onThoughtRecords={() =>
-        root?.navigate("MainFlow", { params: { screen: "ThoughtRecords" }, screen: "ChatTab" })
+        root?.navigate("MainFlow", { params: { initial: false, screen: "ThoughtRecords" }, screen: "ChatTab" })
       }
       onCrisisSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
     />

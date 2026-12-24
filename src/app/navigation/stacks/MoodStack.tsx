@@ -44,6 +44,7 @@ import {
 } from "../../../features/mood/moodPatterns";
 import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
+import { useUnsavedGuard } from "../useUnsavedGuard";
 import type {
   MoodCalendarCell,
   MoodEntry,
@@ -81,6 +82,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     [],
   );
   const [note, setNote] = React.useState("");
+  const { dialog, leave } = useUnsavedGuard(navigation, note.trim().length > 0);
   /** Pressed twice is still one check-in. */
   const isSaving = React.useRef(false);
 
@@ -105,7 +107,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
             : undefined,
         });
         keepStorage();
-        navigation.goBack();
+        leave();
       } catch (error) {
         isSaving.current = false;
         // Staying put IS the rollback — dismissing the composer was the only
@@ -120,8 +122,8 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
       }
     })();
   }, [
+    leave,
     mood,
-    navigation,
     note,
     reportWriteFailure,
     selectedIndex,
@@ -141,6 +143,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
         note={note}
         onNoteChange={setNote}
       />
+      {dialog}
       {failureToast}
     </>
   );

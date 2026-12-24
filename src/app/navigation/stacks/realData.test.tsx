@@ -60,3 +60,28 @@ it("starts an empty journal with a prompt, then lists the entry", async () => {
   expect(await findByText("1 entry")).toBeTruthy();
   expect(await findByText("I went outside.")).toBeTruthy();
 });
+
+it("takes trying out several faces as one check-in, and shows the newest", async () => {
+  const { findByTestId, getByTestId, repos } = await renderWithRepos(<DashboardStack />);
+  await findByTestId("mood-selector");
+  for (const level of [1, 4, 2]) fireEvent.press(getByTestId(`mood-face-${level}`));
+  await waitFor(async () =>
+    expect((await repos.mood.list()).map(({ level }) => level)).toEqual([2]),
+  );
+  await waitFor(() =>
+    expect(getByTestId("mood-face-2").props.accessibilityState.checked).toBe(true),
+  );
+});
+
+it("never changes a check-in that has a note or is from earlier", async () => {
+  const { findByTestId, getByTestId, repos } = await renderWithRepos(<DashboardStack />);
+  await findByTestId("mood-selector");
+  await act(async () => {
+    await repos.mood.create({ createdAt: Date.now() - 11 * 60_000, level: 1 });
+    await repos.mood.create({ createdAt: Date.now() - 1000, level: 3, note: "tired" });
+  });
+  fireEvent.press(getByTestId("mood-face-5"));
+  await waitFor(async () =>
+    expect((await repos.mood.list()).map(({ level }) => level)).toEqual([5, 3, 1]),
+  );
+});
