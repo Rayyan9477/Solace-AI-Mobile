@@ -36,7 +36,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#9BC4B0",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,
@@ -61,7 +61,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#A89AE0",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,
@@ -86,7 +86,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#F4A77E",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,
@@ -111,7 +111,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#161D3D",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 0.4,
               "width": 36,
@@ -136,7 +136,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#C7BEA9",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,
@@ -165,7 +165,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#8B7CC8",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,
@@ -190,7 +190,7 @@ exports[`HeatmapGrid renders a stable snapshot 1`] = `
             },
             {
               "backgroundColor": "#9BC4B0",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "height": 36,
               "opacity": 1,
               "width": 36,

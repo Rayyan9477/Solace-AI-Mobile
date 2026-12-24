@@ -81,6 +81,7 @@ export const LUCIDE_TO_IONICON: Readonly<Record<string, string>> = {
   mail: "mail-outline",
   phone: "call-outline",
   "message-square": "chatbubble-outline",
+  square: "stop",
   message: "chatbubble-outline",
   mic: "mic-outline",
   camera: "camera-outline",

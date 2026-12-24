@@ -16,7 +16,7 @@ exports[`HistoryBars matches snapshot 1`] = `
     }
   >
     <View
-      accessibilityLabel="Sleep history for the last 7 days: Mon 6.5h, Tue 7.2h, Wed 5.8h, Thu 8.1h, Fri 7.5h, Sat 9.0h, Sun 7.8h"
+      accessibilityLabel="Sleep history for the last 7 days: Mon 6.5 h, Tue 7.2 h, Wed 5.8 h, Thu 8.1 h, Fri 7.5 h, Sat 9.0 h, Sun 7.8 h"
       accessibilityRole="image"
       style={
         {
