@@ -11,8 +11,11 @@ interface Navigator {
 
 export interface CrisisCheck {
   readonly openSupport: () => void;
-  /** The same words open it only once while the page is open. */
-  readonly check: (...texts: readonly string[]) => void;
+  /**
+   * The same words open it only once while the page is open.
+   * @returns whether it opened just now
+   */
+  readonly check: (...texts: readonly string[]) => boolean;
 }
 
 /**
@@ -32,12 +35,13 @@ export function useCrisisCheck(navigation: Navigator): CrisisCheck {
     );
   }, []);
   const check = React.useCallback(
-    (...texts: readonly string[]): void => {
+    (...texts: readonly string[]): boolean => {
       const alarming = texts.filter(
         (text) => !seen.current.has(text) && detectCrisisSignals(text).matched,
       );
       alarming.forEach((text) => seen.current.add(text));
       if (alarming.length > 0) openSupport();
+      return alarming.length > 0;
     },
     [openSupport],
   );

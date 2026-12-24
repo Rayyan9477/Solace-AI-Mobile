@@ -60,6 +60,8 @@ export function SessionSummaryRoute({
   const [mood, setMood] = React.useState<MoodLevel | null>(null);
   const [note, setNote] = React.useState("");
   const [isNoteSaved, setIsNoteSaved] = React.useState(false);
+  /** The note sounded like a crisis: then this is no page to celebrate on. */
+  const [isNoteAlarming, setIsNoteAlarming] = React.useState(false);
   const isSavingNote = React.useRef(false);
   /** The check-in made here, to be corrected by another tap. */
   const checkIn = React.useRef<Promise<string | null>>(Promise.resolve(null));
@@ -118,10 +120,17 @@ export function SessionSummaryRoute({
     });
   };
 
+  /** @returns whether help opened just now, over this page */
+  const lookAtNote = (): boolean => {
+    if (!check(note)) return false;
+    setIsNoteAlarming(true);
+    return true;
+  };
+
   const saveNote = async (): Promise<void> => {
     if (isSavingNote.current || !note.trim()) return;
     isSavingNote.current = true;
-    check(note);
+    lookAtNote();
     try {
       await journal.create({ body: note.trim(), title: "After a conversation" });
       confirmSaved();
@@ -143,7 +152,7 @@ export function SessionSummaryRoute({
       <SessionSummaryScreen
         firstName={profile?.name?.split(" ")[0]}
         when={`${formatDay(facts.startedAt)} · ${minutesLabel(facts.endedAt - facts.startedAt)}`}
-        hadCrisis={facts.hadCrisis}
+        hadCrisis={facts.hadCrisis || isNoteAlarming}
         practised={practised}
         nextSteps={[
           {
@@ -176,8 +185,13 @@ export function SessionSummaryRoute({
         onSaveNote={() => void saveNote()}
         isNoteSaved={isNoteSaved}
         onCrisisSupport={openSupport}
-        onBack={() => navigation.goBack()}
-        onDone={() => navigation.navigate("ChatsList")}
+        // Not saved is no reason to go without help: it stays here the first time.
+        onBack={() => {
+          if (isNoteSaved || !lookAtNote()) navigation.goBack();
+        }}
+        onDone={() => {
+          if (isNoteSaved || !lookAtNote()) navigation.navigate("ChatsList");
+        }}
       />
       {dialog}
       {failureToast}

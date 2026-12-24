@@ -66,6 +66,19 @@ it("starts with help after a crisis, and praises nobody for it", async () => {
   expect(view.getByText("Before you go")).toBeTruthy();
 });
 
+it("opens help for a note left unsaved, and praises nobody after", async () => {
+  const view = await talk("finish_alarming_note.db", "Hello");
+  fireEvent.changeText(view.getByLabelText("A note for your journal"), "I want to end my life");
+  fireEvent.press(view.getByTestId("done-button"));
+  // Still here, and not asked about losing it: help comes first.
+  expect(view.queryByTestId("discard-dialog")).toBeNull();
+  expect(view.getByTestId("talk-to-someone-button")).toBeTruthy();
+  expect(view.queryByTestId("check-hero")).toBeNull();
+  // Pressed again, it is an ordinary way out.
+  fireEvent.press(view.getByTestId("done-button"));
+  expect(await view.findByText("Leave without saving?")).toBeTruthy();
+});
+
 it("goes back to the conversation when nothing is known about it any more", async () => {
   const seeded = await renderWithRepos(<ChatStack />, { databaseName: "reload.db" });
   let conversationId = "";
