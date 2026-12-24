@@ -13,7 +13,7 @@ offline. The same code runs as a phone app.
 
 ## Try it
 
-Node.js 20 or newer.
+Node.js 20.19.4 or newer.
 
 ```bash
 npm install --legacy-peer-deps
@@ -25,7 +25,9 @@ npm run web
 
 Without further settings this is the **demo**: no accounts, scripted replies,
 everything stays in the browser, and the page says so. To use the real backend,
-copy `.env.example` to `.env.local` and set both addresses.
+copy `.env.example` to `.env.local`, take the `#` off the two server address lines and
+set them. This is for `npm run web` and the phone commands; the production build
+below does not read that file.
 
 `npm run android` and `npm run ios` start the phone app; they need Android
 Studio or Xcode.
@@ -45,7 +47,8 @@ Studio or Xcode.
 | App lock | PIN, and fingerprint or face on phones | Device |
 
 Hidden until it is finished: paid plans.
-What they wait for is in [the plan](docs/superpowers/plans/2026-12-24-pilot-readiness.md).
+What is still waited for, and from whom, is at the end of
+[the plan](docs/superpowers/plans/2026-12-24-ready-to-connect.md).
 
 ## How it is built
 
@@ -99,7 +102,11 @@ and one with accounts against imitated servers:
 npm run build:web -- --demo && npm run build:web -- --test-accounts && npm run test:web
 ```
 
-CI runs all four. Install the browser once with `npx playwright install chromium`.
+Install the browser once with `npx playwright install chromium`. CI runs all
+four on `main` and on pull requests to it, and also the dates in other time zones
+(`npm run test:zones`), the settings of the phone apps (`npm run check:phones`)
+and the main steps in Firefox and WebKit (`npm run test:engines`, after a demo
+build).
 
 ## Putting it online
 
@@ -107,7 +114,8 @@ See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## More
 
-- [Pilot readiness plan](docs/superpowers/plans/2026-12-24-pilot-readiness.md): what was done, decided and left open
+- [Ready to connect](docs/superpowers/plans/2026-12-24-ready-to-connect.md): what was done and what others still have to do
+- [Which documents are current](docs/README.md)
 - [DESIGN.md](DESIGN.md) and `prototypes/`: the look
 - Older notes in `docs/` and [PROJECT.md](PROJECT.md) describe earlier versions
 
