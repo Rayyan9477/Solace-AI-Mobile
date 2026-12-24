@@ -12,9 +12,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      {
-        "flex": 1,
-      },
+      undefined,
     ]
   }
   testID="text-journal-composer-screen"
@@ -37,230 +35,294 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
       style={
         [
           {
-            "alignItems": "center",
-            "borderBottomWidth": 0.5,
-            "flexDirection": "row",
-            "justifyContent": "space-between",
-            "minHeight": 48,
-            "paddingHorizontal": 16,
-            "paddingVertical": 8,
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
           },
-          {
-            "borderBottomColor": "#0E1430",
-          },
+          false,
         ]
       }
+      testID="composer"
     >
       <View
-        accessibilityLabel="Close journal composer"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
             "alignItems": "center",
-            "justifyContent": "center",
+            "flexDirection": "row",
+            "gap": 8,
             "minHeight": 44,
-            "minWidth": 44,
-            "opacity": 1,
           }
         }
-        testID="close-button"
       >
-        <Text
-          accessibilityElementsHidden={true}
-          accessibilityRole="none"
-          allowFontScaling={false}
-          aria-hidden={true}
-          importantForAccessibility="no-hide-descendants"
-          selectable={false}
-          style={
-            [
-              {
-                "color": "#8B95A8",
-                "fontSize": 20,
-              },
-              undefined,
-              {
-                "fontFamily": "ionicons",
-                "fontStyle": "normal",
-                "fontWeight": "normal",
-              },
-              {},
-            ]
+        <View
+          accessibilityLabel="Close journal composer"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
           }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
+          }
+          testID="close-button"
         >
-          
-        </Text>
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#EAE3D5",
+                  "fontSize": 20,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        />
       </View>
-      <Text
-        accessibilityLabel="New Entry"
-        accessibilityRole="header"
-        style={
-          [
-            {
-              "fontSize": 11,
-              "lineHeight": 12,
-            },
-            {
-              "color": "#7C8AA6",
-              "fontFamily": "FiraCode_500Medium",
-              "letterSpacing": 1.5,
-            },
-            undefined,
-          ]
-        }
-      >
-        [ NEW ENTRY ]
-      </Text>
       <View
-        accessibilityLabel="Save entry"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
-            "alignItems": "center",
-            "justifyContent": "center",
-            "minHeight": 44,
-            "minWidth": 44,
-            "opacity": 1,
+            "gap": 4,
           }
         }
-        testID="header-save-button"
       >
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontSize": 32,
+                "letterSpacing": -0.4,
+                "lineHeight": 38,
+              },
+              false,
+              {
+                "color": "#F5F1EA",
+                "fontFamily": "Fraunces_500Medium",
+              },
+            ]
+          }
+          testID="composer-title"
+        >
+          New entry
+        </Text>
         <Text
           style={
             [
               {
-                "fontFamily": "Inter_500Medium",
-                "fontSize": 14,
+                "fontSize": 16,
+                "lineHeight": 23,
               },
               {
-                "color": "#9BC4B0",
+                "color": "#C7BEA9",
+                "fontFamily": "Inter_400Regular",
               },
             ]
           }
+          testID="composer-subtitle"
         >
-          Save
+          Today
         </Text>
       </View>
     </View>
     <RCTScrollView
       contentContainerStyle={
         {
+          "gap": 24,
           "paddingBottom": 16,
-          "paddingHorizontal": 24,
-          "paddingTop": 16,
+          "paddingHorizontal": 20,
         }
       }
       keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
     >
       <View>
         <View
           style={
             [
               {
-                "borderRadius": 16,
-                "marginBottom": 4,
-                "padding": 12,
+                "overflow": "hidden",
               },
               {
-                "backgroundColor": "#0E1430CC",
+                "backgroundColor": "#0E1430",
+                "borderRadius": 24,
+              },
+              {
+                "padding": 20,
               },
             ]
+          }
+        >
+          <View
+            style={
+              {
+                "position": "relative",
+                "zIndex": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              aria-level={2}
+              style={
+                [
+                  {
+                    "fontSize": 22,
+                    "lineHeight": 29,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
+                  },
+                ]
+              }
+            >
+              What’s on your mind?
+            </Text>
+            <TextInput
+              accessibilityLabel="Entry title"
+              blurOnSubmit={false}
+              onChangeText={[MockFunction]}
+              placeholder="Title"
+              placeholderTextColor="#7C8AA6"
+              returnKeyType="next"
+              style={
+                [
+                  {
+                    "borderBottomWidth": 1,
+                    "fontSize": 18,
+                    "minHeight": 48,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "borderBottomColor": "#202A55",
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+              testID="title-input"
+              value="A quiet morning"
+            />
+            <TextInput
+              accessibilityLabel="Journal entry body"
+              multiline={true}
+              onChangeText={[MockFunction]}
+              placeholder="Start anywhere"
+              placeholderTextColor="#7C8AA6"
+              style={
+                [
+                  {
+                    "fontSize": 16,
+                    "lineHeight": 25,
+                    "minHeight": 220,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "color": "#EAE3D5",
+                    "fontFamily": "Inter_400Regular",
+                  },
+                ]
+              }
+              testID="body-input"
+              textAlignVertical="top"
+              value="The rain makes everything feel softer."
+            />
+            <Text
+              style={
+                [
+                  {
+                    "fontSize": 13,
+                    "lineHeight": 18,
+                    "textAlign": "right",
+                  },
+                  {
+                    "color": "#8B95A8",
+                    "fontFamily": "Inter_400Regular",
+                  },
+                ]
+              }
+              testID="word-count"
+            >
+              6 words
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 8,
+            }
           }
           testID="mood-strip"
         >
           <Text
-            accessibilityLabel="How are you right now?"
-            accessibilityRole="text"
             style={
               [
                 {
-                  "fontSize": 11,
-                  "lineHeight": 12,
+                  "fontSize": 14,
+                  "lineHeight": 20,
                 },
                 {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 10,
-                  "textAlign": "center",
+                  "color": "#C7BEA9",
+                  "fontFamily": "Inter_400Regular",
                 },
               ]
             }
           >
-            [ HOW ARE YOU RIGHT NOW? ]
+            How do you feel? You can leave this out.
           </Text>
           <View
             accessibilityLabel="Your mood"
@@ -1507,147 +1569,40 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
             </View>
           </View>
         </View>
-        <Text
-          accessibilityLabel="Today"
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 11,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#7C8AA6",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "marginBottom": 16,
-                "marginTop": 12,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          [ TODAY ]
-        </Text>
-        <TextInput
-          accessibilityLabel="Entry title"
-          accessibilityRole="text"
-          blurOnSubmit={false}
-          onChangeText={[MockFunction]}
-          placeholder="Title"
-          placeholderTextColor="#7C8AA6"
-          returnKeyType="next"
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_500Medium",
-                "fontSize": 24,
-                "marginBottom": 8,
-                "paddingVertical": 4,
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-          testID="title-input"
-          value="A quiet morning"
-        />
         <View
-          accessibilityElementsHidden={true}
-          aria-hidden={true}
-          importantForAccessibility="no-hide-descendants"
           style={
-            [
-              {
-                "width": "100%",
-              },
-              {
-                "height": 1,
-                "marginHorizontal": 0,
-              },
-              {
-                "marginBottom": 16,
-                "marginTop": 4,
-              },
-            ]
+            {
+              "gap": 8,
+            }
           }
         >
-          <ViewManagerAdapter_ExpoLinearGradient
-            colors={
+          <Text
+            style={
               [
-                0,
-                1718325247,
-                0,
+                {
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                },
+                {
+                  "color": "#C7BEA9",
+                  "fontFamily": "Inter_400Regular",
+                },
               ]
             }
-            endPoint={
-              [
-                1,
-                0.5,
-              ]
-            }
-            startPoint={
-              [
-                0,
-                0.5,
-              ]
-            }
+          >
+            Tags, if you like
+          </Text>
+          <View
+            accessibilityLabel="Entry tags"
             style={
               {
-                "bottom": 0,
-                "left": 0,
-                "position": "absolute",
-                "right": 0,
-                "top": 0,
+                "flexDirection": "row",
+                "flexWrap": "wrap",
+                "gap": 8,
               }
             }
-          />
-        </View>
-        <TextInput
-          accessibilityLabel="Journal entry body"
-          accessibilityRole="text"
-          multiline={true}
-          onChangeText={[MockFunction]}
-          placeholder="What's on your mind?"
-          placeholderTextColor="#7C8AA6"
-          style={
-            [
-              {
-                "flex": 1,
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
-                "minHeight": 200,
-                "paddingBottom": 16,
-                "paddingTop": 8,
-              },
-              {
-                "color": "#EAE3D5",
-              },
-            ]
-          }
-          testID="body-input"
-          textAlignVertical="top"
-          value="The rain makes everything feel softer."
-        />
-        <RCTScrollView
-          accessibilityLabel="Entry tags"
-          contentContainerStyle={
-            {
-              "columnGap": 8,
-              "flexDirection": "row",
-              "paddingHorizontal": 0,
-              "paddingVertical": 8,
-            }
-          }
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          testID="hashtag-scroll"
-        >
-          <View>
+            testID="hashtag-scroll"
+          >
             <View
               accessibilityLabel="hashtag anxious"
               accessibilityRole="button"
@@ -1720,8 +1675,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -1805,8 +1760,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -1890,8 +1845,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -1975,8 +1930,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2060,8 +2015,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2145,8 +2100,8 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2159,145 +2114,108 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               </View>
             </View>
           </View>
-        </RCTScrollView>
-        <View
-          style={
-            {
-              "height": 100,
-            }
-          }
-        />
+        </View>
       </View>
     </RCTScrollView>
     <View
-      accessibilityLabel="Formatting toolbar"
-      accessibilityRole="none"
       style={
-        [
-          {
-            "alignItems": "center",
-            "borderTopWidth": 0.5,
-            "bottom": 0,
-            "flexDirection": "row",
-            "left": 0,
-            "minHeight": 52,
-            "paddingHorizontal": 12,
-            "paddingVertical": 8,
-            "position": "absolute",
-            "right": 0,
-          },
-          {
-            "backgroundColor": "#070C20F5",
-            "borderTopColor": "#161D3D",
-          },
-        ]
+        {
+          "paddingBottom": 16,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+        }
       }
-      testID="toolbar"
     >
       <View
-        style={
+        accessibilityLabel="Save"
+        accessibilityRole="button"
+        accessibilityState={
           {
-            "flex": 1,
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
           }
         }
-      />
-      <Text
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
         style={
           [
             {
-              "fontFamily": "FiraCode_400Regular",
-              "fontSize": 11,
-              "paddingRight": 4,
-            },
-            {
-              "color": "#7C8AA6",
-            },
-          ]
-        }
-        testID="word-count"
-      >
-        6 words
-      </Text>
-    </View>
-    <View
-      accessibilityLabel="Save journal entry"
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      collapsable={false}
-      focusable={true}
-      onClick={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        {
-          "alignItems": "center",
-          "backgroundColor": "#F4A77E",
-          "borderRadius": 28,
-          "bottom": 80,
-          "elevation": 6,
-          "height": 56,
-          "justifyContent": "center",
-          "opacity": 1,
-          "position": "absolute",
-          "right": 24,
-          "shadowColor": "#040818",
-          "shadowOffset": {
-            "height": 3,
-            "width": 0,
-          },
-          "shadowOpacity": 0.3,
-          "shadowRadius": 6,
-          "width": 56,
-        }
-      }
-      testID="save-button"
-    >
-      <Text
-        accessibilityElementsHidden={false}
-        accessibilityLabel="Save"
-        accessibilityRole="image"
-        allowFontScaling={false}
-        importantForAccessibility="yes"
-        selectable={false}
-        style={
-          [
-            {
-              "color": "#040818",
-              "fontSize": 24,
-            },
-            undefined,
-            {
-              "fontFamily": "ionicons",
-              "fontStyle": "normal",
-              "fontWeight": "normal",
+              "alignItems": "center",
+              "backgroundColor": "#9BC4B0",
+              "borderColor": "transparent",
+              "borderRadius": 999,
+              "borderWidth": 0,
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 44,
+              "paddingHorizontal": 16,
+              "width": "100%",
             },
             {},
+            undefined,
+            false,
           ]
         }
+        testID="save-button"
       >
-        
-      </Text>
+        <View
+          style={
+            [
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              },
+              {
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              },
+            ]
+          }
+        >
+          <Text
+            numberOfLines={2}
+            style={
+              [
+                {
+                  "color": "#040818",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "textAlign": "center",
+                },
+                undefined,
+                false,
+              ]
+            }
+          >
+            Save
+          </Text>
+        </View>
+      </View>
     </View>
   </View>
 </View>

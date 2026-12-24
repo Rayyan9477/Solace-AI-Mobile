@@ -1,6 +1,6 @@
 /**
  * TextJournalComposerScreen Tests — prototype v4.2 #28 reskin (Sprint 7).
- * ≥15 tests covering render, interactions, a11y, word count, and toolbar.
+ * ≥15 tests covering render, interactions, a11y, and word count.
  */
 
 import React from "react";
@@ -180,8 +180,8 @@ describe("TextJournalComposerScreen", () => {
     expect(onSuggestionDismiss).toHaveBeenCalledTimes(1);
   });
 
-  // 13. FAB save button calls onSave
-  it("FAB save button (testID=save-button) calls onSave", () => {
+  // 13. Save
+  it("the save button calls onSave", () => {
     const onSave = jest.fn();
     const { getByTestId } = render(
       <TextJournalComposerScreen {...defaultProps} onSave={onSave} />,
@@ -222,51 +222,10 @@ describe("TextJournalComposerScreen", () => {
     expect(getByTestId("word-count").props.children).toBe("1 word");
   });
 
-  // 16. Toolbar buttons call their handlers when provided
-  it("toolbar bold button calls onBoldPress", () => {
-    const onBoldPress = jest.fn();
-    const { getByTestId } = render(
-      <TextJournalComposerScreen {...defaultProps} onBoldPress={onBoldPress} />,
-    );
-    fireEvent.press(getByTestId("toolbar-bold"));
-    expect(onBoldPress).toHaveBeenCalledTimes(1);
-  });
-
-  it("toolbar italic button calls onItalicPress", () => {
-    const onItalicPress = jest.fn();
-    const { getByTestId } = render(
-      <TextJournalComposerScreen {...defaultProps} onItalicPress={onItalicPress} />,
-    );
-    fireEvent.press(getByTestId("toolbar-italic"));
-    expect(onItalicPress).toHaveBeenCalledTimes(1);
-  });
-
-  it("toolbar mic button calls onMicPress", () => {
-    const onMicPress = jest.fn();
-    const { getByTestId } = render(
-      <TextJournalComposerScreen {...defaultProps} onMicPress={onMicPress} />,
-    );
-    fireEvent.press(getByTestId("toolbar-mic"));
-    expect(onMicPress).toHaveBeenCalledTimes(1);
-  });
-
-  // 17. FAB a11y label + role
-  it("FAB save button has correct accessibilityLabel and role", () => {
-    const { getByTestId } = render(<TextJournalComposerScreen {...defaultProps} />);
-    const fab = getByTestId("save-button");
-    expect(fab.props.accessibilityRole).toBe("button");
-    expect(fab.props.accessibilityLabel).toBe("Save journal entry");
-  });
-
-  // 18. FAB meets 44pt minimum
-  it("FAB save button meets 44pt minimum touch target", () => {
-    const { getByTestId } = render(<TextJournalComposerScreen {...defaultProps} />);
-    const fab = getByTestId("save-button");
-    const style = Array.isArray(fab.props.style)
-      ? Object.assign({}, ...fab.props.style)
-      : fab.props.style;
-    expect(style.width).toBeGreaterThanOrEqual(44);
-    expect(style.height).toBeGreaterThanOrEqual(44);
+  it("has one button to save", () => {
+    const { getAllByText, queryByTestId } = render(<TextJournalComposerScreen {...defaultProps} />);
+    expect(getAllByText("Save")).toHaveLength(1);
+    expect(queryByTestId("header-save-button")).toBeNull();
   });
 
   // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`

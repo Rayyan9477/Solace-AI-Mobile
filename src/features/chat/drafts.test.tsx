@@ -47,7 +47,7 @@ function App({ conversationId, onSend }: { conversationId?: string; onSend?: Sen
   const { isAuthenticated, isLoading, signIn, signOut, user } = useAuth();
   if (isLoading) return null;
   const button = (label: string, onPress: () => void) => (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity onPress={onPress} accessibilityRole="button">
       <Text>{label}</Text>
     </TouchableOpacity>
   );

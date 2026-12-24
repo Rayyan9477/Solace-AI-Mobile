@@ -92,7 +92,7 @@ test("home, mood, journal and sleep show within a few seconds after a year", asy
   await page.goto("/mood/calendar");
   await expect(app.$("month-summary-title")).toBeVisible(SOON);
   await page.goto("/journal");
-  await expect(app.$("entry-count-heading")).toHaveText("200 entries", SOON);
+  await expect(app.$("journal-header-subtitle")).toContainText("200 entries", SOON);
   await expect(app.$("streak-subline")).toContainText("200-day", SOON);
   await expect(app.$("entry-j0")).toBeVisible(SOON);
   await page.goto("/sleep");

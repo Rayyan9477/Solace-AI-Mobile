@@ -29,7 +29,7 @@ it("shows a mood on the dashboard as soon as you come back from logging it", asy
   expect(await findByTestId("weekly-chart-empty")).toBeTruthy();
   fireEvent.press(getByTestId("log-mood-fab"));
   fireEvent.press(await findByTestId("save-mood"));
-  expect(await findByText("Avg 3.0/5")).toBeTruthy();
+  expect(await findByText("Average 3.0/5")).toBeTruthy();
   expect(queryByTestId("weekly-chart-empty") === null).toBe(true);
 });
 
@@ -53,7 +53,7 @@ it("starts an empty journal with a prompt, then lists the entry", async () => {
     await renderWithRepos(<JournalStack />);
   await findByTestId("journal-empty");
   fireEvent.press(getByText("What's one small win from today?"));
-  const body = await waitFor(() => getByPlaceholderText("What's on your mind?"));
+  const body = await waitFor(() => getByPlaceholderText("Start anywhere"));
   expect(getByPlaceholderText("Title").props.value).toBe("What's one small win from today?");
   fireEvent.changeText(body, "I went outside.");
   fireEvent.press(getByText("Save"));
