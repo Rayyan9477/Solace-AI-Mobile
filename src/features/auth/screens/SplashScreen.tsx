@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     fontFamily: "Fraunces_400Regular",
     fontSize: 48,
     letterSpacing: -1,
-    lineHeight: 52,
+    lineHeight: 58,
     textAlign: "center",
   },
   wordmarkCluster: {

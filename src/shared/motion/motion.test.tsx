@@ -87,9 +87,8 @@ describe("the breathing orb", () => {
     />
   );
   const size = (tree: ReturnType<typeof render>): number => {
-    let node = tree.getByTestId("instruction-text", { includeHiddenElements: true }).parent;
-    while (node && !StyleSheet.flatten(node.props.style)?.transform) node = node.parent;
-    const [{ scale }] = StyleSheet.flatten(node!.props.style).transform as [{ scale: unknown }];
+    const node = tree.getByTestId("breathing-orb", { includeHiddenElements: true });
+    const [{ scale }] = StyleSheet.flatten(node.props.style).transform as [{ scale: unknown }];
     return typeof scale === "number" ? scale : now(scale);
   };
 

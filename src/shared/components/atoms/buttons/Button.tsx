@@ -41,7 +41,7 @@ import { a11yState } from "@/shared/utils/a11y";
  * Size specifications
  */
 const sizeSpecs: Record<ButtonSize, SizeSpec> = {
-  sm: { height: 36, paddingHorizontal: 12, fontSize: 14 },
+  sm: { height: 36, paddingHorizontal: 12, fontSize: 15 },
   md: { height: 44, paddingHorizontal: 16, fontSize: 16 },
   lg: { height: 52, paddingHorizontal: 24, fontSize: 18 },
 };

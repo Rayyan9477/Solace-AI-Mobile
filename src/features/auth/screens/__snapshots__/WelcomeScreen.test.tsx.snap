@@ -267,18 +267,16 @@ exports[`renders and matches snapshot 1`] = `
     >
       <View>
         <Text
-          accessibilityLabel="SOLACE AI"
           accessibilityRole="text"
           style={
             [
               {
-                "fontSize": 11,
-                "lineHeight": 12,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#F4A77E",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
+                "fontFamily": "Inter_500Medium",
               },
               {
                 "marginBottom": 4,
@@ -287,7 +285,7 @@ exports[`renders and matches snapshot 1`] = `
             ]
           }
         >
-          [ SOLACE AI ]
+          SOLACE AI
         </Text>
         <Text
           accessibilityRole="header"
@@ -330,8 +328,8 @@ exports[`renders and matches snapshot 1`] = `
             [
               {
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 22,
+                "fontSize": 15,
+                "lineHeight": 23,
                 "marginBottom": 28,
                 "maxWidth": 280,
                 "textAlign": "center",
@@ -361,7 +359,7 @@ exports[`renders and matches snapshot 1`] = `
               [
                 {
                   "alignItems": "center",
-                  "borderRadius": 20,
+                  "borderRadius": 24,
                   "borderWidth": 1,
                   "flexDirection": "row",
                   "gap": 5,
@@ -397,19 +395,18 @@ exports[`renders and matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontSize": 11,
-                    "lineHeight": 12,
+                    "fontSize": 15,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#9BC4B0",
-                    "fontFamily": "FiraCode_500Medium",
-                    "letterSpacing": 1.5,
+                    "fontFamily": "Inter_500Medium",
                   },
                   undefined,
                 ]
               }
             >
-              [ YOUR DIARY STAYS ON THIS DEVICE ]
+              Your diary stays on this device
             </Text>
           </View>
           <View
@@ -417,7 +414,7 @@ exports[`renders and matches snapshot 1`] = `
               [
                 {
                   "alignItems": "center",
-                  "borderRadius": 20,
+                  "borderRadius": 24,
                   "borderWidth": 1,
                   "flexDirection": "row",
                   "gap": 5,
@@ -453,19 +450,18 @@ exports[`renders and matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontSize": 11,
-                    "lineHeight": 12,
+                    "fontSize": 15,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#9BC4B0",
-                    "fontFamily": "FiraCode_500Medium",
-                    "letterSpacing": 1.5,
+                    "fontFamily": "Inter_500Medium",
                   },
                   undefined,
                 ]
               }
             >
-              [ NO ADS, NO TRACKERS ]
+              No ads, no trackers
             </Text>
           </View>
           <View
@@ -473,7 +469,7 @@ exports[`renders and matches snapshot 1`] = `
               [
                 {
                   "alignItems": "center",
-                  "borderRadius": 20,
+                  "borderRadius": 24,
                   "borderWidth": 1,
                   "flexDirection": "row",
                   "gap": 5,
@@ -509,19 +505,18 @@ exports[`renders and matches snapshot 1`] = `
               style={
                 [
                   {
-                    "fontSize": 11,
-                    "lineHeight": 12,
+                    "fontSize": 15,
+                    "lineHeight": 21,
                   },
                   {
                     "color": "#9BC4B0",
-                    "fontFamily": "FiraCode_500Medium",
-                    "letterSpacing": 1.5,
+                    "fontFamily": "Inter_500Medium",
                   },
                   undefined,
                 ]
               }
             >
-              [ CRISIS SUPPORT WITHOUT AN ACCOUNT ]
+              Crisis support without an account
             </Text>
           </View>
         </View>
@@ -582,7 +577,7 @@ exports[`renders and matches snapshot 1`] = `
               {},
               {
                 "backgroundColor": "#F4A77E",
-                "borderRadius": 28,
+                "borderRadius": 24,
                 "marginBottom": 4,
               },
               false,
@@ -680,7 +675,7 @@ exports[`renders and matches snapshot 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
+                  "fontSize": 15,
                   "textAlign": "center",
                 },
                 {

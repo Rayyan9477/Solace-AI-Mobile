@@ -58,8 +58,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -101,8 +101,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -144,8 +144,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -187,8 +187,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -232,8 +232,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -275,8 +275,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",
@@ -318,8 +318,8 @@ exports[`BarChart renders a stable snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 11,
-              "lineHeight": 15,
+              "fontSize": 13,
+              "lineHeight": 18,
             },
             {
               "position": "absolute",

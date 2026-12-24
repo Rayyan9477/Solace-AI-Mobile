@@ -2,10 +2,6 @@ jest.unmock("@/shared/theme/useTheme");
 jest.mock("@/shared/theme/useTheme", () => jest.requireActual("@/shared/theme/useTheme"));
 
 // GlassAuroraCard uses expo-blur + expo-linear-gradient — stub native bridges
-jest.mock("expo-blur", () => {
-  const { View } = require("react-native");
-  return { BlurView: View };
-});
 jest.mock("expo-linear-gradient", () => {
   const { View } = require("react-native");
   return { LinearGradient: View };

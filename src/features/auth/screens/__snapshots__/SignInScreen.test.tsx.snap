@@ -184,7 +184,7 @@ exports[`renders and matches snapshot 1`] = `
             "alignItems": "center",
             "backgroundColor": "#0E1430",
             "borderColor": "#202A55",
-            "borderRadius": 22,
+            "borderRadius": 999,
             "borderWidth": 1,
             "height": 44,
             "justifyContent": "center",
@@ -197,18 +197,16 @@ exports[`renders and matches snapshot 1`] = `
         <Text />
       </View>
       <Text
-        accessibilityLabel="SIGN IN"
         accessibilityRole="text"
         style={
           [
             {
-              "fontSize": 11,
-              "lineHeight": 12,
+              "fontSize": 15,
+              "lineHeight": 21,
             },
             {
               "color": "#F4A77E",
-              "fontFamily": "FiraCode_500Medium",
-              "letterSpacing": 1.5,
+              "fontFamily": "Inter_500Medium",
             },
             {
               "textAlign": "center",
@@ -216,7 +214,7 @@ exports[`renders and matches snapshot 1`] = `
           ]
         }
       >
-        [ SIGN IN ]
+        SIGN IN
       </Text>
       <View
         style={
@@ -278,8 +276,8 @@ exports[`renders and matches snapshot 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 20,
+                  "fontSize": 15,
+                  "lineHeight": 21,
                   "marginBottom": 24,
                 },
                 {
@@ -545,7 +543,7 @@ exports[`renders and matches snapshot 1`] = `
                   [
                     {
                       "fontFamily": "Inter_500Medium",
-                      "fontSize": 12,
+                      "fontSize": 13,
                     },
                     {
                       "color": "#F4A77E",
@@ -607,7 +605,7 @@ exports[`renders and matches snapshot 1`] = `
                 {},
                 {
                   "backgroundColor": "#7AAA94",
-                  "borderRadius": 28,
+                  "borderRadius": 24,
                   "marginBottom": 24,
                   "marginTop": 8,
                 },
@@ -710,7 +708,7 @@ exports[`renders and matches snapshot 1`] = `
                 [
                   {
                     "fontFamily": "Inter_400Regular",
-                    "fontSize": 14,
+                    "fontSize": 15,
                     "textAlign": "center",
                   },
                   {

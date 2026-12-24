@@ -2,10 +2,6 @@ jest.unmock("@/shared/theme/useTheme");
 jest.mock("@/shared/theme/useTheme", () => jest.requireActual("@/shared/theme/useTheme"));
 
 // BlurView requires native bridge — mock with a plain View
-jest.mock("expo-blur", () => {
-  const { View } = require("react-native");
-  return { BlurView: View };
-});
 
 import React from "react";
 import { Text } from "react-native";

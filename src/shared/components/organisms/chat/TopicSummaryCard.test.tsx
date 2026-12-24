@@ -1,10 +1,6 @@
 jest.unmock("@/shared/theme/useTheme");
 jest.mock("@/shared/theme/useTheme", () => jest.requireActual("@/shared/theme/useTheme"));
 
-jest.mock("expo-blur", () => {
-  const { View } = require("react-native");
-  return { BlurView: View };
-});
 
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";

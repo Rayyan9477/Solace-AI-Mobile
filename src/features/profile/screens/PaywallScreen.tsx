@@ -366,20 +366,20 @@ export function PaywallScreen({
 
 const styles = StyleSheet.create({
   badge: {
-    borderRadius: 20,
+    borderRadius: 24,
     marginBottom: 8,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
   badgeText: {
-    fontFamily: "FiraCode_700Bold",
-    fontSize: 11,
+    fontFamily: "Inter_600SemiBold",
+    fontSize: 13,
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },
   closeButton: {
     alignItems: "center",
-    borderRadius: 18,
+    borderRadius: 999,
     borderWidth: 1,
     height: 36,
     justifyContent: "center",
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
   },
   ctaButton: {
     alignItems: "center",
-    borderRadius: 14,
+    borderRadius: 16,
     justifyContent: "center",
     minHeight: 52,
     paddingHorizontal: 24,
@@ -406,14 +406,14 @@ const styles = StyleSheet.create({
   },
   ctaLabel: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 17,
+    fontSize: 18,
     letterSpacing: 0.2,
   },
   featureLabel: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginLeft: 12,
   },
   featureRow: {
@@ -423,7 +423,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   featuresCard: {
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     marginTop: 20,
     paddingHorizontal: 16,
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
   },
   legalLinkText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     textDecorationLine: "underline",
   },
   legalRow: {
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   },
   legalText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   orbWrapper: {
     alignItems: "center",
@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
   },
   planCard: {
     alignItems: "center",
-    borderRadius: 20,
+    borderRadius: 24,
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 10,
@@ -486,15 +486,15 @@ const styles = StyleSheet.create({
   planPrice: {
     fontFamily: "Fraunces_300Light",
     fontSize: 28,
-    lineHeight: 32,
+    lineHeight: 34,
   },
   planRight: {
     alignItems: "center",
     justifyContent: "center",
   },
   planSubPrice: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontFamily: "Inter_400Regular",
+    fontSize: 13,
     marginTop: 2,
   },
   plansSection: {
@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
   },
   radioOuter: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: 999,
     borderWidth: 2,
     height: 24,
     justifyContent: "center",
@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   },
   sparkleContainer: {
     alignItems: "center",
-    borderRadius: 20,
+    borderRadius: 24,
     bottom: 16,
     height: 56,
     justifyContent: "center",
@@ -532,8 +532,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginTop: 8,
     paddingHorizontal: 24,
     textAlign: "center",
@@ -541,7 +541,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
     marginTop: 10,
     textAlign: "center",
   },
@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
   },
   trialNote: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 10,
     textAlign: "center",
   },

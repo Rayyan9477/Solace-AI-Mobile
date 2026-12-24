@@ -54,18 +54,16 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
         testID="bracket-reminder-wrapper"
       >
         <Text
-          accessibilityLabel="A REMINDER"
           accessibilityRole="text"
           style={
             [
               {
-                "fontSize": 11,
-                "lineHeight": 12,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#F4A77E",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
+                "fontFamily": "Inter_500Medium",
               },
               {
                 "marginBottom": 28,
@@ -74,7 +72,7 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ A REMINDER ]
+          A REMINDER
         </Text>
       </View>
       <Text
@@ -103,8 +101,8 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
         style={
           [
             {
-              "fontFamily": "FiraCode_400Regular",
-              "fontSize": 13,
+              "fontFamily": "Inter_400Regular",
+              "fontSize": 14,
               "letterSpacing": 0.4,
               "marginTop": 20,
               "textAlign": "center",
@@ -184,18 +182,16 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
       </View>
     </View>
     <Text
-      accessibilityLabel="Preparing your space"
       accessibilityRole="text"
       style={
         [
           {
-            "fontSize": 11,
-            "lineHeight": 12,
+            "fontSize": 15,
+            "lineHeight": 21,
           },
           {
-            "color": "#7C8AA6",
-            "fontFamily": "FiraCode_500Medium",
-            "letterSpacing": 1.5,
+            "color": "#8B95A8",
+            "fontFamily": "Inter_500Medium",
           },
           {
             "marginBottom": 48,
@@ -204,7 +200,7 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
         ]
       }
     >
-      [ PREPARING YOUR SPACE ]
+      Preparing your space
     </Text>
   </View>
 </View>

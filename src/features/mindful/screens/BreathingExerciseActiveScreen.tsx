@@ -1,16 +1,4 @@
-/**
- * BreathingExerciseActiveScreen — prototype v4.2 #10 reskin (Sprint 8 Batch C).
- *
- * Immersive 4-7-8 breathing session. Full-bleed midnight background with
- * decorative sage SmokeBlob (top-left) and aurora BreathingOrb (bottom-right).
- * Concentric rings host the active phase orb (sage gradient with Fraunces
- * italic phase label), a monospace seconds counter, an 8-pip cycle progress
- * bar, and the bottom restart / play-pause / settings control row.
- *
- * Pulse animation gated by `useReducedMotion()`; static path uses no
- * animation. Maps to `prototypes/screens/10-breathing.js`.
- */
-
+/** Breathing along: one circle, one word, and the seconds that are left. */
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Animated,
@@ -28,15 +16,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { nativeDriver } from "@/shared/motion";
 import { useIsShortWindow } from "@/shared/layout/layout";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import {
-  BracketLabel,
-  BreathingOrb,
-  ConcentricRings,
-  SmokeBlob,
-} from "@/shared/components/primitives";
+import { ConcentricRings } from "@/shared/components/primitives";
 import { a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
@@ -84,8 +69,6 @@ const PHASE_LABEL: Record<BreathingPhase, string> = {
   exhale: "Breathe out",
 };
 
-const padTwo = (n: number): string => String(Math.max(0, Math.floor(n))).padStart(2, "0");
-
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -110,11 +93,12 @@ export function BreathingExerciseActiveScreen({
   const reducedMotion = useReducedMotion();
   const { height, width } = useWindowDimensions();
   const isShort = useIsShortWindow();
-  // What is left between the title and the buttons.
-  // Zoomed far in there is little of either: the circle must not cover the rest.
+  // What is left between the title and the buttons. Zoomed far in there is little
+  // of either: the circle must not cover the rest.
   const isTiny = isShort && width < 480;
-  const shortSize = isTiny ? 112 : 176;
+  const shortSize = isTiny ? 96 : 160;
   const ringSize = isShort ? shortSize : height < 700 ? 216 : 288;
+  const orbSize = Math.round(ringSize * 0.62);
 
   const [orbScale] = useState(() => new Animated.Value(ORB_SMALL));
 
@@ -141,7 +125,6 @@ export function BreathingExerciseActiveScreen({
   }, [currentCycle, currentPhase, isPaused, orbScale, phaseSeconds, reducedMotion]);
 
   const phaseLabel = PHASE_LABEL[currentPhase];
-  const secondsLabel = padTwo(secondsRemaining);
 
   const cyclePips = useMemo(
     () => Array.from({ length: cycleCount }, (_, i) => i < currentCycle),
@@ -154,316 +137,169 @@ export function BreathingExerciseActiveScreen({
       backgroundColor={palette.midnight[950]}
       style={[styles.container, style]}
     >
-      {/* Decorative ambient blobs */}
-      <View
-        style={[styles.smokeWrap, styles.smokeTopLeft]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <SmokeBlob size={320} tint="sage" opacity={0.6} />
-      </View>
-      <View
-        style={[styles.smokeWrap, styles.smokeBottomRight]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <BreathingOrb size={260} tint="cool" pulsing={!reducedMotion} />
-      </View>
+      <PageHeader
+        title={title}
+        subtitle={`Breath ${currentCycle} of ${cycleCount}`}
+        onClose={onClose}
+        leaveLabel="Close breathing exercise"
+        icons={
+          onToggleSound
+            ? [{ icon: "volume-2", label: "Sound on or off", onPress: onToggleSound, testID: "sound-button" }]
+            : []
+        }
+      />
 
-      {/* Top header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          testID="close-button"
-          style={[
-            styles.iconBtn,
-            styles.iconBtnSm,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel="Close breathing exercise"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <AppIcon name="x" size={16} color={palette.warm[400]} />
-        </TouchableOpacity>
-
-        <View style={styles.headerCenter}>
-          <BracketLabel variant="default" isHeading>{title}</BracketLabel>
-          <Text
-            testID="cycle-counter"
-            style={[styles.cycleText, { color: palette.warm[500], fontFamily: typography.fontFamily.mono }]}
-          >
-            {`Cycle ${currentCycle} of ${cycleCount}`}
-          </Text>
-        </View>
-
-        {onToggleSound ? (
-        <TouchableOpacity
-          testID="sound-button"
-          style={[
-            styles.iconBtn,
-            styles.iconBtnSm,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-          onPress={onToggleSound}
-          accessibilityRole="button"
-          accessibilityLabel="Toggle sound"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <AppIcon name="volume-2" size={16} color={palette.warm[400]} />
-        </TouchableOpacity>
-        ) : (
-          <View style={[styles.iconBtnSm, styles.spacer]} />
-        )}
-      </View>
-
-      {/* Center stack */}
       <View style={[styles.center, isShort && styles.sideways]}>
         {/* The one thing to hear while breathing with closed eyes. */}
         <Text testID="spoken-phase" accessibilityLiveRegion="assertive" style={styles.onlyHeard}>
           {phaseLabel}
         </Text>
-        {/* Concentric rings + inner orb */}
-        <View testID="breathing-circle" aria-hidden style={styles.ringsWrap}>
+        <View testID="breathing-circle" aria-hidden>
           <ConcentricRings size={ringSize} rings={3} tint="sage">
-            <Animated.View style={[styles.innerOrb, isTiny && styles.tinyOrb, { transform: [{ scale: orbScale }] }]}>
+            <Animated.View
+              testID="breathing-orb"
+              style={[
+                styles.orb,
+                { borderRadius: orbSize / 2, height: orbSize, transform: [{ scale: orbScale }], width: orbSize },
+              ]}
+            >
               <LinearGradient
-                colors={[palette.sage[300], palette.aurora[500], palette.midnight[800]]}
-                start={{ x: 0.3, y: 0.3 }}
-                end={{ x: 1, y: 1 }}
+                colors={[palette.sage[300], palette.aurora[300]]}
+                start={{ x: 0.2, y: 0.1 }}
+                end={{ x: 0.9, y: 1 }}
                 style={StyleSheet.absoluteFill}
               />
-              <Text
-                testID="instruction-text"
-                style={[
-                  styles.phaseLabel,
-                  {
-                    // Dark on the orb, which is light where the words sit.
-                    color: palette.midnight[950],
-                    fontFamily: typography.fontFamily.displayItalic,
-                  },
-                ]}
-              >
-                {phaseLabel}
-              </Text>
             </Animated.View>
           </ConcentricRings>
-        </View>
-
-        <View style={styles.counter}>
-        {/* Counter */}
-        <Text
-          testID="seconds-counter"
-          accessibilityLabel={`${secondsRemaining} seconds`}
-          style={[
-            styles.secondsValue,
-            { color: palette.warm[50], fontFamily: typography.fontFamily.mono },
-          ]}
-        >
-          {secondsLabel}
-        </Text>
-        <BracketLabel variant="muted" style={styles.secondsBracket}>
-          seconds
-        </BracketLabel>
-
-        {/* Cycle progress dots */}
-        <View
-          testID="cycle-progress"
-          accessibilityRole="progressbar"
-          accessibilityLabel="Breathing cycle progress"
-          {...a11yValue({ min: 0, max: cycleCount, now: currentCycle })}
-          style={styles.pipsRow}
-        >
-          {cyclePips.map((on, i) => (
-            <View
-              key={i}
+          <View style={styles.inCircle} pointerEvents="none">
+            <Text
+              testID="seconds-counter"
+              accessibilityLabel={`${secondsRemaining} seconds`}
               style={[
-                styles.pip,
-                {
-                  backgroundColor: on
-                    ? palette.sage[300]
-                    : `${palette.warm[50]}${palette.alpha[15]}`,
-                },
+                styles.seconds,
+                isTiny && styles.tinySeconds,
+                { color: palette.midnight[950], fontFamily: typography.fontFamily.display },
               ]}
-            />
-          ))}
+            >
+              {String(Math.max(0, Math.floor(secondsRemaining)))}
+            </Text>
+          </View>
         </View>
+
+        <View style={styles.words}>
+          <Text
+            testID="instruction-text"
+            aria-hidden
+            style={[
+              styles.phase,
+              isTiny && styles.tinyPhase,
+              { color: palette.warm[50], fontFamily: typography.fontFamily.display },
+            ]}
+          >
+            {phaseLabel}
+          </Text>
+          <View
+            testID="cycle-progress"
+            accessibilityRole="progressbar"
+            accessibilityLabel="Breaths"
+            {...a11yValue({ min: 0, max: cycleCount, now: currentCycle })}
+            style={styles.pipsRow}
+          >
+            {cyclePips.map((on, i) => (
+              <View
+                key={i}
+                style={[styles.pip, { backgroundColor: on ? palette.sage[300] : palette.midnight[600] }]}
+              />
+            ))}
+          </View>
         </View>
       </View>
 
-      {/* Bottom controls */}
-      <View style={styles.controlsRow}>
-        <TouchableOpacity
-          testID="restart-button"
-          style={[
-            styles.iconBtn,
-            styles.iconBtnMd,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-          onPress={onRestart}
-          accessibilityRole="button"
-          accessibilityLabel="Restart exercise"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <AppIcon name="rotate-ccw" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
-
+      <View style={[styles.controls, isShort && styles.shortControls]}>
+        <Control testID="restart-button" icon="rotate-ccw" label="Start over" onPress={onRestart} />
         <TouchableOpacity
           testID="play-pause-button"
-          style={[
-            styles.iconBtn,
-            styles.iconBtnLg,
-            { backgroundColor: palette.sage[300] },
-          ]}
           onPress={onTogglePause}
           accessibilityRole="button"
           accessibilityLabel={isPaused ? "Resume breathing exercise" : "Pause breathing exercise"}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={[styles.pause, { backgroundColor: palette.sage[300] }]}
         >
-          <AppIcon
-            name={isPaused ? "play" : "pause"}
-            size={26}
-            color={palette.midnight[950]}
-          />
+          <AppIcon name={isPaused ? "play" : "pause"} size={24} color={palette.midnight[950]} />
+          <Text
+            style={{ color: palette.midnight[950], fontFamily: typography.fontFamily.sansSemibold, fontSize: 18 }}
+          >
+            {isPaused ? "Resume" : "Pause"}
+          </Text>
         </TouchableOpacity>
-
-        <TouchableOpacity
-          testID="settings-button"
-          style={[
-            styles.iconBtn,
-            styles.iconBtnMd,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-          onPress={onSettings}
-          accessibilityRole="button"
-          accessibilityLabel="Exercise settings"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <AppIcon name="settings-2" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
+        <Control testID="settings-button" icon="settings-2" label="Pattern" onPress={onSettings} />
       </View>
     </ScreenContainer>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Styles
-// ---------------------------------------------------------------------------
+function Control({
+  icon,
+  label,
+  onPress,
+  testID,
+}: {
+  icon: string;
+  label: string;
+  onPress: () => void;
+  testID: string;
+}): React.ReactElement {
+  const { palette, typography } = useTheme();
+  return (
+    <TouchableOpacity
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={styles.control}
+    >
+      <AppIcon name={icon} size={22} color={palette.warm[100]} />
+      <Text style={[styles.controlLabel, { color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }]}>
+        {label}
+      </Text>
+    </TouchableOpacity>
+  );
+}
 
 const styles = StyleSheet.create({
-  center: {
-    alignItems: "center",
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: 24,
-  },
-  container: {
-    flex: 1,
-    overflow: "hidden",
-  },
-  controlsRow: {
+  center: { alignItems: "center", flex: 1, gap: 28, justifyContent: "center", paddingHorizontal: 20 },
+  container: { flex: 1, overflow: "hidden" },
+  control: { alignItems: "center", gap: 4, justifyContent: "center", minHeight: 56, width: 84 },
+  controlLabel: { fontSize: 14, lineHeight: 19 },
+  controls: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 24,
+    gap: 12,
     justifyContent: "center",
-    paddingBottom: 20,
+    paddingBottom: 24,
     paddingTop: 8,
   },
-  counter: { alignItems: "center" },
-  cycleText: {
-    fontSize: 11,
-    letterSpacing: 0.5,
-    marginTop: 4,
-  },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingTop: 12,
-    zIndex: 1,
-  },
-  headerCenter: {
-    alignItems: "center",
-  },
-  iconBtn: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    justifyContent: "center",
-  },
-  iconBtnLg: {
-    height: 68,
-    minHeight: 44,
-    minWidth: 44,
-    width: 68,
-  },
-  iconBtnMd: {
-    height: 52,
-    minHeight: 44,
-    minWidth: 44,
-    width: 52,
-  },
-  iconBtnSm: {
-    height: 44,
-    minHeight: 44,
-    minWidth: 44,
-    width: 44,
-  },
-  innerOrb: {
-    alignItems: "center",
-    borderRadius: 64,
-    height: 128,
-    justifyContent: "center",
-    overflow: "hidden",
-    width: 128,
-  },
+  inCircle: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center" },
   onlyHeard: { height: 1, opacity: 0, overflow: "hidden", position: "absolute", width: 1 },
-  phaseLabel: {
-    // Large text, which the orb's darker edge still carries.
-    fontSize: 24,
-    fontStyle: "italic",
-    textAlign: "center",
-  },
-  pip: {
-    borderRadius: 3,
-    height: 6,
-    width: 6,
-  },
-  pipsRow: {
-    flexDirection: "row",
-    gap: 8,
-    marginTop: 24,
-  },
-  ringsWrap: {
+  orb: { overflow: "hidden" },
+  pause: {
     alignItems: "center",
+    borderRadius: shape.pill,
+    flexDirection: "row",
+    gap: 10,
+    height: 64,
     justifyContent: "center",
-    marginBottom: 32,
+    minWidth: 148,
+    paddingHorizontal: 24,
   },
-  secondsBracket: {
-    marginTop: 4,
-  },
-  secondsValue: {
-    fontSize: 64,
-    letterSpacing: -1.5,
-    lineHeight: 64,
-  },
-  sideways: { flexDirection: "row", gap: 40 },
-  smokeBottomRight: {
-    bottom: -80,
-    right: -80,
-  },
-  smokeTopLeft: {
-    left: -80,
-    top: -40,
-  },
-  smokeWrap: {
-    position: "absolute",
-  },
-  spacer: { width: 44 },
-  tinyOrb: { height: 96, width: 96 },
+  phase: { fontSize: 36, lineHeight: 44, textAlign: "center" },
+  pip: { borderRadius: shape.pill, height: 8, width: 8 },
+  pipsRow: { flexDirection: "row", gap: 8, justifyContent: "center" },
+  seconds: { fontSize: 56, lineHeight: 64 },
+  shortControls: { paddingBottom: 6, paddingTop: 0 },
+  sideways: { flexDirection: "row" },
+  tinyPhase: { fontSize: 22, lineHeight: 28 },
+  tinySeconds: { fontSize: 28, lineHeight: 34 },
+  words: { gap: 16 },
 });
 
 export default BreathingExerciseActiveScreen;

@@ -137,8 +137,8 @@ export function QuoteSplashScreen({
 
 const styles = StyleSheet.create({
   authorText: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 13,
+    fontFamily: "Inter_400Regular",
+    fontSize: 14,
     letterSpacing: 0.4,
     marginTop: 20,
     textAlign: "center",
