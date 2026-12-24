@@ -70,7 +70,7 @@ describe("CbtThoughtRecordScreen (v4.2 #27)", () => {
     const { getByText } = renderWithTheme(
       <CbtThoughtRecordScreen {...baseProps} />,
     );
-    expect(getByText(/COGNITIVE BEHAVIORAL THERAPY/)).toBeTruthy();
+    expect(getByText(/IDEAS FROM CBT/)).toBeTruthy();
   });
 
   it("renders the stepper organism", () => {

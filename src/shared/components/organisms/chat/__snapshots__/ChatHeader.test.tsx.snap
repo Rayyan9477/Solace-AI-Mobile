@@ -258,7 +258,7 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
         Solace
       </Text>
       <Text
-        numberOfLines={1}
+        numberOfLines={2}
         style={
           [
             {
@@ -724,7 +724,7 @@ exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
         Solace
       </Text>
       <Text
-        numberOfLines={1}
+        numberOfLines={2}
         style={
           [
             {
