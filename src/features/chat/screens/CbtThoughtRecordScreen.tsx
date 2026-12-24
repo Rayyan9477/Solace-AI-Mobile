@@ -33,7 +33,7 @@ import {
 import { CbtStepper } from "@/shared/components/organisms/chat/CbtStepper";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
-import { a11yState } from "@/shared/utils/a11y";
+import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -149,9 +149,8 @@ function DistortionChip({
   const { palette } = useTheme();
 
   const bg = selected ? `${palette.peach[300]}26` : palette.midnight[700];
-  const border = selected
-    ? `${palette.peach[300]}66`
-    : palette.midnight[600];
+  // Light against the dark, so the choice shows without telling hues apart.
+  const border = selected ? palette.peach[300] : palette.midnight[600];
   const color = selected ? palette.peach[300] : palette.warm[200];
 
   return (
@@ -290,7 +289,7 @@ export function CbtThoughtRecordScreen({
 
         <Text
           testID="headline"
-          accessibilityRole="header"
+          {...SUBHEADING}
           style={[
             styles.headline,
             {
@@ -380,7 +379,7 @@ export function CbtThoughtRecordScreen({
               value={currentValue}
               onChangeText={(value) => onTextChange(currentField, value)}
               placeholder={copy.placeholder}
-              placeholderTextColor={palette.warm[500]}
+              placeholderTextColor={palette.warm[400]}
               multiline
               textAlignVertical="top"
               style={[

@@ -107,6 +107,7 @@ export function AgreementsRoute({ navigation }: Props<"Agreements">): React.Reac
       <Modal
         visible={reading !== null}
         title={reading?.title}
+        showCloseButton
         onDismiss={() => setReading(null)}
       >
         {reading ? <LegalText document={reading} /> : null}

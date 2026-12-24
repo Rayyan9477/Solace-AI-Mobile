@@ -268,6 +268,9 @@ function Bar({
         styles.bar,
         {
           backgroundColor: color,
+          // Unseen, except where a high-contrast mode drops the colour above.
+          borderColor: "transparent",
+          borderWidth: height > 0 ? 1 : 0,
           borderTopLeftRadius: radius,
           borderTopRightRadius: radius,
           left,

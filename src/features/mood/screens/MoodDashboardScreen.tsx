@@ -264,7 +264,7 @@ export function MoodDashboardScreen({
             <View style={styles.heroRow}>
               <View style={styles.heroTextCol}>
                 {timestampLabel ? (
-                  <BracketLabel variant="sage">{timestampLabel}</BracketLabel>
+                  <BracketLabel variant="sage" style={{ color: palette.sage[100] }}>{timestampLabel}</BracketLabel>
                 ) : null}
                 <Text
                   testID="mood-hero-label"

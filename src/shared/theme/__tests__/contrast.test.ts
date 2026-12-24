@@ -28,12 +28,8 @@
  *
  * SCOPE — what this gate does NOT yet cover, and why:
  *
- *   1. Presets other than `cosmic`. `presets.ts` re-tunes `midnight` for
- *      warmEarth / oceanCalm / deepForest / softRose, and their card and panel
- *      rungs are far lighter (e.g. warmEarth `midnight[800]` = #2A1F15). Every
- *      text role fails somewhere in those four. Fixing them means re-tuning
- *      four palettes, which is a design decision, not a token nudge. Gating
- *      them here would only paint the gate red.
+ *   1. In presets other than `cosmic`, only the two quiet text rungs, on page,
+ *      card and panel. Their accents and `midnight[600]` are not gated.
  *   2. Non-text contrast (borders, dividers, focus rings, progress tracks) at
  *      the 3:1 UI-component bar. `border.default` is `warm[50]` at 10% and is
  *      decorative, so a blanket 3:1 sweep would fail on hairlines that carry
@@ -44,6 +40,7 @@
  */
 
 import { colors, palette } from "../colors";
+import { presetList } from "../presets";
 
 /** WCAG 2.1 AA, normal-size text (§ 1.4.3). */
 const AA_NORMAL_TEXT = 4.5;
@@ -373,6 +370,23 @@ describe("the warm[500] role conflict is structural, not a tuning miss", () => {
     expect(
       contrastRatio(colors.text.inverse, palette.warm[500]),
     ).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+  });
+});
+
+describe("quiet text in the other themes meets WCAG AA", () => {
+  const others = presetList.filter(({ id }) => id !== "cosmic");
+  it.each(
+    others.flatMap(({ id, palette: theme }) =>
+      ([950, 900, 800, 700] as const).flatMap((rung) =>
+        ([400, 500] as const).map((warm) => ({
+          background: theme.midnight[rung],
+          foreground: theme.warm[warm],
+          pair: `${id}: warm-${warm} on midnight-${rung}`,
+        })),
+      ),
+    ),
+  )("$pair", ({ foreground, background }) => {
+    expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   });
 });
 

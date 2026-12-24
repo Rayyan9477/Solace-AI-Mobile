@@ -35,6 +35,7 @@ import {
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useHasTwoColumns } from "@/shared/layout/layout";
+import { SUBHEADING } from "@/shared/utils/a11y";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -137,7 +138,7 @@ function PatternHero({
 
         <Text
           testID="pattern-title"
-          accessibilityRole="header"
+          {...SUBHEADING}
           style={[
             styles.patternTitle,
             { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
@@ -271,7 +272,7 @@ export function MoodInsightsScreen({
 
         <Text
           testID="page-title"
-          accessibilityRole="header"
+          {...SUBHEADING}
           style={[
             styles.pageTitle,
             { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },

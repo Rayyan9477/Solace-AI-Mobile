@@ -42,6 +42,8 @@ function makePreset(
     description,
     palette: {
       ...(cosmicPalette as unknown as PaletteShape),
+      // Their cards are lighter than Cosmic Night's, so quiet text has to be too.
+      warm: { ...cosmicPalette.warm, 400: "#A9B3C8", 500: "#9AA7C1" },
       midnight: overrides.midnight,
       aurora: overrides.aurora,
       sage: overrides.sage,

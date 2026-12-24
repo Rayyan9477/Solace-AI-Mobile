@@ -26,6 +26,7 @@ import {
   IconTile,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { useIsShortWindow } from "@/shared/layout/layout";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yValue } from "@/shared/utils/a11y";
@@ -108,6 +109,10 @@ export function OnboardingCarouselScreen({
   const isLastStep = currentStep === STEP_COUNT - 1;
   const ctaLabel = isLastStep ? "Get started" : "Continue";
 
+  // Zoomed in or held sideways there is no room to keep the buttons still: they
+  // go after the words and everything scrolls.
+  const isShort = useIsShortWindow();
+
   const handleContinue = (): void => {
     if (isLastStep) {
       onComplete();
@@ -115,6 +120,59 @@ export function OnboardingCarouselScreen({
       setCurrentStep((prev) => prev + 1);
     }
   };
+
+  const bottom = (
+    <View style={styles.bottomArea}>
+      {/* Pager dots */}
+      <View
+        style={styles.dotsRow}
+        accessibilityRole="progressbar"
+        {...a11yValue({ min: 0, max: STEP_COUNT - 1, now: currentStep })}
+        accessibilityLabel={`Step ${currentStep + 1} of ${STEP_COUNT}`}
+      >
+        {STEPS.map((_, i) => {
+          const isActive = i === currentStep;
+          return (
+            <View
+              key={i}
+              testID={`pager-dot-${i}`}
+              style={[
+                styles.dot,
+                isActive
+                  ? [styles.dotActive, { backgroundColor: palette.sage[300] }]
+                  : [styles.dotInactive, { borderColor: palette.warm[500] }],
+              ]}
+            />
+          );
+        })}
+      </View>
+
+      {/* Position counter */}
+      <Text
+        testID="position-counter"
+        accessibilityRole="text"
+        accessibilityLiveRegion="polite"
+        style={[styles.positionCounter, { color: palette.warm[500] }]}
+      >
+        {`${currentStep + 1} / ${STEP_COUNT}`}
+      </Text>
+
+      {/* CTA */}
+      <Button
+        testID="continue-button"
+        label={ctaLabel}
+        variant="primary"
+        fullWidth
+        onPress={handleContinue}
+        accessibilityLabel={isLastStep ? "Get started with Solace" : "Continue to next step"}
+        style={{
+          ...styles.ctaButton,
+          backgroundColor: palette.sage[500],
+        }}
+        labelStyle={{ color: palette.midnight[950] }}
+      />
+    </View>
+  );
 
   return (
     <ScreenContainer
@@ -146,11 +204,10 @@ export function OnboardingCarouselScreen({
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
-        scrollEnabled={false}
       >
         {/* Hero illustration */}
         <View
-          style={styles.heroArea}
+          style={[styles.heroArea, isShort && styles.noHero]}
           accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         >
@@ -207,59 +264,10 @@ export function OnboardingCarouselScreen({
             {step.body}
           </Text>
         </View>
+        {isShort ? bottom : null}
       </ScrollView>
 
-      {/* Sticky bottom */}
-      <View style={styles.bottomArea}>
-        {/* Pager dots */}
-        <View
-          style={styles.dotsRow}
-          accessibilityRole="progressbar"
-          {...a11yValue({ min: 0, max: STEP_COUNT - 1, now: currentStep })}
-          accessibilityLabel={`Step ${currentStep + 1} of ${STEP_COUNT}`}
-        >
-          {STEPS.map((_, i) => {
-            const isActive = i === currentStep;
-            return (
-              <View
-                key={i}
-                testID={`pager-dot-${i}`}
-                style={[
-                  styles.dot,
-                  isActive
-                    ? [styles.dotActive, { backgroundColor: palette.sage[300] }]
-                    : [styles.dotInactive, { borderColor: palette.warm[500] }],
-                ]}
-              />
-            );
-          })}
-        </View>
-
-        {/* Position counter */}
-        <Text
-          testID="position-counter"
-          accessibilityRole="text"
-          accessibilityLiveRegion="polite"
-          style={[styles.positionCounter, { color: palette.warm[500] }]}
-        >
-          {`${currentStep + 1} / ${STEP_COUNT}`}
-        </Text>
-
-        {/* CTA */}
-        <Button
-          testID="continue-button"
-          label={ctaLabel}
-          variant="primary"
-          fullWidth
-          onPress={handleContinue}
-          accessibilityLabel={isLastStep ? "Get started with Solace" : "Continue to next step"}
-          style={{
-            ...styles.ctaButton,
-            backgroundColor: palette.sage[500],
-          }}
-          labelStyle={{ color: palette.midnight[950] }}
-        />
-      </View>
+      {isShort ? null : bottom}
     </ScreenContainer>
   );
 }
@@ -325,6 +333,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  noHero: { display: "none" },
   positionCounter: {
     fontFamily: "Inter_400Regular",
     fontSize: 12,

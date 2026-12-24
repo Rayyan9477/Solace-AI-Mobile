@@ -60,6 +60,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   searchInput: {
+    // The whole height of the field takes the press, and shows where typing goes.
+    alignSelf: "stretch",
     flex: 1,
     fontSize: 16,
     minWidth: 0,

@@ -208,8 +208,6 @@ export function TextJournalComposerScreen({
         <View
           testID="mood-strip"
           style={[styles.moodStrip, { backgroundColor: `${palette.midnight[800]}CC` }]}
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Current mood"
         >
           <BracketLabel variant="muted" style={styles.moodStripLabel}>
             How are you right now?
@@ -375,7 +373,6 @@ export function TextJournalComposerScreen({
 
         <Text
           testID="word-count"
-          accessibilityLiveRegion="polite"
           style={[styles.wordCount, { color: palette.warm[500] }]}
         >
           {`${wordCount} word${wordCount === 1 ? "" : "s"}`}

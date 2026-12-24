@@ -230,7 +230,7 @@ function BreathingExerciseActiveRoute({
         navigation={navigation}
         onSettings={() => setChoosing(true)}
       />
-      <Modal visible={choosing} title="Pattern" onDismiss={() => setChoosing(false)}>
+      <Modal visible={choosing} title="Pattern" showCloseButton onDismiss={() => setChoosing(false)}>
         <PatternChoice
           selected={pattern}
           onSelect={(id) => {

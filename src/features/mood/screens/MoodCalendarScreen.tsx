@@ -191,6 +191,8 @@ function MiniHeader({ monthLabel, onBack, onChangeView }: MiniHeaderProps): Reac
       <Text
         testID="month-title"
         {...SUBHEADING}
+        // Said again when another month is shown.
+        accessibilityLiveRegion="polite"
         style={[
           styles.miniTitle,
           { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold },
@@ -382,7 +384,7 @@ export function MoodCalendarScreen({
                   style={[
                     styles.weekdayText,
                     { width: cellSize + 4 },
-                    { color: palette.warm[500], fontFamily: typography.fontFamily.monoMedium },
+                    { color: palette.warm[400], fontFamily: typography.fontFamily.monoMedium },
                   ]}
                 >
                   {label}

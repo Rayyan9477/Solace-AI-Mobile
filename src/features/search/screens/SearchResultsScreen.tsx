@@ -16,14 +16,12 @@
 
 import React, { useMemo } from "react";
 import {
-  Platform,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
   type StyleProp,
-  type TextStyle,
   type ViewStyle,
 } from "react-native";
 
@@ -43,9 +41,6 @@ import { useTheme } from "@/shared/theme/useTheme";
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
-
-/** The border around the field already shows where the keyboard is. */
-const NO_OUTLINE = (Platform.OS === "web" ? { outlineStyle: "none" } : null) as TextStyle | null;
 
 export type SearchCategory = "all" | "journal" | "practices";
 
@@ -291,7 +286,6 @@ export function SearchResultsScreen({
               accessibilityLabel="Search everything"
               style={[
                 styles.searchInput,
-                NO_OUTLINE,
                 {
                   color: palette.warm[50],
                   fontFamily: typography.fontFamily.sans,

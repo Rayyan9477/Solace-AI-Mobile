@@ -125,7 +125,6 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
           "flexGrow": 1,
         }
       }
-      scrollEnabled={false}
       showsVerticalScrollIndicator={false}
     >
       <View>
@@ -134,13 +133,16 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
           aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
           style={
-            {
-              "alignItems": "center",
-              "height": 280,
-              "justifyContent": "center",
-              "overflow": "hidden",
-              "position": "relative",
-            }
+            [
+              {
+                "alignItems": "center",
+                "height": 280,
+                "justifyContent": "center",
+                "overflow": "hidden",
+                "position": "relative",
+              },
+              false,
+            ]
           }
         >
           <View

@@ -273,14 +273,18 @@ describe("TimePicker", () => {
       const { getByTestId } = render(<TimePicker testID="time-picker" />);
 
       const hourWheel = getByTestId("time-picker-hour-wheel");
-      expect(hourWheel.props.accessibilityRole).toBe("adjustable");
+      // Not "adjustable": screen readers hide the buttons inside a slider.
+      expect(hourWheel.props.role).toBe("group");
+      expect(hourWheel.props["aria-label"]).toBe("Hour");
     });
 
     it("minute wheel has proper accessibility", () => {
       const { getByTestId } = render(<TimePicker testID="time-picker" />);
 
       const minuteWheel = getByTestId("time-picker-minute-wheel");
-      expect(minuteWheel.props.accessibilityRole).toBe("adjustable");
+      // Not "adjustable": screen readers hide the buttons inside a slider.
+      expect(minuteWheel.props.role).toBe("group");
+      expect(minuteWheel.props["aria-label"]).toBe("Minutes");
     });
   });
 

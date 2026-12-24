@@ -96,7 +96,7 @@ function StepCircle({
       style={[
         styles.stepNumber,
         {
-          color: isCurrent ? palette.warm[50] : palette.warm[400],
+          color: isCurrent ? palette.midnight[950] : palette.warm[400],
         },
       ]}
     >

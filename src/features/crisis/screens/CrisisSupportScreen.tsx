@@ -243,7 +243,7 @@ export function CrisisSupportScreen({
 
             {isShort ? null : <Text
               testID="crisis-subtitle"
-              style={[styles.subtitle, { color: palette.warm[400] }]}
+              style={[styles.subtitle, { color: palette.warm[200] }]}
             >
               {SUBTITLE}
             </Text>}
@@ -897,10 +897,13 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   topBar: {
+    // On a short window the headline moves up beside the close button, and
+    // would lie over it.
     alignItems: "flex-end",
     flexDirection: "row",
     justifyContent: "flex-end",
     marginBottom: 8,
+    zIndex: 1,
   },
 });
 

@@ -226,6 +226,7 @@ function NameDialog({
       <Modal
         visible={visible}
         title="What should we call you?"
+        showCloseButton
         onDismiss={onClose}
         actions={[
           {
