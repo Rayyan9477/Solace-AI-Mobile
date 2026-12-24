@@ -39,6 +39,7 @@ import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
 import { documentTitle } from "./src/app/navigation/documentTitle";
 import { palette } from "./src/shared/theme";
+import { logSilentFailure } from "./src/shared/utils/logSilentFailure";
 
 // Keep the splash visible until fonts resolve so headlines never flash in the
 // system fallback face.
@@ -64,6 +65,9 @@ function AccountRepositories({ children }: { children: React.ReactNode }): React
   );
 }
 
+/** After this the system's own font has to do, until ours arrive. */
+const FONT_PATIENCE_MS = 1500;
+
 /**
  * App Component
  * @description Root application component
@@ -85,17 +89,23 @@ function App(): React.ReactElement | null {
     FiraCode_700Bold,
   });
 
+  // On a slow connection the fonts take longer than the app itself. Someone
+  // looking for help should not be looking at an empty page meanwhile.
+  const [hasWaited, setHasWaited] = React.useState(false);
   React.useEffect(() => {
-    if (fontsLoaded || fontError) {
+    const timer = setTimeout(() => setHasWaited(true), FONT_PATIENCE_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  React.useEffect(() => {
+    if (fontsLoaded || fontError || hasWaited) {
       SplashScreen.hideAsync().catch(() => {
         // Splash already hidden / not applicable — ignore.
       });
     }
-  }, [fontsLoaded, fontError]);
+  }, [fontsLoaded, fontError, hasWaited]);
 
-  // Stay on splash until fonts are ready. If loading fails, we continue with
-  // system fallbacks rather than blocking the user from entering the app.
-  if (!fontsLoaded && !fontError) return null;
+  if (!fontsLoaded && !fontError && !hasWaited) return null;
 
   return (
     <CrashBoundary>
@@ -145,5 +155,11 @@ if (Platform.OS === "web") {
   const rootTag = document.getElementById("root");
   if (rootTag) {
     AppRegistry.runApplication("main", { rootTag });
+  }
+  // Only in the built app: in development it would serve yesterday's code.
+  if (!__DEV__ && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch((error: unknown) =>
+      logSilentFailure("serviceWorker.register", error),
+    );
   }
 }

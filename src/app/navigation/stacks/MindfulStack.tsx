@@ -111,7 +111,7 @@ function MindfulnessLibraryRoute({
       onClose={() => closeFlow(navigation)}
       onSounds={() => navigation.navigate("Soundscapes")}
       onSearch={() =>
-        root?.navigate("SearchModal", { params: { query: "" }, screen: "SearchResults" })
+        root?.navigate("SearchModal", { screen: "SearchResults" })
       }
       onCategoryChange={setCategory}
       onSelectSession={open}

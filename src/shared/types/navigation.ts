@@ -92,10 +92,7 @@ export type OnboardingStackParamList = {
   };
 
   /** Assessment results */
-  AssessmentResults: {
-    freudScore?: number;
-    completedAt?: number;
-  };
+  AssessmentResults: undefined;
 
   /** Goals picker — multi-select 2x4 grid (S7) */
   GoalsPicker: undefined;
@@ -257,13 +254,8 @@ export type MindfulStackParamList = {
 // ============================================================================
 
 export type SearchStackParamList = {
-  /** Search results (single screen with internal states) */
-  SearchResults: {
-    /** Search query */
-    query: string;
-    /** Result type filter */
-    filter?: "all" | "articles" | "posts" | "courses";
-  };
+  /** What is typed stays out of the address, and so out of the history. */
+  SearchResults: undefined;
 };
 
 // ============================================================================

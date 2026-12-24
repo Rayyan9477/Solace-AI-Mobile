@@ -133,10 +133,7 @@ export function NavigationRail({
           label="Search"
           iconName="search"
           onPress={() =>
-            root?.navigate("SearchModal", {
-              params: { query: "" },
-              screen: "SearchResults",
-            })
+            root?.navigate("SearchModal", { screen: "SearchResults" })
           }
         />
       </ScrollView>

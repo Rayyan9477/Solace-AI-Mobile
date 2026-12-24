@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="A quiet place to check in with yourself." />
+    <!-- A pilot for invited people. Links in our emails carry one-time tokens. -->
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#040818" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Solace" />
+    <style id="expo-reset">
+      html,
+      body {
+        background: #040818;
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        flex: 1;
+        height: 100%;
+      }
+      noscript {
+        color: #f5efe4;
+        display: block;
+        font-family: sans-serif;
+        line-height: 1.6;
+        margin: 0 auto;
+        max-width: 32rem;
+        padding: 3rem 1.5rem;
+      }
+      noscript a {
+        color: #f7a072;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <p>Solace needs JavaScript, which is switched off in this browser.</p>
+      <p>
+        If you need someone right now: <a href="tel:988">call 988</a>,
+        text HOME to 741741, or
+        <a href="https://findahelpline.com">find a helpline in your country</a>.
+      </p>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>

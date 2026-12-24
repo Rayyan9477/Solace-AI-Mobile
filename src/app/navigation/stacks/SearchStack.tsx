@@ -37,8 +37,8 @@ const Stack = createNativeStackNavigator<SearchStackParamList>();
  */
 const JOURNAL_SEARCH_LIMIT = 500;
 
-function SearchResultsRoute({ navigation, route }: any): React.ReactElement {
-  const [query, setQuery] = React.useState<string>(route.params?.query ?? "");
+function SearchResultsRoute({ navigation }: any): React.ReactElement {
+  const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<SearchCategory>("all");
   const entries = useStoredData<readonly JournalEntry[]>(({ journal }) =>
     journal.list({ limit: JOURNAL_SEARCH_LIMIT }),

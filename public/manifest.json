@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Solace",
+  "short_name": "Solace",
+  "description": "A quiet place to check in with yourself.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040818",
+  "theme_color": "#040818",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Crisis support", "url": "/crisis" },
+    { "name": "Check in", "url": "/mood/log" }
+  ]
+}

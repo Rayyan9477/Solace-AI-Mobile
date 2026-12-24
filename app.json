@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "freud.ai",
+    "name": "Solace",
     "slug": "solace-ai-mobile",
     "scheme": "solace",
     "version": "2.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "primaryColor": "#040818",
-    "description": "Your Mental Wellness Companion - AI-powered mental health support",
+    "description": "A quiet place to check in with yourself.",
     "platforms": [
       "ios",
       "android",
@@ -15,7 +15,8 @@
     ],
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#040818"
+      "backgroundColor": "#040818",
+      "image": "./assets/icon-foreground.png"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -72,7 +73,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#040818"
+        "backgroundColor": "#040818",
+        "foregroundImage": "./assets/icon-foreground.png"
       },
       "package": "com.freudai.mobile",
       "versionCode": 2,
@@ -105,7 +107,9 @@
     "web": {
       "bundler": "metro",
       "output": "single",
-      "lang": "en"
-    }
+      "lang": "en",
+      "favicon": "./assets/icon.png"
+    },
+    "icon": "./assets/icon.png"
   }
 }

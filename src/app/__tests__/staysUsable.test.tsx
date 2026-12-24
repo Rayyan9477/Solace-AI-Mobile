@@ -95,7 +95,7 @@ describe("an address nobody knows", () => {
 
   it.each([
     "/", "/home", "/mood", "/mood/log", "/chat", "/chat/abc", "/chat/cbt", "/journal/new",
-    "/profile/account", "/profile/goals", "/sleep", "/mindful/breathing", "/search/sleep",
+    "/profile/account", "/profile/goals", "/sleep", "/mindful/breathing", "/search",
     "/crisis", "/crisis/contact", "/verify-email?token=a", "/reset-password?token=a",
     "/auth/signup", "/onboarding/goals",
   ])("is not %s", (path) => {

@@ -99,3 +99,4 @@ NUL
 
 #Ignore cursor AI rules
 .cursor\rules\codacy.mdc
+dist-headers.json

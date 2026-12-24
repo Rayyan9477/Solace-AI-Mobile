@@ -80,10 +80,10 @@
 
 ### Task 5: Installable, works offline
 **Files:** create `public/` (`index.html`, `manifest.json`, `sw.js`, icons), `scripts/build-web.js`, `docs/DEPLOY.md`; modify `app.json`, `package.json`.
-- [ ] Icons drawn from the existing palette and orb; name "Solace"
-- [ ] Service worker: files with a hash in the name from cache; the page itself from the network first; nothing from the API ever cached; old caches removed
-- [ ] Checks in a browser against the production build: install criteria met; opens with the network off; a new version is picked up on the next visit
-- [ ] `npm run build:web` fails when only one backend address is set; hosting notes with security headers; commit
+- [x] Icons drawn from the existing palette and orb; name "Solace"
+- [x] Service worker: files with a hash in the name from cache; the page itself from the network first; nothing from the API ever cached; old caches removed
+- [x] Checks in a browser against the production build: install criteria met; opens with the network off; a new version is picked up on the next visit
+- [x] `npm run build:web` fails when only one backend address is set; hosting notes with security headers; commit
 
 ### Task 6: Dependencies, permissions, dead code
 - [ ] Compatible security updates (`npm audit fix`, never `--force`); list what remains and whether it reaches users

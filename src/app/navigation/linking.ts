@@ -166,7 +166,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
       SearchModal: {
         path: "search",
         screens: {
-          SearchResults: ":query",
+          SearchResults: "",
         },
       },
 

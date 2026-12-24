@@ -216,7 +216,7 @@ function JournalDashboardScreenAdapter({
       onSearch={() =>
         navigation
           .getParent<NavigationProp<RootStackParamList>>()
-          ?.navigate("SearchModal", { screen: "SearchResults", params: { query: "" } })
+          ?.navigate("SearchModal", { screen: "SearchResults" })
       }
       onCompose={() => navigation.navigate("CreateJournalEntry")}
       onViewAll={

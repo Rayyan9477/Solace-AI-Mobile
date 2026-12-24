@@ -1,0 +1,109 @@
+/**
+ * Lets Solace open without a connection, and shows its reminders.
+ *
+ * `scripts/build-web.js` fills in the two constants. What it must never do:
+ * keep people on an old version (pages always come from the network first), or
+ * keep anything from the servers (only this site's own files are touched).
+ */
+const VERSION = "__VERSION__";
+/** Everything needed to start. File names contain a hash of their contents. */
+const FILES = ["__FILES__"];
+
+const CACHE = `solace-${VERSION}`;
+const PAGE = "/index.html";
+/** A connection that hangs is worse than none. */
+const PAGE_TIMEOUT_MS = 4000;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      // Past the browser's own cache, which may still have the last version.
+      .then((cache) =>
+        cache.addAll(FILES.map((file) => new Request(file, { cache: "reload" }))),
+      )
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) =>
+        Promise.all(
+          names
+            .filter((name) => name.startsWith("solace-") && name !== CACHE)
+            .map((name) => caches.delete(name)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+async function openPage(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request, { signal: AbortSignal.timeout(PAGE_TIMEOUT_MS) });
+    if (response.ok) return response;
+    // The host answers with an error page: better the app than that.
+    return (await cache.match(PAGE)) ?? response;
+  } catch (error) {
+    const saved = await cache.match(PAGE);
+    if (saved) return saved;
+    throw error;
+  }
+}
+
+/** Safari asks for audio in pieces, and accepts nothing else. */
+async function sliceOf(response, range) {
+  const bytes = await response.arrayBuffer();
+  const [, first, last] = /^bytes=(\d+)-(\d*)$/.exec(range) ?? [];
+  const start = Number(first ?? 0);
+  const end = last ? Math.min(Number(last), bytes.byteLength - 1) : bytes.byteLength - 1;
+  return new Response(bytes.slice(start, end + 1), {
+    headers: {
+      "Accept-Ranges": "bytes",
+      "Content-Length": String(end - start + 1),
+      "Content-Range": `bytes ${start}-${end}/${bytes.byteLength}`,
+      "Content-Type": response.headers.get("Content-Type") ?? "application/octet-stream",
+    },
+    status: 206,
+    statusText: "Partial Content",
+  });
+}
+
+async function openFile(request) {
+  const cache = await caches.open(CACHE);
+  const saved = await cache.match(request.url);
+  const range = request.headers.get("range");
+  if (saved) return range ? sliceOf(saved, range) : saved;
+  const response = await fetch(request);
+  if (response.status === 200) await cache.put(request.url, response.clone());
+  return response;
+}
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.mode === "navigate") {
+    event.respondWith(openPage(request));
+  } else if (url.pathname.startsWith("/_expo/static/") || url.pathname.startsWith("/assets/")) {
+    event.respondWith(openFile(request));
+  }
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const kind = event.notification.data?.kind;
+  event.waitUntil(
+    self.clients
+      .matchAll({ includeUncontrolled: true, type: "window" })
+      .then(async ([open]) => {
+        if (!open) return self.clients.openWindow("/notifications");
+        await open.focus();
+        return open.postMessage({ kind, type: "reminder-opened" });
+      }),
+  );
+});

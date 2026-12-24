@@ -28,7 +28,9 @@
     "setup": "npm install --legacy-peer-deps",
     "expo:install": "npx install-expo-modules@latest",
     "prebuild": "expo prebuild",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build:web": "node scripts/build-web.js",
+    "serve:web": "node scripts/serve-web.js"
   },
   "dependencies": {
     "@expo-google-fonts/fira-code": "^0.4.1",

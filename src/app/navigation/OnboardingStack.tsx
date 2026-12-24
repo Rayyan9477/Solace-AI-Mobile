@@ -25,6 +25,7 @@ import type { AssessmentAnswers } from "../../features/assessment/utils/scoreCal
 import { useRepositories } from "../providers/RepositoryProvider";
 import type { NavigationProp } from "@react-navigation/native";
 import { NameScreen } from "../../features/onboarding/screens/NameScreen";
+import { ScreenSkeleton } from "../../shared/components/primitives/ScreenSkeleton";
 import { GOALS_KEY } from "../../shared/content/goals";
 import { PROFILE_KEYS } from "./useAccountProfile";
 import { EmergencyContactScreen } from "../../features/crisis/screens/EmergencyContactScreen";
@@ -298,6 +299,12 @@ function AssessmentQuestionRoute({
   );
   const config = ASSESSMENT_QUESTIONS[idx];
   const { selections, select } = useAssessment();
+  // After a reload the earlier answers are gone, and a score from the rest
+  // would be wrong.
+  const hasLostAnswers = currentStep > 1 && Object.keys(selections).length === 0;
+  React.useEffect(() => {
+    if (hasLostAnswers) navigation.replace("AssessmentIntro");
+  }, [hasLostAnswers, navigation]);
 
   return (
     <AssessmentQuestionScreen
@@ -318,11 +325,9 @@ function AssessmentQuestionRoute({
             : { ...selections, [currentStep]: chosen };
 
         if (currentStep >= totalSteps) {
-          const result = calculateSolaceScore(answersFrom(merged));
-          navigation.replace("AssessmentResults", {
-            completedAt: Date.now(),
-            freudScore: result.score,
-          });
+          // The score is worked out again there. In the address it would end
+          // up in the browser's history.
+          navigation.replace("AssessmentResults");
           return;
         }
 
@@ -341,7 +346,6 @@ function AssessmentQuestionRoute({
 
 function AssessmentResultsRoute({
   navigation,
-  route,
 }: OnboardingScreenProps<"AssessmentResults">): React.ReactElement {
   const { settings, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
@@ -352,10 +356,9 @@ function AssessmentResultsRoute({
   // breakdown and recommendations came from `calculateSolaceScore({})`, so a
   // high scorer was still shown the base breakdown and the "unstable" advice.
   const result = calculateSolaceScore(answersFrom(selections));
+  // Not after a reload: the answers are gone, and the score is saved already.
   const answered = Object.keys(selections).length > 0;
-  const score = answered
-    ? result.score
-    : (route.params?.freudScore ?? result.score);
+  const { score } = result;
   const category =
     score >= 70 ? "healthy" : score >= 40 ? "unstable" : "critical";
 
@@ -365,7 +368,10 @@ function AssessmentResultsRoute({
   // silently means the user's assessment result quietly disappears at the
   // next launch with nothing to explain it.
   React.useEffect(() => {
-    if (!isReady) return;
+    if (!answered) navigation.replace("GoalsPicker");
+  }, [answered, navigation]);
+  React.useEffect(() => {
+    if (!isReady || !answered) return;
     void settings
       .set({ key: "solaceScore", value: String(score) })
       .catch((error: unknown) => {
@@ -377,7 +383,9 @@ function AssessmentResultsRoute({
           context: { key: "solaceScore" },
         });
       });
-  }, [isReady, reportWriteFailure, score, settings]);
+  }, [answered, isReady, reportWriteFailure, score, settings]);
+
+  if (!answered) return <ScreenSkeleton testID="assessment-results-skeleton" />;
 
   return (
     <>
