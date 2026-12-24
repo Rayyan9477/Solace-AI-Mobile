@@ -19,7 +19,6 @@ const defaultProps = {
   positionSeconds: 204, // 3:24
   isPlaying: true,
   category: "MEDITATION",
-  narrator: "MAYA WONG",
   liked: false,
   looping: false,
   onClose: jest.fn(),
@@ -62,28 +61,15 @@ describe("MindfulPlayerScreen", () => {
   });
 
   // 4 — Category bracket displayed
-  it("displays the category bracket", () => {
+  it("says what kind it is, and how long", () => {
     const { getByText } = renderScreen();
-    // BracketLabel wraps text as "[ ... ]" and uppercases
-    expect(getByText(/MEDITATION/)).toBeTruthy();
-  });
-
-  // 5 — Narrator bracket displayed
-  it("displays the narrator bracket", () => {
-    const { getByText } = renderScreen();
-    expect(getByText(/MAYA WONG/)).toBeTruthy();
+    expect(getByText("Meditation · 10 min")).toBeTruthy();
   });
 
   // 6 — Current position formatted MM:SS
-  it("formats and displays current position as MM:SS", () => {
+  it("says how much time is left", () => {
     const { getByTestId } = renderScreen({ positionSeconds: 204 });
-    expect(getByTestId("current-time").props.children).toBe("3:24");
-  });
-
-  // 7 — Total duration formatted MM:SS
-  it("formats and displays total duration as MM:SS", () => {
-    const { getByTestId } = renderScreen({ durationSeconds: 600 });
-    expect(getByTestId("total-time").props.children).toBe("10:00");
+    expect(getByTestId("time-left").props.children).toBe("6:36 left");
   });
 
   // 8 — Progress fill width matches position/duration ratio
@@ -174,12 +160,6 @@ describe("MindfulPlayerScreen", () => {
     const { getByTestId } = renderScreen({ onClose });
     fireEvent.press(getByTestId("close-button"));
     expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  // Extra: narrator hidden when not provided
-  it("hides narrator bracket when narrator prop is omitted", () => {
-    const { queryByText } = renderScreen({ narrator: undefined });
-    expect(queryByText(/NARRATED BY/)).toBeNull();
   });
 
   // Extra: zero duration guard

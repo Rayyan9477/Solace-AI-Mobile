@@ -62,7 +62,7 @@ describe("MindfulStack — player resolves the session it was given", () => {
     // "Body scan" is a 10-minute session; the player rendered 600s for every
     // session regardless.
     const { getByText } = renderPlayer("quick-reset");
-    expect(getByText("2:00")).toBeTruthy();
+    expect(getByText("2:00 left")).toBeTruthy();
   });
 
   it("falls back to a neutral title for an unknown session id", () => {

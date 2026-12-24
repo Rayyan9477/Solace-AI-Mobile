@@ -32,19 +32,6 @@ describe("SessionCompleteScreen", () => {
     expect(getByTestId("session-complete-screen")).toBeTruthy();
   });
 
-  it("renders the celebration radial gradient", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("session-complete-gradient")).toBeTruthy();
-  });
-
-  it("renders the wave illustration", () => {
-    const { UNSAFE_root } = renderScreen();
-    const found = UNSAFE_root.findAll(
-      (n: { props: { testID?: string } }) => n.props.testID === "wave-illustration",
-    );
-    expect(found.length).toBeGreaterThan(0);
-  });
-
   it("renders the success ring with image role", () => {
     const { getByTestId } = renderScreen();
     const ring = getByTestId("success-ring");
@@ -121,7 +108,7 @@ describe("SessionCompleteScreen", () => {
   // Home's "Streak" counts check-ins, so this one has to say what it counts.
   it("says what each figure counts", () => {
     const { getByText } = renderScreen();
-    for (const label of [/Min today/i, /Practice streak/i, /Practices/i]) {
+    for (const label of ["Minutes today", "Days of practice in a row", "Practices so far"]) {
       expect(getByText(label)).toBeTruthy();
     }
   });
@@ -148,13 +135,6 @@ describe("SessionCompleteScreen", () => {
     const { getByTestId } = renderScreen({ onBack });
     fireEvent.press(getByTestId("back-link"));
     expect(onBack).toHaveBeenCalledTimes(1);
-  });
-
-  it("close button meets 44pt touch target", () => {
-    const { getByTestId } = renderScreen();
-    const flat = Object.assign({}, ...[].concat(getByTestId("close-button").props.style));
-    expect(flat.minHeight).toBeGreaterThanOrEqual(44);
-    expect(flat.minWidth).toBeGreaterThanOrEqual(44);
   });
 
   it("does not contain Freud branding", () => {

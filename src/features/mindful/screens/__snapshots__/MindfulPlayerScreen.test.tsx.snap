@@ -33,316 +33,329 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
       ]
     }
   >
+    <View
+      style={
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
+      }
+      testID="session"
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="Close player"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
+          }
+          testID="close-button"
+        >
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#EAE3D5",
+                  "fontSize": 20,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        />
+      </View>
+      <View
+        style={
+          {
+            "gap": 4,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontSize": 32,
+                "letterSpacing": -0.4,
+                "lineHeight": 38,
+              },
+              false,
+              {
+                "color": "#F5F1EA",
+                "fontFamily": "Fraunces_500Medium",
+              },
+            ]
+          }
+          testID="session-title"
+        >
+          Morning calm
+        </Text>
+        <Text
+          style={
+            [
+              {
+                "fontSize": 16,
+                "lineHeight": 23,
+              },
+              {
+                "color": "#C7BEA9",
+                "fontFamily": "Inter_400Regular",
+              },
+            ]
+          }
+          testID="session-subtitle"
+        >
+          Meditation · 10 min
+        </Text>
+      </View>
+    </View>
     <RCTScrollView
       contentContainerStyle={
         {
-          "paddingBottom": 16,
+          "gap": 24,
+          "paddingBottom": 24,
+          "paddingHorizontal": 20,
         }
       }
       showsVerticalScrollIndicator={false}
     >
       <View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "paddingHorizontal": 24,
-              "paddingTop": 8,
-            }
+        <ViewManagerAdapter_ExpoLinearGradient
+          accessibilityLabel="Morning calm cover art"
+          accessibilityRole="image"
+          colors={
+            [
+              4288398512,
+              4287276031,
+              4289239776,
+            ]
           }
-        >
-          <Text
-            accessibilityLabel="NOW PLAYING"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#8AA3FF",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "flex": 1,
-                },
-              ]
-            }
-          >
-            [ NOW PLAYING ]
-          </Text>
-          <View
-            accessibilityLabel="Close player"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
+          endPoint={
+            [
+              1,
+              1,
+            ]
+          }
+          startPoint={
+            [
+              0,
+              0,
+            ]
+          }
+          style={
+            [
               {
                 "alignItems": "center",
-                "backgroundColor": "#0E1430",
-                "borderColor": "#202A55",
-                "borderRadius": 18,
-                "borderWidth": 1,
-                "height": 36,
-                "justifyContent": "center",
-                "opacity": 1,
-                "width": 36,
-              }
-            }
-            testID="close-button"
-          >
-            <Text
-              accessibilityElementsHidden={true}
-              accessibilityRole="none"
-              allowFontScaling={false}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              selectable={false}
-              style={
-                [
-                  {
-                    "color": "#8B95A8",
-                    "fontSize": 16,
-                  },
-                  undefined,
-                  {
-                    "fontFamily": "ionicons",
-                    "fontStyle": "normal",
-                    "fontWeight": "normal",
-                  },
-                  {},
-                ]
-              }
-            >
-              
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "marginBottom": 24,
-              "marginTop": 8,
-            }
-          }
-        >
-          <ViewManagerAdapter_ExpoLinearGradient
-            accessibilityLabel="Morning calm cover art"
-            accessibilityRole="image"
-            colors={
-              [
-                4288398512,
-                4287276031,
-                4289239776,
-              ]
-            }
-            endPoint={
-              [
-                1,
-                1,
-              ]
-            }
-            startPoint={
-              [
-                0,
-                0,
-              ]
-            }
-            style={
-              {
-                "alignItems": "center",
-                "borderRadius": 24,
-                "height": 320,
+                "alignSelf": "center",
+                "borderRadius": 32,
                 "justifyContent": "center",
                 "overflow": "hidden",
-                "width": 320,
-              }
+              },
+              {
+                "height": 240,
+                "width": 240,
+              },
+            ]
+          }
+          testID="artwork-tile"
+        >
+          <View
+            accessibilityElementsHidden={true}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            pointerEvents="none"
+            style={
+              [
+                {
+                  "height": 120,
+                  "width": 120,
+                },
+                undefined,
+              ]
             }
-            testID="artwork-tile"
           >
             <View
-              accessibilityElementsHidden={true}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              pointerEvents="none"
               style={
                 [
                   {
-                    "height": 160,
-                    "width": 160,
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
                   },
-                  undefined,
+                  {
+                    "opacity": 1,
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
                 ]
               }
             >
-              <View
+              <RNSVGSvgView
+                bbHeight={120}
+                bbWidth={120}
+                focusable={false}
+                height={120}
                 style={
                   [
                     {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
                     },
                     {
-                      "opacity": 1,
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
+                      "flex": 0,
+                      "height": 120,
+                      "width": 120,
                     },
                   ]
                 }
+                width={120}
               >
-                <RNSVGSvgView
-                  bbHeight={160}
-                  bbWidth={160}
-                  focusable={false}
-                  height={160}
-                  style={
-                    [
-                      {
-                        "backgroundColor": "transparent",
-                        "borderWidth": 0,
-                      },
-                      {
-                        "flex": 0,
-                        "height": 160,
-                        "width": 160,
-                      },
-                    ]
-                  }
-                  width={160}
-                >
-                  <RNSVGGroup
-                    fill={
-                      {
-                        "payload": 4278190080,
-                        "type": 0,
-                      }
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
                     }
-                  >
-                    <RNSVGDefs>
-                      <RNSVGRadialGradient
-                        cx="50%"
-                        cy="50%"
-                        fx="36%"
-                        fy="34%"
-                        gradient={
-                          [
-                            0,
-                            -1801730896,
-                            0.45,
-                            1466667007,
-                            0.75,
-                            866687712,
-                            1,
-                            11049696,
-                          ]
-                        }
-                        gradientTransform={null}
-                        gradientUnits={0}
-                        name="BreathingOrb"
-                        rx="50%"
-                        ry="50%"
-                      />
-                    </RNSVGDefs>
-                    <RNSVGEllipse
-                      cx={80}
-                      cy={80}
-                      fill={
-                        {
-                          "brushRef": "BreathingOrb",
-                          "type": 1,
-                        }
-                      }
-                      propList={
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGRadialGradient
+                      cx="50%"
+                      cy="50%"
+                      fx="36%"
+                      fy="34%"
+                      gradient={
                         [
-                          "fill",
+                          0,
+                          -1801730896,
+                          0.45,
+                          1466667007,
+                          0.75,
+                          866687712,
+                          1,
+                          11049696,
                         ]
                       }
-                      rx={80}
-                      ry={80}
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="BreathingOrb"
+                      rx="50%"
+                      ry="50%"
                     />
-                  </RNSVGGroup>
-                </RNSVGSvgView>
-              </View>
+                  </RNSVGDefs>
+                  <RNSVGEllipse
+                    cx={60}
+                    cy={60}
+                    fill={
+                      {
+                        "brushRef": "BreathingOrb",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    rx={60}
+                    ry={60}
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
-          </ViewManagerAdapter_ExpoLinearGradient>
-        </View>
+          </View>
+        </ViewManagerAdapter_ExpoLinearGradient>
         <View
           style={
             {
-              "alignItems": "center",
-              "marginBottom": 24,
-              "paddingHorizontal": 24,
+              "gap": 8,
             }
           }
+          testID="progress-section"
         >
           <Text
-            accessibilityLabel="MEDITATION · 10 MIN"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#8AA3FF",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ MEDITATION · 10 MIN ]
-          </Text>
-          <Text
-            accessibilityRole="header"
             style={
               [
                 {
                   "fontFamily": "Fraunces_400Regular",
-                  "fontSize": 28,
-                  "lineHeight": 32,
-                  "marginBottom": 4,
+                  "fontSize": 32,
+                  "lineHeight": 38,
                   "textAlign": "center",
                 },
                 {
@@ -350,44 +363,10 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                 },
               ]
             }
-            testID="session-title"
+            testID="time-left"
           >
-            Morning calm
+            6:36 left
           </Text>
-          <Text
-            accessibilityLabel="NARRATED BY · MAYA WONG"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 4,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ NARRATED BY · MAYA WONG ]
-          </Text>
-        </View>
-        <View
-          accessibilityRole="none"
-          style={
-            {
-              "marginBottom": 28,
-              "paddingHorizontal": 24,
-            }
-          }
-          testID="progress-section"
-        >
           <View
             accessibilityLabel="Playback progress"
             accessibilityRole="progressbar"
@@ -401,9 +380,8 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             style={
               [
                 {
-                  "borderRadius": 2,
-                  "height": 4,
-                  "marginBottom": 8,
+                  "borderRadius": 999,
+                  "height": 8,
                   "overflow": "hidden",
                 },
                 {
@@ -435,8 +413,8 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               style={
                 [
                   {
-                    "borderRadius": 2,
-                    "height": 4,
+                    "borderRadius": 999,
+                    "height": 8,
                   },
                   {
                     "width": "34%",
@@ -445,47 +423,6 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               }
               testID="progress-fill"
             />
-          </View>
-          <View
-            style={
-              {
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-              }
-            }
-          >
-            <Text
-              style={
-                [
-                  {
-                    "fontFamily": "FiraCode_400Regular",
-                    "fontSize": 12,
-                  },
-                  {
-                    "color": "#C7BEA9",
-                  },
-                ]
-              }
-              testID="current-time"
-            >
-              3:24
-            </Text>
-            <Text
-              style={
-                [
-                  {
-                    "fontFamily": "FiraCode_400Regular",
-                    "fontSize": 12,
-                  },
-                  {
-                    "color": "#7C8AA6",
-                  },
-                ]
-              }
-              testID="total-time"
-            >
-              10:00
-            </Text>
           </View>
         </View>
         <View
@@ -499,7 +436,9 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                 "paddingHorizontal": 24,
               },
               {
-                "marginBottom": 20,
+                "alignSelf": "center",
+                "maxWidth": 320,
+                "width": "100%",
               },
             ]
           }
@@ -539,7 +478,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#0E1430",
-                "borderRadius": 24,
+                "borderRadius": 999,
                 "height": 48,
                 "justifyContent": "center",
                 "opacity": 1,
@@ -606,7 +545,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "borderRadius": 40,
+                "borderRadius": 999,
                 "height": 80,
                 "opacity": 1,
                 "overflow": "hidden",
@@ -703,7 +642,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               {
                 "alignItems": "center",
                 "backgroundColor": "#0E1430",
-                "borderRadius": 24,
+                "borderRadius": 999,
                 "height": 48,
                 "justifyContent": "center",
                 "opacity": 1,

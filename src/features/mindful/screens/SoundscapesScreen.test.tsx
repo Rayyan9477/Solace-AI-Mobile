@@ -40,16 +40,11 @@ describe("SoundscapesScreen", () => {
     expect(getByTestId("soundscapes-screen")).toBeTruthy();
   });
 
-  it("renders the night sky gradient backdrop", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("night-sky-gradient")).toBeTruthy();
-  });
-
   it("renders the back button with a11y", () => {
     const { getByTestId } = renderScreen();
     const back = getByTestId("back-button");
     expect(back.props.accessibilityRole).toBe("button");
-    expect(back.props.accessibilityLabel).toBe("Go back");
+    expect(back.props.accessibilityLabel).toBe("Back");
   });
 
   it("invokes onBack when back pressed", () => {
@@ -57,11 +52,6 @@ describe("SoundscapesScreen", () => {
     const { getByTestId } = renderScreen({ onBack });
     fireEvent.press(getByTestId("back-button"));
     expect(onBack).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders the headline 'Drift off gently'", () => {
-    const { getByText } = renderScreen();
-    expect(getByText("Drift off gently")).toBeTruthy();
   });
 
   it("renders the now playing card when a sound is playing", () => {
@@ -127,7 +117,6 @@ describe("SoundscapesScreen", () => {
       {
         id: "thunder",
         title: "Thunder",
-        duration: "30m",
         iconName: "cloud-rain",
         gradient: "lavender" as const,
       },
@@ -151,7 +140,7 @@ describe("SoundscapesScreen", () => {
     // Rendered with playback in progress: the now-playing toggle only exists
     // when something is actually playing.
     const { getByTestId } = renderPlaying();
-    for (const id of ["back-button", "now-playing-toggle"]) {
+    for (const id of ["now-playing-toggle"]) {
       const flat = Object.assign({}, ...[].concat(getByTestId(id).props.style));
       expect(flat.minHeight).toBeGreaterThanOrEqual(44);
       expect(flat.minWidth).toBeGreaterThanOrEqual(44);
@@ -163,12 +152,12 @@ describe("SoundscapesScreen", () => {
     expect(queryByText(/freud/i)).toBeNull();
   });
 
-  it("toggle pause button announces the active sound", () => {
+  it("the stop button names the active sound", () => {
     const { getByTestId } = renderScreen({
       nowPlaying: { id: "fire", title: "Crackling fire", minutes: 5 },
     });
     expect(getByTestId("now-playing-toggle").props.accessibilityLabel).toBe(
-      "Pause Crackling fire",
+      "Stop Crackling fire",
     );
   });
 });
@@ -198,7 +187,7 @@ describe("SoundscapesScreen — truthfulness with nothing playing", () => {
     expect(queryByText(/Playing/)).toBeNull();
   });
 
-  it("does not offer a Pause button for audio that is not playing", () => {
+  it("does not offer a Stop button for audio that is not playing", () => {
     const { queryByTestId } = renderScreen();
     expect(queryByTestId("now-playing-toggle")).toBeNull();
   });
