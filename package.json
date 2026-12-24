@@ -14,6 +14,7 @@
     "test:coverage": "jest --coverage",
     "test:update": "jest -u",
     "test:ci": "jest --ci --coverage",
+    "test:zones": "cross-env TZ=Pacific/Auckland jest --ci --coverage=false dates nights calendarDays reminders moodPatterns && cross-env TZ=America/St_Johns jest --ci --coverage=false dates nights calendarDays reminders moodPatterns",
     "test:all": "npm test && npm run build:web -- --demo && npm run build:web -- --test-accounts && npm run test:web",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx --quiet",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",

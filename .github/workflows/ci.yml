@@ -58,6 +58,9 @@ jobs:
         # `spawn UNKNOWN` crashes on constrained runners.
         run: npx jest --ci --coverage --maxWorkers=2
 
+      - name: Dates, far from here
+        run: npm run test:zones
+
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4

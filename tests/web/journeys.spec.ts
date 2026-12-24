@@ -179,3 +179,31 @@ test("a conversation can be finished, with a mood and a note to keep", async ({ 
   await page.goto("/mood");
   await expect(app.$("mood-hero-label")).toHaveText("Content");
 });
+
+test.describe("far ahead of UTC", () => {
+  test.use({ timezoneId: "Pacific/Auckland" });
+
+  test("an entry made just after midnight belongs to the new day", async ({ app, page }) => {
+    // Five past midnight on 10 June there, still 9 June in UTC.
+    await page.clock.setFixedTime(new Date("2026-06-09T12:05:00Z"));
+    await app.openSignedIn("/mood/log");
+    await page.getByRole("radio", { name: "Content" }).click();
+    await app.$("log-mood-button").click();
+    await expect(page).toHaveURL(/\/mood$/);
+    await page.goto("/mood/calendar");
+    await page.getByRole("button", { name: "June 10, Content mood, today" }).click();
+    await expect(page).toHaveURL(/\/mood\/day\/2026-06-10$/);
+    await expect(app.$("mood-day-screen")).toContainText("Content");
+
+    await page.goto("/journal/new");
+    await page.getByRole("textbox").last().fill("Could not sleep yet.");
+    await app.$("save-button").click();
+    await expect(page).toHaveURL(/\/journal$/);
+    await expect(page.getByText("Today").first()).toBeVisible();
+
+    // A minute past the next midnight it is yesterday's.
+    await page.clock.setFixedTime(new Date("2026-06-10T12:01:00Z"));
+    await page.reload();
+    await expect(page.getByText("Yesterday").first()).toBeVisible();
+  });
+});
