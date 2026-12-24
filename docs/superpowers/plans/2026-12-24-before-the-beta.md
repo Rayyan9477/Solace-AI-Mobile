@@ -54,8 +54,11 @@ Measured at 1.6 Mbps, 150 ms and a processor four times slower: usable in about 
 ### Task 8: The worst day
 - [ ] Storage full, denied, damaged or slow; server down, slow or answering nonsense; a lost connection in the middle of everything; two windows; a wrong clock. In each: help works, nothing written is lost silently, and the page says what is true
 
-### Task 9: Final check
-- [ ] Everything of Task 13 in the last plan, on the result of all this
+### Task 9: A design of today
+Asked for by the owner: easy for everyone, also for people who rarely use an app, and good to look at.
+- [ ] Review: every page at three widths against the current guidelines (Apple, Material, WCAG 2.2) and what comparable apps do; sources and findings in `docs/DESIGN_REVIEW.md`
+- [ ] One set of rules for navigation, title bars, rounding, spacing, type and touch sizes, in the theme and not in the pages
+- [ ] Navigation bar, title bars, cards, buttons, fields and dialogs follow them; every page looked at again
 
-## Waiting for a decision
-- Modernizing the design (navigation bar, title bars, rounding) was talked about but not yet asked for in writing.
+### Task 10: Final check
+- [ ] Everything of Task 13 in the last plan, on the result of all this
