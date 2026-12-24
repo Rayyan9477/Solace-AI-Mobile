@@ -18,7 +18,7 @@ function browser() {
   const local = area();
   const channels: NonNullable<WebEnvironment["channel"]>[] = [];
   let last: Promise<unknown> = Promise.resolve();
-  const request = (_name: string, work: () => Promise<unknown>) => {
+  const request = (_name: string, _options: object, work: () => Promise<unknown>) => {
     const result = last.then(work);
     last = result.catch(() => undefined);
     return result;
@@ -160,4 +160,66 @@ it("never continues as someone who signed in on another tab", async () => {
   await one.signOut();
   expect(JSON.parse(local.getItem("solace.session")!).user.id).toBe("bob");
   await expect(two.refreshProfile()).resolves.toMatchObject({ id: "bob" });
+});
+
+it("a copy of a tab that was closed for a while does not end the session", async () => {
+  const { openTab } = browser();
+  const { fetchImpl, isRevoked } = server();
+  const first = openTab();
+  const one = open(first, fetchImpl);
+  await one.signIn("ann", "x", { keep: false });
+  const asleep = new Map(first.session.values);
+  clock.now += 900_000;
+  await one.refreshProfile();
+
+  const copy = openTab({ values: asleep } as Area);
+  const two = open(copy, fetchImpl);
+  await two.restore();
+  await expect(two.refreshProfile()).resolves.toMatchObject({ id: "ann" });
+  expect(isRevoked()).toBe(false);
+});
+
+it("does not go back to old tokens when the new ones could not be written", async () => {
+  const { local, openTab } = browser();
+  const { fetchImpl, isRevoked } = server();
+  const one = open(openTab(), fetchImpl);
+  await one.signIn("ann", "x", { keep: true });
+  const two = open(openTab(), fetchImpl);
+  await two.restore();
+  const { setItem } = local;
+  local.setItem = () => {
+    throw new Error("full");
+  };
+  clock.now += 900_000;
+  await one.refreshProfile();
+  await settle();
+  local.setItem = setItem;
+  clock.now += 900_000;
+  await expect(two.refreshProfile()).resolves.toMatchObject({ id: "ann" });
+  expect(isRevoked()).toBe(false);
+});
+
+it("signs out for good, also when another tab has just got new tokens", async () => {
+  const { local, openTab } = browser();
+  const { fetchImpl } = server();
+  const one = open(openTab(), fetchImpl);
+  await one.signIn("ann", "x", { keep: true });
+  const two = open(openTab(), fetchImpl);
+  await two.restore();
+  const newer = JSON.stringify({ ...JSON.parse(local.getItem("solace.session")!), refreshToken: "n" });
+  local.setItem("solace.session", newer);
+  await one.signOut();
+  await settle();
+  expect(local.values.size).toBe(0);
+  expect(two.currentUser()).toBeNull();
+});
+
+it("gives up with a message when another tab never lets go", async () => {
+  const session = area();
+  const storage = createWebTokenStorage({
+    local: () => area(),
+    locks: { request: () => Promise.reject(new DOMException("waited", "TimeoutError")) } as never,
+    session: () => session,
+  });
+  await expect(storage.exclusively!(async () => "x")).rejects.toMatchObject({ kind: "timeout" });
 });

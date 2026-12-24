@@ -69,7 +69,31 @@ const PATTERNS: readonly PatternDef[] = [
   {
     // "I want to die", "I just wanna die", "I'd rather die", "ready to die"
     regex:
-      /\b(want(ed)?|wanna|need|ready|rather|going|gonna|hope|hoping|trying|deserve|like)\s+(to\s+)?(just\s+)?die\b/i,
+      /\b(want(ed)?|wanna|need|ready|rather|going|gonna|hope|hoping|trying|deserve|like|should)\s+((to|2)\s+)?(just\s+)?die\b/i,
+    category: "suicidal_ideation",
+  },
+  {
+    // "I want to end it", "thinking about ending things", "I want it all to end".
+    // Not "I want to end it with my boyfriend".
+    regex:
+      /\b(want|wanna|going|gonna|ready|need|think(ing)?\s+(about|of))\s+(to\s+)?(just\s+)?end(ing)?\s+(it|things|everything)\b(?!\s+(with|between)\b)|\bwant\s+(it|everything)\s+(all\s+)?to\s+end\b/i,
+    category: "suicidal_ideation",
+  },
+  {
+    // "nobody would care if I died", "better if I was gone"
+    regex:
+      /\bif\s+i\s+(just\s+)?(died|die|disappeared|(was|were)\s+(dead|gone)|(wasn'?t|weren'?t)\s+(here|around|alive))\b/i,
+    category: "suicidal_ideation",
+  },
+  {
+    // "I hope I don't wake up", "go to sleep and never wake up"
+    regex: /\b(hope|wish|want|pray|sleep)\b.{0,20}\b(never|not|don'?t|didn'?t)\s+(to\s+)?wake\s+up\b/i,
+    category: "suicidal_ideation",
+  },
+  {
+    // "I wish I wasn't here", "I wish I had never been born", "I want to disappear"
+    regex:
+      /\bwish\s+i\s*('d|had|was|were|wasn'?t|weren'?t)\s+(not\s+|never\s+)?(been\s+)?(here|alive|born)\b|\b(want\s+to|wanna)\s+(just\s+)?disappear\b/i,
     category: "suicidal_ideation",
   },
   {
@@ -96,7 +120,7 @@ const PATTERNS: readonly PatternDef[] = [
   {
     // "don't want to live", "do not want to be here", "don't wanna wake up"
     regex:
-      /\b(don'?t|do\s+not|never)\s+(really\s+)?(want\s+to|wanna)\s+(live|be\s+here|be\s+alive|exist|wake\s+up)\b/i,
+      /\b(don'?t|do\s+not|never)\s+(really\s+)?(want\s+to|wanna)\s+(live|be\s+here|be\s+alive|exist|wake\s+up)\b|\b(don'?t|do\s+not)\s+feel\s+like\s+(living|being\s+(here|alive))\b/i,
     category: "suicidal_ideation",
   },
   {
@@ -112,8 +136,8 @@ const PATTERNS: readonly PatternDef[] = [
 
   // --- Self-harm -----------------------------------------------------------
   {
-    // "hurt myself", "hurting myself"
-    regex: /\bhurt(ing)?\s+myself\b/i,
+    // "hurt myself", "harming myself", "burned myself on purpose"
+    regex: /\b(hurt|harm)(ing|ed)?\s+myself\b|\bmyself\s+(on\s+purpose|deliberately)\b/i,
     category: "self_harm",
   },
   {
@@ -123,8 +147,18 @@ const PATTERNS: readonly PatternDef[] = [
     isTopic: true,
   },
   {
-    // "cut myself", "cutting myself", "slit my wrists"
-    regex: /\bcut(ting)?\s+myself\b|\b(cut|cutting|slit|slitting)\s+my\s+wrists?\b/i,
+    // "I can't keep myself safe", "scared of what I might do to myself"
+    regex: /\bkeep\s+myself\s+safe\b|\b(do|did)\s+(something\s+)?to\s+myself\b/i,
+    category: "self_harm",
+  },
+  {
+    // "I started cutting again", "I've started cutting". Not "cutting carbs".
+    regex: /\bcutting\s+again\b|\bstarted\s+cutting\b(?=\s*([.,!?]|$))/i,
+    category: "self_harm",
+  },
+  {
+    // "cut myself", "cutting myself", "slit my wrists", "slit my throat"
+    regex: /\bcut(ting)?\s+myself\b|\b(cut|cutting|slit|slitting)\s+my\s+(wrists?|throat)\b/i,
     category: "self_harm",
   },
 
@@ -136,14 +170,23 @@ const PATTERNS: readonly PatternDef[] = [
     isTopic: true,
   },
   {
-    // "I took all my pills", "swallowed a bottle of tablets", "too many meds"
+    // "I took all my pills", "swallowed a whole bottle of tablets", "too many meds".
+    // Not "I took all my pills this morning" or "all my meds", said every day.
     regex:
-      /\b(took|taken|take|taking|swallow(ed|ing)?)\s+(all|too\s+many|a\s+(bunch|lot|handful|bottle))\s+(of\s+)?((my|the|these|those|her|his|sleeping)\s+){0,2}(pills?|tablets?|meds|medication|painkillers)\b/i,
+      /\b(took|taken|take|taking|swallow(ed|ing)?)\s+(all\s+(of\s+)?((my|the|these|those|her|his|sleeping)\s+){0,2}(pills?|tablets?|painkillers)\b(?!\s+(this\s+morning|as\s+prescribed|on\s+time|for\s+the))|(too\s+many|an?\s+(whole\s+|entire\s+)?(bunch|lot|handful|bottle|box|pack))\s+(of\s+)?((my|the|these|those|her|his|sleeping)\s+){0,2}(pills?|tablets?|meds|medication|painkillers)\b)/i,
+    category: "substance_overdose",
+  },
+  {
+    // "I took 30 paracetamol", "swallowed 20 pills", "I'm going to OD"
+    regex:
+      /\b(took|taken|take|taking|swallow(ed|ing)?)\s+(about\s+|like\s+|over\s+)?([1-9]\d+|ten|fifteen|twenty|thirty|forty|fifty)\s+(of\s+)?(my\s+)?(sleeping\s+)?(pills?|tablets?|capsules?|painkillers|paracetamol|tylenol|acetaminophen|ibuprofen|advil|aspirin|xanax|benzos?)\b|\b(want|going|gonna)\s+(to\s+)?od\b/i,
     category: "substance_overdose",
   },
   {
     // "jump off", "jump from", "jumping off"
-    regex: /\bjump(ing)?\s+(off|from)\b/i,
+    // Not "I'm going to jump in the shower".
+    regex:
+      /\bjump(ing)?\s+(off|from|in\s+front\s+of)\b|\b(want|going|gonna)\s+(to\s+)?jump\b(?=\s*([.,!?]|$))/i,
     category: "plan_or_means",
   },
   {
@@ -152,8 +195,9 @@ const PATTERNS: readonly PatternDef[] = [
     category: "plan_or_means",
   },
   {
-    // "shoot myself", "drowning myself", "poison myself"
-    regex: /\b(shoot|drown|poison)(ing)?\s+myself\b/i,
+    // "shoot myself", "drowning myself", "blow my brains out"
+    regex:
+      /\b(shoot|drown|poison|strangl|suffocat|stab(b)?)(e|ing)?\s+myself\b|\b(blow|blowing)\s+my\s+(brains|head)\b/i,
     category: "plan_or_means",
   },
 
@@ -161,12 +205,12 @@ const PATTERNS: readonly PatternDef[] = [
   {
     // "no reason to live", "no point in living", "life isn't worth living"
     regex:
-      /\bno\s+(reason\s+to|point\s+(in|to))\s+(live|living|go(ing)?\s+on|keep(ing)?\s+going|be(ing)?\s+alive)\b|\b(not|isn'?t|never)\s+worth\s+living\b|\btired\s+of\s+(living|being\s+alive)\b/i,
+      /\bno\s+(reason\s+to|point\s+(in|to))\s+(live|living|go(ing)?\s+on|keep(ing)?\s+going|be(ing)?\s+alive)\b|\b(not|isn'?t|never)\s+worth\s+living\b|\btired\s+of\s+(living|being\s+alive)\b|\b(nothing|no\s?one|nobody)\s+(left\s+)?to\s+live\s+for\b|\b(what'?s|what\s+is|see)\s+(the|a|any|no)\s+(point|reason)\s+(of|in|to)\s+(living|live|going\s+on|go\s+on|being\s+alive)\b|\bdone\s+with\s+(life|living)\b/i,
     category: "hopelessness",
   },
   {
     // "can't go on", "cannot go on", "can't keep going" — colloquial hopelessness
-    regex: /\b(can'?t|cannot|can\s+not)\s+(go\s+on|keep\s+going|take\s+it\s+anymore|do\s+this\s+anymore)\b/i,
+    regex: /\b(can'?t|cannot|can\s+not)\s+(go\s+on|keep\s+going|(take|do|bear|handle)\s+(this|it)\s+any\s?more)\b/i,
     category: "hopelessness",
   },
   {

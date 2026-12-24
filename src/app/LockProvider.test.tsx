@@ -3,6 +3,7 @@ import { AppState, Text, type AppStateStatus } from "react-native";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 
 import { closeDatabase } from "../shared/data/db";
+import * as SettingsModule from "../shared/data/repositories/SettingsRepository";
 import { createLock } from "../shared/lock/pin";
 import { useAuth } from "./AuthContext";
 import { LOCK_AFTER_MS, LOCK_KEY, LockProvider, useLock } from "./LockProvider";
@@ -152,7 +153,7 @@ it("with an account: signing in again opens it, erases nothing, and removes the 
   await act(async () => fireEvent.press(view.getByTestId("forgot-pin-confirm")));
   expect(signOut).toHaveBeenCalledTimes(1);
 
-  // Signed out, someone else is here for a while, then in again with the password.
+  // The page is loaded again, someone else is here for a while, then in again with the password.
   auth.mockReturnValue({ ...auth(), isAuthenticated: false, user: null });
   view.rerender(<App name={null} />);
   const other = { ...user, id: "b" };
@@ -255,6 +256,20 @@ describe("with another tab open", () => {
     expect(isHidden(view)).toBe(true);
   });
 
+  it("asks when nobody has looked at this tab since", async () => {
+    const view = await mount("lock_hidden.db");
+    const { currentState } = AppState;
+    AppState.currentState = "background";
+    await repos.settings.set({ key: LOCK_KEY, value: JSON.stringify(await createLock("2468")) });
+    await fromElsewhere("changed");
+    await waitFor(() => expect(lock.isOn).toBe(true));
+    const now = Date.now();
+    jest.spyOn(Date, "now").mockReturnValue(now + LOCK_AFTER_MS + 1000);
+    act(() => changeState("active"));
+    expect(isHidden(view)).toBe(true);
+    AppState.currentState = currentState;
+  });
+
   it("hears that the lock was switched on, without asking at once", async () => {
     const view = await mount("lock_heard.db");
     await repos.settings.set({ key: LOCK_KEY, value: JSON.stringify(await createLock("2468")) });
@@ -263,4 +278,31 @@ describe("with another tab open", () => {
     await waitFor(() => expect(lock.isOn).toBe(true));
     expect(isHidden(view)).toBe(false);
   });
+});
+
+it("opens with the account's password when the storage is broken", async () => {
+  const view = await mountLocked("lock_broken.db", { mode: "remote" });
+  await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
+  view.unmount();
+  const again = render(<App name={null} />);
+  await waitFor(() => expect(again.getByTestId("lock-wait-screen")).toBeTruthy());
+  auth.mockReturnValue({ ...auth(), hasFreshPassword: true });
+  again.rerender(<App name={null} />);
+  expect(isHidden(again)).toBe(false);
+});
+
+it("stays locked when the lock cannot be read", async () => {
+  jest.spyOn(console, "warn").mockImplementation(() => undefined);
+  const view = await mountLocked("lock_unread.db");
+  await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
+  view.unmount();
+  const read = jest.spyOn(SettingsModule, "createSqliteSettingsRepository").mockReturnValue({
+    getAll: jest.fn(),
+    getValue: jest.fn().mockRejectedValue(new Error("gone")),
+    set: jest.fn(),
+  } as never);
+  const again = await mount("lock_unread.db");
+  await waitFor(() => expect(again.getByText("Your PIN can't be checked")).toBeTruthy());
+  expect(isHidden(again)).toBe(true);
+  read.mockRestore();
 });

@@ -140,10 +140,10 @@ export function createAuthSession({
     }
   };
 
-  const forget = async (): Promise<void> => {
+  const forget = async (everywhere = false): Promise<void> => {
     session = null;
     try {
-      await storage.clear();
+      await storage.clear(everywhere);
     } catch (error) {
       logSilentFailure("authSession.clear", error);
     }
@@ -295,7 +295,7 @@ export function createAuthSession({
       const ending = session;
       // Nothing of ours is stored then, and what is there may be another tab's.
       if (!ending) return;
-      await forget();
+      await forget(true);
       try {
         await requestJson(fetchImpl, `${api}/auth/logout`, {
           method: "POST",

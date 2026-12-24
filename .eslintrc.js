@@ -77,7 +77,7 @@ module.exports = {
   ],
   ignorePatterns: [
     "node_modules/",
-    "dist/",
+    "dist/", "dist-accounts",
     "build/",
     "coverage/",
     ".expo/",

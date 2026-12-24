@@ -65,6 +65,9 @@ async function readJson<T>(settings: Settings, key: string): Promise<T | null> {
  */
 const isOnKey = (who: string): string => `@solace/lock_on/${who}`;
 
+/** Whose PIN is to go once they have signed in with their password. */
+const forgottenKey = (who: string): string => `@solace/lock_forgotten/${who}`;
+
 async function rememberIsOn(who: string, isOn: boolean): Promise<void> {
   try {
     if (isOn) await AsyncStorage.setItem(isOnKey(who), "1");
@@ -129,8 +132,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const [remembered, setRemembered] = React.useState<{ who: string; isOn: boolean } | null>(null);
   /** Counts up when another tab switched the lock on or off. */
   const [changes, setChanges] = React.useState(0);
-  /** Whose PIN is to go once they have signed in with their password. */
-  const forgottenBy = React.useRef<string | null>(null);
+  const [cannotRead, setCannotRead] = React.useState(false);
   const unsaved = React.useRef<Attempts>(NO_ATTEMPTS);
   /** Switched on since this database was asked for: no need to ask at once. */
   const isNew = React.useRef(false);
@@ -169,16 +171,20 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       let lock: SavedLock | null = null;
       try {
         lock = await readJson<SavedLock>(settings, LOCK_KEY);
-        if (lock && hasFreshPassword && forgottenBy.current === who) {
+        if (lock && hasFreshPassword && (await AsyncStorage.getItem(forgottenKey(who)))) {
           await settings.set({ key: LOCK_KEY, value: "" });
           await settings.set({ key: ATTEMPTS_KEY, value: "" });
           lock = null;
-          forgottenBy.current = null;
+          await AsyncStorage.removeItem(forgottenKey(who));
         }
       } catch (error) {
         logSilentFailure("lock.read", error);
+        // Not knowing is no reason to open. What is locked stays locked.
+        if (!cancelled) setCannotRead(true);
+        return;
       }
       if (cancelled) return;
+      setCannotRead(false);
       const isFirst = openedFor.current !== repositories;
       openedFor.current = repositories;
       setIsLocked((wasLocked) => {
@@ -215,7 +221,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
 
   React.useEffect(() => {
     if (!isOn) return undefined;
-    let leftAt: number | null = null;
+    // Switched on from another tab while nobody looks at this one.
+    let leftAt: number | null = AppState.currentState === "background" ? Date.now() : null;
     const subscription = AppState.addEventListener("change", (state) => {
       setIsAway(state !== "active");
       if (state !== "active") {
@@ -269,7 +276,9 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const isUnknown = isAuthenticated && loaded?.from !== repositories;
   const isRemembered = remembered?.who === who;
   const isChecking = isUnknown && !isRemembered;
-  const isWaiting = isUnknown && isRemembered && remembered.isOn;
+  // The account's password proves as much as the PIN, and still works when the
+  // PIN cannot be checked because the storage is broken.
+  const isWaiting = isUnknown && isRemembered && remembered.isOn && !hasFreshPassword;
   const showLock = isOn && isLocked;
   // Phones show the last picture of the app when switching between apps.
   const isCovered = showLock || isWaiting || (isOn && isAway && Platform.OS !== "web");
@@ -287,8 +296,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       {isChecking ? <View pointerEvents="none" style={[styles.over, styles.blank]} /> : null}
       {isWaiting ? (
         <LockWait
-          failed={failed}
-          onRetry={retry}
+          failed={failed || cannotRead}
+          onRetry={failed ? retry : () => setChanges((count) => count + 1)}
           onSignOut={mode === "remote" ? signOut : undefined}
         />
       ) : null}
@@ -303,7 +312,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
           }}
           onBiometrics={() => setIsLocked(false)}
           onForgotten={async () => {
-            if (mode === "remote") forgottenBy.current = who;
+            // Kept, because signing in again may well be after a reload.
+            if (mode === "remote") await AsyncStorage.setItem(forgottenKey(who), "1");
             else await eraseData();
             signOut();
           }}

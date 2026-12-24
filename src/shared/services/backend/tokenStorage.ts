@@ -13,7 +13,8 @@ import { createWebTokenStorage } from "./webTokenStorage";
 export interface TokenStorage {
   read(): Promise<string | null>;
   write(value: string): Promise<void>;
-  clear(): Promise<void>;
+  /** `everywhere`: this person's other tabs too, even if they hold newer tokens. */
+  clear(everywhere?: boolean): Promise<void>;
   /** From the next write on: beyond this tab, or not. Phones always do. */
   keep?(keep: boolean): void;
   /**

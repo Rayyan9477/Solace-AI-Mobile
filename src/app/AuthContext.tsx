@@ -415,6 +415,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     try {
       if (!(await backend.account.changePassword(current, next))) {
         endSession("Your password is changed. Please sign in with the new one.");
+        return { ok: true };
+      }
+      // Another tab may have ended the old session in the meantime, and this
+      // one is signed in with the new password.
+      const signedIn = backend.auth.currentUser();
+      if (signedIn && !authStateRef.current.isAuthenticated) {
+        const [onboarded, consented] = await Promise.all([
+          readOnboarded(signedIn.id),
+          remembersConsent(signedIn.id),
+        ]);
+        setUser(signedIn);
+        setSessionExpired(false);
+        setSessionNotice(null);
+        setAuthState({
+          hasCompletedOnboarding: onboarded,
+          hasConsented: consented,
+          isAuthenticated: true,
+        });
       }
       return { ok: true };
     } catch (error) {

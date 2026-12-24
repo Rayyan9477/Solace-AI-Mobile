@@ -108,5 +108,5 @@
 
 ### Task 9: Final check
 - [x] Accounts, chat and crisis against the real backend again. Found there: reading saved consents always fails (the table's `version` is a number, the answer needs text), so the app asks again at each sign-in
-- [x] Independent review of the whole branch: 20 findings, all confirmed and fixed. The browser tests now also run against a build with accounts
+- [x] Independent review of the whole branch: 20 findings, all confirmed and fixed; a second look at the fixes found 9 smaller ones, fixed too. The browser tests now also run against a build with accounts
 - [x] README and both checklists match what exists; commit
