@@ -331,17 +331,37 @@ async function openFileStore(): Promise<FileStore> {
     throw error;
   }
 
+  /**
+   * Safari closes it under pages left in the background: then it opens anew,
+   * once. Not a promise of a transaction: one that is waited for has ended.
+   */
+  const begin = async (
+    mode: IDBTransactionMode,
+    use: (transaction: IDBTransaction) => void,
+  ): Promise<void> => {
+    await page.whenShown();
+    let transaction: IDBTransaction;
+    try {
+      transaction = idb.transaction(STORE, mode);
+    } catch {
+      idb.close();
+      idb = await openStorage(page);
+      transaction = idb.transaction(STORE, mode);
+    }
+    use(transaction);
+  };
+
       const get = async (name: string): Promise<SavedFile | undefined> => {
-        await page.whenShown();
         return new Promise((done, fail) => {
-          const transaction = idb.transaction(STORE);
-          const wasLeft = page.watch(transaction);
-          const read = transaction.objectStore(STORE).get(name);
-          read.onsuccess = () => done(read.result as SavedFile | undefined);
-          transaction.onabort = () => {
-            if (wasLeft()) get(name).then(done, fail);
-            else fail(read.error ?? new Error("Could not read"));
-          };
+          begin("readonly", (transaction) => {
+            const wasLeft = page.watch(transaction);
+            const read = transaction.objectStore(STORE).get(name);
+            read.onsuccess = () => done(read.result as SavedFile | undefined);
+            transaction.onabort = () => {
+              if (wasLeft()) get(name).then(done, fail);
+              else fail(read.error ?? new Error("Could not read"));
+            };
+          }).catch(fail);
         });
       };
 
@@ -350,28 +370,28 @@ async function openFileStore(): Promise<FileStore> {
         expected: number,
         file: SavedFile,
       ): Promise<boolean> => {
-        await page.whenShown();
         return new Promise((done, fail) => {
           // One transaction, so nothing can be saved between check and write.
-          const transaction = idb.transaction(STORE, "readwrite");
-          const wasLeft = page.watch(transaction);
-          const store = transaction.objectStore(STORE);
-          let saved = false;
-          const current = store.get(name);
-          current.onsuccess = () => {
-            const found = current.result as SavedFile | undefined;
-            if ((found?.revision ?? 0) !== expected) return;
-            store.put(file, name);
-            saved = true;
-          };
-          // `oncomplete`, not the request's success: only then is it on disk.
-          transaction.oncomplete = () => done(saved);
-          // `error` is null when the browser gives no reason.
-          transaction.onabort = () => {
-            // Not saved, but not refused either: it is done again.
-            if (wasLeft()) done(false);
-            else fail(transaction.error ?? new Error("Could not save"));
-          };
+          begin("readwrite", (transaction) => {
+            const wasLeft = page.watch(transaction);
+            const store = transaction.objectStore(STORE);
+            let saved = false;
+            const current = store.get(name);
+            current.onsuccess = () => {
+              const found = current.result as SavedFile | undefined;
+              if ((found?.revision ?? 0) !== expected) return;
+              store.put(file, name);
+              saved = true;
+            };
+            // `oncomplete`, not the request's success: only then is it on disk.
+            transaction.oncomplete = () => done(saved);
+            // `error` is null when the browser gives no reason.
+            transaction.onabort = () => {
+              // Not saved, but not refused either: it is done again.
+              if (wasLeft()) done(false);
+              else fail(transaction.error ?? new Error("Could not save"));
+            };
+          }).catch(fail);
         });
       };
 

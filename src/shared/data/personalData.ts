@@ -1,6 +1,8 @@
 /** Everything a person has saved, to take away or to erase. */
 import type { SQLiteDatabase } from "expo-sqlite";
 
+import { logSilentFailure } from "../utils/logSilentFailure";
+
 /** What people wrote or logged. Bookkeeping such as the sync queue is left out. */
 const EXPORTED_TABLES = [
   "mood_entries",
@@ -54,6 +56,12 @@ export async function erasePersonalData(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
     for (const table of tables) await db.runAsync(`DELETE FROM ${table}`);
   });
-  // Deleted rows stay readable in the file until it is written anew.
-  await db.execAsync("VACUUM");
+  // Makes the file small again. What was deleted is overwritten already
+  // (`secure_delete`), so a full device must not turn this into "nothing was
+  // erased".
+  try {
+    await db.execAsync("VACUUM");
+  } catch (error) {
+    logSilentFailure("erase.vacuum", error);
+  }
 }

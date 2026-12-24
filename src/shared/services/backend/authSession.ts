@@ -168,7 +168,7 @@ export function createAuthSession({
    * the same one again for 30 seconds, so the second try is made at once and
    * not whenever something is needed next.
    */
-  const askForTokens = async (refreshToken: string): Promise<unknown> => {
+  const askTwice = async (refreshToken: string): Promise<unknown> => {
     const ask = (): Promise<unknown> =>
       requestJson(fetchImpl, `${api}/auth/refresh`, {
         body: { refresh_token: refreshToken },
@@ -182,6 +182,30 @@ export function createAuthSession({
         error instanceof ApiError && (error.kind === "network" || error.kind === "timeout");
       if (!gotNoAnswer || session?.refreshToken !== refreshToken) throw error;
       return ask();
+    }
+  };
+
+  /** A token is good for one answer, so whoever needs it shares the request. */
+  let asked: { token: string; answer: Promise<unknown> } | null = null;
+  const askForTokens = (refreshToken: string): Promise<unknown> => {
+    if (asked?.token === refreshToken) return asked.answer;
+    const answer = askTwice(refreshToken).finally(() => {
+      if (asked?.token === refreshToken) asked = null;
+    });
+    asked = { answer, token: refreshToken };
+    return answer;
+  };
+
+  /** Best effort. An expired token is turned away, and the session would live on. */
+  const endOnServer = async (ending: Tokens): Promise<void> => {
+    try {
+      let { accessToken } = ending;
+      if (ending.expiresAt - EXPIRY_MARGIN_MS <= now()) {
+        accessToken = parseTokens(await askForTokens(ending.refreshToken)).accessToken;
+      }
+      await requestJson(fetchImpl, `${api}/auth/logout`, { method: "POST", accessToken });
+    } catch (error) {
+      logSilentFailure("authSession.logout", error);
     }
   };
 
@@ -320,15 +344,11 @@ export function createAuthSession({
       const ending = session;
       // Nothing of ours is stored then, and what is there may be another tab's.
       if (!ending) return;
+      const isRefreshing = asked?.token === ending.refreshToken;
       await forget(true);
-      try {
-        await requestJson(fetchImpl, `${api}/auth/logout`, {
-          method: "POST",
-          accessToken: ending.accessToken,
-        });
-      } catch (error) {
-        logSilentFailure("authSession.logout", error);
-      }
+      const ended = endOnServer(ending);
+      // With a refresh already under way, that one is not waited for.
+      if (!isRefreshing) await ended;
     },
 
     async renew() {

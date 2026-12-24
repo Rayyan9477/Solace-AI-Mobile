@@ -232,6 +232,20 @@ describe("signing out", () => {
     expect(storage.value).toBeNull();
   });
 
+  // The server only takes a sign-out with a token that still counts.
+  it("ends the session on the server also after a long pause", async () => {
+    const { auth, calls, clock, storage } = setup();
+    await signIn(auth);
+    clock.now += 3_600_000;
+    await auth.signOut();
+    expect(calls.slice(-2)).toMatchObject([
+      { path: "/api/v1/auth/refresh", body: { refresh_token: "refresh-1" } },
+      { path: "/api/v1/auth/logout", token: "access-2" },
+    ]);
+    expect(storage.value).toBeNull();
+    expect(auth.currentUser()).toBeNull();
+  });
+
   it("still signs out when the server cannot be reached", async () => {
     const { auth, storage } = setup({
       [LOGOUT]: () => {
