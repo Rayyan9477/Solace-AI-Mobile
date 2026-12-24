@@ -31,7 +31,6 @@ import {
   type ChatMessage as ScreenChatMessage,
 } from "../../../features/chat/screens/ActiveChatScreen";
 import type { Conversation as ScreenConversation } from "../../../features/chat/screens/ChatsListScreen";
-import { VoiceSessionScreen } from "../../../features/chat/screens/VoiceSessionScreen";
 import {
   CbtThoughtRecordScreen,
   type CbtField,
@@ -52,6 +51,7 @@ import {
   type ChatsListProps,
 } from "./ChatSplit";
 import { SessionSummaryRoute, finishSession } from "./SessionSummary";
+import { useVoice } from "../useVoice";
 import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { RemoteActiveChat, RemoteChatsList } from "./RemoteChat";
 import { sendMessage as mockSendMessage } from "../../../features/chat/services/mockChatService";
@@ -61,10 +61,6 @@ import type {
 } from "../../../shared/data/types";
 
 const Stack = createNativeStackNavigator<ChatStackParamList>();
-
-const noop = (): void => {
-  /* placeholder — wired to real handlers in a future sprint */
-};
 
 // ---------------------------------------------------------------------------
 // Containers (provide concrete props for feature screens)
@@ -240,6 +236,7 @@ function ActiveChatScreenContainer({
     [chat, conversationId, isReady, onActivity, reportWriteFailure],
   );
 
+  const voice = useVoice();
   const [isDeleting, setIsDeleting] = useState(false);
   const remove = async (): Promise<void> => {
     setIsDeleting(false);
@@ -288,6 +285,7 @@ function ActiveChatScreenContainer({
         statusLabel="Demo · scripted replies"
         onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
         onCrisisSupport={openCrisisSupport}
+        voice={voice}
         onMorePress={() => setIsDeleting(true)}
         moreLabel="Delete this conversation"
         onFinish={(facts) => finishSession(navigation, conversationId, facts)}
@@ -302,22 +300,6 @@ function ActiveChatScreenContainer({
       />
       {failureToast}
     </>
-  );
-}
-
-function VoiceSessionScreenContainer(): React.ReactElement {
-  const [paused, setPaused] = useState<boolean>(false);
-  const handleToggle = useCallback(() => {
-    setPaused((p) => !p);
-  }, []);
-  return (
-    <VoiceSessionScreen
-      isPaused={paused}
-      onClose={noop}
-      onTogglePause={handleToggle}
-      onSwitchToKeyboard={noop}
-      onEnd={noop}
-    />
   );
 }
 
@@ -397,10 +379,6 @@ export function ChatStack(): React.ReactElement {
       <Stack.Screen
         name="ActiveChat"
         component={isRemote ? remoteRoutes.ActiveChatRoute : demoRoutes.ActiveChatRoute}
-      />
-      <Stack.Screen
-        name="VoiceSession"
-        component={VoiceSessionScreenContainer}
       />
       <Stack.Screen
         name="SessionSummary"

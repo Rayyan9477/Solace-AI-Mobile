@@ -162,9 +162,6 @@ export type ChatStackParamList = {
     title?: string;
   };
 
-  /** Immersive voice session (S8 #25) */
-  VoiceSession: undefined;
-
   /** The end of a conversation (prototype 26) */
   SessionSummary: {
     conversationId?: string;

@@ -44,7 +44,7 @@ Studio or Xcode.
 | Crisis support | 988, text, chat, a trusted person. Works signed out, locked, offline and after a crash | Built in |
 | App lock | PIN, and fingerprint or face on phones | Device |
 
-Hidden until they are finished: voice sessions, session summaries, paid plans.
+Hidden until it is finished: paid plans.
 What they wait for is in [the plan](docs/superpowers/plans/2026-12-24-pilot-readiness.md).
 
 ## How it is built

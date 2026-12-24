@@ -43,7 +43,6 @@ const TITLES: Record<string, string> = {
   Soundscapes: "Sounds",
   ThoughtRecords: "Thought records",
   VerifyEmail: "Confirm your email",
-  VoiceSession: "Voice session",
 };
 
 /** Never includes what someone wrote: tab titles end up in browser history. */

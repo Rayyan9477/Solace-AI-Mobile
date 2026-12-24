@@ -169,6 +169,7 @@ export function MessageInput({
   onSend,
   onAttachmentPress,
   onVoicePress,
+  voiceLabel = "Record voice message",
   placeholder = "Type to start chatting...",
   disabled = false,
   showAttachment = true,
@@ -275,7 +276,7 @@ export function MessageInput({
             ]}
             onPress={onVoicePress}
             disabled={disabled}
-            accessibilityLabel="Record voice message"
+            accessibilityLabel={voiceLabel}
             accessibilityRole="button"
           >
             <Icon name="mic-outline" size={20} color={isRecording ? colors.text : colors.iconDefault} />

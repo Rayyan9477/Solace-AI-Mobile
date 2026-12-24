@@ -32,6 +32,14 @@
         }
       ],
       [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Solace listens only while you choose to speak instead of typing. Your voice is turned into words on this device and is not recorded.",
+          "speechRecognitionPermission": "Solace turns your speech into words on this device. Your voice is not sent to anyone.",
+          "androidSpeechServicePackages": []
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#8AA3FF"

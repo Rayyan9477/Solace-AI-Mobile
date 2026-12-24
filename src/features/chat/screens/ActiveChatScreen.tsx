@@ -19,6 +19,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { VoiceSessionScreen } from "./VoiceSessionScreen";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
@@ -32,6 +33,7 @@ import {
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
 import { describeSession, type SessionFacts } from "@/features/chat/session";
+import { joinWords } from "@/shared/speech/types";
 import { MAX_MESSAGE_LENGTH } from "@/shared/services/backend";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
 
@@ -115,6 +117,14 @@ export interface ActiveChatScreenProps {
    * follow up with the safety script — the modal is an additional layer.
    */
   onCrisisDetected?: (input: string) => void;
+  /**
+   * Speaking instead of typing, where the device can understand speech by
+   * itself. Left out where it cannot.
+   */
+  voice?: {
+    /** Something is in front of this page, so the microphone has to be off. */
+    readonly isCovered: boolean;
+  };
   testID?: string;
 }
 
@@ -313,6 +323,7 @@ export function ActiveChatScreen({
   onSendMessage,
   onRetryMessage,
   onCrisisDetected,
+  voice,
   testID = "active-chat-screen",
 }: ActiveChatScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -372,35 +383,37 @@ export function ActiveChatScreen({
 
   const excess = inputValue.trim().length - MAX_MESSAGE_LENGTH;
 
-  const handleSend = async (): Promise<void> => {
-    const trimmed = inputValue.trim();
-    if (!trimmed) return;
+  /** Before anything else, so that help is there even when nothing is sent. */
+  const lookForCrisis = (text: string): void => {
+    if (!onCrisisDetected || !detectCrisisSignals(text).matched) return;
+    crisisShownRef.current = true;
+    onCrisisDetected(text);
+  };
 
-    // Sprint 9 8.4 — rule-based crisis tripwire. Runs synchronously before
-    // dispatch so the modal can open even if the chat backend is slow/offline.
-    // The send still proceeds; the modal is additive.
-    if (onCrisisDetected) {
-      const detection = detectCrisisSignals(trimmed);
-      if (detection.matched) {
-        crisisShownRef.current = true;
-        onCrisisDetected(trimmed);
-      }
-    }
-    // It stays in the field, with a word on why.
-    if (excess > 0) return;
-
+  /** Typed or spoken. @returns the answer, or null when it did not go through */
+  const post = async (text: string): Promise<string | null> => {
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       role: "user",
-      text: trimmed,
+      text,
       timestamp: Date.now(),
     };
-
     followLatestRef.current = true;
     setMessages((prev) => [...prev, userMsg]);
-    setInputValue("");
-    await deliver(trimmed, userMsg.id, onSendMessage);
+    return deliver(text, userMsg.id, onSendMessage);
   };
+
+  const handleSend = async (): Promise<void> => {
+    const trimmed = inputValue.trim();
+    if (!trimmed) return;
+    lookForCrisis(trimmed);
+    // It stays in the field, with a word on why.
+    if (excess > 0) return;
+    setInputValue("");
+    await post(trimmed);
+  };
+
+  const [isTalking, setIsTalking] = useState(false);
 
   const reportServiceCrisis = (text: string, crisis: boolean): void => {
     if (crisis && !crisisShownRef.current) onCrisisDetected?.(text);
@@ -412,7 +425,7 @@ export function ActiveChatScreen({
     trimmed: string,
     messageId: string,
     send: SendMessage | undefined,
-  ): Promise<void> => {
+  ): Promise<string | null> => {
     setFailure(null);
     setIsTyping(true);
 
@@ -450,7 +463,7 @@ export function ActiveChatScreen({
         ),
         aiMsg,
       ]);
-
+      return reply;
     } catch (error) {
       // Only a positive counts here: an outage says nothing about the user.
       if (error instanceof SendMessageError && error.crisis) {
@@ -470,6 +483,7 @@ export function ActiveChatScreen({
             ? error.message
             : "Your message didn't send.",
       });
+      return null;
     }
   };
 
@@ -492,6 +506,31 @@ export function ActiveChatScreen({
   const session = describeSession(messages, sawCrisisRef.current);
 
   const keyExtractor = useCallback((item: ChatMessage): string => item.id, []);
+
+  if (voice && isTalking) {
+    return (
+      <VoiceSessionScreen
+        isCovered={voice.isCovered}
+        onSend={async (text) => {
+          lookForCrisis(text);
+          if (text.length <= MAX_MESSAGE_LENGTH) return post(text);
+          // Nothing is cut off: the field says what is wrong, and it can be shortened there.
+          setIsTalking(false);
+          setInputValue(text);
+          return null;
+        }}
+        onSendAgain={async () =>
+          failure &&
+          deliver(failure.text, failure.messageId, onRetryMessage ?? onSendMessage)
+        }
+        onCrisisSupport={onCrisisSupport}
+        onType={(unsent) => {
+          setIsTalking(false);
+          setInputValue((typed) => joinWords(typed, unsent));
+        }}
+      />
+    );
+  }
 
   return (
     <ScreenContainer
@@ -608,7 +647,9 @@ export function ActiveChatScreen({
           onSend={handleSend}
           placeholder="Type how you feel…"
           showAttachment={false}
-          showVoice={false}
+          showVoice={voice !== undefined}
+          onVoicePress={() => setIsTalking(true)}
+          voiceLabel="Speak instead of typing"
         />
       </KeyboardAvoidingView>
     </ScreenContainer>

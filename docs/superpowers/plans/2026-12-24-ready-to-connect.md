@@ -70,8 +70,8 @@
 
 ### Task 7: Voice sessions, on the device only
 **Files:** new `src/shared/speech/listen.ts` + `listen.web.ts`, `VoiceSessionScreen`, `ChatStack`, `RemoteChat`, `web-headers.js`, `app.json`
-- [ ] Web: `SpeechRecognition` with `processLocally`, `available()`, `install()`. Phones: `expo-speech-recognition` 3.1.3 with `requiresOnDeviceRecognition`. Neither available: no microphone button
-- [ ] Same sending, crisis check and failure handling as typing; microphone off when left, covered, locked or in a crisis
+- [x] Web: `SpeechRecognition` with `processLocally`, `available()`, `install()`. Phones: `expo-speech-recognition` 3.1.3 with `requiresOnDeviceRecognition`. Neither available: no microphone button
+- [x] Same sending, crisis check and failure handling as typing; microphone off when left, covered, locked or in a crisis
 
 ### Task 8: Running it
 - [ ] Downloaded data has no PIN or lock settings; signing out offers to erase this device

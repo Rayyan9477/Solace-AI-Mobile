@@ -379,7 +379,14 @@ jest.mock("expo-audio", () => ({
   setAudioModeAsync: jest.fn(async () => undefined),
   createAudioPlayer: jest.fn(() => ({ loop: false, play: jest.fn(), remove: jest.fn() })),
 }));
-jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn(async () => undefined) }));
+jest.mock("expo-speech", () => ({
+  getAvailableVoicesAsync: jest.fn(async () => []),
+  speak: jest.fn(),
+  stop: jest.fn(async () => undefined),
+}));
+jest.mock("expo-speech-recognition", () => ({
+  ExpoSpeechRecognitionModule: { supportsOnDeviceRecognition: jest.fn(() => false) },
+}));
 
 // Reminders: tests that care mock `shared/reminders/deliver` instead.
 jest.mock("expo-notifications", () => ({

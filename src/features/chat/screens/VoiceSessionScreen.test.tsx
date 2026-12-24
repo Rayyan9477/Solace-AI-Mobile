@@ -1,223 +1,168 @@
-/**
- * VoiceSessionScreen Tests — prototype v4.2 #25 (Sprint 8).
- *
- * Behavior-focused: render, header chips, timer formatting, waveform rendering,
- * pause/resume toggle, button accessibility, callbacks, reduced motion safe.
- */
-
-jest.unmock("@/shared/theme/useTheme");
-jest.mock("@/shared/theme/useTheme", () =>
-  jest.requireActual("@/shared/theme/useTheme"),
-);
-
+/** Speaking with Solace, from the button in a conversation. */
 import React from "react";
-import { fireEvent, render } from "@testing-library/react-native";
+import { act, fireEvent, render } from "@testing-library/react-native";
 
-import { ThemeProvider } from "@/shared/theme/useTheme";
-import {
-  VoiceSessionScreen,
-  formatElapsed,
-  type VoiceSessionScreenProps,
-} from "./VoiceSessionScreen";
+import { recognizer } from "@/shared/speech/listen";
+import { speak } from "@/shared/speech/speak";
+import type { ListeningEvents } from "@/shared/speech/types";
+import { QUIET_MS, SILENCE_MS } from "../useVoiceTalk";
+import { ActiveChatScreen, type ActiveChatScreenProps } from "./ActiveChatScreen";
 
-function renderWithTheme(ui: React.ReactElement) {
-  return render(<ThemeProvider>{ui}</ThemeProvider>);
+jest.mock("@/shared/speech/listen", () => ({
+  recognizer: { check: jest.fn(), download: jest.fn(), mayWork: jest.fn(), start: jest.fn() },
+}));
+jest.mock("@/shared/speech/speak", () => ({ speak: jest.fn() }));
+
+let microphone: ListeningEvents | null = null;
+let finishReading: () => void = () => undefined;
+const stopReading = jest.fn();
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  jest.clearAllMocks();
+  microphone = null;
+  jest.mocked(recognizer.check).mockResolvedValue("ready");
+  jest.mocked(recognizer.start).mockImplementation((events) => {
+    microphone = events;
+    return () => {
+      if (microphone === events) microphone = null;
+    };
+  });
+  jest.mocked(speak).mockImplementation((_text, options) => {
+    finishReading = () => options?.onDone?.();
+    return stopReading;
+  });
+});
+afterEach(() => jest.useRealTimers());
+
+const settle = (ms = 0) => act(async () => jest.advanceTimersByTimeAsync(ms));
+const say = (words: string) => act(async () => microphone!.onWords(words));
+
+async function open(props: Partial<ActiveChatScreenProps> = {}) {
+  const onSendMessage = jest.fn(async (text: string) => ({ reply: `You said: ${text}` }));
+  const element = (more: Partial<ActiveChatScreenProps> = {}) => (
+    <ActiveChatScreen
+      initialMessages={[]}
+      onSendMessage={onSendMessage}
+      onCrisisSupport={jest.fn()}
+      voice={{ isCovered: false }}
+      {...props}
+      {...more}
+    />
+  );
+  const view = render(element());
+  fireEvent.press(view.getByLabelText("Speak instead of typing"));
+  await settle();
+  return { ...view, onSendMessage, update: (more: Partial<ActiveChatScreenProps>) => view.rerender(element(more)) };
 }
+const headline = (view: { getByTestId: (id: string) => { props: { children?: unknown } } }) =>
+  view.getByTestId("voice-headline").props.children;
 
-const baseProps: VoiceSessionScreenProps = {
-  onClose: jest.fn(),
-  onTogglePause: jest.fn(),
-  onSwitchToKeyboard: jest.fn(),
-  onEnd: jest.fn(),
-};
+it("is there only where the device can do it by itself", () => {
+  const view = render(<ActiveChatScreen initialMessages={[]} />);
+  expect(view.queryByLabelText("Speak instead of typing")).toBeNull();
+});
 
-describe("VoiceSessionScreen (v4.2 #25)", () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
+it("listens, sends after a pause, reads the answer, and listens again", async () => {
+  const view = await open();
+  expect(headline(view)).toMatch(/listening/);
+  await say("I had a long");
+  await settle(SILENCE_MS - 500);
+  await say("I had a long day");
+  await settle(SILENCE_MS - 500);
+  expect(view.onSendMessage).not.toHaveBeenCalled();
+  await settle(500);
+  expect(view.onSendMessage).toHaveBeenCalledTimes(1);
+  expect(view.onSendMessage.mock.calls[0]![0]).toBe("I had a long day");
+  // The microphone does not hear the answer.
+  expect(microphone).toBeNull();
+  await settle(5_000);
+  expect(speak).toHaveBeenCalledWith("You said: I had a long day", expect.anything());
+  expect(view.getByTestId("voice-reply")).toBeTruthy();
+  act(() => finishReading());
+  expect(microphone).not.toBeNull();
+  // And all of it is in the conversation.
+  fireEvent.press(view.getByTestId("keyboard-button"));
+  expect(view.getByText("I had a long day")).toBeTruthy();
+  expect(microphone).toBeNull();
+});
 
-  it("renders the screen container", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(getByTestId("voice-session-screen")).toBeTruthy();
-  });
+it("switches the microphone off when something is in front, and stays off", async () => {
+  const view = await open();
+  view.update({ voice: { isCovered: true } });
+  expect(microphone).toBeNull();
+  view.update({ voice: { isCovered: false } });
+  expect(headline(view)).toBe("Paused");
+  expect(microphone).toBeNull();
+  fireEvent.press(view.getByLabelText("Continue speaking"));
+  expect(microphone).not.toBeNull();
+});
 
-  it("renders ambient SmokeBlob and BreathingOrb decorations", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(
-      getByTestId("bg-smoke", { includeHiddenElements: true }),
-    ).toBeTruthy();
-    expect(
-      getByTestId("bg-orb", { includeHiddenElements: true }),
-    ).toBeTruthy();
-  });
+it("shows help at once when something said sounds like a crisis", async () => {
+  const onCrisisDetected = jest.fn();
+  const view = await open({ onCrisisDetected });
+  await say("I want to end my life");
+  await settle(SILENCE_MS);
+  expect(onCrisisDetected).toHaveBeenCalledWith("I want to end my life");
+  view.update({ voice: { isCovered: true } });
+  await settle(5_000);
+  expect(speak).not.toHaveBeenCalled();
+});
 
-  it("renders the close button with correct a11y", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    const btn = getByTestId("close-button");
-    expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("End voice session");
-  });
+it("keeps what did not go through, and sends it again", async () => {
+  const view = await open();
+  view.onSendMessage.mockRejectedValueOnce(new Error("offline"));
+  await say("Hello");
+  await settle(SILENCE_MS + 5_000);
+  expect(headline(view)).toMatch(/didn.t go through/);
+  fireEvent.press(view.getByLabelText("Send again"));
+  await settle(5_000);
+  expect(view.onSendMessage.mock.calls.map(([text]) => text)).toEqual(["Hello", "Hello"]);
+  expect(headline(view)).toBe("Solace");
+});
 
-  it("invokes onClose when close pressed", () => {
-    const onClose = jest.fn();
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} onClose={onClose} />,
-    );
-    fireEvent.press(getByTestId("close-button"));
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
+it("takes what was not sent back to the keyboard", async () => {
+  const view = await open();
+  await say("half a thought");
+  fireEvent.press(view.getByLabelText("Back to typing"));
+  expect(view.getByTestId("message-input-field").props.value).toBe("half a thought");
+  expect(view.onSendMessage).not.toHaveBeenCalled();
+});
 
-  it("renders the bracket label 'Voice session'", () => {
-    const { getByText } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(getByText(/VOICE SESSION/)).toBeTruthy();
-  });
+it("cuts nothing off: what is too long goes to the field", async () => {
+  const view = await open();
+  await say("a".repeat(4_001));
+  await settle(SILENCE_MS);
+  expect(view.getByTestId("message-input-field").props.value).toHaveLength(4_001);
+  expect(view.onSendMessage).not.toHaveBeenCalled();
+});
 
-  it("renders the timer chip with formatted MM:SS", () => {
-    const { getByTestId, getByText } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} elapsedSeconds={32} />,
-    );
-    expect(getByTestId("timer-chip").props.accessibilityRole).toBe("timer");
-    expect(getByText("00:32")).toBeTruthy();
-  });
+it("listens on when the system stops by itself, and pauses when nobody speaks", async () => {
+  const view = await open();
+  for (let second = 0; second < QUIET_MS / 1000 - 1; second += 5) {
+    const events = microphone!;
+    await act(async () => events.onEnd("ended"));
+    await settle(5_000);
+  }
+  expect(headline(view)).toBe("Paused");
+  expect(microphone).toBeNull();
+});
 
-  it("formats timer for >= 60 seconds", () => {
-    const { getByText } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} elapsedSeconds={125} />,
-    );
-    expect(getByText("02:05")).toBeTruthy();
-  });
+it("says what is wrong when it may not listen", async () => {
+  const view = await open();
+  await act(async () => microphone!.onEnd("denied"));
+  expect(headline(view)).toBe("The microphone is off");
+});
 
-  it("formatElapsed handles negative inputs", () => {
-    expect(formatElapsed(-5)).toBe("00:00");
-    expect(formatElapsed(0)).toBe("00:00");
-    expect(formatElapsed(59)).toBe("00:59");
-    expect(formatElapsed(60)).toBe("01:00");
-  });
-
-  it("renders the listening headline (default state)", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    const h = getByTestId("listening-headline");
-    expect(h.props.children).toContain("listening");
-  });
-
-  it("swaps headline when paused", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} isPaused />,
-    );
-    const h = getByTestId("listening-headline");
-    expect(h.props.children).toContain("Paused");
-  });
-
-  it("renders the avatar rings + pulse", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(
-      getByTestId("avatar-rings", { includeHiddenElements: true }),
-    ).toBeTruthy();
-    expect(
-      getByTestId("voice-avatar", { includeHiddenElements: true }),
-    ).toBeTruthy();
-  });
-
-  it("renders the waveform with 34 bars", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(getByTestId("waveform")).toBeTruthy();
-    expect(getByTestId("bar-0")).toBeTruthy();
-    expect(getByTestId("bar-33")).toBeTruthy();
-  });
-
-  it("renders the keyboard button with a11y", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    const btn = getByTestId("switch-keyboard-button");
-    expect(btn.props.accessibilityLabel).toBe("Switch to keyboard");
-  });
-
-  it("invokes onSwitchToKeyboard when keyboard button pressed", () => {
-    const onSwitchToKeyboard = jest.fn();
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen
-        {...baseProps}
-        onSwitchToKeyboard={onSwitchToKeyboard}
-      />,
-    );
-    fireEvent.press(getByTestId("switch-keyboard-button"));
-    expect(onSwitchToKeyboard).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders the pause button when active", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    const btn = getByTestId("toggle-pause-button");
-    expect(btn.props.accessibilityLabel).toBe("Pause voice session");
-    expect(btn.props.accessibilityState.selected).toBe(false);
-  });
-
-  it("renders the resume button when paused", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} isPaused />,
-    );
-    const btn = getByTestId("toggle-pause-button");
-    expect(btn.props.accessibilityLabel).toBe("Resume voice session");
-    expect(btn.props.accessibilityState.selected).toBe(true);
-  });
-
-  it("invokes onTogglePause when pause/resume pressed", () => {
-    const onTogglePause = jest.fn();
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} onTogglePause={onTogglePause} />,
-    );
-    fireEvent.press(getByTestId("toggle-pause-button"));
-    expect(onTogglePause).toHaveBeenCalledTimes(1);
-  });
-
-  it("invokes onEnd when end button pressed", () => {
-    const onEnd = jest.fn();
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} onEnd={onEnd} />,
-    );
-    fireEvent.press(getByTestId("end-button"));
-    expect(onEnd).toHaveBeenCalledTimes(1);
-  });
-
-  it("center pause button is at least 44pt", () => {
-    const { getByTestId } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    const btn = getByTestId("toggle-pause-button");
-    const styles = Array.isArray(btn.props.style)
-      ? btn.props.style.flat()
-      : [btn.props.style];
-    const merged = styles.reduce(
-      (acc: Record<string, unknown>, s: Record<string, unknown> | undefined) => ({
-        ...acc,
-        ...(s ?? {}),
-      }),
-      {},
-    );
-    expect(merged.height).toBeGreaterThanOrEqual(44);
-    expect(merged.width).toBeGreaterThanOrEqual(44);
-  });
-
-  it("does not render legacy 'Voice input' text from the demolished screen", () => {
-    const { queryByText } = renderWithTheme(
-      <VoiceSessionScreen {...baseProps} />,
-    );
-    expect(queryByText(/voice input/i)).toBeNull();
-  });
+it("asks before it downloads, and says when it cannot work", async () => {
+  jest.mocked(recognizer.check).mockResolvedValueOnce("downloadable");
+  jest.mocked(recognizer.download).mockResolvedValueOnce(true);
+  const view = await open();
+  expect(recognizer.download).not.toHaveBeenCalled();
+  fireEvent.press(view.getByTestId("download-button"));
+  await settle();
+  expect(microphone).not.toBeNull();
+  view.unmount();
+  jest.mocked(recognizer.check).mockResolvedValueOnce("unavailable");
+  expect(headline(await open())).toMatch(/isn.t possible/);
 });

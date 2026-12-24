@@ -28,7 +28,9 @@ function headersFor(origins) {
         .map(([name, value]) => `${name} ${value}`)
         .join("; "),
       "Cross-Origin-Opener-Policy": "same-origin",
-      "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
+      // The microphone is for speaking instead of typing. Browsers ask first,
+      // and the speech is understood on the device.
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self), payment=()",
       "Referrer-Policy": "no-referrer",
       "Strict-Transport-Security": "max-age=31536000",
       "X-Content-Type-Options": "nosniff",

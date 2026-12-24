@@ -70,6 +70,8 @@ export interface MessageInputProps {
    * Callback when voice button is pressed
    */
   onVoicePress?: () => void;
+  /** What `onVoicePress` does, in words. */
+  voiceLabel?: string;
 
   /**
    * Callback when voice recording starts

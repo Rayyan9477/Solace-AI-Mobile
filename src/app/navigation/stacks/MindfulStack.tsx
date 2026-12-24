@@ -5,7 +5,6 @@ import {
   type NativeStackScreenProps,
 } from "@react-navigation/native-stack";
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
-import * as Speech from "expo-speech";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import {
@@ -29,6 +28,7 @@ import { ScreenSkeleton } from "../ScreenSkeleton";
 import { findPractice } from "../../../shared/content/catalog";
 import { guidanceFor, lineAt } from "../../../shared/content/guidance";
 import type { MindfulSessionType } from "../../../shared/data/types";
+import { speak } from "../../../shared/speech/speak";
 import { useTheme } from "../../../shared/theme/useTheme";
 import type {
   MindfulStackParamList,
@@ -179,8 +179,7 @@ function MindfulPlayerRoute({
 
   React.useEffect(() => {
     if (!isReadAloud || !clock.isRunning || !words) return undefined;
-    Speech.speak(words, { language: "en", rate: 0.85 });
-    return () => void Speech.stop();
+    return speak(words, { rate: 0.85 });
   }, [clock.isRunning, isReadAloud, words]);
 
   if (!practice) {
