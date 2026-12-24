@@ -109,6 +109,8 @@ export function GlassInput({
           maxLength={maxLength}
           autoFocus={autoFocus}
           onSubmitEditing={onSubmitEditing}
+          // With a keyboard, Enter must not lose the place when the answer is no.
+          blurOnSubmit={Platform.OS !== "web"}
           accessibilityLabel={accessibilityLabel}
           onBlur={() => setIsFocused(false)}
           onFocus={() => setIsFocused(true)}

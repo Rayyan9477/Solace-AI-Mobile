@@ -31,6 +31,7 @@ import type { MoodLevel } from "../../../shared/components/primitives";
 import type { MoodEntry } from "../../../shared/data/types";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
 import { formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
@@ -96,7 +97,10 @@ function HomeDashboardScreenContainer(): React.ReactElement {
       };
       lastWrite.current = lastWrite.current
         .then(write)
-        .then(() => setSaved((count) => count + 1))
+        .then(() => {
+          setSaved((count) => count + 1);
+          confirmSaved();
+        })
         .catch((error: unknown) => {
           // Roll the optimistic overlay back to nothing so the displayed mood
           // falls through to `data.todayMood` — the last value the

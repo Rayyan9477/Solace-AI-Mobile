@@ -48,7 +48,7 @@ const TITLES: Record<string, string> = {
   SleepInsights: "Sleep insights",
   SleepLogEntry: "Log sleep",
   Soundscapes: "Sounds",
-  ThemePicker: "Colours",
+  ThemePicker: "Colors",
   ThoughtRecords: "Thought records",
   VerifyEmail: "Confirm your email",
 };

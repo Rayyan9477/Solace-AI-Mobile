@@ -2488,6 +2488,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             >
               <TextInput
                 accessibilityLabel="Add a note about how you're feeling"
+                blurOnSubmit={true}
                 keyboardType="default"
                 onBlur={[Function]}
                 onChangeText={[Function]}

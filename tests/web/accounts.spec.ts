@@ -436,3 +436,13 @@ test("a session the server has ended leads to sign-in, and the diary is kept", a
   await page.goto("/journal");
   await expect(page.getByText("Still mine.").first()).toBeVisible();
 });
+
+test("Enter with a wrong password leaves the keyboard in the field", async ({ app, page, servers }) => {
+  servers.add("bo@example.com", "Bo");
+  await page.goto("/auth/signin");
+  await app.$("email-input").fill("bo@example.com");
+  await app.$("password-input").fill("Wrong1password");
+  await app.$("password-input").press("Enter");
+  await expect(page.getByRole("alert").first()).toBeVisible();
+  await expect(app.$("password-input")).toBeFocused();
+});

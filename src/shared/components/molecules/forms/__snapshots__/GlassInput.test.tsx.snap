@@ -24,6 +24,7 @@ exports[`GlassInput matches snapshot 1`] = `
   >
     <TextInput
       accessibilityLabel="Email address"
+      blurOnSubmit={true}
       keyboardType="default"
       onBlur={[Function]}
       onChangeText={[MockFunction]}

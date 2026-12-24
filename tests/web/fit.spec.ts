@@ -127,6 +127,9 @@ test("a screen reader hears that something was saved, and an answer", async ({ a
   await app.$("save-button").click();
   const announcements = page.getByTestId("announcements");
   await expect(announcements).toHaveText("Saved");
+  await page.goto("/home");
+  await app.$("mood-selector").getByRole("radio").first().click();
+  await expect(announcements).toHaveText("Saved");
   await page.goto("/chat");
   await app.$("new-conversation-fab").click();
   await app.$("message-input-field").fill("I had a long day");
