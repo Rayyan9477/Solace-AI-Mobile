@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
+exports[`thanks, takes up what was said, and gives next steps 1`] = `
 <View
   style={
     [
@@ -12,12 +12,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      [
-        {
-          "flex": 1,
-        },
-        undefined,
-      ],
+      undefined,
     ]
   }
   testID="assessment-results-screen"
@@ -36,815 +31,119 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
       ]
     }
   >
+    <View
+      style={
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
+      }
+      testID="page-header"
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "gap": 4,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              style={
+                [
+                  {
+                    "fontSize": 32,
+                    "letterSpacing": -0.4,
+                    "lineHeight": 38,
+                  },
+                  false,
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
+                  },
+                ]
+              }
+              testID="page-header-title"
+            >
+              Thank you
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
     <RCTScrollView
       contentContainerStyle={
         {
-          "paddingBottom": 120,
-          "paddingHorizontal": 24,
+          "alignSelf": "center",
+          "gap": 16,
+          "maxWidth": 560,
+          "paddingBottom": 16,
+          "paddingHorizontal": 20,
+          "width": "100%",
         }
       }
       showsVerticalScrollIndicator={false}
     >
       <View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "paddingHorizontal": 24,
-              "paddingTop": 8,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "height": 36,
-                "width": 36,
-              }
-            }
-          />
-          <Text
-            accessibilityRole="header"
-            style={
-              [
-                {
-                  "fontFamily": "FiraCode_500Medium",
-                  "fontSize": 12,
-                  "letterSpacing": 1.6,
-                  "textTransform": "uppercase",
-                },
-                {
-                  "color": "#F5F1EA",
-                },
-              ]
-            }
-          >
-            Your results
-          </Text>
-          <View
-            style={
-              {
-                "height": 36,
-                "width": 36,
-              }
-            }
-          />
-        </View>
         <Text
-          accessibilityLabel="Today"
-          accessibilityRole="text"
           style={
             [
               {
-                "fontSize": 11,
-                "lineHeight": 12,
+                "fontSize": 18,
+                "lineHeight": 27,
               },
               {
-                "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
+                "color": "#C7BEA9",
+                "fontFamily": "Inter_400Regular",
               },
               {
-                "marginTop": 24,
-                "textAlign": "center",
+                "color": "#EAE3D5",
               },
             ]
           }
+          testID="summary"
         >
-          [ TODAY ]
-        </Text>
-        <Text
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontFamily": "Fraunces_400Regular",
-                "fontSize": 30,
-                "lineHeight": 32,
-                "marginBottom": 16,
-                "paddingHorizontal": 24,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-        >
-          You're 
-          <Text
-            style={
-              {
-                "fontFamily": "Fraunces_400Regular_Italic",
-                "fontStyle": "italic",
-              }
-            }
-          >
-            doing okay
-          </Text>
-          .
+          You said you feel mostly low.
         </Text>
         <View
           style={
             [
               {
+                "overflow": "hidden",
+              },
+              {
+                "backgroundColor": "#0E1430",
                 "borderRadius": 24,
-                "overflow": "hidden",
               },
               {
-                "marginBottom": 16,
-              },
-            ]
-          }
-          testID="breakdown-section"
-        >
-          <ViewManagerAdapter_ExpoLinearGradient
-            colors={
-              [
-                1936429055,
-                1083950256,
-                0,
-              ]
-            }
-            endPoint={
-              [
-                1,
-                1,
-              ]
-            }
-            locations={
-              [
-                0,
-                0.4,
-                1,
-              ]
-            }
-            startPoint={
-              [
-                0,
-                0,
-              ]
-            }
-            style={
-              [
-                {
-                  "bottom": 0,
-                  "left": 0,
-                  "position": "absolute",
-                  "right": 0,
-                  "top": 0,
-                },
-                {
-                  "borderRadius": 24,
-                },
-              ]
-            }
-          />
-          <View
-            style={
-              [
-                {
-                  "overflow": "hidden",
-                },
-                {
-                  "borderRadius": 23,
-                  "margin": 1,
-                },
-              ]
-            }
-          >
-            <View
-              style={
-                {
-                  "padding": 20,
-                }
-              }
-            >
-              <Text
-                accessibilityRole="header"
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_500Medium",
-                      "fontSize": 14,
-                      "marginBottom": 16,
-                    },
-                    {
-                      "color": "#F5F1EA",
-                    },
-                  ]
-                }
-              >
-                How it breaks down
-              </Text>
-              <View
-                style={
-                  [
-                    {
-                      "width": "100%",
-                    },
-                    false,
-                  ]
-                }
-              >
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                      "marginBottom": 6,
-                    }
-                  }
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontFamily": "Inter_500Medium",
-                          "fontSize": 13,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                        },
-                      ]
-                    }
-                  >
-                    Mood
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Mood: going well"
-                  accessibilityRole="progressbar"
-                  accessibilityValue={
-                    {
-                      "max": 100,
-                      "min": 0,
-                      "now": 72,
-                    }
-                  }
-                  style={
-                    [
-                      {
-                        "backgroundColor": "rgba(255,255,255,0.04)",
-                        "overflow": "hidden",
-                        "width": "100%",
-                      },
-                      {
-                        "borderRadius": 2,
-                        "height": 4,
-                      },
-                      undefined,
-                    ]
-                  }
-                  testID="breakdown-bar-mood"
-                >
-                  <View
-                    style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "72%",
-                        },
-                      ]
-                    }
-                  >
-                    <ViewManagerAdapter_ExpoLinearGradient
-                      colors={
-                        [
-                          4288398512,
-                          4287276031,
-                        ]
-                      }
-                      endPoint={
-                        [
-                          1,
-                          0.5,
-                        ]
-                      }
-                      startPoint={
-                        [
-                          0,
-                          0.5,
-                        ]
-                      }
-                      style={
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        }
-                      }
-                    />
-                  </View>
-                </View>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_400Regular",
-                        "fontSize": 11,
-                        "marginTop": 6,
-                      },
-                      {
-                        "color": "#7C8AA6",
-                      },
-                    ]
-                  }
-                >
-                  Feeling balanced
-                </Text>
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "width": "100%",
-                    },
-                    {
-                      "marginTop": 16,
-                    },
-                  ]
-                }
-              >
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                      "marginBottom": 6,
-                    }
-                  }
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontFamily": "Inter_500Medium",
-                          "fontSize": 13,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                        },
-                      ]
-                    }
-                  >
-                    Stress
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Stress: up and down"
-                  accessibilityRole="progressbar"
-                  accessibilityValue={
-                    {
-                      "max": 100,
-                      "min": 0,
-                      "now": 58,
-                    }
-                  }
-                  style={
-                    [
-                      {
-                        "backgroundColor": "rgba(255,255,255,0.04)",
-                        "overflow": "hidden",
-                        "width": "100%",
-                      },
-                      {
-                        "borderRadius": 2,
-                        "height": 4,
-                      },
-                      undefined,
-                    ]
-                  }
-                  testID="breakdown-bar-stress"
-                >
-                  <View
-                    style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "58%",
-                        },
-                      ]
-                    }
-                  >
-                    <ViewManagerAdapter_ExpoLinearGradient
-                      colors={
-                        [
-                          4294223742,
-                          4293430106,
-                        ]
-                      }
-                      endPoint={
-                        [
-                          1,
-                          0.5,
-                        ]
-                      }
-                      startPoint={
-                        [
-                          0,
-                          0.5,
-                        ]
-                      }
-                      style={
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        }
-                      }
-                    />
-                  </View>
-                </View>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_400Regular",
-                        "fontSize": 11,
-                        "marginTop": 6,
-                      },
-                      {
-                        "color": "#7C8AA6",
-                      },
-                    ]
-                  }
-                >
-                  A bit elevated
-                </Text>
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "width": "100%",
-                    },
-                    {
-                      "marginTop": 16,
-                    },
-                  ]
-                }
-              >
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                      "marginBottom": 6,
-                    }
-                  }
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontFamily": "Inter_500Medium",
-                          "fontSize": 13,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                        },
-                      ]
-                    }
-                  >
-                    Sleep
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Sleep: going well"
-                  accessibilityRole="progressbar"
-                  accessibilityValue={
-                    {
-                      "max": 100,
-                      "min": 0,
-                      "now": 81,
-                    }
-                  }
-                  style={
-                    [
-                      {
-                        "backgroundColor": "rgba(255,255,255,0.04)",
-                        "overflow": "hidden",
-                        "width": "100%",
-                      },
-                      {
-                        "borderRadius": 2,
-                        "height": 4,
-                      },
-                      undefined,
-                    ]
-                  }
-                  testID="breakdown-bar-sleep"
-                >
-                  <View
-                    style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "81%",
-                        },
-                      ]
-                    }
-                  >
-                    <ViewManagerAdapter_ExpoLinearGradient
-                      colors={
-                        [
-                          4288398512,
-                          4287276031,
-                        ]
-                      }
-                      endPoint={
-                        [
-                          1,
-                          0.5,
-                        ]
-                      }
-                      startPoint={
-                        [
-                          0,
-                          0.5,
-                        ]
-                      }
-                      style={
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        }
-                      }
-                    />
-                  </View>
-                </View>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_400Regular",
-                        "fontSize": 11,
-                        "marginTop": 6,
-                      },
-                      {
-                        "color": "#7C8AA6",
-                      },
-                    ]
-                  }
-                >
-                  Sleeping well
-                </Text>
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "width": "100%",
-                    },
-                    {
-                      "marginTop": 16,
-                    },
-                  ]
-                }
-              >
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                      "marginBottom": 6,
-                    }
-                  }
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontFamily": "Inter_500Medium",
-                          "fontSize": 13,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                        },
-                      ]
-                    }
-                  >
-                    Social
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Social: up and down"
-                  accessibilityRole="progressbar"
-                  accessibilityValue={
-                    {
-                      "max": 100,
-                      "min": 0,
-                      "now": 62,
-                    }
-                  }
-                  style={
-                    [
-                      {
-                        "backgroundColor": "rgba(255,255,255,0.04)",
-                        "overflow": "hidden",
-                        "width": "100%",
-                      },
-                      {
-                        "borderRadius": 2,
-                        "height": 4,
-                      },
-                      undefined,
-                    ]
-                  }
-                  testID="breakdown-bar-social"
-                >
-                  <View
-                    style={
-                      [
-                        {
-                          "height": "100%",
-                          "overflow": "hidden",
-                        },
-                        {
-                          "borderRadius": 2,
-                        },
-                        {
-                          "width": "62%",
-                        },
-                      ]
-                    }
-                  >
-                    <ViewManagerAdapter_ExpoLinearGradient
-                      colors={
-                        [
-                          4294223742,
-                          4293430106,
-                        ]
-                      }
-                      endPoint={
-                        [
-                          1,
-                          0.5,
-                        ]
-                      }
-                      startPoint={
-                        [
-                          0,
-                          0.5,
-                        ]
-                      }
-                      style={
-                        {
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                        }
-                      }
-                    />
-                  </View>
-                </View>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_400Regular",
-                        "fontSize": 11,
-                        "marginTop": 6,
-                      },
-                      {
-                        "color": "#7C8AA6",
-                      },
-                    ]
-                  }
-                >
-                  Could connect more
-                </Text>
-              </View>
-            </View>
-          </View>
-        </View>
-        <View
-          style={
-            [
-              {
-                "borderWidth": 1,
-                "overflow": "hidden",
-                "position": "relative",
-              },
-              {
-                "borderColor": "rgba(255,255,255,0.06)",
-                "borderRadius": 20,
-              },
-              {
-                "marginBottom": 16,
                 "padding": 20,
               },
             ]
           }
           testID="recommendations-section"
         >
-          <View
-            style={
-              [
-                {
-                  "backgroundColor": "transparent",
-                },
-                [
-                  {
-                    "bottom": 0,
-                    "left": 0,
-                    "position": "absolute",
-                    "right": 0,
-                    "top": 0,
-                  },
-                  {
-                    "borderRadius": 20,
-                  },
-                ],
-              ]
-            }
-          >
-            <ViewManagerAdapter_ExpoBlurView
-              blurReductionFactor={4}
-              experimentalBlurMethod="none"
-              intensity={20}
-              style={
-                {
-                  "bottom": 0,
-                  "left": 0,
-                  "position": "absolute",
-                  "right": 0,
-                  "top": 0,
-                }
-              }
-              tint="dark"
-            />
-          </View>
-          <View
-            style={
-              [
-                {
-                  "bottom": 0,
-                  "left": 0,
-                  "position": "absolute",
-                  "right": 0,
-                  "top": 0,
-                },
-                {
-                  "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                  "borderRadius": 20,
-                },
-              ]
-            }
-          />
-          <View
-            pointerEvents="none"
-            style={
-              [
-                {
-                  "borderTopColor": "rgba(255,255,255,0.05)",
-                  "borderTopWidth": 1,
-                  "height": 1,
-                  "left": 0,
-                  "position": "absolute",
-                  "right": 0,
-                  "top": 0,
-                },
-                {
-                  "borderRadius": 20,
-                },
-              ]
-            }
-          />
           <View
             style={
               {
@@ -855,32 +154,63 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
           >
             <Text
               accessibilityRole="header"
+              aria-level={2}
               style={
                 [
                   {
-                    "fontFamily": "Inter_500Medium",
-                    "fontSize": 14,
-                    "marginBottom": 16,
+                    "fontSize": 22,
+                    "lineHeight": 28,
+                    "marginBottom": 8,
                   },
                   {
                     "color": "#F5F1EA",
+                    "fontFamily": "Fraunces_500Medium",
                   },
                 ]
               }
             >
-              What we suggest
+              What may help next
             </Text>
             <View
+              accessibilityLabel="Try a breath. 3 minutes."
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
                   "gap": 12,
-                  "minHeight": 48,
+                  "minHeight": 56,
+                  "opacity": 1,
                   "paddingVertical": 6,
                 }
               }
-              testID="rec-try-the-4-7-8-breathing-exercise"
             >
               <View
                 accessibilityElementsHidden={true}
@@ -892,72 +222,58 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                       "alignItems": "center",
                       "backgroundColor": "#D8EADF",
                       "borderRadius": 12,
-                      "height": 36,
+                      "height": 40,
                       "justifyContent": "center",
-                      "width": 36,
+                      "width": 40,
                     },
                     undefined,
                   ]
                 }
               >
+                <Text />
+              </View>
+              <View
+                style={
+                  {
+                    "flex": 1,
+                    "gap": 2,
+                  }
+                }
+              >
                 <Text
-                  accessibilityElementsHidden={true}
-                  accessibilityRole="none"
-                  allowFontScaling={false}
-                  aria-hidden={true}
-                  importantForAccessibility="no-hide-descendants"
-                  selectable={false}
                   style={
                     [
                       {
-                        "color": "#161D3D",
-                        "fontSize": 18,
+                        "fontSize": 16,
+                        "lineHeight": 23,
                       },
-                      undefined,
                       {
-                        "fontFamily": "ionicons",
-                        "fontStyle": "normal",
-                        "fontWeight": "normal",
+                        "color": "#F5F1EA",
+                        "fontFamily": "Inter_500Medium",
                       },
-                      {},
                     ]
                   }
                 >
-                  
+                  Try a breath
+                </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 14,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#C7BEA9",
+                        "fontFamily": "Inter_400Regular",
+                      },
+                    ]
+                  }
+                >
+                  3 minutes.
                 </Text>
               </View>
-              <Text
-                style={
-                  [
-                    {
-                      "flex": 1,
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 13,
-                      "marginHorizontal": 12,
-                    },
-                    {
-                      "color": "#F5F1EA",
-                    },
-                  ]
-                }
-              >
-                Try the 4-7-8 breathing exercise
-              </Text>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "FiraCode_400Regular",
-                      "fontSize": 11,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                4 min
-              </Text>
+              <Text />
             </View>
             <View
               style={
@@ -965,11 +281,10 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   "alignItems": "center",
                   "flexDirection": "row",
                   "gap": 12,
-                  "minHeight": 48,
+                  "minHeight": 56,
                   "paddingVertical": 6,
                 }
               }
-              testID="rec-journal-about-your-stressors"
             >
               <View
                 accessibilityElementsHidden={true}
@@ -981,178 +296,70 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                       "alignItems": "center",
                       "backgroundColor": "#D8EADF",
                       "borderRadius": 12,
-                      "height": 36,
+                      "height": 40,
                       "justifyContent": "center",
-                      "width": 36,
+                      "width": 40,
                     },
                     undefined,
                   ]
                 }
               >
-                <Text
-                  accessibilityElementsHidden={true}
-                  accessibilityRole="none"
-                  allowFontScaling={false}
-                  aria-hidden={true}
-                  importantForAccessibility="no-hide-descendants"
-                  selectable={false}
-                  style={
-                    [
-                      {
-                        "color": "#161D3D",
-                        "fontSize": 18,
-                      },
-                      undefined,
-                      {
-                        "fontFamily": "ionicons",
-                        "fontStyle": "normal",
-                        "fontWeight": "normal",
-                      },
-                      {},
-                    ]
-                  }
-                >
-                  
-                </Text>
+                <Text />
               </View>
-              <Text
-                style={
-                  [
-                    {
-                      "flex": 1,
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 13,
-                      "marginHorizontal": 12,
-                    },
-                    {
-                      "color": "#F5F1EA",
-                    },
-                  ]
-                }
-              >
-                Journal about your stressors
-              </Text>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "FiraCode_400Regular",
-                      "fontSize": 11,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                10 min
-              </Text>
-            </View>
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "gap": 12,
-                  "minHeight": 48,
-                  "paddingVertical": 6,
-                }
-              }
-              testID="rec-talk-to-solace-about-work"
-            >
               <View
-                accessibilityElementsHidden={true}
-                aria-hidden={true}
-                importantForAccessibility="no-hide-descendants"
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#D8EADF",
-                      "borderRadius": 12,
-                      "height": 36,
-                      "justifyContent": "center",
-                      "width": 36,
-                    },
-                    undefined,
-                  ]
+                  {
+                    "flex": 1,
+                    "gap": 2,
+                  }
                 }
               >
                 <Text
-                  accessibilityElementsHidden={true}
-                  accessibilityRole="none"
-                  allowFontScaling={false}
-                  aria-hidden={true}
-                  importantForAccessibility="no-hide-descendants"
-                  selectable={false}
                   style={
                     [
                       {
-                        "color": "#161D3D",
-                        "fontSize": 18,
+                        "fontSize": 16,
+                        "lineHeight": 23,
                       },
-                      undefined,
                       {
-                        "fontFamily": "ionicons",
-                        "fontStyle": "normal",
-                        "fontWeight": "normal",
+                        "color": "#F5F1EA",
+                        "fontFamily": "Inter_500Medium",
                       },
-                      {},
                     ]
                   }
                 >
-                  
+                  Tell someone
+                </Text>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontSize": 14,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#C7BEA9",
+                        "fontFamily": "Inter_400Regular",
+                      },
+                    ]
+                  }
+                >
+                  A friend.
                 </Text>
               </View>
-              <Text
-                style={
-                  [
-                    {
-                      "flex": 1,
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 13,
-                      "marginHorizontal": 12,
-                    },
-                    {
-                      "color": "#F5F1EA",
-                    },
-                  ]
-                }
-              >
-                Talk to Solace about work
-              </Text>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "FiraCode_400Regular",
-                      "fontSize": 11,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                Now
-              </Text>
             </View>
           </View>
         </View>
         <Text
-          accessibilityRole="text"
           style={
             [
               {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 11,
-                "lineHeight": 16,
-                "marginTop": 12,
-                "paddingHorizontal": 16,
-                "textAlign": "center",
+                "fontSize": 14,
+                "lineHeight": 20,
               },
               {
-                "color": "#7C8AA6",
+                "color": "#C7BEA9",
+                "fontFamily": "Inter_400Regular",
               },
             ]
           }
@@ -1164,20 +371,15 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
     </RCTScrollView>
     <View
       style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "paddingBottom": 24,
-            "paddingHorizontal": 24,
-            "paddingTop": 12,
-            "position": "absolute",
-            "right": 0,
-          },
-          {
-            "backgroundColor": "#040818",
-          },
-        ]
+        {
+          "alignSelf": "center",
+          "gap": 4,
+          "maxWidth": 480,
+          "paddingBottom": 8,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+          "width": "100%",
+        }
       }
     >
       <View
@@ -1222,8 +424,8 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               "borderWidth": 0,
               "flexDirection": "row",
               "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
+              "minHeight": 52,
+              "paddingHorizontal": 24,
               "width": "100%",
             },
             {},
@@ -1257,7 +459,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               [
                 {
                   "color": "#040818",
-                  "fontSize": 16,
+                  "fontSize": 18,
                   "fontWeight": "600",
                   "textAlign": "center",
                 },

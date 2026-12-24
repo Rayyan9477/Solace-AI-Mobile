@@ -10,9 +10,10 @@ import { AssessmentIntroScreen } from "../../features/assessment/screens/Assessm
 import { AssessmentQuestionScreen } from "../../features/assessment/screens/AssessmentQuestionScreen";
 import { AssessmentResultsScreen } from "../../features/assessment/screens/AssessmentResultsScreen";
 import {
-  calculateSolaceScore,
-  type AssessmentAnswers,
-} from "../../features/assessment/utils/scoreCalculator";
+  whatToSay,
+  type NextStep,
+  type Said,
+} from "../../features/assessment/utils/whatToSay";
 import type { AssessmentParamList } from "../../shared/types/navigation";
 import { useWriteFailureToast } from "../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../providers/RepositoryProvider";
@@ -24,136 +25,77 @@ type Props<Route extends keyof AssessmentParamList> = NativeStackScreenProps<
   Route
 >;
 
-const CHECK_SCORE_KEY = "solaceScore";
+/** Where a score was kept until December 2026. Deleted when met. */
+export const OLD_SCORE_KEY = "solaceScore";
 /** When it was done last, in milliseconds. */
 export const CHECKED_AT_KEY = "solaceScoreAt";
 
-/**
- * One assessment question, plus the mapping from its own option vocabulary
- * into the scoring model's.
- *
- * That mapping is the point of this type. The questions and
- * {@link calculateSolaceScore} were written with different vocabularies — the
- * questions offer "good"/"stressed"/"weekly", the scorer expects
- * "happy"/"sad"/"often" — so simply forwarding the chosen option id would have
- * scored 0 for almost every answer even after the answers were threaded
- * through. Declaring `field` and `values` beside the options makes the two
- * impossible to drift apart.
- */
 interface AssessmentQuestionConfig {
   readonly question: string;
-  /** Which {@link AssessmentAnswers} field the chosen option fills. */
-  readonly field: keyof AssessmentAnswers;
+  /** What the chosen option says something about. */
+  readonly field: keyof Said;
   readonly options: readonly { id: string; label: string }[];
-  /** Option id → value written into `field`. */
-  readonly values: Readonly<Record<string, string | number>>;
 }
 
 const ASSESSMENT_QUESTIONS: readonly AssessmentQuestionConfig[] = [
   {
     question: "What's your primary concern right now?",
-    // Captured for later personalisation, not scored: "what brings you here"
-    // routes content, it does not measure severity.
-    field: "primaryConcern",
+    field: "concern",
     options: [
       { id: "anxiety", label: "Anxiety" },
       { id: "low-mood", label: "Low mood" },
       { id: "sleep", label: "Sleep difficulties" },
       { id: "focus", label: "Focus and clarity" },
     ],
-    values: {
-      anxiety: "anxiety",
-      "low-mood": "low-mood",
-      sleep: "sleep",
-      focus: "focus",
-    },
   },
   {
     question: "How have you been feeling lately?",
-    field: "moodLevel",
+    field: "mood",
     options: [
       { id: "good", label: "Mostly good" },
       { id: "neutral", label: "Neutral" },
       { id: "stressed", label: "Stressed" },
       { id: "low", label: "Low mood" },
     ],
-    values: {
-      good: "happy",
-      neutral: "neutral",
-      stressed: "sad",
-      low: "depressed",
-    },
   },
   {
     question: "How would you describe your current mental state?",
-    // Mapped onto the scorer's existing sadness-frequency weights rather than
-    // inventing new ones. The mapping itself is a clinical judgement and is
-    // on the list for the licensed-clinician review.
-    field: "sadnessFrequency",
+    field: "state",
     options: [
       { id: "steady", label: "Mostly steady" },
       { id: "mixed", label: "Mixed throughout the day" },
       { id: "low", label: "Mostly low" },
     ],
-    values: { steady: "rarely", mixed: "sometimes", low: "often" },
   },
   {
     question: "How often have you felt overwhelmed in the last two weeks?",
-    field: "stressLevel",
+    field: "overwhelmed",
     options: [
       { id: "rare", label: "Rarely" },
       { id: "sometimes", label: "Sometimes" },
       { id: "often", label: "Often" },
       { id: "daily", label: "Nearly every day" },
     ],
-    values: { rare: 2, sometimes: 3, often: 4, daily: 5 },
   },
   {
     question: "How often do you exercise?",
-    field: "exerciseFrequency",
+    field: "exercise",
     options: [
       { id: "daily", label: "Daily" },
       { id: "weekly", label: "A few times a week" },
       { id: "rarely", label: "Rarely" },
       { id: "never", label: "Never" },
     ],
-    values: {
-      daily: "daily",
-      weekly: "often",
-      rarely: "rarely",
-      never: "never",
-    },
   },
 ];
 
-/** Chosen option id per 1-based question step. */
+/** Chosen option id per 1-based question step, empty where it was skipped. */
 type AssessmentSelections = Readonly<Record<number, string>>;
 
-/**
- * Translate the user's option choices into the scorer's answer shape.
- *
- * @param selections - option id per 1-based step
- * @returns answers ready for {@link calculateSolaceScore}
- */
-function answersFrom(selections: AssessmentSelections): AssessmentAnswers {
-  const answers: Record<string, string | number> = {};
-  ASSESSMENT_QUESTIONS.forEach((config, index) => {
-    const chosen = selections[index + 1];
-    if (chosen === undefined) return;
-    const value = config.values[chosen];
-    if (value === undefined) return;
-    answers[config.field] = value;
-  });
-  return answers as AssessmentAnswers;
-}
-
-/** Other answers can raise the total, but not make this any less true. */
-const soundsLow = ({ moodLevel, sadnessFrequency, stressLevel }: AssessmentAnswers): boolean =>
-  moodLevel === "sad" ||
-  moodLevel === "depressed" ||
-  sadnessFrequency === "often" ||
-  sadnessFrequency === "always" ||
-  stressLevel === 5;
+const saidBy = (selections: AssessmentSelections): Said =>
+  Object.fromEntries(
+    ASSESSMENT_QUESTIONS.map(({ field }, index) => [field, selections[index + 1] || undefined]),
+  );
 
 /** The same pages are part of two flows, and what is around them differs. */
 type Go = (navigation: NavigationProp<ParamListBase>) => void;
@@ -165,6 +107,8 @@ interface AssessmentState {
   readonly onLeave: Go;
   /** After the result, or without one. */
   readonly onNext: Go;
+  /** Goes where a suggestion says. Left out while setting up. */
+  readonly onStep?: (navigation: NavigationProp<ParamListBase>, step: NextStep) => void;
 }
 
 /**
@@ -188,7 +132,8 @@ export function AssessmentProvider({
   children,
   onLeave,
   onNext,
-}: Pick<AssessmentState, "onLeave" | "onNext"> & {
+  onStep,
+}: Pick<AssessmentState, "onLeave" | "onNext" | "onStep"> & {
   children: React.ReactNode;
 }): React.ReactElement {
   const [selections, setSelections] = useState<AssessmentSelections>({});
@@ -196,8 +141,8 @@ export function AssessmentProvider({
     setSelections((prev) => ({ ...prev, [step]: optionId }));
   }, []);
   const value = React.useMemo(
-    () => ({ onLeave, onNext, select, selections }),
-    [onLeave, onNext, select, selections],
+    () => ({ onLeave, onNext, onStep, select, selections }),
+    [onLeave, onNext, onStep, select, selections],
   );
   return (
     <AssessmentContext.Provider value={value}>
@@ -240,39 +185,31 @@ export function AssessmentQuestionRoute({
     if (hasLostAnswers) navigation.replace("AssessmentIntro");
   }, [hasLostAnswers, navigation]);
 
+  // An empty choice is a question skipped, and still a step taken.
+  const goOn = (chosen: string): void => {
+    select(currentStep, chosen);
+    if (currentStep >= totalSteps) {
+      // What is said is worked out there. In the address the answers would end
+      // up in the browser's history.
+      navigation.replace("AssessmentResults");
+      return;
+    }
+    // `push`, not `navigate`: navigating to a route name already on the stack
+    // updates its params instead of adding an entry, and Back would jump
+    // straight out of the questions.
+    navigation.push("AssessmentQuestion", { currentStep: currentStep + 1 });
+  };
+
   return (
     <AssessmentQuestionScreen
       currentStep={currentStep}
       totalSteps={totalSteps}
       question={config.question}
       options={config.options as { id: string; label: string }[]}
-      selectedId={selections[currentStep]}
+      selectedId={selections[currentStep] || undefined}
       onBack={() => navigation.goBack()}
-      onContinue={(answerId) => {
-        // `select` lands on the next render, so merge here — the final step
-        // scores immediately and would otherwise miss the last answer.
-        const chosen = answerId ?? selections[currentStep];
-        if (chosen !== undefined) select(currentStep, chosen);
-        const merged =
-          chosen === undefined
-            ? selections
-            : { ...selections, [currentStep]: chosen };
-
-        if (currentStep >= totalSteps) {
-          // The score is worked out again there. In the address it would end
-          // up in the browser's history.
-          navigation.replace("AssessmentResults");
-          return;
-        }
-
-        // `push`, not `navigate`: navigating to a route name already on the
-        // stack updates its params instead of adding an entry, so all five
-        // questions shared one entry and Back jumped straight out of the
-        // questionnaire to the intro.
-        navigation.push("AssessmentQuestion", {
-          currentStep: currentStep + 1,
-        });
-      }}
+      onSkip={() => goOn("")}
+      onContinue={(answerId) => goOn(answerId ?? "")}
     />
   );
 }
@@ -283,61 +220,47 @@ export function AssessmentResultsRoute({
   const { settings, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const { openSupport } = useCrisisCheck(navigation);
-  const { onNext, selections } = useAssessment();
+  const { onNext, onStep, selections } = useAssessment();
 
-  // One source of truth: score, breakdown and recommendations all come from
-  // the same answers. Previously the score came from a route param while the
-  // breakdown and recommendations came from `calculateSolaceScore({})`, so a
-  // high scorer was still shown the base breakdown and the "unstable" advice.
-  const answers = answersFrom(selections);
-  const result = calculateSolaceScore(answers);
-  const isLow = soundsLow(answers);
-  // Not after a reload: the answers are gone, and the score is saved already.
-  const answered = Object.keys(selections).length > 0;
-  const { score } = result;
-  const category =
-    score >= 70 ? "healthy" : score >= 40 ? "unstable" : "critical";
+  // Not after a reload: the answers are gone.
+  const hasAnswers = Object.keys(selections).length > 0;
+  const hasSaidSomething = Object.values(selections).some(Boolean);
+  const { needsSomeone, steps, summary } = whatToSay(saidBy(selections));
 
-  // Sprint 11: persist the score the moment we render the results so the
-  // value survives an app restart. Phase 1.6: a rejected write no longer
-  // vanishes — Home reads this key back for its score tile, so losing it
-  // silently means the user's assessment result quietly disappears at the
-  // next launch with nothing to explain it.
   React.useEffect(() => {
-    if (!answered) onNext(navigation);
+    if (!hasAnswers) onNext(navigation);
     // Once: `onNext` leaves this page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [answered]);
+  }, [hasAnswers]);
   React.useEffect(() => {
-    if (!isReady || !answered) return;
+    if (!isReady || !hasSaidSomething) return;
     void Promise.all([
-      settings.set({ key: CHECK_SCORE_KEY, value: String(score) }),
       settings.set({ key: CHECKED_AT_KEY, value: String(Date.now()) }),
-    ])
-      .catch((error: unknown) => {
-        reportWriteFailure({
-          operation: "settings.set",
-          error,
-          message:
-            "We couldn't save your result. It's shown below, but it may not be here next time.",
-          context: { key: CHECK_SCORE_KEY },
-        });
+      settings.delete(OLD_SCORE_KEY),
+    ]).catch((error: unknown) => {
+      reportWriteFailure({
+        operation: "settings.set",
+        error,
+        message:
+          "We couldn't save that you answered. What may help is shown below all the same.",
+        context: { key: CHECKED_AT_KEY },
       });
-  }, [answered, isReady, reportWriteFailure, score, settings]);
+    });
+  }, [hasSaidSomething, isReady, reportWriteFailure, settings]);
 
-  if (!answered) return <ScreenSkeleton testID="assessment-results-skeleton" />;
+  if (!hasAnswers) return <ScreenSkeleton testID="assessment-results-skeleton" />;
 
   return (
     <>
       <AssessmentResultsScreen
-        // Someone who says they feel low is not told that they are doing okay.
-        category={isLow ? "critical" : category}
-        breakdown={result.breakdown}
-        recommendations={result.recommendations}
+        summary={summary}
+        steps={steps.map((step) => ({
+          ...step,
+          onPress:
+            onStep && step.kind !== "someone" ? () => onStep(navigation, step) : undefined,
+        }))}
         onContinue={() => onNext(navigation)}
-        onCrisisSupport={
-          category === "critical" || isLow ? openSupport : undefined
-        }
+        onCrisisSupport={needsSomeone ? openSupport : undefined}
       />
       {failureToast}
     </>

@@ -43,12 +43,6 @@ describe("AssessmentIntroScreen", () => {
     expect(getByTestId("meta-chip-optional")).toBeTruthy();
   });
 
-  // 4. Bracket label, called what Home calls it
-  it("says what the questions are about", () => {
-    const { getByText } = render(<AssessmentIntroScreen {...defaultProps} />);
-    expect(getByText(/\[\s*HOW YOU ARE DOING\s*\]/i)).toBeTruthy();
-  });
-
   // 5. Begin button calls onStart
   it("calls onStart when the Begin button is pressed", () => {
     const { getByTestId } = render(<AssessmentIntroScreen {...defaultProps} />);
@@ -99,14 +93,6 @@ describe("AssessmentIntroScreen", () => {
     expect(getByTestId("meta-chips")).toBeTruthy();
   });
 
-  // 12. Hero icon renders
-  it("renders the hero shield-check icon tile", () => {
-    const { getByTestId } = render(
-      <AssessmentIntroScreen {...defaultProps} />,
-    );
-    expect(getByTestId("hero-icon", { includeHiddenElements: true })).toBeTruthy();
-  });
-
   // 13. Back button a11y
   it("back button has correct accessibilityRole and label", () => {
     const { getByTestId } = render(<AssessmentIntroScreen {...defaultProps} />);
@@ -133,10 +119,10 @@ describe("AssessmentIntroScreen", () => {
   });
 
   // 16. Meta chip labels present
-  it("displays chip labels: About a minute, Stays on this device, Optional questions", () => {
+  it("displays chip labels: About a minute, Stays on this device, Every question can be skipped", () => {
     const { getByText } = render(<AssessmentIntroScreen {...defaultProps} />);
     expect(getByText("About a minute")).toBeTruthy();
     expect(getByText("Stays on this device")).toBeTruthy();
-    expect(getByText("Optional questions")).toBeTruthy();
+    expect(getByText("Every question can be skipped")).toBeTruthy();
   });
 });
