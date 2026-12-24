@@ -5,7 +5,8 @@ export async function handOverFile(name: string, json: string): Promise<void> {
   link.href = url;
   link.download = name;
   link.click();
-  URL.revokeObjectURL(url);
+  // Safari reads it only a moment later.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /** The browser keeps no copy. */

@@ -78,3 +78,12 @@ it("at any step of a thought record, once", async () => {
   fireEvent.press(view.getByTestId("next-step-button"));
   expect(await view.findByText("help is here")).toBeTruthy();
 });
+
+it("also when the words are thrown away, once, before anyone leaves", async () => {
+  const view = await open(JournalStack, "CreateJournalEntry");
+  fireEvent.changeText(await view.findByTestId("body-input"), WORDS);
+  fireEvent.press(view.getByTestId("close-button"));
+  fireEvent.press(await view.findByText("Don't save"));
+  expect(await view.findByText("help is here")).toBeTruthy();
+  expect(await repos.journal.list()).toEqual([]);
+});

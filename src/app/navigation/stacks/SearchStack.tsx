@@ -21,6 +21,8 @@ import {
   type SearchCategory,
   type SearchResultType,
 } from "../../../features/search/screens/SearchResultsScreen";
+import { detectCrisisSignals } from "../../../features/chat/services/crisisClassifier";
+import { useCrisisCheck } from "../useCrisisCheck";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { JournalEntry } from "../../../shared/data/types";
 import { searchContent } from "../../../shared/services/search/searchService";
@@ -30,12 +32,19 @@ import { useStoredData } from "../useStoredData";
 
 const Stack = createNativeStackNavigator<SearchStackParamList>();
 
+/** Someone may be looking for help here, or for an old entry about it. */
+const looksForHelp = (query: string): boolean =>
+  /suicid|self.?harm|crisis|hotline|helpline|988/i.test(query) ||
+  detectCrisisSignals(query).matched;
+
 function SearchResultsRoute({ navigation }: any): React.ReactElement {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<SearchCategory>("all");
   const entries = useStoredData<readonly JournalEntry[]>(({ journal }) =>
     journal.list(),
   );
+
+  const { openSupport } = useCrisisCheck(navigation);
 
   const results = React.useMemo(
     () => searchContent(query, { journal: entries ?? [] }),
@@ -68,6 +77,7 @@ function SearchResultsRoute({ navigation }: any): React.ReactElement {
       onQueryChange={setQuery}
       onCategoryChange={setCategory}
       onResultPress={handleResultPress}
+      onCrisisSupport={looksForHelp(query) ? openSupport : undefined}
     />
   );
 }

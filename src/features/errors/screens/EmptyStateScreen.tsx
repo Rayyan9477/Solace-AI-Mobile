@@ -75,7 +75,7 @@ export interface EmptyStateScreenProps {
 
 // ─── Defaults ────────────────────────────────────────────────────────────────
 
-const DEFAULT_PROMPTS: readonly string[] = [
+export const DEFAULT_PROMPTS: readonly string[] = [
   "How are you feeling right now?",
   "What's one small win from today?",
   "What's weighing on your mind?",

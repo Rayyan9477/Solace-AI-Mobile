@@ -136,6 +136,10 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const [isAway, setIsAway] = React.useState(false);
   /** Crisis support, in front of the lock. */
   const [isHelpOpen, setIsHelpOpen] = React.useState(isAtCrisisPage);
+  const coverNow = React.useCallback((): void => {
+    setIsHelpOpen(isAtCrisisPage());
+    setIsLocked(true);
+  }, []);
   /** What was remembered about this person's lock, once it has been read. */
   const [remembered, setRemembered] = React.useState<{ who: string; isOn: boolean } | null>(null);
   /** Counts up when another tab switched the lock on or off. */
@@ -214,7 +218,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
     if (!isAuthenticated) return undefined;
     const opened = openTabChannel<TabMessage>("solace.lock", (message) => {
       if (message.who !== who) return;
-      if (message.type === "lockNow") setIsLocked(true);
+      if (message.type === "lockNow") coverNow();
       else setChanges((count) => count + 1);
     });
     channel.current = opened;
@@ -237,7 +241,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
         leftAt ??= Date.now();
         return;
       }
-      if (leftAt !== null && Date.now() - leftAt >= LOCK_AFTER_MS) setIsLocked(true);
+      if (leftAt !== null && Date.now() - leftAt >= LOCK_AFTER_MS) coverNow();
       leftAt = null;
     });
     return () => subscription.remove();
@@ -259,7 +263,7 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
     () => ({
       isOn,
       lockNow: () => {
-        setIsLocked(true);
+        coverNow();
         channel.current?.post({ type: "lockNow", who });
       },
       setUseBiometrics: async (use) => {
@@ -290,9 +294,6 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const showLock = isOn && isLocked;
   // Phones show the last picture of the app when switching between apps.
   const isCovered = showLock || isWaiting || (isOn && isAway && Platform.OS !== "web");
-  React.useEffect(() => {
-    if (isCovered) setIsHelpOpen(isAtCrisisPage());
-  }, [isCovered]);
 
   return (
     <LockContext.Provider value={value}>

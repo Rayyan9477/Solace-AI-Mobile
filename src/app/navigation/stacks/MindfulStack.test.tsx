@@ -19,6 +19,7 @@ import { createAudioPlayer } from "expo-audio";
 
 import { closeDatabase } from "@/shared/data/db";
 import { renderWithRepos } from "@/test/renderWithRepos";
+import { noteHelpOpened } from "../../recentCrisis";
 import { MindfulStack } from "./MindfulStack";
 
 /** Mount the stack straight onto the player for `sessionId`. */
@@ -122,6 +123,33 @@ describe("MindfulStack — a practice is saved", () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  const complete = (sessionTitle: string, databaseName: string) =>
+    renderWithRepos(<MindfulStack />, {
+      databaseName,
+      navigationState: {
+        index: 0,
+        routes: [
+          { name: "SessionComplete", params: { isSaved: true, sessionMinutes: 5, sessionTitle } },
+        ],
+      },
+    });
+
+  it("praises nobody who looked for help a short while ago", async () => {
+    noteHelpOpened();
+    const view = await complete("Body scan", "quiet.db");
+    expect(await view.findByText(/You completed the Body scan/)).toBeTruthy();
+    expect(view.queryByText(/well done/i)).toBeNull();
+    expect(view.queryByTestId("stat-streak")).toBeNull();
+    jest.spyOn(Date, "now").mockReturnValue(Date.now() + 3 * 60 * 60 * 1000);
+    expect(await (await complete("Body scan", "later.db")).findByText(/well done/i)).toBeTruthy();
+    jest.mocked(Date.now).mockRestore();
+  });
+
+  it("shows no words that only an address made up", async () => {
+    const view = await complete("nothing, you are worthless", "crafted.db");
+    expect(await view.findByText(/You completed the practice/)).toBeTruthy();
   });
 
   it("congratulates nobody who only opened the address", async () => {

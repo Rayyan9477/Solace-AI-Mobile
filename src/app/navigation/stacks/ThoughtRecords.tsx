@@ -152,7 +152,11 @@ export function ThoughtRecordRoute({
   }, [record]);
   const isSaving = React.useRef(false);
   const { check } = useCrisisCheck(navigation);
-  const { dialog, leave } = useUnsavedGuard(navigation, !isSameRecord(draft, record ?? EMPTY));
+  const { dialog, leave } = useUnsavedGuard(
+    navigation,
+    !isSameRecord(draft, record ?? EMPTY),
+    () => check(draft[FIELD_BY_STEP[step]]),
+  );
 
   const finish = (): void => leave(() => navigation.navigate("ThoughtRecords"));
   const save = async (): Promise<void> => {

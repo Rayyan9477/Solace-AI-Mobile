@@ -91,6 +91,8 @@ export const EMPTY_SEARCH_RESULTS: SearchResults = {
 };
 
 export interface SearchResultsScreenProps {
+  /** Set when the words look like someone needs a person, not an entry. */
+  onCrisisSupport?: () => void;
   /** The live query. Empty string means nothing has been searched yet. */
   query?: string;
   /** Results for `query`. Absent is treated the same as empty. */
@@ -191,6 +193,7 @@ function ResultRow({
 // ---------------------------------------------------------------------------
 
 export function SearchResultsScreen({
+  onCrisisSupport,
   query = "",
   results = EMPTY_SEARCH_RESULTS,
   selectedCategory = "all",
@@ -323,6 +326,20 @@ export function SearchResultsScreen({
               {`${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`}
             </BracketLabel>
           </View>
+        ) : null}
+
+        {onCrisisSupport ? (
+          <TouchableOpacity
+            testID="search-crisis-link"
+            onPress={onCrisisSupport}
+            accessibilityRole="button"
+            style={[styles.crisisLink, { borderColor: palette.peach[300] }]}
+          >
+            <AppIcon name="phone" size={18} color={palette.peach[300]} />
+            <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}>
+              Talk to someone now
+            </Text>
+          </TouchableOpacity>
         ) : null}
 
         {/* Category tabs */}

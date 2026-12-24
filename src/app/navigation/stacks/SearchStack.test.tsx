@@ -90,6 +90,14 @@ describe("SearchStack — real search", () => {
     expect(queryByText("Riverside")).toBeNull();
   });
 
+  it("offers a person to someone who searches for help", async () => {
+    const view = await renderWithRepos(<SearchStack />, { databaseName: "search_help.db" });
+    fireEvent.changeText(await view.findByTestId("search-input"), "sleep");
+    expect(view.queryByTestId("search-crisis-link")).toBeNull();
+    fireEvent.changeText(view.getByTestId("search-input"), "suicide");
+    expect(view.getByTestId("search-crisis-link")).toBeTruthy();
+  });
+
   it("returns to the idle prompt when the query is cleared", async () => {
     const { getByTestId } = await renderWithRepos(<SearchStack />, {
       databaseName: "searchstack_clear.db",

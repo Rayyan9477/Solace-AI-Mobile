@@ -48,6 +48,8 @@ export interface SessionCompleteScreenProps {
   totalMinutes: number;
   /** Days in a row with a practice. */
   streakDays: number;
+  /** Someone looked for help a short while ago: no praise, no figures. */
+  isQuiet?: boolean;
   /** Practices finished so far. */
   sessionCount: number;
   onClose: () => void;
@@ -67,6 +69,7 @@ export function SessionCompleteScreen({
   isSaved = true,
   totalMinutes,
   streakDays,
+  isQuiet = false,
   sessionCount,
   onClose,
   onCheckIn,
@@ -199,9 +202,11 @@ export function SessionCompleteScreen({
           </View>
         </View>
 
+        {isQuiet ? null : (
         <BracketLabel variant="sage" style={styles.wellDone}>
           Well done
         </BracketLabel>
+        )}
 
         <Text
           testID="hero-title"
@@ -234,6 +239,7 @@ export function SessionCompleteScreen({
         </Text>
 
         {/* Stats grid */}
+        {isQuiet ? null : (
         <View style={styles.statsRow} accessibilityRole="text">
           <GlassCard radius={16} style={styles.statCard} testID="stat-total">
             <Text
@@ -288,6 +294,7 @@ export function SessionCompleteScreen({
             </BracketLabel>
           </GlassCard>
         </View>
+        )}
       </View>
 
       {/* Bottom CTAs */}

@@ -27,8 +27,14 @@ export interface UnsavedGuard {
  * button of a browser, and closing or reloading its tab.
  *
  * @param isDirty - there is something that is not saved
+ * @param holdsBack - asked when someone is about to throw it away; true keeps
+ *   them here this once. For words that sound like a crisis, where help opens.
  */
-export function useUnsavedGuard(navigation: unknown, isDirty: boolean): UnsavedGuard {
+export function useUnsavedGuard(
+  navigation: unknown,
+  isDirty: boolean,
+  holdsBack: () => boolean = () => false,
+): UnsavedGuard {
   const { dispatch, goBack, isFocused } = navigation as Navigation;
   const { palette } = useTheme();
   /** How they wanted to leave when the question came up. */
@@ -70,7 +76,7 @@ export function useUnsavedGuard(navigation: unknown, isDirty: boolean): UnsavedG
           label: "Don't save",
           onPress: () => {
             setAsking(null);
-            leave(asking ?? undefined);
+            if (!holdsBack()) leave(asking ?? undefined);
           },
           variant: "secondary",
         },

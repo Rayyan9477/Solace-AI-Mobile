@@ -23,6 +23,7 @@ import { CrisisSupportScreen } from "../../../features/crisis/screens/CrisisSupp
 import { EmergencyContactScreen } from "../../../features/crisis/screens/EmergencyContactScreen";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useAuth } from "../../AuthContext";
+import { noteHelpOpened } from "../../recentCrisis";
 import { useStoredData } from "../useStoredData";
 import { closeFlow } from "../closeFlow";
 import type {
@@ -71,6 +72,7 @@ function useDialing(): {
   numberToDial?: NumberToDial;
   dial: (url: string, dialable: Pick<NumberToDial, "resource" | "number" | "instruction">) => void;
 } {
+  React.useEffect(noteHelpOpened, []);
   const [shown, setShown] = React.useState<NumberToDial>();
   const dial = (
     url: string,

@@ -19,6 +19,16 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
     marginTop: 18,
   },
+  crisisLink: {
+    alignItems: "center",
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 12,
+    minHeight: 48,
+    paddingHorizontal: 16,
+  },
   filterRow: {
     marginBottom: 16,
     marginTop: 12,

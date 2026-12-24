@@ -16,6 +16,7 @@ import { formatDay } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { ScreenSkeleton } from "../ScreenSkeleton";
+import { wasHelpOpened } from "../../recentCrisis";
 import { useAccountProfile } from "../useAccountProfile";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -152,7 +153,7 @@ export function SessionSummaryRoute({
       <SessionSummaryScreen
         firstName={profile?.name?.split(" ")[0]}
         when={`${formatDay(facts.startedAt)} · ${minutesLabel(facts.endedAt - facts.startedAt)}`}
-        hadCrisis={facts.hadCrisis || isNoteAlarming}
+        hadCrisis={facts.hadCrisis || isNoteAlarming || wasHelpOpened(facts.startedAt)}
         practised={practised}
         nextSteps={[
           {

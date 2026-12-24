@@ -41,7 +41,7 @@ import type { JournalEntry as DetailJournalEntry } from "../../../features/journ
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
-import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
+import { DEFAULT_PROMPTS, EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { ConfirmDelete } from "../ConfirmDelete";
@@ -101,7 +101,8 @@ function TextJournalComposerScreenAdapter({
   const [draft, setDraft] = useState<Draft>({
     ...EMPTY_DRAFT,
     // A suggested prompt becomes the title, which can still be changed.
-    title: (route.params as any)?.prompt ?? "",
+    // Only ours: an address can hold anything, also words put into someone's mouth.
+    title: DEFAULT_PROMPTS.find((one) => one === (route.params as any)?.prompt) ?? "",
   });
   /**
    * The newest text, also before the page has been drawn with it. Pressing
@@ -117,8 +118,10 @@ function TextJournalComposerScreenAdapter({
   const [createdAt, setCreatedAt] = useState<number>();
   const [isMissing, setIsMissing] = useState(false);
   const [isTooEmpty, setIsTooEmpty] = useState(false);
-  const { openSupport } = useCrisisCheck(navigation);
-  const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored));
+  const { check, openSupport } = useCrisisCheck(navigation);
+  const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored), () =>
+    check(latest.current.title, latest.current.body),
+  );
   /** Pressed twice is still one entry. */
   const isSaving = React.useRef(false);
   const [hydrated, setHydrated] = useState(!editingId);

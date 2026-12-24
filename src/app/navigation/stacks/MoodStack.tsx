@@ -109,7 +109,11 @@ function MoodSelectorRoute({
     setSelectedInfluences([...(entry.influences ?? [])]);
     setNote(entry.note ?? "");
   }, [entry]);
-  const { dialog, leave } = useUnsavedGuard(navigation, note.trim() !== (entry?.note ?? ""));
+  const { dialog, leave } = useUnsavedGuard(
+    navigation,
+    note.trim() !== (entry?.note ?? ""),
+    () => check(note),
+  );
   /** Pressed twice is still one check-in. */
   const isSaving = React.useRef(false);
 

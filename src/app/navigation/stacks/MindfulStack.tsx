@@ -25,7 +25,7 @@ import { SessionCompleteScreen } from "../../../features/mindful/screens/Session
 import { SoundscapesScreen } from "../../../features/mindful/screens/SoundscapesScreen";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { ScreenSkeleton } from "../ScreenSkeleton";
-import { findPractice } from "../../../shared/content/catalog";
+import { findPractice, PRACTICE_CATALOG } from "../../../shared/content/catalog";
 import { guidanceFor, lineAt } from "../../../shared/content/guidance";
 import type { MindfulSessionType } from "../../../shared/data/types";
 import { speak } from "../../../shared/speech/speak";
@@ -41,6 +41,7 @@ import { useRepositories } from "../../providers/RepositoryProvider";
 import { closeFlow } from "../closeFlow";
 import { MissingPage } from "../MissingPage";
 import { practiceRoute } from "../practiceRoute";
+import { wasHelpOpened } from "../../recentCrisis";
 import { useStoredData } from "../useStoredData";
 import { a11yState } from "@/shared/utils/a11y";
 
@@ -329,6 +330,9 @@ function PatternChoice({
   );
 }
 
+/** An address can say anything; only our own names are shown. */
+const TITLES = new Set([...PRACTICE_CATALOG, ...BREATHING_PATTERNS].map(({ title }) => title));
+
 function SessionCompleteRoute({
   navigation,
   route,
@@ -350,11 +354,12 @@ function SessionCompleteRoute({
   return (
     <SessionCompleteScreen
       sessionMinutes={Number(sessionMinutes)}
-      sessionTitle={sessionTitle ?? "practice"}
+      sessionTitle={TITLES.has(sessionTitle ?? "") ? sessionTitle! : "practice"}
       isSaved={String(isSaved) === "true"}
       totalMinutes={Math.round(todayMs / 60_000)}
       streakDays={countStreak(history.map(({ completedAt }) => completedAt))}
       sessionCount={history.length}
+      isQuiet={wasHelpOpened()}
       onClose={finish}
       onBack={finish}
       onCheckIn={() =>
