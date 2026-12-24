@@ -17,7 +17,6 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
-import { Toggle } from "@/shared/components/atoms/forms/Toggle";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -94,13 +93,19 @@ export function ToggleRow({
         ) : null}
       </View>
 
-      {/* Right: Toggle atom — pointer events none so the row handles the tap */}
-      <View pointerEvents="none">
-        <Toggle
-          value={value}
-          onValueChange={onValueChange}
-          disabled={disabled}
-          accessibilityLabel={label}
+      {/* Drawn, not a second switch: the row itself is the control. */}
+      <View
+        style={[
+          styles.track,
+          { backgroundColor: value ? palette.aurora[500] : palette.midnight[600] },
+        ]}
+      >
+        <View
+          style={[
+            styles.thumb,
+            { backgroundColor: value ? palette.warm[50] : palette.warm[400] },
+            value && styles.thumbOn,
+          ]}
         />
       </View>
     </TouchableOpacity>
@@ -130,6 +135,9 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 12,
   },
+  thumb: { borderRadius: 11, height: 22, width: 22 },
+  thumbOn: { alignSelf: "flex-end" },
+  track: { borderRadius: 14, justifyContent: "center", padding: 3, width: 48 },
 });
 
 export default ToggleRow;

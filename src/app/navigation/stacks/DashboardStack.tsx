@@ -34,6 +34,7 @@ import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goa
 import { localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { practiceRoute } from "../practiceRoute";
+import { useUnreadCount } from "../../ReminderRunner";
 import { useAccountProfile } from "../useAccountProfile";
 import { useStoredData } from "../useStoredData";
 
@@ -43,6 +44,7 @@ function HomeDashboardScreenContainer(): React.ReactElement {
   const { mood } = useRepositories();
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const profile = useAccountProfile();
+  const unreadCount = useUnreadCount();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   // The face just tapped, or null to show what the database has.
   const [pendingMood, setPendingMood] = useState<MoodLevel | null>(null);
@@ -150,6 +152,10 @@ function HomeDashboardScreenContainer(): React.ReactElement {
           navigation.navigate("MindfulModal", practiceRoute(id))
         }
         onAllPracticesPress={openLibrary}
+        hasUnreadNotifications={unreadCount > 0}
+        onNotificationsPress={() =>
+          navigation.navigate("NotificationsModal", { screen: "NotificationsInbox" })
+        }
       />
       {failureToast}
     </>

@@ -22,13 +22,6 @@ import { closeDatabase } from "@/shared/data/db";
 import { renderWithRepos } from "@/test/renderWithRepos";
 
 /** Mount straight onto the settings write surface. */
-const NOTIFICATION_SETTINGS_STATE = {
-  index: 1,
-  routes: [
-    { name: "ProfileDashboard" },
-    { name: "ProfileNotificationSettings" },
-  ],
-};
 
 describe("ProfileStack — truthfulness with no account data", () => {
   afterEach(async () => {
@@ -92,82 +85,6 @@ describe("ProfileStack — truthfulness with no account data", () => {
  * new position — so the user saw "daily check-ins off" while the database
  * still said on, and the next launch silently flipped it back.
  */
-describe("ProfileStack — a failed settings write is surfaced and rolled back", () => {
-  afterEach(async () => {
-    jest.restoreAllMocks();
-    await closeDatabase();
-  });
-
-  it("shows a failure toast when settings.set rejects", async () => {
-    const { getByTestId, repos } = await renderWithRepos(<ProfileStack />, {
-      databaseName: "profilestack_settings_fail_toast.db",
-      navigationState: NOTIFICATION_SETTINGS_STATE,
-    });
-
-    await waitFor(() => {
-      expect(getByTestId("notification-settings-screen")).toBeTruthy();
-    });
-    jest
-      .spyOn(repos.settings, "set")
-      .mockRejectedValue(new Error("database is locked"));
-
-    fireEvent.press(getByTestId("toggle-sound"));
-
-    await waitFor(() => {
-      expect(getByTestId("write-failure-toast")).toBeTruthy();
-    });
-  });
-
-  it("returns the switch to its persisted position", async () => {
-    const { getByTestId, repos } = await renderWithRepos(<ProfileStack />, {
-      databaseName: "profilestack_settings_fail_rollback.db",
-      navigationState: NOTIFICATION_SETTINGS_STATE,
-    });
-
-    await waitFor(() => {
-      expect(getByTestId("notification-settings-screen")).toBeTruthy();
-    });
-    expect(getByTestId("toggle-sound").props.accessibilityState.checked).toBe(
-      true,
-    );
-    jest
-      .spyOn(repos.settings, "set")
-      .mockRejectedValue(new Error("database is locked"));
-
-    fireEvent.press(getByTestId("toggle-sound"));
-
-    await waitFor(() => {
-      expect(getByTestId("write-failure-toast")).toBeTruthy();
-    });
-    expect(getByTestId("toggle-sound").props.accessibilityState.checked).toBe(
-      true,
-    );
-  });
-
-  it("keeps the new position and persists when the write succeeds", async () => {
-    const { getByTestId, queryByTestId, repos } = await renderWithRepos(
-      <ProfileStack />,
-      {
-        databaseName: "profilestack_settings_ok.db",
-        navigationState: NOTIFICATION_SETTINGS_STATE,
-      },
-    );
-
-    await waitFor(() => {
-      expect(getByTestId("notification-settings-screen")).toBeTruthy();
-    });
-
-    fireEvent.press(getByTestId("toggle-sound"));
-
-    await waitFor(async () => {
-      expect(await repos.settings.getValue("notif.sound")).toBe("false");
-    });
-    expect(getByTestId("toggle-sound").props.accessibilityState.checked).toBe(
-      false,
-    );
-    expect(queryByTestId("write-failure-toast")).toBeNull();
-  });
-});
 
 describe("ProfileStack — account settings", () => {
   afterEach(async () => {

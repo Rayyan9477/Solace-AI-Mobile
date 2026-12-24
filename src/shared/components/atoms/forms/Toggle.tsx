@@ -12,7 +12,7 @@
  */
 
 import React from "react";
-import { View, Text, Switch, StyleSheet } from "react-native";
+import { Platform, View, Text, Switch, StyleSheet } from "react-native";
 import type { ToggleProps } from "./Toggle.types";
 import { palette } from "../../../theme";
 
@@ -27,6 +27,10 @@ const colors = {
   label: palette.warm[200],
   labelDisabled: palette.warm[500],
 };
+
+/** On the web the knob ignores `thumbColor` while on, and would be teal. */
+const WEB_COLORS =
+  Platform.OS === "web" ? { activeThumbColor: colors.thumbOn } : undefined;
 
 /**
  * Toggle Component
@@ -80,6 +84,7 @@ export function Toggle({
           true: colors.trackOn,
         }}
         thumbColor={value ? colors.thumbOn : colors.thumbOff}
+        {...WEB_COLORS}
         accessibilityLabel={accessibilityLabel || label}
         accessibilityRole="switch"
         accessibilityState={{

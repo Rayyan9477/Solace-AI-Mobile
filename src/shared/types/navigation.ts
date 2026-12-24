@@ -268,26 +268,19 @@ export type SearchStackParamList = {
 
 // ============================================================================
 // NOTIFICATIONS STACK
-// NotificationsInbox → NotificationSettings (+ NotificationDetail modal)
+// NotificationsInbox → Reminders
 // ============================================================================
 
 export type NotificationsStackParamList = {
-  /** Notifications inbox */
   NotificationsInbox: undefined;
 
-  /** Notification settings */
-  NotificationSettings: undefined;
-
-  /** Notification detail */
-  NotificationDetail: {
-    /** Notification ID */
-    notificationId: string;
-  };
+  /** Which reminders, and when */
+  Reminders: undefined;
 };
 
 // ============================================================================
 // PROFILE STACK
-// ProfileDashboard → AccountSettings → ProfileNotificationSettings
+// ProfileDashboard → AccountSettings
 // ============================================================================
 
 export type ProfileStackParamList = {
@@ -297,8 +290,6 @@ export type ProfileStackParamList = {
   /** Account settings */
   AccountSettings: undefined;
 
-  /** Notification settings (mounted under profile too) */
-  ProfileNotificationSettings: undefined;
 
   Appearance: undefined;
 

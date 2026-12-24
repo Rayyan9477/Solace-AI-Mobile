@@ -27,6 +27,10 @@ import {
   type ChatRepository,
 } from "../../shared/data/repositories/ChatRepository";
 import {
+  createSqliteInboxRepository,
+  type InboxRepository,
+} from "../../shared/data/repositories/InboxRepository";
+import {
   createSqliteJournalRepository,
   type JournalRepository,
 } from "../../shared/data/repositories/JournalRepository";
@@ -67,6 +71,7 @@ export interface Repositories {
   readonly settings: SettingsRepository;
   readonly mindful: MindfulRepository;
   readonly thoughts: ThoughtRecordRepository;
+  readonly inbox: InboxRepository;
   /** Everything saved on this device for this account, as JSON. */
   readonly exportData: () => Promise<string>;
   readonly eraseData: () => Promise<void>;
@@ -127,6 +132,7 @@ export function RepositoryProvider(
           settings: createSqliteSettingsRepository(db),
           mindful: createSqliteMindfulRepository(db),
           thoughts: createSqliteThoughtRecordRepository(db),
+          inbox: createSqliteInboxRepository(db),
           exportData: () => exportPersonalData(db),
           eraseData: () => erasePersonalData(db),
           syncQueue,
@@ -262,6 +268,15 @@ function buildNoopRepositories(): Repositories {
     },
     exportData: notReady,
     eraseData: notReady,
+    inbox: {
+      add: notReady,
+      has: async () => false,
+      list: async () => [],
+      markAllRead: notReady,
+      markRead: notReady,
+      subscribe: () => () => undefined,
+      unreadCount: async () => 0,
+    },
     syncQueue: createNoopSyncQueue(),
     isReady: false,
     failed: false,

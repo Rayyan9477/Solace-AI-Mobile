@@ -15,7 +15,7 @@ const makeProps = (overrides = {}) => ({
   onEmail: jest.fn(),
   onChangePassword: jest.fn(),
   onSubscription: jest.fn(),
-  onNotifications: jest.fn(),
+  onReminders: jest.fn(),
   onAppearance: jest.fn(),
   onLanguage: jest.fn(),
   onCheckInTime: jest.fn(),
@@ -210,7 +210,7 @@ describe("AccountSettingsScreen", () => {
   // 11. Preferences section rows
   it("renders all Preferences section rows", () => {
     const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByTestId("row-notifications")).toBeTruthy();
+    expect(getByTestId("row-reminders")).toBeTruthy();
     expect(getByTestId("row-appearance")).toBeTruthy();
     expect(getByTestId("row-language")).toBeTruthy();
     expect(getByTestId("row-checkin-time")).toBeTruthy();
@@ -241,23 +241,6 @@ describe("AccountSettingsScreen", () => {
       <AccountSettingsScreen {...makeProps()} subscriptionLabel="Plus Annual" />,
     );
     expect(getByText("Plus Annual")).toBeTruthy();
-  });
-
-  // 15. Notifications value renders
-  it("renders the notifications value", () => {
-    const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByText("On")).toBeTruthy();
-  });
-
-  // 16. Notifications value flips when disabled
-  it("renders 'Off' when notificationsEnabled is false", () => {
-    const { getByText } = render(
-      <AccountSettingsScreen
-        {...makeProps()}
-        notificationsEnabled={false}
-      />,
-    );
-    expect(getByText("Off")).toBeTruthy();
   });
 
   // 17. Face ID toggle fires

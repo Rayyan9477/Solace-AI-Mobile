@@ -23,7 +23,18 @@
     "plugins": [
       "expo-font",
       "expo-camera",
-      ["expo-audio", { "enableBackgroundPlayback": true }]
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#8AA3FF"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false

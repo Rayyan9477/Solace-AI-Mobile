@@ -25,6 +25,7 @@ import { colors } from "../../shared/theme";
 import { DialogFrame } from "../../shared/layout/DialogFrame";
 import { useIsWideWindow } from "../../shared/layout/layout";
 import { useAuth } from "../AuthContext";
+import { ReminderRunner } from "../ReminderRunner";
 import { CrashBoundary } from "../CrashScreen";
 import { NotFoundRoute } from "./NotFoundRoute";
 import { AccountLinkStack } from "./AccountLinks";
@@ -219,10 +220,13 @@ export default function RootNavigatorContainer(): React.ReactElement {
   }
 
   return (
-    <RootNavigator
-      isAuthenticated={isAuthenticated}
-      hasConsented={hasConsented}
-      hasCompletedOnboarding={hasCompletedOnboarding}
-    />
+    <>
+      {isAuthenticated && hasConsented && hasCompletedOnboarding ? <ReminderRunner /> : null}
+      <RootNavigator
+        isAuthenticated={isAuthenticated}
+        hasConsented={hasConsented}
+        hasCompletedOnboarding={hasCompletedOnboarding}
+      />
+    </>
   );
 }

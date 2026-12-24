@@ -42,7 +42,6 @@ export interface AccountSettingsScreenProps {
   userEmail?: string;
   userInitial?: string;
   subscriptionLabel?: string;
-  notificationsEnabled?: boolean;
   themeLabel?: string;
   languageLabel?: string;
   checkInTime?: string;
@@ -53,7 +52,7 @@ export interface AccountSettingsScreenProps {
   onEmail?: () => void;
   onChangePassword?: () => void;
   onSubscription?: () => void;
-  onNotifications?: () => void;
+  onReminders?: () => void;
   onAppearance?: () => void;
   onLanguage?: () => void;
   onCheckInTime?: () => void;
@@ -89,7 +88,6 @@ export function AccountSettingsScreen({
   userEmail,
   userInitial,
   subscriptionLabel,
-  notificationsEnabled = true,
   themeLabel = "Dark",
   languageLabel = "English",
   checkInTime,
@@ -100,7 +98,7 @@ export function AccountSettingsScreen({
   onEmail,
   onChangePassword,
   onSubscription,
-  onNotifications,
+  onReminders,
   onAppearance,
   onLanguage,
   onCheckInTime,
@@ -340,14 +338,13 @@ export function AccountSettingsScreen({
             onPress={onGoals}
           />
           ) : null}
-          {onNotifications ? (
+          {onReminders ? (
           <SettingsRow
-            testID="row-notifications"
+            testID="row-reminders"
             iconName="bell"
             iconHue="sage"
-            label="Notifications"
-            value={notificationsEnabled ? "On" : "Off"}
-            onPress={onNotifications}
+            label="Reminders"
+            onPress={onReminders}
           />
           ) : null}
           {onAppearance ? (

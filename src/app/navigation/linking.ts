@@ -108,7 +108,6 @@ export const linking: LinkingOptions<RootStackParamList> = {
             screens: {
               ProfileDashboard: "",
               AccountSettings: "account",
-              ProfileNotificationSettings: "notifications",
               Appearance: "appearance",
               ChangePassword: "password",
               Agreements: "agreements",
@@ -139,6 +138,15 @@ export const linking: LinkingOptions<RootStackParamList> = {
           SleepDashboard: "",
           SleepLogEntry: "log",
           SleepInsights: "insights",
+        },
+      },
+
+      NotificationsModal: {
+        path: "notifications",
+        initialRouteName: "NotificationsInbox",
+        screens: {
+          NotificationsInbox: "",
+          Reminders: "reminders",
         },
       },
 
@@ -229,7 +237,6 @@ const screenPaths: Record<string, string> = {
   // Profile
   ProfileDashboard: "profile",
   AccountSettings: "profile/account",
-  ProfileNotificationSettings: "profile/notifications",
 
   // NOTE: Sprint 3 removed community/* and resources/*. Sprint 4 removed
   // the over-fragmented assessment/chat/journal/sleep/profile sub-pages.

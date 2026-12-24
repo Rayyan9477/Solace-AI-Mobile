@@ -8,6 +8,7 @@ const EXPORTED_TABLES = [
   "sleep_entries",
   "mindful_sessions",
   "thought_records",
+  "inbox_items",
   "chat_conversations",
   "chat_messages",
   "settings",

@@ -52,17 +52,17 @@
 - [x] Build, look at three widths, commit
 
 ### Task 2: Reminders and inbox
-**Files:** create `src/shared/reminders/reminders.ts` (rules, no I/O), `deliver.ts` + `deliver.web.ts`, `migrations/004_notifications.ts`, `repositories/NotificationRepository.ts`, `src/app/ReminderRunner.tsx`, `src/features/notifications/screens/RemindersScreen.tsx`; modify `NotificationsStack`, `ProfileStack`, `DashboardStack`, inbox screen, `personalData.ts`; remove the old notification settings page and primer.
+**Files:** create `src/shared/reminders/reminders.ts` (rules, no I/O), `deliver.ts` + `deliver.web.ts`, `migrations/004_inbox.ts`, `repositories/InboxRepository.ts`, `src/app/ReminderRunner.tsx`, `src/features/notifications/screens/RemindersScreen.tsx`; modify `NotificationsStack`, `ProfileStack`, `DashboardStack`, inbox screen, `personalData.ts`; remove the old notification settings page and primer.
 **Produces:**
 - `ReminderKind = "mood" | "journal" | "practice" | "sleep"`; `Reminder = { kind; enabled: boolean; hour: number; minute: number }`; `parseReminders(stored): Reminder[]`
 - `dueToday(reminders, now): { id: string; kind; dueAt: number }[]`, id `kind:YYYY-MM-DD`
-- `NotificationRepository = { add(item): Promise<boolean>; list(limit): Promise<Item[]>; markRead(id); markAllRead(); unreadCount() }`; `add` is false when the id exists
+- `InboxRepository = { add(item): Promise<boolean>; list(limit): Promise<Item[]>; markRead(id); markAllRead(); unreadCount() }`; `add` is false when the id exists
 - `deliver = { permission(); askPermission(); schedule(reminders); show(kind); cancelAll() }`
-- [ ] Tests: due exactly at its time, not a minute before; once per day; not on the day it was switched on if the time has passed; right across a clock change
-- [ ] Tests: skipped when already done today; a second tab adds nothing; notification text names no feeling and no content
-- [ ] Tests: switching on asks for permission, and says what happens when refused; cancelled on sign-out, erase and account deletion
-- [ ] Tests: inbox lists, opens the right page, marks read; the bell shows a dot only for unread
-- [ ] Build, look at three widths with a moved clock, commit
+- [x] Tests: due exactly at its time, not a minute before; once per day; not on the day it was switched on if the time has passed; right across a clock change
+- [x] Tests: skipped when already done today; a second tab adds nothing; notification text names no feeling and no content
+- [x] Tests: switching on asks for permission, and says what happens when refused; cancelled on sign-out, erase and account deletion
+- [x] Tests: inbox lists, opens the right page, marks read; the bell shows a dot only for unread
+- [x] Build, look at three widths with a moved clock, commit
 
 ### Task 3: Crisis support that works on a computer
 **Files:** modify `CrisisSupportScreen.tsx`, `CrisisStack.tsx`.

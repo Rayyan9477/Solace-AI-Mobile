@@ -1,5 +1,4 @@
 export { ProfileDashboardScreen } from "./ProfileDashboardScreen";
-export { NotificationSettingsScreen } from "./NotificationSettingsScreen";
 export { AccountSettingsScreen } from "./AccountSettingsScreen";
 export {
   PaywallScreen,

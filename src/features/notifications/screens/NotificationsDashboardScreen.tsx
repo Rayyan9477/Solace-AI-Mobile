@@ -1,15 +1,6 @@
-/**
- * NotificationsDashboardScreen — prototype v4.2 #35 reskin (Sprint 9).
- *
- * Cosmic v4.2 inbox: miniHeader (back / "Notifications" / Mark all read), Fraunces
- * "Inbox" headline + peach unread count subtitle, FilterPills (All / Insights /
- * Reminders / Achievements), then bracket-grouped sections (Today / Yesterday /
- * Earlier this week) of glass notification rows with hue-tinted icon tiles.
- *
- * Maps to `prototypes/screens/35-notifications.js`.
- */
+/** The inbox: reminders that were given, by day. */
 
-import React, { useMemo } from "react";
+import React from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -22,7 +13,6 @@ import {
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
 import {
   BracketLabel,
   GlassCard,
@@ -34,12 +24,6 @@ import { useTheme } from "@/shared/theme/useTheme";
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
-
-export type NotificationFilter =
-  | "all"
-  | "insights"
-  | "reminders"
-  | "achievements";
 
 export interface NotificationItem {
   id: string;
@@ -63,90 +47,15 @@ export interface NotificationGroup {
 
 export interface NotificationsDashboardScreenProps {
   notifications?: NotificationGroup[];
-  selectedFilter?: NotificationFilter;
   unreadCount?: number;
   onBack: () => void;
   onMarkAllRead?: () => void;
-  onFilterChange?: (filter: NotificationFilter) => void;
   onNotificationPress?: (id: string) => void;
-  // Phase 0/1 standing rule: no prop may be declared and unused. The
-  // `onSettings`, `onOptionsPress` and `sections` props were declared here,
-  // marked deprecated, and never read — the screen ignored them entirely.
-  // They have been removed. NOTE: `onSettings` was the only (already no-op)
-  // reference to the NotificationSettings route, so that screen currently has
-  // no entry point; giving it one is Phase 2 dead-control work.
+  /** To where reminders are switched on and off. */
+  onReminders: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
-
-// ---------------------------------------------------------------------------
-// Defaults
-// ---------------------------------------------------------------------------
-
-export const DEFAULT_NOTIFICATIONS: NotificationGroup[] = [
-  {
-    id: "today",
-    label: "Today",
-    items: [
-      {
-        id: "score-up",
-        iconName: "sparkles",
-        hue: "sage",
-        title: "Your Solace Score went up",
-        description: "+5 points since last week. Keep going!",
-        time: "3m",
-        unread: true,
-      },
-      {
-        id: "streak-23",
-        iconName: "trending-up",
-        hue: "peach",
-        title: "Streak milestone: 23 days",
-        description: "This is your longest streak yet.",
-        time: "2h",
-        unread: true,
-      },
-    ],
-  },
-  {
-    id: "yesterday",
-    label: "Yesterday",
-    faded: true,
-    items: [
-      {
-        id: "evening-checkin",
-        iconName: "bell",
-        hue: "lavender",
-        title: "Evening check-in reminder",
-        description: "How’s your day winding down?",
-        time: "6:30 PM",
-      },
-      {
-        id: "weekly-summary",
-        iconName: "book-open",
-        hue: "sage",
-        title: "Your weekly summary is ready",
-        description: "Review your mood patterns for the week",
-        time: "9:00 AM",
-      },
-    ],
-  },
-  {
-    id: "earlier",
-    label: "Earlier this week",
-    faded: true,
-    items: [
-      {
-        id: "soundscape-unlocked",
-        iconName: "gift",
-        hue: "peach",
-        title: "New soundscape unlocked",
-        description: "“Tibetan singing bowl” is now available",
-        time: "3 days ago",
-      },
-    ],
-  },
-];
 
 // ---------------------------------------------------------------------------
 // Notification row
@@ -154,13 +63,11 @@ export const DEFAULT_NOTIFICATIONS: NotificationGroup[] = [
 
 interface NotificationRowProps {
   item: NotificationItem;
-  showTimeAgo: boolean;
   onPress: (id: string) => void;
 }
 
 function NotificationRow({
   item,
-  showTimeAgo,
   onPress,
 }: NotificationRowProps): React.ReactElement {
   const { palette, typography } = useTheme();
@@ -168,8 +75,6 @@ function NotificationRow({
   const a11yLabel = `${item.title}. ${item.description}. ${item.time}${
     item.unread ? ", unread" : ""
   }.`;
-
-  const timeText = showTimeAgo ? `${item.time} ago` : item.time;
 
   return (
     <TouchableOpacity
@@ -231,7 +136,7 @@ function NotificationRow({
                 },
               ]}
             >
-              {timeText}
+              {item.time}
             </Text>
           </View>
         </View>
@@ -245,39 +150,20 @@ function NotificationRow({
 // ---------------------------------------------------------------------------
 
 export function NotificationsDashboardScreen({
-  // Truthfulness contract (Phase 1): these defaulted to DEFAULT_NOTIFICATIONS
-  // (six invented items, incl. "Streak milestone: 23 days" — which contradicted
-  // the 0-day streak on Home and Profile) and `unreadCount = 3`. There is no
-  // notifications table and no producer, so every user saw them as real.
   notifications,
-  selectedFilter = "all",
   unreadCount,
   onBack,
   onMarkAllRead,
-  onFilterChange,
   onNotificationPress,
+  onReminders,
   testID = "notifications-dashboard-screen",
   style,
 }: NotificationsDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const groups = notifications ?? [];
 
-  const filterPills = useMemo(
-    () => [
-      { id: "all", label: "All" },
-      { id: "insights", label: "Insights" },
-      { id: "reminders", label: "Reminders" },
-      { id: "achievements", label: "Achievements" },
-    ],
-    [],
-  );
-
   const handleNotificationPress = (id: string): void => {
     onNotificationPress?.(id);
-  };
-
-  const handleFilterChange = (id: string): void => {
-    onFilterChange?.(id as NotificationFilter);
   };
 
   return (
@@ -311,10 +197,10 @@ export function NotificationsDashboardScreen({
 
           <BracketLabel variant="muted">Notifications</BracketLabel>
 
+          {onMarkAllRead ? (
           <TouchableOpacity
             testID="mark-all-read-button"
-            onPress={() => onMarkAllRead?.()}
-            disabled={!onMarkAllRead}
+            onPress={onMarkAllRead}
             accessibilityRole="button"
             accessibilityLabel="Mark all notifications as read"
             hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
@@ -332,6 +218,9 @@ export function NotificationsDashboardScreen({
               Mark all read
             </Text>
           </TouchableOpacity>
+          ) : (
+            <View style={styles.markAllButton} />
+          )}
         </View>
 
         {/* Inbox headline + subtitle */}
@@ -363,25 +252,29 @@ export function NotificationsDashboardScreen({
           >
             {unreadCount ? `${unreadCount} new` : "All caught up"}
           </Text>
-          {unreadCount ? " · this week" : ""}
+          
         </Text>
 
-        {/* Filter pills */}
-        <View style={styles.filterRow}>
-          <FilterPills
-            testID="filter-pills"
-            pills={filterPills}
-            activeId={selectedFilter}
-            onChange={handleFilterChange}
-          />
-        </View>
+        <TouchableOpacity
+          testID="reminders-link"
+          onPress={onReminders}
+          accessibilityRole="button"
+          style={styles.remindersLink}
+        >
+          <AppIcon name="bell" size={16} color={palette.aurora[300]} />
+          <Text
+            style={{ color: palette.aurora[300], fontFamily: typography.fontFamily.sansMedium }}
+          >
+            {groups.length === 0 ? "Set up reminders" : "Change reminders"}
+          </Text>
+        </TouchableOpacity>
 
         {/* Sections — nothing is rendered until real notifications exist */}
         {groups.length === 0 ? (
           <View testID="inbox-empty-state" style={styles.section}>
             <BracketLabel variant="muted">Nothing yet</BracketLabel>
             <Text style={[styles.subtitle, { color: palette.warm[400] }]}>
-              Reminders and insights will appear here as you use Solace.
+              Reminders you switch on will wait here for you.
             </Text>
           </View>
         ) : null}
@@ -400,7 +293,6 @@ export function NotificationsDashboardScreen({
                 <NotificationRow
                   key={item.id}
                   item={item}
-                  showTimeAgo={group.id === "today"}
                   onPress={handleNotificationPress}
                 />
               ))}
@@ -417,10 +309,6 @@ export function NotificationsDashboardScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  filterRow: {
-    marginBottom: 16,
-    marginTop: 16,
-  },
   headline: {
     fontSize: 30,
     fontWeight: "300",
@@ -452,6 +340,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 8,
+  },
+  remindersLink: {
+    alignItems: "center",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    gap: 8,
+    minHeight: 44,
   },
   scroll: {
     paddingBottom: 80,

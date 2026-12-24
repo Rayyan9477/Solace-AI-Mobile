@@ -121,7 +121,6 @@ export interface HomeDashboardScreenProps {
   articles: HomeArticle[];
   onArticlePress: (_id: string) => void;
   onAllPracticesPress: () => void;
-  /** Left out while there is nothing that sends notifications. */
   onNotificationsPress?: () => void;
   /** Ways into the parts of the app that have no tab. */
   shortcuts?: readonly HomeShortcut[];

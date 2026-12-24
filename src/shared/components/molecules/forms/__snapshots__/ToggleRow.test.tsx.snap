@@ -70,44 +70,35 @@ exports[`ToggleRow matches snapshot (value=false) 1`] = `
     </Text>
   </View>
   <View
-    pointerEvents="none"
+    style={
+      [
+        {
+          "borderRadius": 14,
+          "justifyContent": "center",
+          "padding": 3,
+          "width": 48,
+        },
+        {
+          "backgroundColor": "#202A55",
+        },
+      ]
+    }
   >
     <View
       style={
         [
           {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "justifyContent": "space-between",
+            "borderRadius": 11,
+            "height": 22,
+            "width": 22,
           },
-          undefined,
+          {
+            "backgroundColor": "#8B95A8",
+          },
+          false,
         ]
       }
-    >
-      <RCTSwitch
-        accessibilityLabel="Push Notifications"
-        accessibilityRole="switch"
-        accessibilityState={
-          {
-            "checked": false,
-            "disabled": false,
-          }
-        }
-        disabled={false}
-        onChange={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        onTintColor="#A89AE0"
-        style={
-          {
-            "alignSelf": "flex-start",
-          }
-        }
-        thumbTintColor="#8B95A8"
-        tintColor="#202A55"
-        value={false}
-      />
-    </View>
+    />
   </View>
 </View>
 `;
@@ -182,44 +173,37 @@ exports[`ToggleRow matches snapshot (value=true) 1`] = `
     </Text>
   </View>
   <View
-    pointerEvents="none"
+    style={
+      [
+        {
+          "borderRadius": 14,
+          "justifyContent": "center",
+          "padding": 3,
+          "width": 48,
+        },
+        {
+          "backgroundColor": "#6B8FFF",
+        },
+      ]
+    }
   >
     <View
       style={
         [
           {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "justifyContent": "space-between",
+            "borderRadius": 11,
+            "height": 22,
+            "width": 22,
           },
-          undefined,
+          {
+            "backgroundColor": "#F5F1EA",
+          },
+          {
+            "alignSelf": "flex-end",
+          },
         ]
       }
-    >
-      <RCTSwitch
-        accessibilityLabel="Push Notifications"
-        accessibilityRole="switch"
-        accessibilityState={
-          {
-            "checked": true,
-            "disabled": false,
-          }
-        }
-        disabled={false}
-        onChange={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        onTintColor="#A89AE0"
-        style={
-          {
-            "alignSelf": "flex-start",
-          }
-        }
-        thumbTintColor="#F5F1EA"
-        tintColor="#202A55"
-        value={true}
-      />
-    </View>
+    />
   </View>
 </View>
 `;

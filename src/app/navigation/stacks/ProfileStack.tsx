@@ -30,7 +30,6 @@ import type {
 
 import { ProfileDashboardScreen } from "../../../features/profile/screens/ProfileDashboardScreen";
 import { AccountSettingsScreen } from "../../../features/profile/screens/AccountSettingsScreen";
-import { NotificationSettingsScreen } from "../../../features/profile/screens/NotificationSettingsScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
@@ -50,14 +49,6 @@ import { useDataSettings } from "./DataSettings";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
-
-const NOTIFICATION_KEYS = {
-  dailyCheckin: "notif.dailyCheckin",
-  sessionReminders: "notif.sessionReminders",
-  sound: "notif.sound",
-  vibration: "notif.vibration",
-  resources: "notif.resources",
-} as const;
 
 interface ProfileAggregates {
   readonly streakDays: number;
@@ -140,6 +131,12 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
         onChangePassword={user ? () => navigation.navigate("ChangePassword") : undefined}
         onGoals={() => navigation.navigate("Goals")}
         onAgreements={() => navigation.navigate("Agreements")}
+        onReminders={() =>
+          navigation.getParent()?.navigate("NotificationsModal", {
+            initial: false,
+            screen: "Reminders",
+          })
+        }
         onAppearance={() => navigation.navigate("Appearance")}
         onEmergencyContact={() =>
           navigation
@@ -252,171 +249,6 @@ function AppearanceRoute({ navigation }: any): React.ReactElement {
   );
 }
 
-interface NotificationToggles {
-  readonly dailyCheckin: boolean;
-  readonly sessionReminders: boolean;
-  readonly sound: boolean;
-  readonly vibration: boolean;
-  readonly resources: boolean;
-}
-
-const DEFAULT_TOGGLES: NotificationToggles = {
-  dailyCheckin: true,
-  sessionReminders: true,
-  sound: true,
-  vibration: true,
-  resources: true,
-};
-
-function ProfileNotificationSettingsRoute({
-  navigation,
-}: any): React.ReactElement {
-  const { settings, isReady } = useRepositories();
-  const { reportWriteFailure, failureToast } = useWriteFailureToast();
-  const [toggles, setToggles] = React.useState<NotificationToggles | null>(
-    null,
-  );
-
-  React.useEffect(() => {
-    if (!isReady) return;
-    let cancelled = false;
-    void (async () => {
-      const entries = await Promise.all([
-        settings.getValue(NOTIFICATION_KEYS.dailyCheckin),
-        settings.getValue(NOTIFICATION_KEYS.sessionReminders),
-        settings.getValue(NOTIFICATION_KEYS.sound),
-        settings.getValue(NOTIFICATION_KEYS.vibration),
-        settings.getValue(NOTIFICATION_KEYS.resources),
-      ]);
-      if (cancelled) return;
-      setToggles({
-        dailyCheckin: parseBool(entries[0], DEFAULT_TOGGLES.dailyCheckin),
-        sessionReminders: parseBool(
-          entries[1],
-          DEFAULT_TOGGLES.sessionReminders,
-        ),
-        sound: parseBool(entries[2], DEFAULT_TOGGLES.sound),
-        vibration: parseBool(entries[3], DEFAULT_TOGGLES.vibration),
-        resources: parseBool(entries[4], DEFAULT_TOGGLES.resources),
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isReady, settings]);
-
-  const handleToggle = React.useCallback(
-    (id: string, value: boolean) => {
-      const key = idToKey(id);
-      if (!key) return;
-      // Optimistically flip the local state — a switch that lags behind the
-      // finger reads as broken.
-      setToggles((prev) =>
-        prev ? { ...prev, [keyToField(key)]: value } : prev,
-      );
-      const rollback = (): void => {
-        setToggles((prev) =>
-          prev ? { ...prev, [keyToField(key)]: !value } : prev,
-        );
-      };
-      // Not-ready is a rejected write like any other: the no-op bundle's
-      // `set` throws, so let it fall into the same handler instead of
-      // maintaining a second, dev-only path for it.
-      void settings
-        .set({ key, value: value ? "true" : "false" })
-        .catch((error: unknown) => {
-          rollback();
-          reportWriteFailure({
-            operation: "settings.set",
-            error,
-            message: "We couldn't save that preference. Please try again.",
-            context: { key },
-          });
-        });
-    },
-    [reportWriteFailure, settings],
-  );
-
-  if (!isReady || !toggles) {
-    return (
-      <ScreenSkeleton testID="notification-settings-skeleton" />
-    );
-  }
-
-  return (
-    <>
-      <NotificationSettingsScreen
-        chatbotToggles={[
-          {
-            id: "daily-checkin",
-            label: "Daily check-ins",
-            enabled: toggles.dailyCheckin,
-          },
-          {
-            id: "session-reminders",
-            label: "Session reminders",
-            enabled: toggles.sessionReminders,
-          },
-        ]}
-        soundEnabled={toggles.sound}
-        soundDescription="Play audible alerts"
-        vibrationEnabled={toggles.vibration}
-        vibrationDescription="Use haptic feedback"
-        miscItems={[]}
-        resourcesEnabled={toggles.resources}
-        resourcesDescription="Suggest wellbeing resources"
-        onBack={() => navigation.goBack()}
-        onToggle={handleToggle}
-        onItemPress={() => undefined}
-      />
-      {failureToast}
-    </>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-function parseBool(raw: string | null, fallback: boolean): boolean {
-  if (raw === null) return fallback;
-  if (raw === "true") return true;
-  if (raw === "false") return false;
-  return fallback;
-}
-
-function idToKey(id: string): string | null {
-  switch (id) {
-    case "daily-checkin":
-      return NOTIFICATION_KEYS.dailyCheckin;
-    case "session-reminders":
-      return NOTIFICATION_KEYS.sessionReminders;
-    case "sound":
-      return NOTIFICATION_KEYS.sound;
-    case "vibration":
-      return NOTIFICATION_KEYS.vibration;
-    case "resources":
-      return NOTIFICATION_KEYS.resources;
-    default:
-      return null;
-  }
-}
-
-function keyToField(key: string): keyof NotificationToggles {
-  switch (key) {
-    case NOTIFICATION_KEYS.dailyCheckin:
-      return "dailyCheckin";
-    case NOTIFICATION_KEYS.sessionReminders:
-      return "sessionReminders";
-    case NOTIFICATION_KEYS.sound:
-      return "sound";
-    case NOTIFICATION_KEYS.vibration:
-      return "vibration";
-    default:
-      return "resources";
-  }
-}
-
 export function ProfileStack(): React.ReactElement {
   return (
     <Stack.Navigator
@@ -432,10 +264,6 @@ export function ProfileStack(): React.ReactElement {
       <Stack.Screen name="Agreements" component={AgreementsRoute} />
       <Stack.Screen name="Goals" component={GoalsRoute} />
       <Stack.Screen name="Appearance" component={AppearanceRoute} />
-      <Stack.Screen
-        name="ProfileNotificationSettings"
-        component={ProfileNotificationSettingsRoute}
-      />
     </Stack.Navigator>
   );
 }
