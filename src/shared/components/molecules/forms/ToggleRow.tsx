@@ -136,9 +136,18 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 12,
   },
-  thumb: { borderRadius: 11, height: 22, width: 22 },
+  // The clear borders are drawn by high-contrast modes, which drop backgrounds:
+  // without them the switch is not there at all.
+  thumb: { borderColor: "transparent", borderRadius: 11, borderWidth: 11, height: 22, width: 22 },
   thumbOn: { alignSelf: "flex-end" },
-  track: { borderRadius: 14, justifyContent: "center", padding: 3, width: 48 },
+  track: {
+    borderColor: "transparent",
+    borderRadius: 14,
+    borderWidth: 1,
+    justifyContent: "center",
+    padding: 2,
+    width: 48,
+  },
 });
 
 export default ToggleRow;

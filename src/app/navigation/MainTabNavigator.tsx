@@ -98,7 +98,8 @@ export function MainTabNavigator(): React.ReactElement {
     borderTopWidth: 1,
     height: 60 + insets.bottom,
     paddingBottom: insets.bottom + 8,
-    paddingTop: 8,
+    // Leaves each tab 44 high.
+    paddingTop: 7,
   };
 
   return (
@@ -123,8 +124,9 @@ export function MainTabNavigator(): React.ReactElement {
             component={tab.component}
             options={({ route }) => ({
               tabBarAccessibilityLabel: tab.accessibilityLabel,
-              tabBarIcon: ({ color, size }) => (
-                <Icon name={tab.icon} size={size} color={color} />
+              // Filled or drawn: the current tab shows without its colour.
+              tabBarIcon: ({ color, focused, size }) => (
+                <Icon name={focused ? tab.icon : `${tab.icon}-outline`} size={size} color={color} />
               ),
               tabBarButton: Platform.OS === "web" ? WebTabButton : undefined,
               tabBarLabel: tab.label,

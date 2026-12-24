@@ -1829,14 +1829,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -1912,14 +1914,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -1995,14 +1999,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -2078,14 +2084,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -2161,14 +2169,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -2244,14 +2254,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -2327,14 +2339,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }
@@ -2410,14 +2424,16 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "alignItems": "center",
                       "alignSelf": "flex-start",
                       "borderRadius": 999,
+                      "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
                       "height": 36,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 6,
+                      "paddingHorizontal": 11,
+                      "paddingVertical": 5,
                     },
                     {
                       "backgroundColor": "#161D3D",
+                      "borderColor": "transparent",
                     },
                   ]
                 }

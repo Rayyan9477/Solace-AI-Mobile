@@ -73,7 +73,11 @@ export function HashtagChip({
 
   const inner = (
     <View
-      style={[styles.inner, { backgroundColor }]}
+      // A ring as well as the colour, which not everyone can tell apart.
+      style={[
+        styles.inner,
+        { backgroundColor, borderColor: selected ? palette.aurora[300] : "transparent" },
+      ]}
       accessible={!onPress}
       accessibilityRole={!onPress ? "text" : undefined}
       accessibilityLabel={!onPress ? name : undefined}
@@ -125,11 +129,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     alignSelf: "flex-start",
     borderRadius: 999,
+    borderWidth: 1,
     flexDirection: "row",
     gap: 8,
     height: 36,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 5,
   },
   label: {
     fontFamily: "FiraCode_400Regular",

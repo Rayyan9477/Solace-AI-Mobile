@@ -73,9 +73,11 @@ exports[`ToggleRow matches snapshot (value=false) 1`] = `
     style={
       [
         {
+          "borderColor": "transparent",
           "borderRadius": 14,
+          "borderWidth": 1,
           "justifyContent": "center",
-          "padding": 3,
+          "padding": 2,
           "width": 48,
         },
         {
@@ -88,7 +90,9 @@ exports[`ToggleRow matches snapshot (value=false) 1`] = `
       style={
         [
           {
+            "borderColor": "transparent",
             "borderRadius": 11,
+            "borderWidth": 11,
             "height": 22,
             "width": 22,
           },
@@ -176,9 +180,11 @@ exports[`ToggleRow matches snapshot (value=true) 1`] = `
     style={
       [
         {
+          "borderColor": "transparent",
           "borderRadius": 14,
+          "borderWidth": 1,
           "justifyContent": "center",
-          "padding": 3,
+          "padding": 2,
           "width": 48,
         },
         {
@@ -191,7 +197,9 @@ exports[`ToggleRow matches snapshot (value=true) 1`] = `
       style={
         [
           {
+            "borderColor": "transparent",
             "borderRadius": 11,
+            "borderWidth": 11,
             "height": 22,
             "width": 22,
           },
