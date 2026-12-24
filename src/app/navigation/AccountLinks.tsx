@@ -48,6 +48,17 @@ const openCrisisSupport = (
     .getParent<NavigationProp<RootStackParamList>>()
     ?.navigate("CrisisModal", { screen: "CrisisSupport" });
 
+/**
+ * After a link worked. With nobody signed in the next thing is signing in; only
+ * going back would show the opening pages, and "Get started" on them.
+ */
+function carryOn(navigation: NavigationProp<AccountLinkParamList>): void {
+  const root = navigation.getParent<NavigationProp<RootStackParamList>>();
+  if (root?.getState().routeNames.includes("AuthFlow")) {
+    root.navigate("AuthFlow", { screen: "SignIn" });
+  } else closeFlow(navigation);
+}
+
 /** Asks for another email. Never says whether the address has an account. */
 function NewLinkForm({
   request,
@@ -151,7 +162,7 @@ function VerifyEmailRoute({ navigation, route }: Props<"VerifyEmail">): React.Re
           label="Continue to Solace"
           variant={result.ok ? "primary" : "ghost"}
           fullWidth
-          onPress={() => closeFlow(navigation)}
+          onPress={() => (result.ok ? carryOn(navigation) : closeFlow(navigation))}
         />
       ) : null}
     </AuthForm>
@@ -179,7 +190,7 @@ function ResetPasswordRoute({
           testID="continue-button"
           label="Continue to Solace"
           fullWidth
-          onPress={() => closeFlow(navigation)}
+          onPress={() => carryOn(navigation)}
         />
       </AuthForm>
     );

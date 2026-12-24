@@ -180,6 +180,8 @@ test("a refused sign-in offers a new confirmation link", async ({ app, page, ser
   await expect(page.getByText("nobody@example.com")).toBeVisible();
   await page.getByRole("button", { name: /send.*again|resend|new link/i }).click();
   await expect.poll(() => servers.count("POST /auth/resend-verification")).toBe(1);
+  // The server sends nothing to a confirmed or unknown address, and does not say.
+  await expect(app.$("form-message")).toContainText("If this address still needs confirming");
 });
 
 test("the address in our emails opens the sign-in page", async ({ app, page }) => {
@@ -343,8 +345,12 @@ test("the link in the email confirms the address, once", async ({ app, page, ser
   const link = "/verify-email?user_id=id-Ann&token=confirm-1";
   await app.open(link);
   await expect(page.getByText("Your email is confirmed")).toBeVisible();
+  // Not the opening pages again, where "Get started" would mean a second sign-up.
+  await app.$("continue-button").click();
+  await expect(page).toHaveURL(/\/auth\/signin$/);
+  await expect(app.$("sign-in-button")).toBeVisible();
   app.expected.push(/status of 400/);
-  await page.reload();
+  await page.goto(link);
   await expect(app.$("form-error")).toContainText("expired or was already used");
   await expect(app.$("new-link-button")).toBeVisible();
 });
