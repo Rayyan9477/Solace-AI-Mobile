@@ -237,10 +237,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   delete: { alignSelf: "center", justifyContent: "center", marginTop: 24, minHeight: 44 },
-  deleteText: { fontFamily: "Inter_500Medium", fontSize: 14 },
+  deleteText: { fontFamily: "Inter_500Medium", fontSize: 15 },
   gratitudeBullet: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 14,
     width: 16,
   },
   gratitudeList: {
@@ -253,12 +253,12 @@ const styles = StyleSheet.create({
   gratitudeText: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 23,
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -266,8 +266,8 @@ const styles = StyleSheet.create({
   },
   insightBody: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 18,
+    fontSize: 13,
+    lineHeight: 21,
     marginTop: 8,
   },
   insightCard: {
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   metadataAccent: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   metadataDivider: {
     marginTop: 24,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   },
   metadataText: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   miniHeader: {
     alignItems: "center",
@@ -322,12 +322,12 @@ const styles = StyleSheet.create({
   },
   moodTime: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   paragraph: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 23,
   },
   scroll: {
     paddingBottom: 40,
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
     marginTop: 20,
   },
 });

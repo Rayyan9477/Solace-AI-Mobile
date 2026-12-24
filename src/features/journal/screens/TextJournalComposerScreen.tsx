@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
   },
   headerSaveText: {
     fontFamily: "Inter_500Medium",
-    fontSize: 14,
+    fontSize: 15,
   },
   headerSideButton: {
     alignItems: "center",
@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
   },
   wordCount: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     paddingRight: 4,
   },
 });

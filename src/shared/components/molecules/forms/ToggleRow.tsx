@@ -116,8 +116,8 @@ export function ToggleRow({
 const styles = StyleSheet.create({
   description: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginTop: 2,
   },
   label: {
@@ -138,11 +138,11 @@ const styles = StyleSheet.create({
   },
   // The clear borders are drawn by high-contrast modes, which drop backgrounds:
   // without them the switch is not there at all.
-  thumb: { borderColor: "transparent", borderRadius: 11, borderWidth: 11, height: 22, width: 22 },
+  thumb: { borderColor: "transparent", borderRadius: 999, borderWidth: 11, height: 22, width: 22 },
   thumbOn: { alignSelf: "flex-end" },
   track: {
     borderColor: "transparent",
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     justifyContent: "center",
     padding: 2,

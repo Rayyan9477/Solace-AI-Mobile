@@ -15,7 +15,8 @@
  */
 
 import React from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from "react-native";
+import type { NavigationProp } from "@react-navigation/native";
 import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
@@ -23,7 +24,9 @@ import {
 import type { RootStackParamList } from "../../shared/types/navigation";
 import { colors } from "../../shared/theme";
 import { DialogFrame } from "../../shared/layout/DialogFrame";
-import { useIsWideWindow } from "../../shared/layout/layout";
+import { Rail, type RailPage } from "./NavigationRail";
+import { WithHelp } from "./WithHelp";
+import { LayoutWidth, RAIL_WIDTH, useIsWideWindow } from "../../shared/layout/layout";
 import { useAuth } from "../AuthContext";
 import { ReminderRunner } from "../ReminderRunner";
 import { CrashBoundary } from "../CrashScreen";
@@ -68,20 +71,58 @@ function inDialog(
     return (
       <DialogFrame label={label} onDismiss={dismiss}>
         <CrashBoundary>
-          <Flow {...props} />
+          <WithHelp hasRail={false}>
+            <Flow {...props} />
+          </WithHelp>
         </CrashBoundary>
       </DialogFrame>
     );
   };
 }
 
+/** A page of its own beside the rail on a wide window; on a phone, over everything. */
+function asPage(
+  Flow: React.ComponentType<any>,
+  current?: RailPage,
+): React.ComponentType<NativeStackScreenProps<RootStackParamList, DialogName>> {
+  return function Page(props) {
+    const root = props.navigation as unknown as NavigationProp<RootStackParamList>;
+    const { width } = useWindowDimensions();
+    const isWide = useIsWideWindow();
+    // The tree keeps its shape at both sizes, for the reason in DialogFrame.
+    return (
+      <View style={styles.fill}>
+        {isWide ? (
+          <Rail
+            current={current}
+            root={root}
+            onTab={(screen) => root.navigate("MainFlow", { screen } as RootStackParamList["MainFlow"], { pop: true })}
+          />
+        ) : null}
+        <View key="content" style={[styles.fill, isWide && { marginLeft: RAIL_WIDTH }]}>
+          <LayoutWidth width={isWide ? width - RAIL_WIDTH : width}>
+            <CrashBoundary>
+              <WithHelp>
+                <Flow {...props} />
+              </WithHelp>
+            </CrashBoundary>
+          </LayoutWidth>
+        </View>
+      </View>
+    );
+  };
+}
+
 /** These show or save what belongs to someone, so someone has to be there. */
+const PERSONAL_PAGES = [
+  { name: "SleepModal", component: asPage(SleepStack, "sleep") },
+  { name: "NotificationsModal", component: asPage(NotificationsStack) },
+  { name: "MindfulModal", component: asPage(MindfulStack, "mindful") },
+  { name: "SearchModal", component: asPage(SearchStack, "search") },
+] as const;
+
 const PERSONAL_DIALOGS = [
   { name: "CheckModal", component: inDialog(CheckStack, "How you are doing") },
-  { name: "SleepModal", component: inDialog(SleepStack, "Sleep") },
-  { name: "NotificationsModal", component: inDialog(NotificationsStack, "Notifications") },
-  { name: "MindfulModal", component: inDialog(MindfulStack, "Mindfulness") },
-  { name: "SearchModal", component: inDialog(SearchStack, "Search") },
   { name: "ConsentModal", component: inDialog(ConsentAgain, "Agreements") },
 ] as const;
 
@@ -193,6 +234,15 @@ export function RootNavigator({
       {/* Any address the app does not know */}
       <Stack.Screen name="NotFound" component={NotFoundRoute} />
 
+      {(isInApp ? PERSONAL_PAGES : []).map(({ name, component }) => (
+        <Stack.Screen
+          key={name}
+          name={name}
+          component={component}
+          options={isWide ? { animation: "none" } : { animation: "slide_from_bottom", presentation: "modal" }}
+        />
+      ))}
+
       {/* Reachable from anywhere: dialogs on wide windows, screens on phones */}
       {[...(isInApp ? PERSONAL_DIALOGS : []), ...PUBLIC_DIALOGS].map(({ name, component }) => (
         <Stack.Screen
@@ -211,6 +261,7 @@ export function RootNavigator({
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   seeThrough: { backgroundColor: "transparent" },
 });
 

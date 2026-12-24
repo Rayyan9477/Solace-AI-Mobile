@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
   actionText: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 15,
+    fontSize: 16,
   },
   actions: {
     flexDirection: "row",
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   message: {
     fontFamily: "Inter_400Regular",
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 23,
   },
 });

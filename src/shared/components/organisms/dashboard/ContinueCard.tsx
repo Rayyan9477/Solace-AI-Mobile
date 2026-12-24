@@ -104,8 +104,8 @@ export function ContinueCard({
 
 const styles = StyleSheet.create({
   subtitle: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginTop: 2,
   },
   textColumn: {

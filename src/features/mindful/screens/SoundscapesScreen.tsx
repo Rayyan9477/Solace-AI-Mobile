@@ -369,13 +369,13 @@ const styles = StyleSheet.create({
   },
   headline: {
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
     marginBottom: 24,
     marginTop: 4,
   },
   iconBtn: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -408,12 +408,12 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   nowMeta: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   nowPlayBtn: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     height: 44,
     justifyContent: "center",
     minHeight: 44,
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   nowTitle: {
-    fontSize: 13,
+    fontSize: 14,
   },
   scroll: {
     paddingBottom: 40,
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
     top: 30,
   },
   tile: {
-    borderRadius: 18,
+    borderRadius: 16,
     flexBasis: "42%",
     flexGrow: 1,
     height: 132,
@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   tileDuration: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   tileFooter: {
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
     top: 0,
   },
   tileTitle: {
-    fontSize: 13,
+    fontSize: 14,
   },
 });
 

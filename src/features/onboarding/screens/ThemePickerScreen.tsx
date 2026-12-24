@@ -328,7 +328,7 @@ export function ThemePickerScreen({
 const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -353,8 +353,8 @@ const styles = StyleSheet.create({
   },
   cardDescription: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   cardList: {
     paddingBottom: 8,
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   cardName: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 18,
-    lineHeight: 22,
+    lineHeight: 24,
     marginBottom: 2,
   },
   cardText: {
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
   },
   checkBadge: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 12,
     height: 18,
     justifyContent: "center",
     position: "absolute",
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   continueButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     minHeight: 44,
   },
   headerLabel: {
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   },
   headerSkipText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
   },
   headerSpacer: {
     height: 44,
@@ -434,8 +434,8 @@ const styles = StyleSheet.create({
   },
   subtitleText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     maxWidth: 300,
     textAlign: "center",
   },
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   swatchContainer: {
-    borderRadius: 8,
+    borderRadius: 12,
     height: 60,
     overflow: "hidden",
     width: 60,
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   },
   systemDefaultText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
   },
   themeBracket: {
     marginBottom: 8,

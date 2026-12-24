@@ -292,7 +292,7 @@ export function Modal({
 const styles = StyleSheet.create({
   actionButton: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 12,
     minWidth: 80,
     paddingHorizontal: 20,
     paddingVertical: 12,
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   actionButtonText: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
   },
   actions: {
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backdrop,
   },
   closeButton: {
-    borderRadius: 4,
+    borderRadius: 8,
     padding: 4,
   },
   closeButtonPressed: {

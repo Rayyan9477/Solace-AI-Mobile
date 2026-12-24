@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   deltaText: {
-    fontSize: 13,
+    fontSize: 14,
   },
   kicker: {
     marginBottom: 16,
@@ -202,11 +202,11 @@ const styles = StyleSheet.create({
     lineHeight: undefined,
   },
   scoreUnit: {
-    fontSize: 14,
+    fontSize: 15,
     marginTop: 2,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 15,
     marginTop: 6,
     textAlign: "center",
   },

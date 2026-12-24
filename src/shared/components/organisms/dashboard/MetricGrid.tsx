@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   tileLabel: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 14,
   },
   tileValue: {
     alignItems: "flex-end",
@@ -213,10 +213,10 @@ const styles = StyleSheet.create({
   },
   valueNumber: {
     fontSize: 28,
-    lineHeight: 32,
+    lineHeight: 34,
   },
   valueUnit: {
-    fontSize: 14,
+    fontSize: 15,
     paddingBottom: 4,
   },
 });

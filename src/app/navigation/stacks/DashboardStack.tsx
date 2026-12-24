@@ -165,14 +165,6 @@ function HomeDashboardScreenContainer(): React.ReactElement {
             onPress: () =>
               navigation.navigate("MindfulModal", { screen: "Soundscapes" }),
           },
-          {
-            id: "support",
-            label: "Get help",
-            iconName: "phone",
-            hue: "peach",
-            onPress: () =>
-              navigation.navigate("CrisisModal", { screen: "CrisisSupport" }),
-          },
         ]}
         articles={data.practices}
         onArticlePress={(id) =>

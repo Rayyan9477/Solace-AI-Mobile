@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   errorText: {
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 6,
   },
   input: {

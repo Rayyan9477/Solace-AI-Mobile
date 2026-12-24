@@ -13,6 +13,42 @@
 
 ---
 
+## The rules since December 2026
+
+They come before everything below that says otherwise. Why: [`docs/DESIGN_REVIEW.md`](./docs/DESIGN_REVIEW.md).
+
+**Pages**
+1. Every page starts with `PageHeader` (`src/shared/layout/PageHeader.tsx`): Back or Close at the left, the title in large
+   letters, "Help" at the right (it adds that itself). At most two icons and one action in words. A short title in plain
+   words, sentence case: "Your sleep", not "Sleep dashboard". No line above the title. `subtitle` for one line more.
+   Outside the scrolling part, so that the way out and help stay in reach.
+2. Page margins are 20. Cards are 12 apart, sections 24.
+3. An overview has one main action: `MainAction`, in words; the scrolling part ends with `MAIN_ACTION_SPACE`. A page to fill
+   in has one full-width button at its end ("Save"), and not a second one in the title bar.
+4. Nothing is said by an icon alone, except Back, Close, Search, Notifications and Calendar in the title bar.
+
+**Words**
+5. Sentence case everywhere. No brackets, no capitals for looks, no arrows in text ("See all", not "All →").
+6. Running text 16, supporting text 14, the least 13 (12 only for the axes of charts and the tab bar). Titles 32, sections 22,
+   cards 18 to 20. Fraunces for titles, questions and large figures; Inter for everything else, also numbers. No Fira Code.
+7. Text one has to read is `warm[50]`, `warm[100]` or `warm[200]`. `warm[400]` only for what one can do without (a date, an
+   axis), `warm[500]` only for the hint in an empty field.
+8. Units are written out or with a space: "6 h 12 min", "12 days".
+
+**Shape** (`src/shared/theme/shape.ts`)
+9. Card 24, dialogs and pictures as wide as the page 32, fields and speech bubbles 16, icon tiles and pictures on cards 12,
+   small marks 8. Buttons, chips and everything round: pill. What lies inside is less round than what is around it.
+10. Cards are plain surfaces (`GlassCard`, `midnight[800]`) without a border. A border means "chosen", or a field.
+    A second surface on a card is `midnight[700]`. No blur.
+11. Everything to press is at least 44 high and wide, and 8 apart.
+
+**Color**
+12. Sage: the main button of a page to fill in. Peach: help, and the main action of an overview. Aurora: links and what is
+    chosen. Chosen also shows without color: filled icon, tick or ring.
+13. One accent for each page. Colors come from `useTheme()`; nothing is written as a number, or the other themes break.
+
+---
+
 ## 0. Design DNA
 
 ### Mission

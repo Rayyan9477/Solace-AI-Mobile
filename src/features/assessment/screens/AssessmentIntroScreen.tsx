@@ -195,14 +195,14 @@ export function AssessmentIntroScreen({
 const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
     width: 44,
   },
   beginButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginBottom: 4,
   },
   bottomActions: {
@@ -221,8 +221,8 @@ const styles = StyleSheet.create({
   },
   chipLabel: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 18,
     textAlign: "center",
   },
   chipsRow: {
@@ -282,13 +282,13 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
     textAlign: "center",
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     maxWidth: 300,
     textAlign: "center",
   },

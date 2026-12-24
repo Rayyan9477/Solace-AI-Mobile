@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   },
   skeletonText: {
     backgroundColor: palette.midnight[600],
-    borderRadius: 4,
+    borderRadius: 8,
     height: 16,
     width: 100,
   },
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     color: palette.warm[400],
   },
   trend: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
     marginTop: 8,
   },

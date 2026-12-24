@@ -300,7 +300,7 @@ export function GoalsPickerScreen({
 const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
   },
   checkBadge: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 12,
     height: 18,
     justifyContent: "center",
     position: "absolute",
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   continueButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginTop: 4,
   },
   goalsBracket: {
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   },
   headerSkipText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
   },
   headerSpacer: {
     height: 44,
@@ -386,14 +386,14 @@ const styles = StyleSheet.create({
   },
   selectionCounter: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
+    fontSize: 13,
     marginBottom: 8,
     textAlign: "center",
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     maxWidth: 300,
     textAlign: "center",
   },
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   },
   tileLabel: {
     fontFamily: "Inter_500Medium",
-    fontSize: 13,
+    fontSize: 14,
     textAlign: "center",
   },
   // Two side by side on a phone, four where there is room.

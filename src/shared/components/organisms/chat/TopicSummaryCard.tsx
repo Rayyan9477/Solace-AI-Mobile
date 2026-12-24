@@ -178,8 +178,8 @@ const styles = StyleSheet.create({
   },
   actionButtonText: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: 15,
+    lineHeight: 20,
   },
   actionRow: {
     flexDirection: "row",
@@ -204,8 +204,8 @@ const styles = StyleSheet.create({
   itemText: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
   },
   topic: {
     fontFamily: "Fraunces_500Medium",

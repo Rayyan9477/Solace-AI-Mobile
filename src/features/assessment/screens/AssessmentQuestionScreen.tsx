@@ -293,7 +293,7 @@ export function AssessmentQuestionScreen({
 const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   continueButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     minHeight: 56,
   },
   headerRow: {
@@ -331,16 +331,16 @@ const styles = StyleSheet.create({
   },
   optionLabel: {
     fontFamily: "Inter_400Regular",
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 22,
   },
   optionLabels: {
     flex: 1,
   },
   optionSublabel: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   optionTouchable: {
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   },
   radioCircle: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: 999,
     borderWidth: 1.5,
     flexShrink: 0,
     height: 24,
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
   },
   stepBracket: {
     marginBottom: 4,

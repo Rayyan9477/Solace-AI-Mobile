@@ -191,11 +191,11 @@ function moodColors(p: any): [string, string, string, string, string] {
 
 const styles = StyleSheet.create({
   fill: { alignSelf: "stretch" },
-  label: { fontFamily: "Inter_500Medium", fontSize: 11, lineHeight: 15 },
+  label: { fontFamily: "Inter_500Medium", fontSize: 13, lineHeight: 18 },
   readout: {
     fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginTop: 8,
     minHeight: 18,
   },

@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   backLinkText: {
-    fontSize: 12,
+    fontSize: 13,
   },
   center: {
     alignItems: "center",
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
   },
   checkOrb: {
     alignItems: "center",
-    borderRadius: 48,
+    borderRadius: 999,
     height: 96,
     justifyContent: "center",
     overflow: "hidden",
@@ -379,17 +379,17 @@ const styles = StyleSheet.create({
   heroItalic: {
     fontSize: 32,
     fontStyle: "italic",
-    lineHeight: 36,
+    lineHeight: 38,
   },
   heroTitle: {
     fontSize: 32,
-    lineHeight: 36,
+    lineHeight: 38,
     marginBottom: 12,
     textAlign: "center",
   },
   iconBtn: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -427,12 +427,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 4,
     textAlign: "center",
   },
   statUnit: {
-    fontSize: 11,
+    fontSize: 13,
   },
   statValue: {
     fontSize: 22,
@@ -445,8 +445,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   subtitle: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
     marginBottom: 4,
     maxWidth: 300,
     textAlign: "center",

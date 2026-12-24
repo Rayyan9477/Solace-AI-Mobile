@@ -14,7 +14,7 @@ export const WIDE_WINDOW = 840;
 export const TWO_COLUMNS = 760;
 /** Below this a dialog has no use for a margin. */
 export const SHORT_WINDOW = 520;
-export const RAIL_WIDTH = 88;
+export const RAIL_WIDTH = 96;
 
 const WidthContext = React.createContext<number | null>(null);
 

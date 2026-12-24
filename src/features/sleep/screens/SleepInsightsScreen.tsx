@@ -238,7 +238,7 @@ export function SleepInsightsScreen({
 const styles = StyleSheet.create({
   back: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",

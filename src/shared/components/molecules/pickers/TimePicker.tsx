@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.buttonSecondary,
     borderColor: colors.buttonPrimary,
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
     minWidth: 80,
     paddingHorizontal: 20,
@@ -476,20 +476,20 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     color: colors.buttonSecondaryText,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
   },
   confirmButton: {
     alignItems: "center",
     backgroundColor: colors.buttonPrimary,
-    borderRadius: 8,
+    borderRadius: 12,
     minWidth: 80,
     paddingHorizontal: 20,
     paddingVertical: 12,
   },
   confirmButtonText: {
     color: colors.buttonPrimaryText,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
   },
   container: {
@@ -507,17 +507,17 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: colors.error,
-    fontSize: 12,
+    fontSize: 13,
     marginBottom: 12,
   },
   helperText: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: 13,
     marginBottom: 12,
   },
   label: {
     color: colors.text,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
     marginBottom: 12,
   },
@@ -525,7 +525,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -541,7 +541,7 @@ const styles = StyleSheet.create({
   },
   periodText: {
     color: colors.text,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
   },
   periodTextSelected: {
@@ -555,7 +555,7 @@ const styles = StyleSheet.create({
   },
   wheel: {
     backgroundColor: colors.surface,
-    borderRadius: 8,
+    borderRadius: 12,
     height: 150,
     overflow: "hidden",
     width: 70,
@@ -565,7 +565,7 @@ const styles = StyleSheet.create({
   },
   wheelItem: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 12,
     height: 44,
     justifyContent: "center",
     marginHorizontal: 4,

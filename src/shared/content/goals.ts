@@ -44,6 +44,7 @@ export function practicesFor(goals: readonly GoalId[]): HomeArticle[] {
     return [
       {
         category: practice.category === "BREATHING" ? "Breathing" : "Meditation",
+        iconName: practice.iconName,
         id,
         readMinutes: practice.durationMinutes ?? 0,
         thumbnailGradient: practice.hue as HomeArticle["thumbnailGradient"],

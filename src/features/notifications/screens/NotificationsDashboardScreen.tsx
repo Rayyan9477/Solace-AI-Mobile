@@ -312,12 +312,12 @@ const styles = StyleSheet.create({
   headline: {
     fontSize: 30,
     fontWeight: "300",
-    lineHeight: 34,
+    lineHeight: 36,
     marginTop: 16,
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   markAllText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   miniHeader: {
     alignItems: "center",
@@ -364,11 +364,11 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 4,
   },
   subtitleAccent: {
-    fontSize: 13,
+    fontSize: 14,
   },
 });
 
@@ -385,8 +385,8 @@ const rowStyles = StyleSheet.create({
   },
   description: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   iconTile: {
@@ -398,18 +398,18 @@ const rowStyles = StyleSheet.create({
     flexDirection: "row",
   },
   time: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 6,
   },
   title: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   touchable: {
     width: "100%",
   },
   unreadDot: {
-    borderRadius: 4,
+    borderRadius: 999,
     height: 8,
     position: "absolute",
     right: 14,

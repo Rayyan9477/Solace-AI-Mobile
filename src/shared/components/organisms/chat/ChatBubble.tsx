@@ -441,18 +441,18 @@ export function ChatBubble({
 
 const styles = StyleSheet.create({
   attachmentContainer: {
-    borderRadius: 8,
+    borderRadius: 12,
     marginBottom: 8,
     overflow: "hidden",
   },
   attachmentImage: {
-    borderRadius: 8,
+    borderRadius: 12,
     height: 120,
     width: "100%",
   },
   attachmentTitle: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 4,
   },
   attachmentsContainer: {
@@ -467,14 +467,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.avatarBg,
   },
   avatarImage: {
-    borderRadius: 18,
+    borderRadius: 999,
     height: 36,
     width: 36,
   },
   avatarPlaceholder: {
     alignItems: "center",
     backgroundColor: colors.userBubble,
-    borderRadius: 18,
+    borderRadius: 999,
     height: 36,
     justifyContent: "center",
     width: 36,
@@ -488,7 +488,7 @@ const styles = StyleSheet.create({
     // Prototype spec: rounded-2xl body with ONE sharp corner near the speaker
     // (top-left for AI, top-right for user) — that's the "tail" pointing toward
     // the avatar side. Legacy code had sharp BOTTOM corner — flipped here.
-    borderRadius: 20,
+    borderRadius: 24,
     // Gives way to long words and links, which then break.
     flexShrink: 1,
     maxWidth: "85%",
@@ -536,12 +536,12 @@ const styles = StyleSheet.create({
   },
   emotionText: {
     color: colors.userText,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "500",
   },
   messageText: {
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 22,
   },
   messageTextAI: {
     color: colors.aiText,
@@ -577,11 +577,11 @@ const styles = StyleSheet.create({
   },
   reactionCount: {
     color: colors.aiText,
-    fontSize: 12,
+    fontSize: 13,
     marginLeft: 4,
   },
   reactionEmoji: {
-    fontSize: 14,
+    fontSize: 15,
   },
   reactionsAI: {
     justifyContent: "flex-start",
@@ -596,7 +596,7 @@ const styles = StyleSheet.create({
   },
   senderName: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "500",
     marginBottom: 4,
     marginLeft: 4,
@@ -606,7 +606,7 @@ const styles = StyleSheet.create({
   },
   statusIndicator: {
     color: colors.textMuted,
-    fontSize: 12,
+    fontSize: 13,
     marginLeft: 4,
   },
   statusRead: {
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   },
   timestamp: {
     color: colors.textMuted,
-    fontSize: 11,
+    fontSize: 13,
   },
 });
 

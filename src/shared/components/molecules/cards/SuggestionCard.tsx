@@ -166,7 +166,7 @@ export function SuggestionCard({
         colors={gradientColors}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
+        style={[StyleSheet.absoluteFill, { borderRadius: 24 }]}
       />
       <View
         style={[
@@ -183,22 +183,22 @@ export function SuggestionCard({
 const styles = StyleSheet.create({
   body: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
   },
   borderInner: {
     borderRadius: 19,
     overflow: "hidden",
   },
   borderWrapper: {
-    borderRadius: 20,
+    borderRadius: 24,
     overflow: "hidden",
     padding: 1, // 1px border
   },
   ctaLabel: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
   },
   ctaPill: {
     alignItems: "center",
@@ -232,8 +232,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Fraunces_400Regular_Italic",
-    fontSize: 17,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     marginBottom: 4,
   },
   topRow: {

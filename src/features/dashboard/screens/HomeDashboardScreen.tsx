@@ -1,12 +1,6 @@
-/**
- * HomeDashboardScreen — prototype v4.2 #20 Home v2 reskin (Sprint 6).
- *
- * Emotional check-in–first layout: bracket date, greeting headline,
- * 5-face mood selector, 2-up stats tiles, ContinueCard, and a
- * horizontal practice carousel. Maps to `prototypes/screens/20-home-v2.js`.
- */
+/** Home: the check-in first, then what one could do. */
 
-import React, { useMemo } from "react";
+import React from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -24,13 +18,13 @@ import {
   ContinueCard,
 } from "@/shared/components/organisms/dashboard";
 import {
-  BracketLabel,
   GlassCard,
   MoodPicker,
   IconTile,
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useHasTwoColumns, useLayoutWidth } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
@@ -76,7 +70,7 @@ const computeDateLabel = (date = new Date()): string => {
   const day = DAY_NAMES[date.getDay()];
   const month = MONTH_NAMES[date.getMonth()];
   const d = date.getDate();
-  return `${day} · ${month} ${d}`;
+  return `${day}, ${month} ${d}`;
 };
 
 // ---------------------------------------------------------------------------
@@ -88,6 +82,7 @@ export interface HomeArticle {
   title: string;
   category: string;
   readMinutes: number;
+  iconName?: string;
   thumbnailGradient?: "sage" | "aurora" | "peach" | "lavender";
 }
 
@@ -197,6 +192,7 @@ export function HomeDashboardScreen({
   const isBeside = useLayoutWidth() >= PRACTICES_BESIDE;
 
   const resolvedGreeting = greeting ?? computeGreeting();
+  const lastCheck = checkedOn ? `Last answered ${checkedOn}.` : "Not answered yet.";
   const resolvedDateLabel = dateLabel ?? computeDateLabel();
 
   const practices = (
@@ -232,7 +228,7 @@ export function HomeDashboardScreen({
                 { color: palette.aurora[300] },
               ]}
             >
-              All practices →
+              See all
             </Text>
           </TouchableOpacity>
         </View>
@@ -251,6 +247,7 @@ export function HomeDashboardScreen({
               title={article.title}
               category={article.category}
               readMinutes={article.readMinutes}
+              iconName={article.iconName}
               thumbnailGradient={article.thumbnailGradient ?? "sage"}
               onPress={() => onArticlePress(article.id)}
             />
@@ -266,69 +263,27 @@ export function HomeDashboardScreen({
       style={style as ViewStyle | undefined}
       wide
     >
+      <PageHeader
+        title={userName ? `${resolvedGreeting}, ${userName}` : resolvedGreeting}
+        subtitle={resolvedDateLabel}
+        icons={
+          onNotificationsPress
+            ? [
+                {
+                  hasDot: hasUnreadNotifications,
+                  icon: "bell",
+                  label: hasUnreadNotifications ? "Notifications, new" : "Notifications",
+                  onPress: onNotificationsPress,
+                  testID: "notifications-button",
+                },
+              ]
+            : []
+        }
+      />
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* ---------------------------------------------------------------- */}
-        {/* Header: date bracket + notification bell                          */}
-        {/* ---------------------------------------------------------------- */}
-        <View style={styles.header}>
-          <BracketLabel variant="muted">
-            {resolvedDateLabel}
-          </BracketLabel>
-
-          {onNotificationsPress ? (
-          <TouchableOpacity
-            testID="notifications-button"
-            style={[
-              styles.bellButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-            onPress={onNotificationsPress}
-            accessibilityRole="button"
-            accessibilityLabel={
-              hasUnreadNotifications ? "Notifications, new" : "Notifications"
-            }
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <AppIcon name="bell" size={18} color={palette.warm[100]} />
-            {hasUnreadNotifications ? (
-            <View
-              testID="notification-dot"
-              style={[styles.notifDot, { backgroundColor: palette.peach[300] }]}
-              accessibilityElementsHidden aria-hidden
-              importantForAccessibility="no-hide-descendants"
-            />
-            ) : null}
-          </TouchableOpacity>
-          ) : null}
-        </View>
-
-        {/* ---------------------------------------------------------------- */}
-        {/* Greeting headline                                                 */}
-        {/* ---------------------------------------------------------------- */}
-        <Text
-          testID="greeting-text"
-          accessibilityRole="header"
-          style={[styles.greeting, { color: palette.warm[50] }]}
-        >
-          {userName ? `${resolvedGreeting},\n` : `${resolvedGreeting}.`}
-          {userName ? (
-          <Text
-            style={[
-              styles.greetingName,
-              { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
-            ]}
-          >
-            {`${userName}.`}
-          </Text>
-          ) : null}
-        </Text>
-
         <View style={twoColumns && styles.columns}>
         <View style={twoColumns && styles.mainColumn}>
         {/* ---------------------------------------------------------------- */}
@@ -388,81 +343,56 @@ export function HomeDashboardScreen({
         </View>
 
         <View style={twoColumns && styles.sideColumn}>
-        {/* ---------------------------------------------------------------- */}
-        {/* Stats row: Solace score + streak                                  */}
-        {/* ---------------------------------------------------------------- */}
-        <View style={styles.statsRow}>
-          {/* When the short check was done. Never a mark for how someone feels. */}
-          <TouchableOpacity
-            testID="check-tile"
-            style={styles.statsTouchable}
-            onPress={onCheck}
-            accessibilityRole="button"
-            accessibilityLabel={
-              checkedOn
-                ? `How you are doing, last checked ${checkedOn}. Check again`
-                : "How you are doing: five short questions"
-            }
-          >
-            <GlassCard style={styles.statsTile}>
-              <View style={styles.statsTileHeader}>
-                <BracketLabel variant="muted">Check</BracketLabel>
-                <AppIcon name="arrow-right" size={14} color={palette.sage[300]} />
+        {/* When the short check was done. Never a mark for how someone feels. */}
+        <TouchableOpacity
+          testID="check-tile"
+          onPress={onCheck}
+          accessibilityRole="button"
+          accessibilityLabel={`How have you been lately? Five short questions. ${lastCheck}`}
+        >
+          <GlassCard style={styles.row}>
+            <View style={styles.rowInner}>
+              <IconTile iconName="list" hue="aurora" size={44} />
+              <View style={styles.rowWords}>
+                <Text style={[styles.rowTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold }]}>
+                  How have you been lately?
+                </Text>
+                <Text
+                  testID="checked-on"
+                  style={[styles.rowText, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}
+                >
+                  {`Five short questions. ${lastCheck}`}
+                </Text>
               </View>
-              <Text
-                testID="checked-on"
-                style={[
-                  styles.checkedOn,
-                  { color: palette.warm[50], fontFamily: typography.fontFamily.display },
-                ]}
-              >
-                {checkedOn ?? "Not yet"}
-              </Text>
-            </GlassCard>
-          </TouchableOpacity>
+              <AppIcon name="chevron-right" size={20} color={palette.warm[200]} />
+            </View>
+          </GlassCard>
+        </TouchableOpacity>
 
-          {/* Streak tile */}
+        {streakDays > 0 ? (
           <GlassCard
             testID="streak-tile"
-            style={styles.statsTile}
+            style={styles.row}
+            accessible
             accessibilityRole="text"
-            accessibilityLabel={`${streakDays} day streak`}
+            accessibilityLabel={`${streakDays} ${streakDays === 1 ? "day" : "days"} in a row`}
           >
-            <View style={styles.statsTileHeader}>
-              <BracketLabel variant="muted">Streak</BracketLabel>
-              <AppIcon
-                name="flame"
-                size={14}
-                color={palette.peach[300]}
-                accessibilityLabel="Flame"
-              />
+            <View style={styles.rowInner}>
+              <IconTile iconName="flame" hue="peach" size={44} />
+              <View style={styles.rowWords}>
+                <Text
+                  testID="streak-value"
+                  style={[styles.rowTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold }]}
+                >
+                  {`${streakDays} ${streakDays === 1 ? "day" : "days"} in a row`}
+                </Text>
+                <Text style={[styles.rowText, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+                  With a check-in every day
+                </Text>
+              </View>
             </View>
-
-            <Text
-              testID="streak-value"
-              style={[
-                styles.statsNumber,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.display,
-                },
-              ]}
-            >
-              {String(streakDays)}
-              <Text
-                style={[
-                  styles.statsUnit,
-                  {
-                    color: palette.warm[400],
-                    fontFamily: typography.fontFamily.mono,
-                  },
-                ]}
-              >
-                d
-              </Text>
-            </Text>
           </GlassCard>
-        </View>
+        ) : null}
 
         {/* ---------------------------------------------------------------- */}
         {/* ContinueCard (optional)                                           */}
@@ -491,124 +421,35 @@ export function HomeDashboardScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  allPracticesButton: {
-    minHeight: 44,
-    paddingVertical: 8,
-  },
-  allPracticesText: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 12,
-  },
-  bellButton: {
-    alignItems: "center",
-    borderRadius: 22,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  checkedOn: { fontSize: 22, lineHeight: 28 },
-  checkinCard: {
-    marginTop: 20,
-    padding: 20,
-  },
-  checkinQuestion: {
-    fontSize: 16,
-    lineHeight: 22,
-    marginBottom: 16,
-  },
+  allPracticesButton: { justifyContent: "center", minHeight: 44 },
+  allPracticesText: { fontFamily: "Inter_600SemiBold", fontSize: 16 },
+  checkinCard: { padding: 20 },
+  checkinQuestion: { fontSize: 20, lineHeight: 26, marginBottom: 16 },
   columns: { flexDirection: "row", gap: 24 },
-  continueCard: {
-    marginTop: 16,
-  },
-  greeting: {
-    fontFamily: "Fraunces_400Regular",
-    fontSize: 30,
-    lineHeight: 34,
-    marginTop: 8,
-  },
-  greetingName: {
-    fontFamily: "Fraunces_400Regular_Italic",
-    fontSize: 30,
-    fontStyle: "italic",
-    lineHeight: 34,
-  },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 4,
-  },
+  continueCard: { marginTop: 12 },
   mainColumn: { flex: 1, minWidth: 0 },
-  notifDot: {
-    borderRadius: 5,
-    height: 8,
-    position: "absolute",
-    right: 9,
-    top: 9,
-    width: 8,
-  },
   // On a wide window three of them share the room, instead of being cut off.
   practiceCard: { flex: 1, marginRight: 0, width: "auto" },
   practiceHeader: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 12,
+    marginBottom: 8,
     marginTop: 24,
   },
   practiceRow: { flexDirection: "row", gap: 12, width: "100%" },
-  practiceScroll: {
-    paddingRight: 8,
-  },
-  practiceTitle: {
-    fontSize: 18,
-    lineHeight: 22,
-  },
-  scroll: {
-    paddingBottom: 40,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
-  shortcut: {
-    alignItems: "center",
-    flex: 1,
-    gap: 8,
-    minHeight: 44,
-  },
-  shortcutLabel: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 12,
-  },
-  shortcutRow: {
-    flexDirection: "row",
-    gap: 8,
-    marginTop: 20,
-  },
-  sideColumn: { width: 320 },
-  statsNumber: {
-    fontSize: 28,
-    lineHeight: 32,
-    marginTop: 6,
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: 12,
-    marginTop: 16,
-  },
-  statsTile: {
-    flex: 1,
-    padding: 16,
-  },
-  statsTileHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  statsTouchable: { flex: 1 },
-  statsUnit: {
-    fontSize: 14,
-  },
+  practiceScroll: { paddingRight: 8 },
+  practiceTitle: { fontSize: 22, lineHeight: 28 },
+  row: { marginBottom: 12, padding: 16 },
+  rowInner: { alignItems: "center", flexDirection: "row", gap: 14 },
+  rowText: { fontSize: 14, lineHeight: 20 },
+  rowTitle: { fontSize: 16, lineHeight: 22 },
+  rowWords: { flex: 1, gap: 2 },
+  scroll: { paddingBottom: 40, paddingHorizontal: 20 },
+  shortcut: { alignItems: "center", flex: 1, gap: 8, minHeight: 44 },
+  shortcutLabel: { fontFamily: "Inter_500Medium", fontSize: 14 },
+  shortcutRow: { flexDirection: "row", gap: 8, marginVertical: 20 },
+  sideColumn: { width: 340 },
 });
 
 export default HomeDashboardScreen;

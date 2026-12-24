@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
   },
   headline: {
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
     marginBottom: 4,
     paddingHorizontal: 24,
     textAlign: "center",
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   supportLink: { justifyContent: "center", minHeight: 44 },
-  supportText: { fontSize: 14, lineHeight: 20, textAlign: "center" },
+  supportText: { fontSize: 15, lineHeight: 21, textAlign: "center" },
 });
 
 export default MoodSelectorScreen;

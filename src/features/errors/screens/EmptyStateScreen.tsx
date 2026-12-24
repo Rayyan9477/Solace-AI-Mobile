@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   ctaButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginTop: 4,
   },
   defaultIllustration: {
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
   },
   headerIcon: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
   headline: {
     fontFamily: "Fraunces_300Light",
     fontSize: 30,
-    lineHeight: 32,
+    lineHeight: 36,
     marginBottom: 12,
     textAlign: "center",
   },
@@ -366,8 +366,8 @@ const styles = StyleSheet.create({
   promptText: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
   },
   promptTouch: {
     minHeight: 52,
@@ -385,8 +385,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 28,
     maxWidth: 260,
     textAlign: "center",

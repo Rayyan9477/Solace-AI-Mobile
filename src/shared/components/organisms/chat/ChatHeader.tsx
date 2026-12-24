@@ -192,13 +192,13 @@ const styles = StyleSheet.create({
   },
   avatarFallback: {
     alignItems: "center",
-    borderRadius: 16,
+    borderRadius: 999,
     height: 32,
     justifyContent: "center",
     width: 32,
   },
   avatarImage: {
-    borderRadius: 16,
+    borderRadius: 999,
     height: 32,
     width: 32,
   },
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   finish: { justifyContent: "center", minHeight: 44, paddingHorizontal: 8 },
-  finishText: { fontFamily: "Inter_500Medium", fontSize: 14 },
+  finishText: { fontFamily: "Inter_500Medium", fontSize: 15 },
   iconButton: {
     alignItems: "center",
     height: 44,
@@ -227,8 +227,8 @@ const styles = StyleSheet.create({
   },
   status: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   textBlock: {
     flex: 1,
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: "Fraunces_500Medium",
     fontSize: 16,
-    lineHeight: 20,
+    lineHeight: 22,
   },
 });
 

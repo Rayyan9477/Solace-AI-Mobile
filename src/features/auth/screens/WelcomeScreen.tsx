@@ -82,7 +82,6 @@ export function WelcomeScreen({
         <BracketLabel
           variant="peach"
           style={styles.wordmark}
-          announceAsLabel
         >
           SOLACE AI
         </BracketLabel>
@@ -126,7 +125,7 @@ export function WelcomeScreen({
                 accessibilityElementsHidden aria-hidden
                 importantForAccessibility="no-hide-descendants"
               />
-              <BracketLabel variant="sage" announceAsLabel={false}>
+              <BracketLabel variant="sage">
                 {chip}
               </BracketLabel>
             </View>
@@ -175,7 +174,7 @@ export function WelcomeScreen({
 
 const styles = StyleSheet.create({
   ctaButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginBottom: 4,
   },
   headline: {
@@ -221,7 +220,7 @@ const styles = StyleSheet.create({
   },
   signInText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
     textAlign: "center",
   },
   smokeBlob: {
@@ -235,15 +234,15 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 22,
+    fontSize: 15,
+    lineHeight: 23,
     marginBottom: 28,
     maxWidth: 280,
     textAlign: "center",
   },
   trustChip: {
     alignItems: "center",
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     flexDirection: "row",
     gap: 5,

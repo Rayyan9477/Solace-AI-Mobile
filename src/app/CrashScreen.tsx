@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   retry: {
     alignItems: "center",
     backgroundColor: palette.sage[300],
-    borderRadius: 28,
+    borderRadius: 24,
     justifyContent: "center",
     minHeight: 52,
   },

@@ -101,8 +101,8 @@ export function ReactionChip({
 const styles = StyleSheet.create({
   label: {
     fontFamily: "Inter_500Medium",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   pill: {
     alignItems: "center",

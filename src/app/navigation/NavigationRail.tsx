@@ -1,18 +1,22 @@
-/** Main navigation on wide windows: every part of the app, always in reach. */
+/** The menu beside the page on wide windows. */
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import type { NavigationProp } from "@react-navigation/native";
+import Icon from "react-native-vector-icons/Ionicons";
 
-import { AppIcon } from "../../shared/components/atoms/display/AppIcon";
 import { RAIL_WIDTH, useIsShortWindow } from "../../shared/layout/layout";
+import { shape } from "../../shared/theme/shape";
 import { useTheme } from "../../shared/theme/useTheme";
-import type { RootStackParamList } from "../../shared/types/navigation";
+import type { MainTabParamList, RootStackParamList } from "../../shared/types/navigation";
+import { pressTab, TABS } from "./tabs";
+
+type Root = Pick<NavigationProp<RootStackParamList>, "navigate">;
 
 interface RailItemProps {
   id: string;
   label: string;
-  iconName: string;
+  icon: string;
   selected?: boolean;
   tone?: "default" | "support";
   onPress: () => void;
@@ -21,7 +25,7 @@ interface RailItemProps {
 function RailItem({
   id,
   label,
-  iconName,
+  icon,
   selected = false,
   tone = "default",
   onPress,
@@ -29,11 +33,8 @@ function RailItem({
   const { palette, typography } = useTheme();
   // Sideways on a phone, all of it has to fit without its words.
   const isShort = useIsShortWindow();
-  const color = selected
-    ? palette.midnight[950]
-    : tone === "support"
-      ? palette.peach[300]
-      : palette.warm[200];
+  const isSupport = tone === "support";
+  const color = isSupport ? palette.peach[300] : palette.warm[100];
   return (
     <TouchableOpacity
       testID={`rail-${id}`}
@@ -44,130 +45,140 @@ function RailItem({
       style={[styles.item, isShort && styles.shortItem]}
     >
       <View
-        style={[styles.icon, selected && { backgroundColor: palette.aurora[300] }]}
-      >
-        <AppIcon name={iconName} size={22} color={color} />
-      </View>
-      {isShort ? null : <Text
         style={[
-          styles.label,
-          {
-            color: selected ? palette.warm[50] : palette.warm[400],
-            fontFamily: typography.fontFamily.sansMedium,
-          },
+          styles.icon,
+          selected && { backgroundColor: palette.aurora[300] },
+          isSupport && { borderColor: `${palette.peach[300]}80`, borderWidth: 1 },
         ]}
       >
-        {label}
-      </Text>}
+        <Icon
+          name={selected ? icon : `${icon}-outline`}
+          size={22}
+          color={selected ? palette.midnight[950] : color}
+        />
+      </View>
+      {isShort ? null : (
+        <Text
+          style={[
+            styles.label,
+            {
+              color: selected ? palette.warm[50] : color,
+              fontFamily: selected
+                ? typography.fontFamily.sansSemibold
+                : typography.fontFamily.sansMedium,
+            },
+          ]}
+        >
+          {label}
+        </Text>
+      )}
     </TouchableOpacity>
   );
 }
 
-const TABS: Record<string, { label: string; iconName: string }> = {
-  DashboardTab: { label: "Home", iconName: "home" },
-  MoodTab: { label: "Mood", iconName: "heart" },
-  ChatTab: { label: "Chat", iconName: "message-circle" },
-  JournalTab: { label: "Journal", iconName: "book" },
-  ProfileTab: { label: "Profile", iconName: "user" },
+/** Pages of their own on a wide window, though not among the five of a phone. */
+export type RailPage = "sleep" | "mindful" | "search";
+const PAGES: Readonly<Record<RailPage, { label: string; icon: string; open: (root: Root) => void }>> = {
+  sleep: {
+    icon: "moon",
+    label: "Sleep",
+    open: (root) => root.navigate("SleepModal", { screen: "SleepDashboard" }, { pop: true }),
+  },
+  mindful: {
+    icon: "leaf",
+    label: "Mindful",
+    open: (root) => root.navigate("MindfulModal", { screen: "MindfulnessLibrary" }, { pop: true }),
+  },
+  search: {
+    icon: "search",
+    label: "Search",
+    open: (root) => root.navigate("SearchModal", { screen: "SearchResults" }, { pop: true }),
+  },
 };
 
-export function NavigationRail({
-  state,
-  navigation,
-}: BottomTabBarProps): React.ReactElement {
+export function Rail({
+  current,
+  onTab,
+  root,
+}: {
+  /** The name of a tab, or one of the pages. */
+  current?: string;
+  onTab: (name: keyof MainTabParamList) => void;
+  root: Root | undefined;
+}): React.ReactElement {
   const { palette } = useTheme();
   const isShort = useIsShortWindow();
-  const root = navigation.getParent<NavigationProp<RootStackParamList>>();
-
   return (
     <View
       role="navigation"
       aria-label="Main"
       testID="navigation-rail"
-      style={[
-        styles.rail,
-        isShort && styles.shortRail,
-        { backgroundColor: palette.midnight[900], borderColor: palette.midnight[700] },
-      ]}
+      style={[styles.rail, isShort && styles.shortRail, { backgroundColor: palette.midnight[900] }]}
     >
       <ScrollView
         contentContainerStyle={[styles.items, isShort && styles.shortItems]}
         showsVerticalScrollIndicator={false}
       >
-        {state.routes.map((route, index) => {
-          const tab = TABS[route.name];
-          if (!tab) return null;
-          const selected = index === state.index;
-          return (
-            <RailItem
-              key={route.key}
-              id={tab.label.toLowerCase()}
-              {...tab}
-              selected={selected}
-              onPress={() => {
-                const event = navigation.emit({
-                  canPreventDefault: true,
-                  target: route.key,
-                  type: "tabPress",
-                });
-                // Pressing the current tab goes to its first screen: the stack
-                // inside does that itself when it hears `tabPress`.
-                if (!selected && !event.defaultPrevented) navigation.navigate(route.name);
-              }}
-            />
-          );
-        })}
-        {isShort ? null : (
-          <View style={[styles.divider, { backgroundColor: palette.midnight[700] }]} />
-        )}
-        <RailItem
-          id="sleep"
-          label="Sleep"
-          iconName="moon"
-          onPress={() => root?.navigate("SleepModal", { screen: "SleepDashboard" })}
-        />
-        <RailItem
-          id="mindful"
-          label="Mindful"
-          iconName="wind"
-          onPress={() =>
-            root?.navigate("MindfulModal", { screen: "MindfulnessLibrary" })
-          }
-        />
-        <RailItem
-          id="search"
-          label="Search"
-          iconName="search"
-          onPress={() =>
-            root?.navigate("SearchModal", { screen: "SearchResults" })
-          }
-        />
+        {Object.entries(TABS).map(([name, tab]) => (
+          <RailItem
+            key={name}
+            id={tab.label.toLowerCase()}
+            {...tab}
+            selected={current === name}
+            onPress={() => onTab(name as keyof MainTabParamList)}
+          />
+        ))}
+        {isShort ? null : <View style={[styles.divider, { backgroundColor: palette.midnight[600] }]} />}
+        {Object.entries(PAGES).map(([id, { icon, label, open }]) => (
+          <RailItem
+            key={id}
+            id={id}
+            icon={icon}
+            label={label}
+            selected={current === id}
+            onPress={() => root && open(root)}
+          />
+        ))}
       </ScrollView>
       <RailItem
         id="support"
         label="Get help"
-        iconName="phone"
+        icon="call"
         tone="support"
-        onPress={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
+        onPress={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" }, { pop: true })}
       />
     </View>
   );
 }
 
+/** For the five main sections, whose navigator knows which one is open. */
+export function NavigationRail({ state, navigation }: BottomTabBarProps): React.ReactElement {
+  const current = state.routes[state.index]?.name;
+  return (
+    <Rail
+      current={current}
+      root={navigation.getParent<NavigationProp<RootStackParamList>>()}
+      onTab={(name) => {
+        const route = state.routes.find((one) => one.name === name);
+        if (route) pressTab(navigation, route, name === current);
+      }}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
-  divider: { height: 1, marginVertical: 8, width: 32 },
+  divider: { height: 1, marginVertical: 4, width: 32 },
   icon: {
     alignItems: "center",
-    borderRadius: 16,
-    height: 40,
+    borderRadius: shape.pill,
+    height: 36,
     justifyContent: "center",
-    width: 48,
+    width: 60,
   },
   item: { alignItems: "center", gap: 4, minHeight: 44, width: RAIL_WIDTH },
-  items: { alignItems: "center", gap: 12, paddingBottom: 12 },
-  label: { fontSize: 11 },
+  items: { alignItems: "center", gap: 14, paddingBottom: 12 },
+  label: { fontSize: 13, lineHeight: 17 },
   rail: {
-    borderRightWidth: 1,
     bottom: 0,
     left: 0,
     paddingVertical: 20,

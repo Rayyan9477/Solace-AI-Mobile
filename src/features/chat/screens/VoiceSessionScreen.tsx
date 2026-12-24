@@ -203,7 +203,7 @@ export function VoiceSessionScreen({
 const styles = StyleSheet.create({
   avatar: {
     alignItems: "center",
-    borderRadius: 48,
+    borderRadius: 999,
     height: 96,
     justifyContent: "center",
     overflow: "hidden",
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   headline: { fontSize: 26, lineHeight: 34, textAlign: "center" },
   main: {
     alignItems: "center",
-    borderRadius: 34,
+    borderRadius: 999,
     height: 68,
     justifyContent: "center",
     width: 68,
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   small: {
     alignItems: "center",
     borderColor: "transparent",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",

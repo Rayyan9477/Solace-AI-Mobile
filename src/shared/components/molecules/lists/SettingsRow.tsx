@@ -140,7 +140,7 @@ export function SettingsRow({
 const styles = StyleSheet.create({
   badge: {
     alignItems: "center",
-    borderRadius: 11,
+    borderRadius: 999,
     height: 22,
     justifyContent: "center",
     marginLeft: 8,
@@ -148,14 +148,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   badgeText: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "700",
   },
   chevron: {
     marginLeft: 4,
   },
   description: {
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 2,
   },
   iconTile: {
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   valueText: {
     flexShrink: 1,
     fontFamily: "FiraCode_400Regular",
-    fontSize: 14,
+    fontSize: 15,
     marginLeft: 8,
   },
 });

@@ -107,7 +107,7 @@ export function RemindersScreen({
                     style={{
                       color: palette.warm[200],
                       fontFamily: typography.fontFamily.sans,
-                      fontSize: 14,
+                      fontSize: 15,
                     }}
                   >
                     {"Every day at "}
@@ -133,7 +133,7 @@ export function RemindersScreen({
 const styles = StyleSheet.create({
   back: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   headline: { fontSize: 28, lineHeight: 34 },
-  note: { fontSize: 14, lineHeight: 21 },
+  note: { fontSize: 15, lineHeight: 22 },
   noteAction: { alignSelf: "flex-start", justifyContent: "center", minHeight: 44 },
   row: { borderBottomWidth: 0 },
   scroll: { gap: 12, paddingBottom: 32, paddingHorizontal: 24, paddingTop: 8 },

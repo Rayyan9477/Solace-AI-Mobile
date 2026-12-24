@@ -190,7 +190,7 @@ export function ProfileDashboardScreen({
               accessibilityLabel="Premium member"
             >
               <AppIcon name="sparkles" size={11} color={palette.peach[300]} />
-              <BracketLabel variant="peach" announceAsLabel={false}>
+              <BracketLabel variant="peach">
                 Premium member
               </BracketLabel>
             </View>
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
   avatarInitial: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
   },
   avatarInner: {
     alignItems: "center",
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
   },
   cameraBadge: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 2,
     bottom: -4,
     height: 36,
@@ -454,14 +454,14 @@ const styles = StyleSheet.create({
   },
   footer: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 12,
     textAlign: "center",
   },
   name: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 26,
-    lineHeight: 30,
+    lineHeight: 31,
     marginTop: 16,
     maxWidth: "100%",
     textAlign: "center",
@@ -499,23 +499,23 @@ const styles = StyleSheet.create({
   },
   signOutLabel: {
     fontFamily: "Inter_500Medium",
-    fontSize: 14,
+    fontSize: 15,
   },
   signOutTouch: {
     marginTop: 16,
   },
   // The card lays out its own content, so the centring is inside.
   statInner: { alignItems: "center", gap: 6 },
-  statLabel: { fontFamily: "Inter_400Regular", fontSize: 12 },
+  statLabel: { fontFamily: "Inter_400Regular", fontSize: 13 },
   statTile: { flex: 1, paddingHorizontal: 4, paddingVertical: 14 },
   statUnit: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   statValue: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 22,
-    lineHeight: 24,
+    lineHeight: 26,
   },
   statsRow: {
     flexDirection: "row",

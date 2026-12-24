@@ -332,7 +332,7 @@ export function SignInScreen({
 const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -347,11 +347,11 @@ const styles = StyleSheet.create({
   },
   crisisText: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 15,
+    fontSize: 16,
   },
   errorMessage: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 14,
     marginBottom: 8,
     textAlign: "center",
   },
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   },
   forgotText: {
     fontFamily: "Inter_500Medium",
-    fontSize: 12,
+    fontSize: 13,
   },
   headerLabel: {
     textAlign: "center",
@@ -397,8 +397,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     marginBottom: 20,
     padding: 12,
   },
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   signInButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginBottom: 24,
     marginTop: 8,
   },
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
   },
   signUpText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
     textAlign: "center",
   },
   smokeBlob: {
@@ -437,8 +437,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     marginBottom: 24,
   },
 });

@@ -166,12 +166,12 @@ const styles = StyleSheet.create({
   },
   count: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 12,
+    fontSize: 13,
   },
   label: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
   },
   pill: {
     alignItems: "center",

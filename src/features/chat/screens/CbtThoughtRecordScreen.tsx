@@ -469,17 +469,17 @@ const styles = StyleSheet.create({
   headline: {
     fontSize: 26,
     fontWeight: "300",
-    lineHeight: 30,
+    lineHeight: 31,
     marginBottom: 24,
   },
   headlineItalic: {
     fontSize: 26,
     fontStyle: "italic",
-    lineHeight: 30,
+    lineHeight: 31,
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
   },
   miniHeaderText: {
     fontFamily: "Inter_500Medium",
-    fontSize: 13,
+    fontSize: 14,
   },
   previousCard: {
     marginBottom: 12,
@@ -513,12 +513,12 @@ const styles = StyleSheet.create({
   },
   previousValue: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 13,
+    lineHeight: 19,
     marginTop: 4,
   },
   primaryButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginTop: 8,
   },
   questionCard: {
@@ -530,8 +530,8 @@ const styles = StyleSheet.create({
   },
   questionPrompt: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 21,
     marginBottom: 12,
     marginTop: 8,
   },
@@ -541,7 +541,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   stepCounter: {
-    fontSize: 11,
+    fontSize: 13,
     letterSpacing: 0.5,
   },
   stepperWrap: {
@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     fontFamily: "Inter_400Regular",
     fontSize: 16,
-    lineHeight: 20,
+    lineHeight: 22,
     minHeight: 96,
     padding: 12,
   },
@@ -571,8 +571,8 @@ const chipStyles = StyleSheet.create({
   },
   label: {
     fontFamily: "Inter_500Medium",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
 });
 

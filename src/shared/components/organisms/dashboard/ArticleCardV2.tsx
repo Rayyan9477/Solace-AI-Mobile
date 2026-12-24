@@ -16,7 +16,8 @@ import {
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
-import { BracketLabel, IconTile } from "@/shared/components/primitives";
+import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
 
 export type ArticleThumbnailGradient = "sage" | "aurora" | "peach" | "lavender";
@@ -25,6 +26,8 @@ export interface ArticleCardV2Props {
   title: string;
   category?: string;
   readMinutes: number;
+  /** What kind of practice it is, as a picture. */
+  iconName?: string;
   thumbnailGradient?: ArticleThumbnailGradient;
   onPress: () => void;
   testID?: string;
@@ -36,6 +39,7 @@ export function ArticleCardV2({
   category,
   readMinutes,
   thumbnailGradient = "sage",
+  iconName = "wind",
   onPress,
   testID,
   style,
@@ -55,56 +59,35 @@ export function ArticleCardV2({
       accessibilityLabel={a11yLabel}
       style={[styles.container, style]}
     >
-      {/* Gradient thumbnail */}
       <LinearGradient
         colors={[colorA, colorB]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={styles.thumbnail}
+        style={styles.card}
         testID={testID ? `${testID}-thumbnail` : undefined}
-      />
-
-      {/* Content below thumbnail */}
-      <View style={styles.content}>
-        {category ? (
-          <BracketLabel variant="sage">{category}</BracketLabel>
-        ) : null}
-
-        <Text
-          style={[
-            styles.title,
-            {
-              color: palette.warm[50],
-              fontFamily: typography.fontFamily.display,
-            },
-          ]}
-          numberOfLines={2}
-        >
-          {title}
-        </Text>
-
-        {/* Meta row: clock icon + read time */}
-        <View style={styles.meta} testID={testID ? `${testID}-meta` : undefined}>
-          <IconTile
-            iconName="clock"
-            hue="warm"
-            size={16}
-            iconSize={10}
-            shape="rounded"
-          />
-          <Text
-            style={[
-              styles.metaText,
-              {
-                color: palette.warm[400],
-                fontFamily: typography.fontFamily.sans,
-              },
-            ]}
-          >
-            {readMinutes} min
+      >
+        <View style={styles.top}>
+          <View style={[styles.icon, { backgroundColor: palette.midnight[950] }]}>
+            <AppIcon name={iconName} size={22} color={colorA} />
+          </View>
+          <Text style={[styles.meta, { color: palette.midnight[950], fontFamily: typography.fontFamily.sansSemibold }]}>
+            {`${readMinutes} min`}
           </Text>
         </View>
-      </View>
+        <View>
+          {category ? (
+            <Text style={[styles.meta, { color: palette.midnight[950], fontFamily: typography.fontFamily.sansMedium }]}>
+              {category}
+            </Text>
+          ) : null}
+          <Text
+            style={[styles.title, { color: palette.midnight[950], fontFamily: typography.fontFamily.display }]}
+            numberOfLines={2}
+          >
+            {title}
+          </Text>
+        </View>
+      </LinearGradient>
     </TouchableOpacity>
   );
 }
@@ -120,33 +103,12 @@ const GRADIENT_STOPS: Record<
 };
 
 const styles = StyleSheet.create({
-  container: {
-    marginRight: 12,
-    width: 240,
-  },
-  content: {
-    paddingHorizontal: 12,
-    paddingTop: 12,
-  },
-  meta: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 6,
-    marginTop: 8,
-  },
-  metaText: {
-    fontSize: 12,
-  },
-  thumbnail: {
-    borderRadius: 16,
-    height: 140,
-    width: "100%",
-  },
-  title: {
-    fontSize: 16,
-    lineHeight: 22,
-    marginTop: 4,
-  },
+  card: { borderRadius: shape.card, flex: 1, justifyContent: "space-between", minHeight: 168, padding: 16 },
+  container: { marginRight: 12, width: 220 },
+  icon: { alignItems: "center", borderRadius: shape.tile, height: 44, justifyContent: "center", width: 44 },
+  meta: { fontSize: 14, lineHeight: 20 },
+  title: { fontSize: 20, lineHeight: 26 },
+  top: { alignItems: "flex-start", flexDirection: "row", justifyContent: "space-between" },
 });
 
 export default ArticleCardV2;

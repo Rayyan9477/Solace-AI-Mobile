@@ -270,19 +270,19 @@ function Row({ row }: { row: SummaryRow }): React.ReactElement {
 const styles = StyleSheet.create({
   back: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
     width: 44,
   },
-  body: { fontSize: 15, lineHeight: 22 },
+  body: { fontSize: 16, lineHeight: 23 },
   card: { gap: 12, padding: 16 },
-  cardTitle: { fontSize: 15, lineHeight: 20 },
+  cardTitle: { fontSize: 16, lineHeight: 22 },
   center: { alignItems: "center" },
   check: {
     alignItems: "center",
-    borderRadius: 28,
+    borderRadius: 999,
     borderWidth: 1,
     height: 56,
     justifyContent: "center",
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   hero: { alignItems: "center" },
   link: { alignItems: "center", justifyContent: "center", minHeight: 44 },
   row: { alignItems: "center", flexDirection: "row", gap: 12, minHeight: 44 },
-  rowLabel: { flex: 1, fontSize: 15, lineHeight: 20 },
+  rowLabel: { flex: 1, fontSize: 16, lineHeight: 22 },
   scroll: { gap: 16, padding: 24 },
-  small: { fontSize: 13, lineHeight: 18 },
+  small: { fontSize: 14, lineHeight: 19 },
 });

@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
   backButton: {
     alignItems: "center",
     backgroundColor: palette.midnight[800],
-    borderRadius: 22,
+    borderRadius: 999,
     height: 44,
     justifyContent: "center",
     minHeight: 44,
@@ -294,8 +294,8 @@ const styles = StyleSheet.create({
   },
   body: {
     color: palette.warm[400],
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 23,
     marginTop: 12,
   },
   chip: {
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     color: palette.warm[100],
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "500",
   },
   chipTextSelected: {
@@ -332,8 +332,8 @@ const styles = StyleSheet.create({
   },
   disclosure: {
     color: palette.warm[500],
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 20,
     marginTop: 8,
   },
   fieldGroup: {
@@ -371,13 +371,13 @@ const styles = StyleSheet.create({
   kicker: {
     color: palette.peach[300],
     fontFamily: "FiraCode_500Medium",
-    fontSize: 11,
+    fontSize: 13,
     letterSpacing: 1.5,
   },
   label: {
     color: palette.warm[400],
     fontFamily: "FiraCode_500Medium",
-    fontSize: 11,
+    fontSize: 13,
     letterSpacing: 1.2,
     textTransform: "uppercase",
   },
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
   },
   savedBanner: {
     color: palette.sage[300],
-    fontSize: 14,
+    fontSize: 15,
     marginTop: 16,
     textAlign: "center",
   },

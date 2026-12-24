@@ -132,8 +132,8 @@ const styles = StyleSheet.create({
   },
   ctaText: {
     fontFamily: "Inter_600SemiBold",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   inner: {
     alignItems: "center",
@@ -143,8 +143,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   textBlock: {
@@ -153,8 +153,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Fraunces_500Medium",
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: 15,
+    lineHeight: 20,
   },
 });
 

@@ -692,8 +692,8 @@ function DialCard({
         style={{
           color: palette.warm[200],
           fontFamily: typography.fontFamily.sans,
-          fontSize: 14,
-          lineHeight: 20,
+          fontSize: 15,
+          lineHeight: 21,
         }}
       >
         {instruction}
@@ -743,18 +743,18 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
     width: 44,
   },
   copy: { justifyContent: "center", minHeight: 44 },
-  dialCard: { borderRadius: 20, borderWidth: 1, padding: 16 },
+  dialCard: { borderRadius: 24, borderWidth: 1, padding: 16 },
   dialNumber: { fontSize: 32, lineHeight: 42 },
   dismissText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     textAlign: "center",
   },
   dismissTouchable: {
@@ -773,9 +773,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
   },
-  emergencyText: { fontSize: 14, lineHeight: 20, textAlign: "center" },
+  emergencyText: { fontSize: 15, lineHeight: 21, textAlign: "center" },
   fallbackBadge: {
-    borderRadius: 18,
+    borderRadius: 999,
     height: 36,
     width: 36,
   },
@@ -795,8 +795,8 @@ const styles = StyleSheet.create({
   },
   fallbackBodyText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 19,
     marginTop: 2,
   },
   fallbackCard: {
@@ -809,7 +809,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   fallbackTitle: {
-    fontSize: 13,
+    fontSize: 14,
   },
   glassResource: {
     paddingHorizontal: 16,
@@ -818,14 +818,14 @@ const styles = StyleSheet.create({
   headline: {
     fontSize: 34,
     fontWeight: "300",
-    lineHeight: 38,
+    lineHeight: 41,
     marginTop: 12,
     textAlign: "center",
   },
   headlineItalic: {
     fontSize: 34,
     fontStyle: "italic",
-    lineHeight: 38,
+    lineHeight: 41,
   },
   heroBlock: {
     alignItems: "center",
@@ -833,7 +833,7 @@ const styles = StyleSheet.create({
   },
   peachFab: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     height: 44,
     justifyContent: "center",
     width: 44,
@@ -843,8 +843,8 @@ const styles = StyleSheet.create({
   },
   resourceCaption: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   resourceIcon: {
@@ -860,8 +860,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   resourceTitle: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
   },
   resourceTouchable: {
     width: "100%",
@@ -879,19 +879,19 @@ const styles = StyleSheet.create({
   shortResources: { marginTop: 16 },
   startChatButton: {
     alignItems: "center",
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     justifyContent: "center",
     marginTop: 14,
     minHeight: 44,
   },
   startChatLabel: {
-    fontSize: 12,
+    fontSize: 13,
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 20,
     marginTop: 12,
     maxWidth: 280,
     textAlign: "center",

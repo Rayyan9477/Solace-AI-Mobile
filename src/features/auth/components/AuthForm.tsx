@@ -156,7 +156,7 @@ export function PasswordChecklist({
             style={{
               color: isMet ? palette.sage[300] : palette.warm[200],
               fontFamily: typography.fontFamily.sans,
-              fontSize: 13,
+              fontSize: 14,
             }}
           >
             {label}
@@ -170,7 +170,7 @@ export function PasswordChecklist({
 const styles = StyleSheet.create({
   back: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -190,8 +190,8 @@ const styles = StyleSheet.create({
   message: {
     borderRadius: 16,
     borderWidth: 1,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
     padding: 14,
   },
   rule: {
@@ -209,5 +209,5 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   spacer: { height: 44, width: 44 },
-  subtitle: { fontSize: 15, lineHeight: 22 },
+  subtitle: { fontSize: 16, lineHeight: 23 },
 });

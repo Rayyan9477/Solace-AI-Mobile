@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 13,
-    lineHeight: 16,
+    fontSize: 14,
+    lineHeight: 19,
   },
   removeButton: {
     alignItems: "center",

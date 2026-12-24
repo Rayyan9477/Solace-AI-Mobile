@@ -34,7 +34,7 @@ export function SupportButton({
 const styles = StyleSheet.create({
   button: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",

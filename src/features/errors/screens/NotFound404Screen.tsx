@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     fontFamily: "Fraunces_300Light",
     fontSize: 120,
     letterSpacing: -4,
-    lineHeight: 120,
+    lineHeight: 144,
     opacity: 0.06,
     textAlign: "center",
   },
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   headline: {
     fontFamily: "Fraunces_300Light",
     fontSize: 26,
-    lineHeight: 30,
+    lineHeight: 31,
     marginBottom: 12,
     textAlign: "center",
   },
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   homeButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginTop: 8,
     maxWidth: 320,
     width: "100%",
@@ -271,8 +271,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 24,
     maxWidth: 260,
     textAlign: "center",

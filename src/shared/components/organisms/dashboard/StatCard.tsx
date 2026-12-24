@@ -91,20 +91,20 @@ const styles = StyleSheet.create({
   },
   dateText: {
     color: palette.warm[50],
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "700",
-    lineHeight: 16,
+    lineHeight: 18,
     textAlign: "center",
   },
   description: {
     color: palette.warm[400],
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   progressCircle: {
     alignItems: "center",
-    borderRadius: 32,
+    borderRadius: 999,
     height: 64,
     justifyContent: "center",
     width: 64,
@@ -119,9 +119,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: palette.warm[50],
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
-    lineHeight: 18,
+    lineHeight: 20,
   },
 });
 

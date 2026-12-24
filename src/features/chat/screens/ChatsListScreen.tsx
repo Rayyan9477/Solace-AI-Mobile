@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 14,
     paddingVertical: 32,
     textAlign: "center",
   },
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 30,
     fontWeight: "300",
-    lineHeight: 34,
+    lineHeight: 36,
     marginTop: 4,
   },
 });
@@ -460,7 +460,7 @@ const rowStyles = StyleSheet.create({
   },
   dot: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     opacity: 0.5,
   },
   footerRow: {
@@ -490,28 +490,28 @@ const rowStyles = StyleSheet.create({
   },
   meta: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   metaRight: {
     marginLeft: "auto",
   },
   preview: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 18,
     marginBottom: 6,
   },
   tag: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: "500",
     letterSpacing: 1,
   },
   title: {
     flex: 1,
     fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    lineHeight: 16,
+    fontSize: 14,
+    lineHeight: 19,
   },
   titleRow: {
     alignItems: "center",
@@ -523,7 +523,7 @@ const rowStyles = StyleSheet.create({
     width: "100%",
   },
   unreadDot: {
-    borderRadius: 4,
+    borderRadius: 999,
     height: 8,
     width: 8,
   },

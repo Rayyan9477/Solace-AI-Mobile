@@ -310,8 +310,8 @@ const styles = StyleSheet.create({
   },
   guidance: {
     fontFamily: "Fraunces_400Regular",
-    fontSize: 19,
-    lineHeight: 27,
+    fontSize: 20,
+    lineHeight: 28,
     // Room for three lines, so the controls do not jump as the words change.
     marginHorizontal: 24,
     minHeight: 81,
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 18,
+    borderRadius: 999,
     borderWidth: 1,
     height: 36,
     justifyContent: "center",
@@ -367,14 +367,14 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 18,
   },
-  readAloudText: { fontFamily: "Inter_500Medium", fontSize: 14 },
+  readAloudText: { fontFamily: "Inter_500Medium", fontSize: 15 },
   scroll: {
     paddingBottom: 16,
   },
   sessionTitle: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 28,
-    lineHeight: 32,
+    lineHeight: 34,
     marginBottom: 4,
     textAlign: "center",
   },
@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 12,
+    fontSize: 13,
   },
   transport: {
     marginBottom: 20,

@@ -440,7 +440,7 @@ export function SleepDashboardScreen({
 
 const styles = StyleSheet.create({
   cardTitle: {
-    fontSize: 14,
+    fontSize: 15,
   },
   container: {
     flex: 1,
@@ -475,7 +475,7 @@ const styles = StyleSheet.create({
   heroDuration: {
     fontSize: 60,
     letterSpacing: -1.2,
-    lineHeight: 64,
+    lineHeight: 72,
   },
   heroInner: {
     overflow: "hidden",
@@ -488,13 +488,13 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   heroSchedule: {
-    fontSize: 11,
+    fontSize: 13,
   },
   heroUnit: {
     fontSize: 28,
   },
   historyAvg: {
-    fontSize: 11,
+    fontSize: 13,
   },
   historyBarsWrap: { marginTop: 12 },
   historyCard: {
@@ -503,7 +503,7 @@ const styles = StyleSheet.create({
   },
   iconBtn: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   qualityChipText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   scroll: {
     paddingBottom: 40,
@@ -533,13 +533,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   stageDot: {
-    borderRadius: 4,
+    borderRadius: 999,
     height: 6,
     marginRight: 6,
     width: 6,
   },
   stageDotLabel: {
-    fontSize: 11,
+    fontSize: 13,
   },
   stageDotRow: {
     alignItems: "center",
@@ -547,7 +547,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   stageValue: {
-    fontSize: 11,
+    fontSize: 13,
   },
   stagesCard: {
     padding: 20,

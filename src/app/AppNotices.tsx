@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
-  text: { flexShrink: 1, fontSize: 13, lineHeight: 18 },
+  text: { flexShrink: 1, fontSize: 14, lineHeight: 19 },
 });

@@ -104,7 +104,7 @@ export function LegalText({ document }: { document: LegalDocument }): React.Reac
           <Text
             {...SUBHEADING}
             aria-level={3}
-            style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium, fontSize: 15 }}
+            style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium, fontSize: 16 }}
           >
             {heading}
           </Text>
@@ -112,8 +112,8 @@ export function LegalText({ document }: { document: LegalDocument }): React.Reac
             style={{
               color: palette.warm[200],
               fontFamily: typography.fontFamily.sans,
-              fontSize: 14,
-              lineHeight: 21,
+              fontSize: 15,
+              lineHeight: 22,
             }}
           >
             {text}
@@ -170,7 +170,7 @@ function Choice({
           {isChecked ? <AppIcon name="check" size={16} color={palette.midnight[950]} /> : null}
         </View>
         <View style={styles.choiceText}>
-          <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium, fontSize: 15 }}>
+          <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium, fontSize: 16 }}>
             {title}
           </Text>
           <Text style={{ color: palette.warm[200], fontFamily: typography.fontFamily.sans, lineHeight: 20 }}>
@@ -198,13 +198,13 @@ function Choice({
 const styles = StyleSheet.create({
   box: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 2,
     height: 26,
     justifyContent: "center",
     width: 26,
   },
-  choice: { borderRadius: 20, borderWidth: 1, padding: 16 },
+  choice: { borderRadius: 24, borderWidth: 1, padding: 16 },
   choiceRow: { flexDirection: "row", gap: 14 },
   choiceText: { flex: 1, gap: 4 },
   legal: { maxHeight: 420 },

@@ -341,11 +341,11 @@ const styles = StyleSheet.create({
   },
   breakdownLabel: {
     fontFamily: "Inter_500Medium",
-    fontSize: 13,
+    fontSize: 14,
   },
   breakdownNote: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 6,
   },
   breakdownRow: {
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontFamily: "Inter_500Medium",
-    fontSize: 14,
+    fontSize: 15,
     marginBottom: 16,
   },
   container: {
@@ -371,8 +371,8 @@ const styles = StyleSheet.create({
   },
   disclaimer: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 19,
     marginTop: 12,
     paddingHorizontal: 16,
     textAlign: "center",
@@ -390,14 +390,14 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: "FiraCode_500Medium",
-    fontSize: 12,
+    fontSize: 13,
     letterSpacing: 1.6,
     textTransform: "uppercase",
   },
   headline: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 30,
-    lineHeight: 32,
+    lineHeight: 36,
     marginBottom: 16,
     paddingHorizontal: 24,
     textAlign: "center",
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 18,
+    borderRadius: 999,
     borderWidth: 1,
     height: 36,
     justifyContent: "center",
@@ -416,12 +416,12 @@ const styles = StyleSheet.create({
   },
   recDuration: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   recLabel: {
     flex: 1,
     fontFamily: "Inter_400Regular",
-    fontSize: 13,
+    fontSize: 14,
     marginHorizontal: 12,
   },
   recRow: {

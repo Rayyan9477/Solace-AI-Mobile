@@ -504,7 +504,7 @@ export function AccountSettingsScreen({
 const styles = StyleSheet.create({
   avatarInitial: {
     fontSize: 18,
-    lineHeight: 22,
+    lineHeight: 24,
   },
   avatarInner: {
     alignItems: "center",
@@ -512,22 +512,22 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: "100%",
   },
-  dataNote: { fontSize: 13, lineHeight: 19, marginHorizontal: 8, marginTop: 12 },
+  dataNote: { fontSize: 14, lineHeight: 20, marginHorizontal: 8, marginTop: 12 },
   footer: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 16,
     textAlign: "center",
   },
   headline: {
     fontSize: 30,
     fontWeight: "300",
-    lineHeight: 34,
+    lineHeight: 36,
     marginBottom: 16,
     marginTop: 12,
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   plusChipText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   profileBody: {
     flex: 1,
@@ -564,7 +564,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   profileEmail: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   profileInner: {
@@ -576,8 +576,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   profileName: {
-    fontSize: 13,
-    lineHeight: 17,
+    fontSize: 14,
+    lineHeight: 19,
   },
   scroll: {
     paddingBottom: 40,
@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   signOutLabel: {
-    fontSize: 13,
+    fontSize: 14,
   },
   signOutTouch: {
     marginTop: 16,

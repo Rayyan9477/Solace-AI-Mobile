@@ -426,14 +426,14 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   categoryPill: {
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     minHeight: 36,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
   categoryText: {
-    fontSize: 12,
+    fontSize: 13,
   },
   container: {
     flex: 1,
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   featuredChipText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   featuredContent: {
     bottom: 0,
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
   featuredItalic: {
     fontSize: 24,
     fontStyle: "italic",
-    lineHeight: 28,
+    lineHeight: 29,
   },
   featuredOverlay: {
     bottom: 0,
@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
   },
   featuredPlay: {
     alignItems: "center",
-    borderRadius: 24,
+    borderRadius: 999,
     height: 48,
     justifyContent: "center",
     position: "absolute",
@@ -489,7 +489,7 @@ const styles = StyleSheet.create({
   },
   featuredTitle: {
     fontSize: 24,
-    lineHeight: 28,
+    lineHeight: 29,
   },
   glowWrap: {
     left: 20,
@@ -510,12 +510,12 @@ const styles = StyleSheet.create({
   },
   headline: {
     fontSize: 30,
-    lineHeight: 34,
+    lineHeight: 36,
     marginTop: 6,
   },
   iconBtn: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
     width: "48%",
   },
   sessionDuration: {
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   sessionIcon: {
@@ -549,7 +549,7 @@ const styles = StyleSheet.create({
     width: 40,
   },
   sessionTitle: {
-    fontSize: 13,
+    fontSize: 14,
     marginTop: "auto",
   },
   sessionsGrid: {

@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   action: { justifyContent: "center", minHeight: 44, minWidth: 64 },
   back: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -138,6 +138,6 @@ const styles = StyleSheet.create({
   mood: { fontSize: 16, lineHeight: 22 },
   row: { alignItems: "center", flexDirection: "row", gap: 12 },
   scroll: { padding: 24 },
-  text: { fontSize: 15, lineHeight: 22 },
+  text: { fontSize: 16, lineHeight: 23 },
   title: { fontSize: 28, lineHeight: 34, marginBottom: 20, marginTop: 4 },
 });

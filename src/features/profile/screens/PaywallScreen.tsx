@@ -155,7 +155,6 @@ export function PaywallScreen({
         <BracketLabel
           variant="aurora"
           style={styles.kicker}
-          announceAsLabel
         >
           SOLACE PLUS
         </BracketLabel>

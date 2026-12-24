@@ -380,19 +380,19 @@ const styles = StyleSheet.create({
   },
   entryMood: {
     fontFamily: "Inter_500Medium",
-    fontSize: 11,
+    fontSize: 13,
     letterSpacing: 0.5,
     textTransform: "uppercase",
   },
   entryPreview: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 13,
+    lineHeight: 19,
   },
   entryTitle: {
     fontFamily: "Fraunces_400Regular",
-    fontSize: 17,
-    lineHeight: 22,
+    fontSize: 18,
+    lineHeight: 24,
     marginBottom: 6,
   },
   fab: {
@@ -422,11 +422,11 @@ const styles = StyleSheet.create({
   heading: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 32,
-    lineHeight: 36,
+    lineHeight: 38,
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
   recentTitle: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 18,
-    lineHeight: 22,
+    lineHeight: 24,
   },
   scroll: {
     paddingBottom: 120,
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
   },
   sublineText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   trendCard: {
     overflow: "hidden",
@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
   },
   trendDateLabel: {
     fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
+    fontSize: 13,
   },
   trendDateRow: {
     flexDirection: "row",
@@ -484,12 +484,12 @@ const styles = StyleSheet.create({
   },
   trendSubtitle: {
     fontFamily: "Inter_400Regular",
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   trendTitle: {
     fontFamily: "Inter_500Medium",
-    fontSize: 14,
+    fontSize: 15,
   },
   viewAllButton: {
     minHeight: 44,
@@ -497,7 +497,7 @@ const styles = StyleSheet.create({
   },
   viewAllText: {
     fontFamily: "Inter_500Medium",
-    fontSize: 11,
+    fontSize: 13,
   },
 });
 

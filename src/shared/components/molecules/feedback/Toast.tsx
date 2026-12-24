@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   actionText: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
   },
   closeButton: {
@@ -279,9 +279,9 @@ const styles = StyleSheet.create({
   },
   message: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "500",
-    lineHeight: 20,
+    lineHeight: 21,
   },
 });
 

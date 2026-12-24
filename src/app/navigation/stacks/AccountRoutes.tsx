@@ -275,5 +275,5 @@ export function DeleteAccountDialog({
 }
 
 const styles = StyleSheet.create({
-  warning: { fontSize: 14, lineHeight: 21, marginBottom: 16 },
+  warning: { fontSize: 15, lineHeight: 22, marginBottom: 16 },
 });

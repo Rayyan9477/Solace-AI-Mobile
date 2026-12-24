@@ -113,7 +113,7 @@ export function HeatmapGrid({
                     height: cellSize,
                     backgroundColor: fill,
                     opacity,
-                    borderRadius: 6,
+                    borderRadius: 8,
                   },
                   cell.isToday && {
                     borderWidth: 2,
@@ -214,13 +214,13 @@ const styles = StyleSheet.create({
   cell: {
     overflow: "hidden",
   },
-  day: { fontFamily: "Inter_600SemiBold", fontSize: 11, lineHeight: 13 },
+  day: { fontFamily: "Inter_600SemiBold", fontSize: 13, lineHeight: 18 },
   face: { alignItems: "center", flex: 1, justifyContent: "center" },
   grid: {
     alignItems: "flex-start",
   },
   inside: { flex: 1, justifyContent: "space-between", paddingHorizontal: 5, paddingVertical: 3 },
-  mood: { fontFamily: "Inter_500Medium", fontSize: 11, lineHeight: 14 },
+  mood: { fontFamily: "Inter_500Medium", fontSize: 13, lineHeight: 18 },
   row: {
     flexDirection: "row",
     marginBottom: 4,

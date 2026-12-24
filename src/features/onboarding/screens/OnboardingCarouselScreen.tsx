@@ -277,8 +277,8 @@ export function OnboardingCarouselScreen({
 const styles = StyleSheet.create({
   body: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 22,
+    fontSize: 15,
+    lineHeight: 23,
     maxWidth: 320,
     textAlign: "center",
   },
@@ -299,12 +299,12 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   ctaButton: {
-    borderRadius: 28,
+    borderRadius: 24,
     marginTop: 16,
     minHeight: 56,
   },
   dot: {
-    borderRadius: 4,
+    borderRadius: 999,
     borderWidth: 1.5,
     height: 8,
     width: 8,
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
   noHero: { display: "none" },
   positionCounter: {
     fontFamily: "Inter_400Regular",
-    fontSize: 12,
+    fontSize: 13,
     marginBottom: 4,
     textAlign: "center",
   },
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontFamily: "Inter_400Regular",
-    fontSize: 14,
+    fontSize: 15,
   },
   smokeBlob: {
     left: -40,

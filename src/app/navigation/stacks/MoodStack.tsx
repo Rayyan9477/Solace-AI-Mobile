@@ -49,7 +49,6 @@ import { useRepositories, type Repositories } from "../../providers/RepositoryPr
 import { MoodDayScreen } from "../../../features/mood/screens/MoodDayScreen";
 import { addDays, dayFromKey, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { ConfirmDelete } from "../ConfirmDelete";
-import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
@@ -226,7 +225,6 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
 
   return (
     <MoodDashboardScreen
-      headerAction={<SupportButton navigation={navigation} />}
       currentMoodLevel={latestLevel}
       currentMoodLabel={latestLabel}
       // A mood from weeks ago is not how someone is now.

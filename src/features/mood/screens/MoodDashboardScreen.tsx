@@ -32,6 +32,8 @@ import {
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { MAIN_ACTION_SPACE, MainAction } from "@/shared/components/atoms/buttons/MainAction";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
@@ -62,8 +64,6 @@ export interface MoodInsight {
 }
 
 export interface MoodDashboardScreenProps {
-  /** Next to the other buttons at the top. */
-  headerAction?: React.ReactNode;
   currentMoodLevel?: MoodLevel;
   currentMoodLabel?: string;
   timestampLabel?: string;
@@ -164,7 +164,6 @@ function InsightCard({ insight }: InsightCardProps): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 export function MoodDashboardScreen({
-  headerAction,
   currentMoodLevel,
   currentMoodLabel,
   timestampLabel,
@@ -209,40 +208,14 @@ export function MoodDashboardScreen({
       style={style}
       wide
     >
+      <PageHeader
+        title="Your mood"
+        subtitle="This week"
+        icons={[
+          { icon: "calendar-days", label: "Calendar", onPress: onCalendarPress, testID: "calendar-button" },
+        ]}
+      />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View style={styles.header}>
-          <View>
-            <BracketLabel variant="muted">Mood</BracketLabel>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.headline,
-                { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-              ]}
-            >
-              This week
-            </Text>
-          </View>
-
-          <View style={styles.headerActions}>
-            {headerAction}
-            <TouchableOpacity
-              testID="calendar-button"
-              onPress={onCalendarPress}
-              accessibilityRole="button"
-              accessibilityLabel="View calendar"
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={[
-                styles.iconButton,
-                { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-              ]}
-            >
-              <AppIcon name="calendar-days" size={18} color={palette.warm[100]} />
-            </TouchableOpacity>
-          </View>
-        </View>
-
         <View style={twoColumns && styles.columns}>
         {/* Current-mood hero */}
         <GlassCard
@@ -340,7 +313,7 @@ export function MoodDashboardScreen({
                 { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
               ]}
             >
-              7-day trend
+              Last 7 days
             </Text>
             <View
               style={[
@@ -359,7 +332,7 @@ export function MoodDashboardScreen({
                   { color: palette.warm[50], fontFamily: typography.fontFamily.mono },
                 ]}
               >
-                {averageScore ? `Avg ${averageScore}` : "No data"}
+                {averageScore ? `Average ${averageScore}` : "No data"}
               </Text>
             </View>
           </View>
@@ -380,7 +353,7 @@ export function MoodDashboardScreen({
                   { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
                 ]}
               >
-                Your 7-day trend appears once you’ve logged a mood.
+                Your week appears once you’ve logged a mood.
               </Text>
             </View>
           )}
@@ -432,17 +405,12 @@ export function MoodDashboardScreen({
         ) : null}
       </ScrollView>
 
-      {/* FAB — log mood */}
-      <TouchableOpacity
+      <MainAction
         testID="log-mood-fab"
+        icon="plus"
+        label="Check in"
         onPress={onLogMood}
-        accessibilityRole="button"
-        accessibilityLabel="Log a new mood entry"
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        style={[styles.fab, { backgroundColor: palette.peach[300] }]}
-      >
-        <AppIcon name="plus" size={24} color={palette.midnight[950]} />
-      </TouchableOpacity>
+      />
     </ScreenContainer>
   );
 }
@@ -462,58 +430,29 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  avgText: { fontSize: 11 },
+  avgText: { fontSize: 13 },
   chartEmpty: { alignItems: "center", justifyContent: "center", minHeight: 140, paddingHorizontal: 8 },
   column: { flex: 1 },
   columns: { alignItems: "stretch", flexDirection: "row", gap: 16 },
   deltaRow: { alignItems: "center", flexDirection: "row", gap: 6, marginTop: 8 },
-  deltaText: { fontSize: 11 },
-  fab: {
-    alignItems: "center",
-    borderRadius: 28,
-    bottom: 32,
-    elevation: 6,
-    height: 56,
-    justifyContent: "center",
-    minHeight: 56,
-    minWidth: 56,
-    position: "absolute",
-    right: 24,
-    width: 56,
-  },
-  header: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 4,
-  },
-  headerActions: { flexDirection: "row", gap: 8 },
-  headline: { fontSize: 32, lineHeight: 36, marginTop: 4 },
-  heroCard: { marginTop: 24, overflow: "hidden", padding: 20 },
+  deltaText: { fontSize: 13 },
+  heroCard: { overflow: "hidden", padding: 20 },
   heroFaceCircle: {
     alignItems: "center",
-    borderRadius: 40,
+    borderRadius: 999,
     height: 80,
     justifyContent: "center",
     width: 80,
   },
-  heroLabel: { fontSize: 44, fontStyle: "italic", lineHeight: 48, marginTop: 6 },
+  heroLabel: { fontSize: 44, fontStyle: "italic", lineHeight: 53, marginTop: 6 },
   heroOrbWrapper: { left: -48, opacity: 0.55, position: "absolute", top: -48 },
   heroRow: { alignItems: "flex-end", flexDirection: "row", justifyContent: "space-between" },
   heroTextCol: { flex: 1 },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 22,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  insightDesc: { fontSize: 11, lineHeight: 16, marginTop: 2 },
+  insightDesc: { fontSize: 13, lineHeight: 19, marginTop: 2 },
   insightInner: { alignItems: "flex-start", flexDirection: "row", gap: 12 },
   insightRow: { padding: 14 },
   insightTextCol: { flex: 1 },
-  insightTitle: { fontSize: 13, lineHeight: 18 },
+  insightTitle: { fontSize: 14, lineHeight: 19 },
   insightsHeader: {
     alignItems: "center",
     flexDirection: "row",
@@ -522,8 +461,8 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   insightsList: { gap: 10 },
-  insightsTitle: { fontSize: 18, lineHeight: 22 },
-  scroll: { paddingBottom: 140, paddingHorizontal: 24, paddingTop: 12 },
+  insightsTitle: { fontSize: 18, lineHeight: 24 },
+  scroll: { paddingBottom: MAIN_ACTION_SPACE, paddingHorizontal: 20 },
   seeAll: { justifyContent: "center", minHeight: 44 },
   trendCard: { marginTop: 16, padding: 20 },
   trendHeaderRow: {
@@ -532,7 +471,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 16,
   },
-  trendTitle: { fontSize: 14 },
+  trendTitle: { fontSize: 15 },
 });
 
 export default MoodDashboardScreen;

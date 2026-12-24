@@ -38,7 +38,7 @@ export function KeepSignedIn({
         <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}>
           Keep me signed in on this device
         </Text>
-        <Text style={{ color: palette.warm[200], fontFamily: typography.fontFamily.sans, fontSize: 13 }}>
+        <Text style={{ color: palette.warm[200], fontFamily: typography.fontFamily.sans, fontSize: 14 }}>
           Opens your diary without a connection too. Only on a device nobody else uses.
         </Text>
       </View>
@@ -49,7 +49,7 @@ export function KeepSignedIn({
 const styles = StyleSheet.create({
   box: {
     alignItems: "center",
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1.5,
     height: 24,
     justifyContent: "center",

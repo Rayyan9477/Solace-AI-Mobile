@@ -298,15 +298,15 @@ const styles = StyleSheet.create({
   },
   stepLabel: {
     fontFamily: "Inter_500Medium",
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 4,
     textAlign: "center",
   },
   stepNumber: {
     fontFamily: "Inter_500Medium",
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     textAlign: "center",
   },
 });

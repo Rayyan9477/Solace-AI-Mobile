@@ -128,14 +128,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   heroWrapper: {
-    borderRadius: 40,
+    borderRadius: 999,
     height: 80,
     overflow: "hidden",
     width: 80,
   },
   outerButton: {
     alignItems: "center",
-    borderRadius: 24,
+    borderRadius: 999,
     height: 48,
     justifyContent: "center",
     width: 48,

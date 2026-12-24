@@ -26,7 +26,6 @@ import {
   type ViewProps,
   type ViewStyle,
 } from "react-native";
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useTheme } from "@/shared/theme/useTheme";
@@ -51,9 +50,7 @@ export function GlassAuroraCard({
   accessible,
 }: GlassAuroraCardProps): React.ReactElement {
   const { palette } = useTheme();
-  const auroraTint = hexToRgba(palette.aurora[500], 0.1);
-  const midnightTint = "rgba(22, 29, 61, 0.78)";
-  const borderColor = hexToRgba(palette.aurora[500], 0.2);
+  const auroraTint = hexToRgba(palette.aurora[500], 0.3);
 
   return (
     <View
@@ -64,17 +61,12 @@ export function GlassAuroraCard({
       accessible={accessible}
       style={[
         styles.container,
-        { borderRadius: radius, borderColor },
+        { backgroundColor: palette.midnight[700], borderRadius: radius },
         style,
       ]}
     >
-      <BlurView
-        intensity={28}
-        tint="dark"
-        style={[StyleSheet.absoluteFill, { borderRadius: radius }]}
-      />
       <LinearGradient
-        colors={[auroraTint, midnightTint]}
+        colors={[auroraTint, `${palette.midnight[700]}00`]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[StyleSheet.absoluteFill, { borderRadius: radius }]}
@@ -93,15 +85,8 @@ function hexToRgba(hex: string, alpha: number): string {
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: 1,
-    // cosmic shadow — prototype box-shadow-cosmic equivalent
-    elevation: 12,
     overflow: "hidden",
     position: "relative",
-    shadowColor: "#6B8FFF",
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.28,
-    shadowRadius: 32,
   },
   content: {
     position: "relative",

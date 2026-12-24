@@ -8,7 +8,7 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   clearButton: {
     alignItems: "center",
-    borderRadius: 16,
+    borderRadius: 999,
     height: 32,
     justifyContent: "center",
     minHeight: 44,
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   },
   crisisLink: {
     alignItems: "center",
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     flexDirection: "row",
     gap: 10,
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
     height: 44,
     justifyContent: "center",
@@ -81,8 +81,8 @@ export const styles = StyleSheet.create({
     paddingTop: 32,
   },
   stateBody: {
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 21,
   },
   stateHeadline: {
     fontSize: 28,
@@ -113,7 +113,7 @@ export const sectionStyles = StyleSheet.create({
   },
   journalDot: {
     fontFamily: "Inter_400Regular",
-    fontSize: 9,
+    fontSize: 12,
     opacity: 0.5,
   },
   journalHeader: {
@@ -128,7 +128,7 @@ export const sectionStyles = StyleSheet.create({
     position: "relative",
   },
   journalMood: {
-    fontSize: 9,
+    fontSize: 12,
   },
   link: {
     alignItems: "center",
@@ -138,7 +138,7 @@ export const sectionStyles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   linkText: {
-    fontSize: 10,
+    fontSize: 12,
   },
   rowBody: {
     flex: 1,
@@ -146,8 +146,8 @@ export const sectionStyles = StyleSheet.create({
   },
   rowCaption: {
     fontFamily: "Inter_400Regular",
-    fontSize: 10,
-    lineHeight: 14,
+    fontSize: 12,
+    lineHeight: 17,
     marginTop: 2,
   },
   rowCard: {
@@ -164,8 +164,8 @@ export const sectionStyles = StyleSheet.create({
     flexDirection: "row",
   },
   rowTitle: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   rowTouchable: {
     width: "100%",

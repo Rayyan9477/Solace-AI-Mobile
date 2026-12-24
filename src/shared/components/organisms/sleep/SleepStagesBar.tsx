@@ -135,7 +135,7 @@ export function SleepStagesBar({
 const styles = StyleSheet.create({
   label: {
     fontFamily: "Inter_500Medium",
-    fontSize: 11,
+    fontSize: 13,
     textAlign: "center",
   },
   labelsRow: {
