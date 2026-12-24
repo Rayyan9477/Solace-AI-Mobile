@@ -6,6 +6,9 @@ export { expect };
 const SIGNED_IN = { hasCompletedOnboarding: true, hasConsented: true, isAuthenticated: true };
 
 export class App {
+  /** Console errors a test brings about on purpose. */
+  readonly expected: RegExp[] = [];
+
   constructor(readonly page: Page) {}
 
   /** Pages underneath stay in the document, so only what shows counts. */
@@ -39,7 +42,8 @@ export const test = base.extend<{ app: App }>({
       if (/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 40[13]/.test(message.text())) return;
       errors.push(message.text());
     });
-    await use(new App(page));
-    expect(errors).toEqual([]);
+    const app = new App(page);
+    await use(app);
+    expect(errors.filter((error) => !app.expected.some((known) => known.test(error)))).toEqual([]);
   },
 });

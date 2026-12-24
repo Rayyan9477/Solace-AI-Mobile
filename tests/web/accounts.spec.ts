@@ -238,3 +238,195 @@ test("a message from whoever runs Solace also reaches a saved copy", async ({ co
   await page.reload();
   await expect(page.getByText("Chat is off from 22:00 to 23:00.")).toBeVisible();
 });
+
+async function signedIn(context: BrowserContext, page: Page, servers: Servers): Promise<void> {
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com", true);
+  await expect(page).toHaveURL(/\/home$/);
+}
+
+async function startChat(page: Page): Promise<void> {
+  await page.goto("/chat");
+  await new App(page).$("new-conversation-fab").click();
+  await expect(page).toHaveURL(/\/chat\/s-1$/);
+  // Its history has arrived.
+  await expect(new App(page).$("message-input-field")).toBeVisible();
+}
+
+async function say(page: Page, text: string): Promise<void> {
+  const app = new App(page);
+  await app.$("message-input-field").fill(text);
+  await app.$("message-input-send-button").click();
+}
+
+test("a reply arrives, and the conversation is there after a reload", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await startChat(page);
+  await say(page, "Work was long today");
+  await expect(page.getByText("I hear you: Work was long today")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("I hear you: Work was long today")).toBeVisible();
+  await expect(app.$("message-list").getByText("Work was long today", { exact: true })).toBeVisible();
+});
+
+test("a message that did not go through can be sent again", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/status of 500/);
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.answerChat = () => ({ json: {}, status: 500 });
+  await say(page, "Are you there?");
+  await expect(app.$("send-failure")).toContainText("your message didn't send");
+  servers.answerChat = () => undefined;
+  await app.$("send-failure-retry").click();
+  await expect(page.getByText("I hear you: Are you there?")).toBeVisible();
+  await expect(app.$("send-failure")).toBeHidden();
+  expect(servers.conversations[0]!.messages).toHaveLength(2);
+});
+
+test("when only the answer got lost, sending again does not send twice", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/ERR_CONNECTION_RESET/);
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.losesReply = true;
+  await say(page, "Did you get this?");
+  await app.$("send-failure-retry").click();
+  await expect(page.getByText("I hear you: Did you get this?")).toBeVisible();
+  expect(servers.count("POST /orchestrator/chat")).toBe(1);
+});
+
+test("without a connection a message waits, and goes once it is back", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.isDown = true;
+  await context.setOffline(true);
+  await expect(app.$("offline-notice")).toContainText("Conversations need a connection");
+  await say(page, "Still with me?");
+  await expect(app.$("send-failure")).toContainText("We can't reach Solace");
+  servers.isDown = false;
+  await context.setOffline(false);
+  await expect(app.$("offline-notice")).toBeHidden();
+  await app.$("send-failure-retry").click();
+  await expect(page.getByText("I hear you: Still with me?")).toBeVisible();
+});
+
+test("new agreements are asked for over the conversation, and nothing typed is lost", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.answerChat = () => ({ json: { error: { code: "CONSENT_REQUIRED" } }, status: 403 });
+  await say(page, "Can we talk about sleep?");
+  await expect(app.$("consent-screen")).toBeVisible();
+  const before = servers.accounts.get("ann@example.com")!.consents.length;
+  for (const box of (await page.getByRole("checkbox").all()).slice(0, 3)) await box.click();
+  servers.answerChat = () => undefined;
+  await app.$("accept-button").click();
+  await expect(app.$("consent-screen")).toBeHidden();
+  expect(servers.accounts.get("ann@example.com")!.consents.length).toBeGreaterThan(before);
+  await expect(app.$("message-list").getByText("Can we talk about sleep?")).toBeVisible();
+  await app.$("send-failure-retry").click();
+  await expect(page.getByText("I hear you: Can we talk about sleep?")).toBeVisible();
+});
+
+test("the link in the email confirms the address, once", async ({ app, page, servers }) => {
+  servers.add("ann@example.com", "Ann");
+  servers.links.set("confirm-1", "ann@example.com");
+  const link = "/verify-email?user_id=id-Ann&token=confirm-1";
+  await app.open(link);
+  await expect(page.getByText("Your email is confirmed")).toBeVisible();
+  app.expected.push(/status of 400/);
+  await page.reload();
+  await expect(app.$("form-error")).toContainText("expired or was already used");
+  await expect(app.$("new-link-button")).toBeVisible();
+});
+
+test("a forgotten password is replaced through the emailed link", async ({
+  app, context, page, servers,
+}) => {
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await page.goto("/auth/forgot-password");
+  await app.$("email").locator("input").fill("ann@example.com");
+  await app.$("send-link-button").click();
+  await expect.poll(() => [...servers.links.keys()]).toEqual(["reset-1"]);
+
+  await page.goto("/reset-password?token=reset-1");
+  await app.$("new-password").locator("input").fill("Another1synthetic");
+  await app.$("save-password-button").click();
+  await expect(app.$("password-changed-screen")).toBeVisible();
+  expect(servers.accounts.get("ann@example.com")!.password).toBe("Another1synthetic");
+  await app.$("continue-button").click();
+  await page.goto("/auth/signin");
+  await app.$("email-input").fill("ann@example.com");
+  await app.$("password-input").fill("Another1synthetic");
+  await app.$("sign-in-button").click();
+  await expect(page).toHaveURL(/\/home$/);
+});
+
+test("changing the password asks for the old one and keeps this device signed in", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await page.goto("/profile/password");
+  await app.$("current-password").locator("input").fill("Wrong1password");
+  await app.$("new-password").locator("input").fill("Another1synthetic");
+  await app.$("save-password-button").click();
+  await expect(page.getByText("That isn't your current password")).toBeVisible();
+  await app.$("current-password").locator("input").fill(PASSWORD);
+  await app.$("save-password-button").click();
+  await expect(app.$("password-changed-screen")).toBeVisible();
+  expect(servers.accounts.get("ann@example.com")!.password).toBe("Another1synthetic");
+  // Still signed in: the server takes what this device sends.
+  await startChat(page);
+});
+
+test("deleting the account needs the password and leaves nothing behind", async ({
+  app, context, page, servers,
+}) => {
+  // Today's service has no address for asking for the password again.
+  app.expected.push(/status of 404/);
+  await signedIn(context, page, servers);
+  await writeEntry(page, "Gone with the account.");
+  await page.goto("/profile/account");
+  await app.$("row-delete-account").click();
+  await app.$("delete-password").locator("input").fill("Wrong1password");
+  await page.getByRole("button", { exact: true, name: "Delete account" }).last().click();
+  await expect(page.getByText("That isn't your current password")).toBeVisible();
+  expect(servers.accounts.has("ann@example.com")).toBe(true);
+  await app.$("delete-password").locator("input").fill(PASSWORD);
+  await page.getByRole("button", { exact: true, name: "Delete account" }).last().click();
+  await expect(app.$("sign-in-notice")).toContainText("Your account is deleted");
+  expect(servers.accounts.has("ann@example.com")).toBe(false);
+
+  // Someone who signs up again with the same name finds an empty diary.
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.goto("/journal");
+  await expect(app.$("journal-empty")).toBeVisible();
+});
+
+test("a session the server has ended leads to sign-in, and the diary is kept", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await writeEntry(page, "Still mine.");
+  servers.endSessions("id-Ann");
+  await page.reload();
+  await expect(app.$("sign-in-notice")).toContainText(/signed out|sign in again|session/i);
+  await expect(page.getByText("Still mine.")).toHaveCount(0);
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.goto("/journal");
+  await expect(page.getByText("Still mine.").first()).toBeVisible();
+});
