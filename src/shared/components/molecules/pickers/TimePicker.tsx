@@ -30,7 +30,7 @@ import type {
 } from "./TimePicker.types";
 import { to12Hour } from "./TimePicker.types";
 import { palette } from "../../../theme";
-import { a11yState, a11yValue } from "@/shared/utils/a11y";
+import { a11yState } from "@/shared/utils/a11y";
 
 /**
  * Color tokens from theme
@@ -134,6 +134,7 @@ function WheelItem({
  * Wheel Component - scrollable list of values
  */
 interface WheelProps {
+  label: string;
   values: number[];
   selectedValue: number;
   onValueChange: (value: number) => void;
@@ -142,6 +143,7 @@ interface WheelProps {
 }
 
 function Wheel({
+  label,
   values,
   selectedValue,
   onValueChange,
@@ -160,13 +162,8 @@ function Wheel({
     <View
       testID={testID}
       style={styles.wheel}
-      accessibilityRole="adjustable"
-      accessibilityLabel="Select value"
-      {...a11yValue({
-        now: selectedValue,
-        min: Math.min(...values),
-        max: Math.max(...values),
-      })}
+      role="group"
+      aria-label={label}
     >
       <ScrollView
         ref={scroller}
@@ -347,6 +344,7 @@ export function TimePicker({
       <View style={styles.wheelsContainer}>
         {/* Hour Wheel */}
         <Wheel
+          label="Hour"
           testID={`${testID}-hour-wheel`}
           values={hours}
           selectedValue={selectedHour}
@@ -359,6 +357,7 @@ export function TimePicker({
 
         {/* Minute Wheel */}
         <Wheel
+          label="Minutes"
           testID={`${testID}-minute-wheel`}
           values={minutes}
           selectedValue={selectedMinute}

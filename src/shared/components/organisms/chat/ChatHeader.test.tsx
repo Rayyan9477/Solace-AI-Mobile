@@ -79,12 +79,12 @@ describe("ChatHeader", () => {
   });
 
   describe("accessibility", () => {
-    it("has accessibilityRole=header on the container", () => {
-      const { getByTestId } = renderWithTheme(
+    it("makes the title the heading, not the bar with its buttons", () => {
+      const { getByRole, getByTestId } = renderWithTheme(
         <ChatHeader onBack={noop} testID="header" />,
       );
-      const node = getByTestId("header");
-      expect(node.props.accessibilityRole).toBe("header");
+      expect(getByTestId("header").props.accessibilityRole).toBeUndefined();
+      expect(getByRole("header").props.children).toBe("Solace");
     });
 
     it("back button has accessibilityRole=button and label", () => {

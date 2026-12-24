@@ -2,7 +2,7 @@
  * ChatHeader — top navigation header for screen 07 AI Chat (prototype v4.2).
  *
  * Displays the Solace avatar (with AvatarRing), session title + status, and
- * back/phone/more action buttons. The accessibilityRole="header" signals the
+ * back/phone/more action buttons. The title is the heading of the page; the
  * start of the chat screen to screen readers.
  *
  * @task Sprint 5: Chat organisms — ChatHeader
@@ -73,7 +73,6 @@ export function ChatHeader({
   return (
     <View
       testID={testID}
-      accessibilityRole="header"
       style={[
         styles.container,
         { borderBottomColor: palette.midnight[700] },
@@ -117,6 +116,7 @@ export function ChatHeader({
 
         <View style={styles.textBlock}>
           <Text
+            accessibilityRole="header"
             style={[
               styles.title,
               { color: palette.warm[50] },

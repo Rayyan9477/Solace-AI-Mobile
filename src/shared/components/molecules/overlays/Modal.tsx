@@ -29,12 +29,8 @@ import { useIsCovered } from "../../../lock/covered";
 import Icon from "react-native-vector-icons/Ionicons";
 import type { ModalProps, ModalSize } from "./Modal.types";
 import { palette } from "../../../theme";
-import { a11yState } from "@/shared/utils/a11y";
+import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
 
-// React-native-web silently drops `accessibilityViewIsModal`; pass the W3C
-// `aria-modal` attribute on web so screen readers honor the trap.
-const WEB_ARIA_MODAL =
-  Platform.OS === "web" ? ({ "aria-modal": true } as const) : {};
 
 /**
  * Color tokens from theme
@@ -156,6 +152,10 @@ export function Modal({
     onDismiss();
   };
 
+  // In a browser the dialog itself is React Native's, which passes a name on.
+  const webName =
+    Platform.OS === "web" ? { "aria-label": modalAccessibilityLabel } : {};
+
   // Handle backdrop press
   const handleBackdropPress = () => {
     if (dismissOnBackdropPress) {
@@ -180,28 +180,41 @@ export function Modal({
         }
       }}
       testID={testID}
+      {...webName}
     >
       <View style={styles.overlay}>
-        {/* Backdrop */}
-        <Pressable accessibilityRole="button"
-          testID={testID ? `${testID}-backdrop` : "modal-backdrop"}
-          style={styles.backdrop}
-          onPress={handleBackdropPress}
-        />
+        {/* Backdrop. In a browser a button here would be the first thing the
+            keyboard lands on, with no name and nothing to see. Escape and the
+            close button do its work. */}
+        {Platform.OS === "web" ? (
+          <View
+            testID={testID ? `${testID}-backdrop` : "modal-backdrop"}
+            style={styles.backdrop}
+            aria-hidden
+            {...({ onClick: handleBackdropPress } as object)}
+          />
+        ) : (
+          <Pressable
+            testID={testID ? `${testID}-backdrop` : "modal-backdrop"}
+            style={styles.backdrop}
+            onPress={handleBackdropPress}
+            accessibilityRole="button"
+            accessibilityLabel="Close"
+          />
+        )}
 
         {/* Modal Container */}
         <View
           testID={testID ? `${testID}-container` : "modal-container"}
           style={[containerStyle, style]}
-          accessibilityLabel={modalAccessibilityLabel}
+          {...(Platform.OS === "web" ? {} : { accessibilityLabel: modalAccessibilityLabel })}
           accessibilityViewIsModal
-          {...WEB_ARIA_MODAL}
         >
           {/* Header */}
           {(title || showCloseButton) && (
             <View style={styles.header}>
               {title ? (
-                <Text style={styles.title} numberOfLines={2}>
+                <Text {...SUBHEADING} style={styles.title} numberOfLines={2}>
                   {title}
                 </Text>
               ) : (
@@ -212,7 +225,7 @@ export function Modal({
                   testID={testID ? `${testID}-close-button` : "modal-close-button"}
                   onPress={handleModalDismiss}
                   accessibilityRole="button"
-                  accessibilityLabel="Close modal"
+                  accessibilityLabel="Close"
                   style={({ pressed }) => [
                     styles.closeButton,
                     pressed && styles.closeButtonPressed,

@@ -2,7 +2,6 @@
 
 exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
 <View
-  accessibilityRole="header"
   style={
     [
       {
@@ -241,6 +240,7 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
       }
     >
       <Text
+        accessibilityRole="header"
         numberOfLines={1}
         style={
           [
@@ -441,7 +441,6 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
 
 exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
 <View
-  accessibilityRole="header"
   style={
     [
       {
@@ -707,6 +706,7 @@ exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
       }
     >
       <Text
+        accessibilityRole="header"
         numberOfLines={1}
         style={
           [

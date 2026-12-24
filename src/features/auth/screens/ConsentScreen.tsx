@@ -8,7 +8,7 @@ import { Modal } from "@/shared/components/molecules/overlays/Modal";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/shared/content/legal";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AuthForm, FormMessage } from "../components/AuthForm";
-import { a11yState } from "@/shared/utils/a11y";
+import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
 
 export interface ConsentScreenProps {
   onAccept: (choices: { crisisContact: boolean }) => void;
@@ -83,6 +83,7 @@ export function ConsentScreen({
       <Modal
         visible={reading !== null}
         title={reading?.title}
+        showCloseButton
         onDismiss={() => setReading(null)}
       >
         {reading ? <LegalText document={reading} /> : null}
@@ -98,7 +99,8 @@ export function LegalText({ document }: { document: LegalDocument }): React.Reac
       {document.sections.map(({ heading, text }) => (
         <View key={heading} style={styles.section}>
           <Text
-            accessibilityRole="header"
+            {...SUBHEADING}
+            aria-level={3}
             style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium, fontSize: 15 }}
           >
             {heading}
