@@ -109,7 +109,21 @@
 ## Needs someone else
 | Who | What |
 |---|---|
-| Backend | Land the held work (confirmation links, 60-minute session, error headers, deletion, consents); build password reset and erasing of conversations; name the AI provider |
-| Owner | Support address, web address and host, where error reports go, store identifier, Expo / Apple / Google accounts, licence of `ui-designs/` |
-| Lawyer | Legal texts, which health-privacy and AI laws apply, age limit |
-| Clinician | Crisis words, first-day score, practice texts |
+| Backend | The faults and interfaces in [BACKEND.md](../../BACKEND.md) |
+| Owner | Support address, web address and host, where error reports go, store identifier (now `com.freudai.mobile`), Expo / Apple / Google accounts, licence of `ui-designs/`, a page with the licences of the packages in the app |
+| Lawyer | Legal texts: they do not mention the microphone, speech on the device, error reports (which show an IP address) or who provides the AI; "the person who invited you" as contact; whether staff may be alerted without the optional consent. Which health-privacy and AI laws apply, age limit |
+| Clinician | First-day score, practice texts, and the crisis words, below |
+| Whoever runs the host | Access logs record the tokens of links in emails, unless told not to |
+
+### Crisis words to decide on
+The list in `src/features/chat/services/crisisClassifier.ts` was not changed.
+- Missed: "ending it all", "ending it tonight", "I'm a burden to everyone", "I just want the pain to stop", "I've been thinking about dying", "there's no way out", "I've been cutting", and misspellings such as "kil myself", "sucidal".
+- False alarms: "I want to die laughing", "I cut myself shaving", "I can't go on holiday".
+
+### Left for after the pilot
+- On a slow phone and connection the app takes about 11 seconds to be usable the first time (crisis numbers: half a second). The largest part that could go is the animation library.
+- `npm audit` reports 29 packages, most of them build tools. The one in the app needs the next major version of React Navigation.
+- From some pages it takes three presses to call a crisis line.
+- An unsent message is lost when the session ends.
+- iPhones probably keep the sign-in when the app is deleted.
+- Not tried yet: real phones, a real microphone, real screen readers, CI on GitHub, a real host.
