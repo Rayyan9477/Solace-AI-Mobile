@@ -22,6 +22,7 @@ import { formatDay } from "../../../shared/utils/dates";
 import { MissingPage } from "../MissingPage";
 import { ConfirmDelete } from "../ConfirmDelete";
 import { useCrisisCheck } from "../useCrisisCheck";
+import { useKeptDraft } from "../useKeptDraft";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
 
@@ -134,11 +135,30 @@ export function ThoughtRecordRoute({
   }, [record]);
   const isSaving = React.useRef(false);
   const { check } = useCrisisCheck(navigation);
-  const { dialog, leave } = useUnsavedGuard(
-    navigation,
-    !isSameRecord(draft, record ?? EMPTY),
-    () => check(draft[FIELD_BY_STEP[step]]),
-  );
+  const isDirty = !isSameRecord(draft, record ?? EMPTY);
+  const { forget, notice } = useKeptDraft({
+    bringBack: (kept) => {
+      const text = (field: keyof ThoughtRecordContent): string => String(kept[field] ?? "");
+      setDraft({
+        action: text("action"),
+        distortions: Array.isArray(kept.distortions) ? kept.distortions.map(String) : [],
+        emotion: text("emotion"),
+        reframe: text("reframe"),
+        situation: text("situation"),
+        thought: text("thought"),
+      });
+    },
+    draft,
+    id: recordId,
+    isDirty,
+    isReady: loaded !== null && (!recordId || filledFrom.current === recordId),
+    kind: "thought",
+  });
+  const { dialog, leave } = useUnsavedGuard(navigation, isDirty, () => {
+    const holdsBack = check(draft[FIELD_BY_STEP[step]]);
+    if (!holdsBack) forget();
+    return holdsBack;
+  });
 
   const finish = (): void => leave(() => navigation.navigate("ThoughtRecords", undefined, { pop: true }));
   const save = async (): Promise<void> => {
@@ -146,6 +166,7 @@ export function ThoughtRecordRoute({
     isSaving.current = true;
     try {
       await thoughts.save(draft, recordId);
+      forget();
       confirmSaved();
       finish();
     } catch (error) {
@@ -161,6 +182,7 @@ export function ThoughtRecordRoute({
     setDeleting(false);
     try {
       if (recordId) await thoughts.delete(recordId);
+      forget();
       finish();
     } catch (error) {
       reportWriteFailure({
@@ -222,6 +244,7 @@ export function ThoughtRecordRoute({
         onDelete={() => void remove()}
       />
       {dialog}
+      {notice}
       {failureToast}
     </>
   );

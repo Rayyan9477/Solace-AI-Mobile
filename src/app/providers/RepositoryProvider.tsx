@@ -47,6 +47,7 @@ import {
   createSqliteSettingsRepository,
   type SettingsRepository,
 } from "../../shared/data/repositories/SettingsRepository";
+import { createSqliteDraftRepository, type DraftRepository } from "../../shared/data/repositories/DraftRepository";
 import {
   createSqliteSleepRepository,
   type SleepRepository,
@@ -70,6 +71,7 @@ export interface Repositories {
   readonly sleep: SleepRepository;
   readonly chat: ChatRepository;
   readonly settings: SettingsRepository;
+  readonly drafts: DraftRepository;
   readonly mindful: MindfulRepository;
   readonly thoughts: ThoughtRecordRepository;
   readonly inbox: InboxRepository;
@@ -163,6 +165,7 @@ export function RepositoryProvider(
           sleep: createSqliteSleepRepository(db),
           chat: createSqliteChatRepository(db),
           settings: createSqliteSettingsRepository(db),
+          drafts: createSqliteDraftRepository(db),
           mindful: createSqliteMindfulRepository(db),
           thoughts: createSqliteThoughtRecordRepository(db),
           inbox: createSqliteInboxRepository(db),
@@ -225,7 +228,7 @@ export function getNoopRepositories(): Repositories {
   return NOOP_REPOSITORIES;
 }
 
-const WAITING = ["mood", "journal", "sleep", "chat", "settings", "mindful", "thoughts", "inbox"] as const;
+const WAITING = ["mood", "journal", "sleep", "chat", "settings", "drafts", "mindful", "thoughts", "inbox"] as const;
 /** Reads answer "nothing yet" at once; pages load again when it is ready. */
 const WRITES = /^(create|update|delete|set|save|append|add|mark)/;
 
@@ -282,8 +285,6 @@ function buildNoopRepositories(): Repositories {
     },
     delete: async () => undefined,
     count: async () => 0,
-    draft: async () => null,
-    keepDraft: async () => undefined,
   };
   const noopSleep: SleepRepository = {
     list: async () => [],
@@ -335,6 +336,7 @@ function buildNoopRepositories(): Repositories {
     sleep: noopSleep,
     chat: noopChat,
     settings: noopSettings,
+    drafts: { keep: async () => undefined, read: async () => null },
     mindful: noopMindful,
     thoughts: {
       byId: async () => null,

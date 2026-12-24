@@ -67,3 +67,23 @@ it("asks before a changed record is lost, whichever way someone leaves", async (
   expect(await view.findByText("records")).toBeTruthy();
   expect((await repos.thoughts.list())[0]?.situation).toBe("as saved");
 });
+
+it("brings a half-written change back after the app went away", async () => {
+  const view = await openRecord();
+  const { id } = (await repos.thoughts.list())[0]!;
+  fireEvent.changeText(view.getByTestId("thought-input"), "half-written");
+  await waitFor(async () => expect(await repos.drafts.read("thought", id)).not.toBeNull(), { timeout: 4000 });
+  view.unmount();
+
+  const again = render(
+    <RepositoryProvider databaseName="thoughts.db">
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="CbtThoughtRecord" component={ThoughtRecordRoute as never} initialParams={{ recordId: id }} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </RepositoryProvider>,
+  );
+  expect(await again.findByTestId("draft-back-toast")).toBeTruthy();
+  expect(again.getByTestId("thought-input").props.value).toBe("half-written");
+});

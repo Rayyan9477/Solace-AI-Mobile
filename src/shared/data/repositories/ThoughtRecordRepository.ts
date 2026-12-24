@@ -2,6 +2,7 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
 import { generateId } from "../ids";
+import { draftKey } from "./DraftRepository";
 
 export interface ThoughtRecordContent {
   readonly situation: string;
@@ -93,6 +94,7 @@ export function createSqliteThoughtRecordRepository(
     },
     async delete(id) {
       await db.runAsync("DELETE FROM thought_records WHERE id = ?", [id]);
+      await db.runAsync("DELETE FROM settings WHERE key = ?", [draftKey("thought", id)]);
     },
   };
 }
