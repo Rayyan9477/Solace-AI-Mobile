@@ -189,6 +189,11 @@ export class Servers {
         return { status: 204 };
       case "GET /users/me":
         return { json: this.profile(account) };
+      case "PUT /users/me": {
+        const renamed = { ...account, name: body.display_name! };
+        this.accounts.set(account.email, renamed);
+        return { json: this.profile(renamed) };
+      }
       case "DELETE /users/me":
         this.accounts.delete(account.email);
         return { status: 204 };

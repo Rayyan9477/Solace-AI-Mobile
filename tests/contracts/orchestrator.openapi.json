@@ -1,0 +1,484 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Solace-AI Orchestrator Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/orchestrator/chat": {
+      "post": {
+        "tags": [
+          "orchestrator"
+        ],
+        "summary": "Process chat message",
+        "description": "Process a user chat message through the multi-agent orchestration system.\n\nThe message goes through safety pre-check, intent classification, agent routing,\nparallel agent processing, response aggregation, and safety post-check.",
+        "operationId": "process_chat_message_api_v1_orchestrator_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMessageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/sessions": {
+      "post": {
+        "tags": [
+          "orchestrator"
+        ],
+        "summary": "Create new session",
+        "description": "Create a new orchestration session for a user.\n\nReturns a session ID and thread ID for conversation continuity.",
+        "operationId": "create_session_api_v1_orchestrator_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/sessions/{session_id}/history": {
+      "get": {
+        "tags": [
+          "orchestrator"
+        ],
+        "summary": "Get conversation history",
+        "description": "Retrieve conversation history for a session/thread.\n\nUses the checkpointer to retrieve stored conversation state.",
+        "operationId": "get_conversation_history_api_v1_orchestrator_sessions__session_id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "thread_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Thread ID for conversation lookup",
+              "title": "Thread Id"
+            },
+            "description": "Thread ID for conversation lookup"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Maximum messages to return",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Maximum messages to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationHistoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatMessageRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Message",
+            "description": "User message to process"
+          },
+          "user_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "User Id",
+            "description": "User identifier"
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Session Id",
+            "description": "Session identifier"
+          },
+          "thread_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thread Id",
+            "description": "Thread ID for conversation continuity"
+          },
+          "conversation_context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Context",
+            "description": "Pre-loaded conversation context"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "Additional request metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "user_id",
+          "session_id"
+        ],
+        "title": "ChatMessageRequest",
+        "description": "Request model for chat message processing."
+      },
+      "ChatMessageResponse": {
+        "properties": {
+          "response": {
+            "type": "string",
+            "title": "Response",
+            "description": "Generated response"
+          },
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id",
+            "description": "Thread ID for conversation continuity"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id",
+            "description": "Session identifier"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent",
+            "description": "Classified user intent"
+          },
+          "intent_confidence": {
+            "type": "number",
+            "title": "Intent Confidence",
+            "description": "Intent classification confidence"
+          },
+          "safety_flags": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Safety Flags",
+            "description": "Safety assessment results"
+          },
+          "processing_time_ms": {
+            "type": "number",
+            "title": "Processing Time Ms",
+            "description": "Total processing time in milliseconds"
+          },
+          "agents_used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agents Used",
+            "description": "Agents that contributed to response"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata",
+            "description": "Response metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "response",
+          "thread_id",
+          "session_id",
+          "intent",
+          "intent_confidence",
+          "safety_flags",
+          "processing_time_ms",
+          "agents_used"
+        ],
+        "title": "ChatMessageResponse",
+        "description": "Response model for chat message processing."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "SessionCreateRequest": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "description": "User identifier"
+          },
+          "initial_context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial Context",
+            "description": "Initial conversation context"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "Session metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "title": "SessionCreateRequest",
+        "description": "Request model for session creation."
+      },
+      "SessionCreateResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id",
+            "description": "Created session identifier"
+          },
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id",
+            "description": "Thread ID for checkpointing"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "description": "Session creation timestamp"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata",
+            "description": "Session metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "thread_id",
+          "created_at"
+        ],
+        "title": "SessionCreateResponse",
+        "description": "Response model for session creation."
+      },
+      "ConversationHistoryResponse": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id",
+            "description": "Thread identifier"
+          },
+          "messages": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Messages",
+            "description": "Conversation messages"
+          },
+          "message_count": {
+            "type": "integer",
+            "title": "Message Count",
+            "description": "Total message count"
+          },
+          "last_activity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Activity",
+            "description": "Last activity timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "thread_id",
+          "messages",
+          "message_count"
+        ],
+        "title": "ConversationHistoryResponse",
+        "description": "Response model for conversation history."
+      }
+    }
+  }
+}
