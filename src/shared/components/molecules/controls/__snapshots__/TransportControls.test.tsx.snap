@@ -50,7 +50,7 @@ exports[`TransportControls matches snapshot when paused 1`] = `
       {
         "alignItems": "center",
         "backgroundColor": "#0E1430",
-        "borderRadius": 24,
+        "borderRadius": 999,
         "height": 48,
         "justifyContent": "center",
         "opacity": 0.4,
@@ -117,7 +117,7 @@ exports[`TransportControls matches snapshot when paused 1`] = `
     onStartShouldSetResponder={[Function]}
     style={
       {
-        "borderRadius": 40,
+        "borderRadius": 999,
         "height": 80,
         "opacity": 1,
         "overflow": "hidden",
@@ -214,7 +214,7 @@ exports[`TransportControls matches snapshot when paused 1`] = `
       {
         "alignItems": "center",
         "backgroundColor": "#0E1430",
-        "borderRadius": 24,
+        "borderRadius": 999,
         "height": 48,
         "justifyContent": "center",
         "opacity": 0.4,
@@ -302,7 +302,7 @@ exports[`TransportControls matches snapshot when playing 1`] = `
       {
         "alignItems": "center",
         "backgroundColor": "#0E1430",
-        "borderRadius": 24,
+        "borderRadius": 999,
         "height": 48,
         "justifyContent": "center",
         "opacity": 0.4,
@@ -369,7 +369,7 @@ exports[`TransportControls matches snapshot when playing 1`] = `
     onStartShouldSetResponder={[Function]}
     style={
       {
-        "borderRadius": 40,
+        "borderRadius": 999,
         "height": 80,
         "opacity": 1,
         "overflow": "hidden",
@@ -466,7 +466,7 @@ exports[`TransportControls matches snapshot when playing 1`] = `
       {
         "alignItems": "center",
         "backgroundColor": "#0E1430",
-        "borderRadius": 24,
+        "borderRadius": 999,
         "height": 48,
         "justifyContent": "center",
         "opacity": 0.4,

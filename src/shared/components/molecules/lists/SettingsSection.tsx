@@ -1,20 +1,18 @@
 /**
- * SettingsSection — grouped settings rows molecule (prototype v4.2)
- *
- * Used on screens 09 Profile and 37 Account Settings. Wraps SettingsRow
- * children inside a midnight[800] container with a BracketLabel header and
- * AuroraHairline separators between rows.
+ * SettingsSection — a group of settings: a heading in words, and under it a card
+ * with its rows, a fine line between them.
  */
 
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
-import { BracketLabel } from "@/shared/components/primitives/BracketLabel";
 import { AuroraHairline } from "@/shared/components/primitives/AuroraHairline";
+import { shape } from "@/shared/theme/shape";
+import { useTheme } from "@/shared/theme/useTheme";
+import { SUBHEADING } from "@/shared/utils/a11y";
 
 export interface SettingsSectionProps {
-  /** Bracket-style header e.g. "ACCOUNT" (brackets added by BracketLabel) */
+  /** The group in words, e.g. "Account". */
   title: string;
   children: React.ReactNode;
   testID?: string;
@@ -25,7 +23,7 @@ export function SettingsSection({
   children,
   testID,
 }: SettingsSectionProps): React.ReactElement | null {
-  const { palette } = useTheme();
+  const { palette, typography } = useTheme();
 
   // Intersperse hairlines between child rows
   const childArray = React.Children.toArray(children);
@@ -46,32 +44,31 @@ export function SettingsSection({
       testID={testID}
       role="group"
       accessibilityLabel={title}
-      style={[
-        styles.container,
-        { backgroundColor: palette.midnight[800] },
-      ]}
+      style={styles.group}
     >
-      {/* Section header */}
-      <View style={styles.header}>
-        <BracketLabel variant="muted">{title}</BracketLabel>
+      <Text
+        {...SUBHEADING}
+        style={[
+          styles.title,
+          {
+            color: palette.warm[50],
+            fontFamily: typography.fontFamily.display,
+          },
+        ]}
+      >
+        {title}
+      </Text>
+      <View style={[styles.card, { backgroundColor: palette.midnight[800] }]}>
+        {childrenWithDividers}
       </View>
-
-      {/* Rows with hairlines interspersed */}
-      {childrenWithDividers}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderRadius: 16,
-    overflow: "hidden",
-  },
-  header: {
-    paddingBottom: 10,
-    paddingHorizontal: 16,
-    paddingTop: 14,
-  },
+  card: { borderRadius: shape.card, overflow: "hidden", paddingVertical: 4 },
+  group: { gap: 12 },
+  title: { fontSize: 22, lineHeight: 28 },
 });
 
 export default SettingsSection;

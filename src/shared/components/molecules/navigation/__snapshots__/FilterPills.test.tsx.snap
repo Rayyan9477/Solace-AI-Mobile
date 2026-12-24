@@ -50,10 +50,10 @@ exports[`FilterPills matches snapshot 1`] = `
           "alignItems": "center",
           "backgroundColor": "#8AA3FF",
           "borderRadius": 999,
-          "height": 36,
           "justifyContent": "center",
+          "minHeight": 44,
           "opacity": 1,
-          "paddingHorizontal": 14,
+          "paddingHorizontal": 16,
         }
       }
     >
@@ -62,8 +62,8 @@ exports[`FilterPills matches snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_400Regular",
-              "fontSize": 14,
-              "lineHeight": 20,
+              "fontSize": 15,
+              "lineHeight": 21,
             },
             {
               "color": "#040818",
@@ -76,8 +76,7 @@ exports[`FilterPills matches snapshot 1`] = `
           style={
             [
               {
-                "fontFamily": "FiraCode_400Regular",
-                "fontSize": 12,
+                "fontSize": 13,
               },
               {
                 "color": "#040818",
@@ -124,10 +123,10 @@ exports[`FilterPills matches snapshot 1`] = `
           "alignItems": "center",
           "backgroundColor": "#161D3D",
           "borderRadius": 999,
-          "height": 36,
           "justifyContent": "center",
+          "minHeight": 44,
           "opacity": 1,
-          "paddingHorizontal": 14,
+          "paddingHorizontal": 16,
         }
       }
     >
@@ -136,11 +135,11 @@ exports[`FilterPills matches snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_400Regular",
-              "fontSize": 14,
-              "lineHeight": 20,
+              "fontSize": 15,
+              "lineHeight": 21,
             },
             {
-              "color": "#8B95A8",
+              "color": "#C7BEA9",
             },
           ]
         }
@@ -150,11 +149,10 @@ exports[`FilterPills matches snapshot 1`] = `
           style={
             [
               {
-                "fontFamily": "FiraCode_400Regular",
-                "fontSize": 12,
+                "fontSize": 13,
               },
               {
-                "color": "#8B95A8",
+                "color": "#C7BEA9",
               },
             ]
           }
@@ -198,10 +196,10 @@ exports[`FilterPills matches snapshot 1`] = `
           "alignItems": "center",
           "backgroundColor": "#161D3D",
           "borderRadius": 999,
-          "height": 36,
           "justifyContent": "center",
+          "minHeight": 44,
           "opacity": 1,
-          "paddingHorizontal": 14,
+          "paddingHorizontal": 16,
         }
       }
     >
@@ -210,11 +208,11 @@ exports[`FilterPills matches snapshot 1`] = `
           [
             {
               "fontFamily": "Inter_400Regular",
-              "fontSize": 14,
-              "lineHeight": 20,
+              "fontSize": 15,
+              "lineHeight": 21,
             },
             {
-              "color": "#8B95A8",
+              "color": "#C7BEA9",
             },
           ]
         }

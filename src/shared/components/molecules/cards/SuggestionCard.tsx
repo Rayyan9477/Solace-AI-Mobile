@@ -109,7 +109,7 @@ export function SuggestionCard({
           <Text style={[styles.title, { color: palette.warm[50] }]}>
             {title}
           </Text>
-          <Text style={[styles.body, { color: palette.warm[400] }]}>
+          <Text style={[styles.body, { color: palette.warm[200] }]}>
             {body}
           </Text>
         </View>
@@ -203,8 +203,8 @@ const styles = StyleSheet.create({
   ctaPill: {
     alignItems: "center",
     borderRadius: 999,
-    height: 32,
     justifyContent: "center",
+    minHeight: 44,
     minWidth: 44,
     paddingHorizontal: 16,
   },
@@ -215,12 +215,12 @@ const styles = StyleSheet.create({
   },
   dismissButton: {
     alignItems: "center",
-    height: 32,
+    height: 44,
     justifyContent: "center",
     position: "absolute",
-    right: 12,
-    top: 12,
-    width: 32,
+    right: 6,
+    top: 6,
+    width: 44,
     zIndex: 1,
   },
   inner: {
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontFamily: "Fraunces_400Regular_Italic",
+    fontFamily: "Fraunces_400Regular",
     fontSize: 18,
     lineHeight: 24,
     marginBottom: 4,

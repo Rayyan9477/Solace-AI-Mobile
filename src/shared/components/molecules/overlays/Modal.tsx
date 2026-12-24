@@ -19,52 +19,30 @@ import {
   Text,
   Pressable,
   Modal as RNModal,
+  ScrollView,
   Platform,
   StyleSheet,
+  useWindowDimensions,
   type ViewStyle,
-  type TextStyle,
 } from "react-native";
-
-import { useIsCovered } from "../../../lock/covered";
 import Icon from "react-native-vector-icons/Ionicons";
+
 import type { ModalProps, ModalSize } from "./Modal.types";
-import { palette } from "../../../theme";
+import { useIsCovered } from "../../../lock/covered";
+
+import { shape } from "@/shared/theme/shape";
+import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
-
-
-/**
- * Color tokens from theme
- */
-const colors = {
-  // Backdrop
-  backdrop: `${palette.midnight[950]}${palette.alpha[60]}`,
-
-  // Modal
-  background: palette.midnight[950],
-  border: palette.midnight[800],
-
-  // Text
-  title: palette.warm[100],
-  content: palette.warm[200],
-
-  // Buttons
-  primaryButton: palette.indigo[400],
-  primaryButtonText: palette.warm[50],
-  secondaryButton: "transparent",
-  secondaryButtonText: palette.indigo[400],
-  disabledButton: palette.midnight[800],
-  disabledButtonText: palette.warm[500],
-
-  // Close button
-  closeButton: palette.warm[400],
-};
 
 /**
  * Size configurations
  */
-const sizeConfig: Record<ModalSize, { width: string; maxWidth: number; padding: number }> = {
-  sm: { width: "75%", maxWidth: 360, padding: 16 },
-  md: { width: "85%", maxWidth: 480, padding: 20 },
+const sizeConfig: Record<
+  ModalSize,
+  { width: string; maxWidth: number; padding: number }
+> = {
+  sm: { width: "75%", maxWidth: 360, padding: 20 },
+  md: { width: "85%", maxWidth: 480, padding: 24 },
   lg: { width: "95%", maxWidth: 640, padding: 24 },
 };
 
@@ -113,19 +91,24 @@ export function Modal({
   contentStyle,
 }: ModalProps): React.ReactElement | null {
   const config = sizeConfig[size];
+  const { palette, typography } = useTheme();
+  // On a phone three buttons stand under each other.
+  const isStacked =
+    useWindowDimensions().width < 600 && (actions?.length ?? 0) > 2;
 
   // Compute container styles
-  const containerStyle = useMemo((): ViewStyle => ({
-    width: config.width as any,
-    // Lines stay readable on a wide screen.
-    maxWidth: config.maxWidth,
-    padding: config.padding,
-    backgroundColor: colors.background,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    maxHeight: "80%",
-  }), [config]);
+  const containerStyle = useMemo(
+    (): ViewStyle => ({
+      width: config.width as any,
+      // Lines stay readable on a wide screen.
+      maxWidth: config.maxWidth,
+      padding: config.padding,
+      backgroundColor: palette.midnight[800],
+      borderRadius: shape.sheet,
+      maxHeight: "85%",
+    }),
+    [config, palette],
+  );
 
   // Determine accessibility label
   const modalAccessibilityLabel = accessibilityLabel || title || "Modal";
@@ -207,14 +190,25 @@ export function Modal({
         <View
           testID={testID ? `${testID}-container` : "modal-container"}
           style={[containerStyle, style]}
-          {...(Platform.OS === "web" ? {} : { accessibilityLabel: modalAccessibilityLabel })}
+          {...(Platform.OS === "web"
+            ? {}
+            : { accessibilityLabel: modalAccessibilityLabel })}
           accessibilityViewIsModal
         >
           {/* Header */}
           {(title || showCloseButton) && (
             <View style={styles.header}>
               {title ? (
-                <Text {...SUBHEADING} style={styles.title} numberOfLines={2}>
+                <Text
+                  {...SUBHEADING}
+                  style={[
+                    styles.title,
+                    {
+                      color: palette.warm[50],
+                      fontFamily: typography.fontFamily.display,
+                    },
+                  ]}
+                >
                   {title}
                 </Text>
               ) : (
@@ -222,7 +216,9 @@ export function Modal({
               )}
               {showCloseButton && (
                 <Pressable
-                  testID={testID ? `${testID}-close-button` : "modal-close-button"}
+                  testID={
+                    testID ? `${testID}-close-button` : "modal-close-button"
+                  }
                   onPress={handleModalDismiss}
                   accessibilityRole="button"
                   accessibilityLabel="Close"
@@ -230,24 +226,33 @@ export function Modal({
                     styles.closeButton,
                     pressed && styles.closeButtonPressed,
                   ]}
-                  hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
                 >
-                  <Icon name="close-outline" size={20} color={colors.closeButton} />
+                  <Icon
+                    name="close-outline"
+                    size={24}
+                    color={palette.warm[200]}
+                  />
                 </Pressable>
               )}
             </View>
           )}
 
-          {/* Content */}
+          {/* Content: scrolls when the window or large text leaves no room. */}
           {children && (
-            <View style={[styles.content, contentStyle]}>{children}</View>
+            <ScrollView
+              style={styles.scroll}
+              contentContainerStyle={[styles.content, contentStyle]}
+              keyboardShouldPersistTaps="handled"
+            >
+              {children}
+            </ScrollView>
           )}
 
           {/* Actions */}
           {actions && actions.length > 0 && (
             <View
               testID={testID ? `${testID}-actions` : "modal-actions"}
-              style={styles.actions}
+              style={[styles.actions, isStacked && styles.stacked]}
             >
               {actions.map((action, index) => {
                 const isPrimary = action.variant === "primary";
@@ -256,7 +261,11 @@ export function Modal({
                 return (
                   <Pressable
                     key={`action-${index}`}
-                    testID={testID ? `${testID}-action-${index}` : `modal-action-${index}`}
+                    testID={
+                      testID
+                        ? `${testID}-action-${index}`
+                        : `modal-action-${index}`
+                    }
                     onPress={action.onPress}
                     disabled={isDisabled}
                     accessibilityRole="button"
@@ -264,16 +273,26 @@ export function Modal({
                     {...a11yState({ disabled: isDisabled }, "button")}
                     style={({ pressed }) => [
                       styles.actionButton,
-                      isPrimary ? styles.primaryButton : styles.secondaryButton,
-                      isDisabled && styles.disabledButton,
+                      {
+                        backgroundColor:
+                          isPrimary && !isDisabled
+                            ? palette.sage[300]
+                            : palette.midnight[700],
+                      },
                       pressed && !isDisabled && styles.actionButtonPressed,
                     ]}
                   >
                     <Text
                       style={[
                         styles.actionButtonText,
-                        isPrimary ? styles.primaryButtonText : styles.secondaryButtonText,
-                        isDisabled && styles.disabledButtonText,
+                        {
+                          color: isDisabled
+                            ? palette.warm[400]
+                            : isPrimary
+                              ? palette.midnight[950]
+                              : palette.warm[50],
+                          fontFamily: typography.fontFamily.sansSemibold,
+                        },
                       ]}
                     >
                       {action.label}
@@ -292,8 +311,10 @@ export function Modal({
 const styles = StyleSheet.create({
   actionButton: {
     alignItems: "center",
-    borderRadius: 12,
-    minWidth: 80,
+    borderRadius: shape.pill,
+    justifyContent: "center",
+    minHeight: 48,
+    minWidth: 96,
     paddingHorizontal: 20,
     paddingVertical: 12,
   },
@@ -301,12 +322,11 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   actionButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: 16,
+    textAlign: "center",
   },
   actions: {
     flexDirection: "row",
-    // Three of them do not fit beside each other on a phone.
     flexWrap: "wrap",
     gap: 8,
     justifyContent: "flex-end",
@@ -314,30 +334,23 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.backdrop,
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
   },
   closeButton: {
-    borderRadius: 8,
-    padding: 4,
+    alignItems: "center",
+    borderRadius: shape.pill,
+    height: 44,
+    justifyContent: "center",
+    width: 44,
   },
   closeButtonPressed: {
     opacity: 0.7,
   },
-  closeButtonText: {
-    color: colors.closeButton,
-  },
   content: {
-    marginBottom: 16,
-  },
-  disabledButton: {
-    backgroundColor: colors.disabledButton,
-    borderColor: colors.disabledButton,
-  },
-  disabledButtonText: {
-    color: colors.disabledButtonText,
+    paddingBottom: 16,
   },
   header: {
-    alignItems: "flex-start",
+    alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 12,
@@ -347,25 +360,19 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
   },
-  primaryButton: {
-    backgroundColor: colors.primaryButton,
+  scroll: {
+    flexGrow: 0,
+    flexShrink: 1,
   },
-  primaryButtonText: {
-    color: colors.primaryButtonText,
-  },
-  secondaryButton: {
-    backgroundColor: colors.secondaryButton,
-    borderColor: colors.primaryButton,
-    borderWidth: 1,
-  },
-  secondaryButtonText: {
-    color: colors.secondaryButtonText,
+  stacked: {
+    alignItems: "stretch",
+    flexDirection: "column",
+    flexWrap: "nowrap",
   },
   title: {
-    color: colors.title,
     flex: 1,
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 22,
+    lineHeight: 28,
     marginRight: 8,
   },
   titleSpacer: {

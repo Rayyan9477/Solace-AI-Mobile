@@ -74,21 +74,9 @@ export function ToggleRow({
     >
       {/* Left: label + description */}
       <View style={styles.textColumn}>
-        <Text
-          style={[
-            styles.label,
-            { color: palette.warm[50] },
-          ]}
-        >
-          {label}
-        </Text>
+        <Text style={[styles.label, { color: palette.warm[50] }]}>{label}</Text>
         {description ? (
-          <Text
-            style={[
-              styles.description,
-              { color: palette.warm[400] },
-            ]}
-          >
+          <Text style={[styles.description, { color: palette.warm[200] }]}>
             {description}
           </Text>
         ) : null}
@@ -98,7 +86,11 @@ export function ToggleRow({
       <View
         style={[
           styles.track,
-          { backgroundColor: value ? palette.aurora[500] : palette.midnight[600] },
+          {
+            backgroundColor: value
+              ? palette.aurora[500]
+              : palette.midnight[600],
+          },
         ]}
       >
         <View
@@ -129,6 +121,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderBottomWidth: 1,
     flexDirection: "row",
+    minHeight: 56,
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
@@ -138,7 +131,13 @@ const styles = StyleSheet.create({
   },
   // The clear borders are drawn by high-contrast modes, which drop backgrounds:
   // without them the switch is not there at all.
-  thumb: { borderColor: "transparent", borderRadius: 999, borderWidth: 11, height: 22, width: 22 },
+  thumb: {
+    borderColor: "transparent",
+    borderRadius: 999,
+    borderWidth: 11,
+    height: 22,
+    width: 22,
+  },
   thumbOn: { alignSelf: "flex-end" },
   track: {
     borderColor: "transparent",
