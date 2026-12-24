@@ -61,6 +61,8 @@ export class Servers {
   answerChat: () => Answer | undefined = () => undefined;
   /** The message arrives and is answered, but the answer is lost on the way. */
   losesReply = false;
+  /** What stands before the servers answers in their place, and not with JSON. */
+  webPage: { readonly body: string; readonly status: number } | undefined;
   /** Nothing gets through, as without a connection. */
   isDown = false;
 
@@ -292,6 +294,7 @@ export class Servers {
       "Access-Control-Allow-Origin": "*",
     };
     if (request.method() === "OPTIONS") return route.fulfill({ headers, status: 204 });
+    if (this.webPage) return route.fulfill({ ...this.webPage, contentType: "text/html", headers });
     const url = new URL(request.url());
     const call = `${request.method()} ${url.pathname.replace("/api/v1", "")}`;
     this.calls.push(call);

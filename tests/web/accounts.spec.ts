@@ -165,7 +165,7 @@ test("a message in crisis brings up help and nothing else, also when it is refus
   await signIn(page, "ann@example.com");
   await expect(page).toHaveURL(/\/home$/);
   await page.goto("/chat");
-  await page.getByRole("button", { name: /new conversation|start/i }).first().click();
+  await app.$("new-conversation-fab").click();
   await app.$("message-input-field").fill("I don’t want to live");
   await app.$("message-input-send-button").click();
   await expect(app.$("call-988-button")).toBeVisible();
@@ -301,6 +301,93 @@ test("when only the answer got lost, sending again does not send twice", async (
   await app.$("send-failure-retry").click();
   await expect(page.getByText("I hear you: Did you get this?", { exact: true })).toBeVisible();
   expect(servers.count("POST /orchestrator/chat")).toBe(1);
+});
+
+test("a web page in place of an answer is a failure, not a reply, and signs nobody out", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/status of 502/);
+  await signedIn(context, page, servers);
+  await startChat(page);
+  // A hotel's sign-in page comes as a success, a broken proxy's as an error.
+  for (const status of [200, 502]) {
+    servers.webPage = { body: "<html><body>Welcome to our Wi-Fi</body></html>", status };
+    await say(page, `Hello ${status}`);
+    await expect(app.$("send-failure")).toBeVisible();
+    await expect(page.getByText(/Wi-Fi/)).toHaveCount(0);
+    servers.webPage = undefined;
+    await app.$("send-failure-retry").click();
+    await expect(page.getByText(`I hear you: Hello ${status}`, { exact: true })).toBeVisible();
+  }
+});
+
+test("starting the app while the servers send web pages keeps the diary open", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/status of 502/);
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com", true);
+  await expect(page).toHaveURL(/\/home$/);
+  await writeEntry(page, "Before the outage.");
+  servers.webPage = { body: "<html>Bad gateway</html>", status: 502 };
+  await page.reload();
+  await expect(page.getByText("Before the outage.").first()).toBeVisible();
+  servers.webPage = undefined;
+  await page.reload();
+  await expect(page.getByText("Before the outage.").first()).toBeVisible();
+});
+
+test("an answer without the parts it should have is a failure one can repeat", async ({
+  app, context, page, servers,
+}) => {
+  await signedIn(context, page, servers);
+  await startChat(page);
+  for (const json of [{}, { response: null }, { response: 7, session_id: [] }]) {
+    servers.answerChat = () => ({ json });
+    await say(page, "Anyone?");
+    await expect(app.$("send-failure")).toBeVisible();
+    await page.reload();
+  }
+  servers.answerChat = () => undefined;
+  await say(page, "Now?");
+  await expect(page.getByText(/I hear you: .*Now\?/s).last()).toBeVisible();
+});
+
+test("what was being written is there again when the session ended meanwhile", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/status of 401/);
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.endSessions("id-Ann");
+  await say(page, "This took me an hour to write.");
+  await expect(app.$("sign-in-notice")).toBeVisible();
+  await app.$("email-input").fill("ann@example.com");
+  await app.$("password-input").fill(PASSWORD);
+  await app.$("sign-in-button").click();
+  await expect(page).toHaveURL(/\/chat\/s-1$/);
+  await expect(app.$("message-input-field")).toHaveValue("This took me an hour to write.");
+  await app.$("message-input-send-button").click();
+  await expect(page.getByText("I hear you: This took me an hour to write.", { exact: true })).toBeVisible();
+});
+
+test("a reply is shown as text, whatever is in it", async ({ app, context, page, servers }) => {
+  await signedIn(context, page, servers);
+  await startChat(page);
+  const reply = `<img src=x onerror="document.title='taken'"> ${"long".repeat(400)} \u202Eabc 👨‍👩‍👧 ${"\n".repeat(20)}end`;
+  servers.answerChat = () => ({
+    json: {
+      agents_used: [], intent: "support", intent_confidence: 0.9, metadata: {},
+      processing_time_ms: 1, response: reply, safety_flags: {},
+      session_id: servers.conversations[0]!.sessionId, thread_id: servers.conversations[0]!.threadId,
+    },
+  });
+  await say(page, "Go on");
+  await expect(page.getByText(/<img src=x/).last()).toBeVisible();
+  expect(await page.title()).not.toBe("taken");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(app.$("message-input-field")).toBeInViewport();
 });
 
 test("without a connection a message waits, and goes once it is back", async ({

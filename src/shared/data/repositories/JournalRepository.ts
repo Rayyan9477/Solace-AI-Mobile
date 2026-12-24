@@ -42,6 +42,17 @@ export type JournalEntryPatch = Partial<Omit<NewJournalEntry, "title" | "moodLev
   readonly moodLevel?: MoodLevel | null;
 };
 
+/** An entry that is still being written. */
+export interface JournalDraft {
+  readonly title: string;
+  readonly body: string;
+  readonly moodLevel: MoodLevel | null;
+  readonly hashtags: readonly string[];
+}
+
+/** Drafts lie beside the settings, one for a new entry and one per changed entry. */
+const draftKey = (id?: string): string => (id ? `journal.draft/${id}` : "journal.draft");
+
 const hasText = (title: string | null | undefined, body: string): boolean =>
   Boolean(title?.trim() || body.trim());
 
@@ -53,6 +64,10 @@ export interface JournalRepository {
   /** Only what is named changes. `null` takes a title or mood away. */
   update(id: string, patch: JournalEntryPatch): Promise<JournalEntry>;
   delete(id: string): Promise<void>;
+  /** What was being written when the app went away, to an entry or as a new one. */
+  draft(id?: string): Promise<JournalDraft | null>;
+  /** Overwrites the one before. `null` forgets it. */
+  keepDraft(draft: JournalDraft | null, id?: string): Promise<void>;
   /** Total number of entries on disk. */
   count(): Promise<number>;
 }
@@ -205,6 +220,27 @@ export function createSqliteJournalRepository(
 
     async delete(id) {
       await db.runAsync("DELETE FROM journal_entries WHERE id = ?", [id]);
+      await db.runAsync("DELETE FROM settings WHERE key = ?", [draftKey(id)]);
+    },
+
+    async draft(id) {
+      const row = await db.getFirstAsync<{ value: string }>(
+        "SELECT value FROM settings WHERE key = ?",
+        [draftKey(id)],
+      );
+      return row ? parseDraft(row.value) : null;
+    },
+
+    async keepDraft(draft, id) {
+      if (!draft) {
+        await db.runAsync("DELETE FROM settings WHERE key = ?", [draftKey(id)]);
+        return;
+      }
+      await db.runAsync(
+        `INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+        [draftKey(id), JSON.stringify(draft), Date.now()],
+      );
     },
 
     async count() {
@@ -214,6 +250,20 @@ export function createSqliteJournalRepository(
       return row?.n ?? 0;
     },
   };
+}
+
+function parseDraft(value: string): JournalDraft | null {
+  try {
+    const { body, hashtags, moodLevel, title } = JSON.parse(value) as Partial<JournalDraft>;
+    return {
+      body: String(body ?? ""),
+      hashtags: Array.isArray(hashtags) ? hashtags.map(String) : [],
+      moodLevel: clampMoodLevel(typeof moodLevel === "number" ? moodLevel : undefined) ?? null,
+      title: String(title ?? ""),
+    };
+  } catch {
+    return null;
+  }
 }
 
 function clampMoodLevel(value: number | undefined): MoodLevel | undefined {

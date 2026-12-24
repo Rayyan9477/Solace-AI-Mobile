@@ -33,6 +33,7 @@ import { CrashBoundary } from "../CrashScreen";
 import { NotFoundRoute } from "./NotFoundRoute";
 import { AccountLinkStack } from "./AccountLinks";
 import { closeFlow } from "./closeFlow";
+import { useSamePlace } from "./useSamePlace";
 import { ConsentAgain, ConsentGate } from "./ConsentFlow";
 
 // Flow Navigators
@@ -269,7 +270,10 @@ const styles = StyleSheet.create({
  * Default export connected to AuthContext
  */
 export default function RootNavigatorContainer(): React.ReactElement {
-  const { isAuthenticated, hasConsented, hasCompletedOnboarding, isLoading } = useAuth();
+  const { isAuthenticated, hasConsented, hasCompletedOnboarding, isLoading, sessionExpired, user } =
+    useAuth();
+  const isInApp = isAuthenticated && hasConsented && hasCompletedOnboarding;
+  useSamePlace(isInApp ? user?.id : undefined, sessionExpired);
 
   if (isLoading) {
     return (
@@ -281,7 +285,7 @@ export default function RootNavigatorContainer(): React.ReactElement {
 
   return (
     <>
-      {isAuthenticated && hasConsented && hasCompletedOnboarding ? <ReminderRunner /> : null}
+      {isInApp ? <ReminderRunner /> : null}
       <RootNavigator
         isAuthenticated={isAuthenticated}
         hasConsented={hasConsented}

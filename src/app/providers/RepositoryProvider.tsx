@@ -282,6 +282,8 @@ function buildNoopRepositories(): Repositories {
     },
     delete: async () => undefined,
     count: async () => 0,
+    draft: async () => null,
+    keepDraft: async () => undefined,
   };
   const noopSleep: SleepRepository = {
     list: async () => [],

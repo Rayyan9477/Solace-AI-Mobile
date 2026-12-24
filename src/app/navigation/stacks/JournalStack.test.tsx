@@ -146,6 +146,30 @@ describe("JournalStack — what is being written", () => {
     expect(await view.repos.journal.list()).toHaveLength(0);
   });
 
+  it("is there again after the app went away in the middle of it", async () => {
+    const view = await write("journal_draft.db");
+    fireEvent.changeText(view.getByTestId("body-input"), "An hour of writing");
+    await waitFor(async () => expect(await view.repos.journal.draft()).not.toBeNull(), { timeout: 4000 });
+    view.unmount();
+
+    const again = await write("journal_draft.db");
+    await waitFor(() => expect(again.getByTestId("body-input").props.value).toBe("An hour of writing"));
+    expect(again.getByTestId("draft-back-toast")).toBeTruthy();
+    fireEvent.press(again.getByTestId("save-button"));
+    await waitFor(() => expect(again.queryByTestId("body-input")).toBeNull());
+    expect(await again.repos.journal.draft()).toBeNull();
+    expect(await again.repos.journal.list()).toHaveLength(1);
+  });
+
+  it("does not come back when someone chose not to save it", async () => {
+    const view = await write("journal_draft_gone.db");
+    fireEvent.changeText(view.getByTestId("body-input"), "Better not");
+    await waitFor(async () => expect(await view.repos.journal.draft()).not.toBeNull(), { timeout: 4000 });
+    fireEvent.press(view.getByTestId("close-button"));
+    fireEvent.press(view.getByText("Don't save"));
+    await waitFor(async () => expect(await view.repos.journal.draft()).toBeNull());
+  });
+
   it("saves an entry that is only a title", async () => {
     const view = await write("journal_title.db");
     fireEvent.changeText(view.getByTestId("title-input"), "A good day");

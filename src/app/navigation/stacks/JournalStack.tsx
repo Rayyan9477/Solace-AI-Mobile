@@ -39,6 +39,7 @@ import type {
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { confirmSaved } from "../../../shared/platform/confirmSaved";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { DEFAULT_PROMPTS } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
@@ -81,6 +82,73 @@ const isSameDraft = (a: Draft, b: Draft): boolean =>
 
 const EMPTY_DRAFT: Draft = { body: "", hashtags: [], moodLevel: null, title: "" };
 
+/** Often enough to lose a sentence at most, seldom enough not to slow typing down. */
+const KEEP_EVERY_MS = 2000;
+
+/**
+ * Keeps what is being written with the diary itself, for when the browser drops
+ * the tab, the battery is empty or another tab finds the session ended.
+ *
+ * @param isReady - the stored entry is there, so a draft of it can go on top
+ */
+function useKeptDraft(
+  draft: Draft,
+  stored: Draft,
+  change: (part: Partial<Draft>) => void,
+  editingId: string | undefined,
+  isReady: boolean,
+): { readonly forget: () => void; readonly seen: () => void; readonly wasBroughtBack: boolean } {
+  const { journal, isReady: hasDiary } = useRepositories();
+  const [wasBroughtBack, setWasBroughtBack] = useState(false);
+  const latest = React.useRef({ draft, stored });
+  latest.current = { draft, stored };
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** The draft of last time has been looked for. */
+  const [hasLooked, setHasLooked] = useState(false);
+  const isOver = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!hasDiary || !isReady || hasLooked) return;
+    void journal.draft(editingId).then(
+      (kept) => {
+        setHasLooked(true);
+        const now = latest.current;
+        // Whoever types faster than the diary opens wants what they typed.
+        if (!kept || isOver.current || !isSameDraft(now.draft, now.stored)) return;
+        const back = { ...kept, hashtags: [...kept.hashtags] };
+        if (isSameDraft(back, now.stored)) return;
+        change(back);
+        setWasBroughtBack(true);
+      },
+      (error: unknown) => logSilentFailure("journal.draft", error),
+    );
+  }, [change, editingId, hasDiary, hasLooked, isReady, journal]);
+
+  React.useEffect(() => {
+    if (!hasDiary || !hasLooked || isOver.current || timer.current) return;
+    timer.current = setTimeout(() => {
+      timer.current = undefined;
+      if (isOver.current) return;
+      const now = latest.current;
+      journal
+        .keepDraft(isSameDraft(now.draft, now.stored) ? null : now.draft, editingId)
+        .catch((error: unknown) => logSilentFailure("journal.keepDraft", error));
+    }, KEEP_EVERY_MS);
+  }, [draft, editingId, hasDiary, hasLooked, journal]);
+
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+
+  const forget = React.useCallback(() => {
+    isOver.current = true;
+    clearTimeout(timer.current);
+    journal
+      .keepDraft(null, editingId)
+      .catch((error: unknown) => logSilentFailure("journal.keepDraft", error));
+  }, [editingId, journal]);
+
+  return { forget, seen: () => setWasBroughtBack(false), wasBroughtBack };
+}
+
 /**
  * Composer adapter — owns local draft state and persists via the repo on
  * save. Edit mode hydrates the draft from the repository when given a route
@@ -115,15 +183,17 @@ function TextJournalComposerScreenAdapter({
   const [stored, setStored] = useState<Draft>(draft);
   const [createdAt, setCreatedAt] = useState<number>();
   const [isMissing, setIsMissing] = useState(false);
+  const [hydrated, setHydrated] = useState(!editingId);
   const [isTooEmpty, setIsTooEmpty] = useState(false);
   const { check, openSupport } = useCrisisCheck(navigation);
-  const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored), () =>
-    check(latest.current.title, latest.current.body),
-  );
+  const { forget, seen, wasBroughtBack } = useKeptDraft(draft, stored, change, editingId, hydrated);
+  const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored), () => {
+    const holdsBack = check(latest.current.title, latest.current.body);
+    if (!holdsBack) forget();
+    return holdsBack;
+  });
   /** Pressed twice is still one entry. */
   const isSaving = React.useRef(false);
-  const [hydrated, setHydrated] = useState(!editingId);
-
   React.useEffect(() => {
     if (!isReady || !editingId) return;
     let cancelled = false;
@@ -171,6 +241,7 @@ function TextJournalComposerScreenAdapter({
             title: title.trim() || undefined,
           });
         }
+        forget();
         confirmSaved();
         leave();
       } catch (error) {
@@ -188,7 +259,7 @@ function TextJournalComposerScreenAdapter({
         });
       }
     })();
-  }, [editingId, journal, leave, navigation, reportWriteFailure, stored]);
+  }, [editingId, forget, journal, leave, navigation, reportWriteFailure, stored]);
 
   if (!hydrated) {
     return (
@@ -216,6 +287,14 @@ function TextJournalComposerScreenAdapter({
         onCrisisDetected={openSupport}
       />
       {dialog}
+      <Toast
+        visible={wasBroughtBack}
+        testID="draft-back-toast"
+        variant="info"
+        position="bottom"
+        message="Here is what you were writing. It was not saved yet."
+        onDismiss={seen}
+      />
       <Toast
         visible={isTooEmpty}
         testID="entry-empty-toast"
