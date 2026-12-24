@@ -243,6 +243,45 @@ describe("browser database", () => {
     expect(await file()).not.toContain("second secret");
   });
 
+  it("does not say nothing was erased when only the tidying up after it failed", async () => {
+    const db = await open(uniqueName());
+    await createSqliteMoodRepository(db).create({ level: 1, note: "gone" });
+    const full = jest.fn().mockRejectedValue(new Error("database or disk is full"));
+    const exec = db.execAsync.bind(db);
+    db.execAsync = (sql) => (sql === "VACUUM" ? full() : exec(sql));
+    await expect(erasePersonalData(db)).resolves.toBeUndefined();
+    expect(full).toHaveBeenCalled();
+    await expect(createSqliteMoodRepository(db).list()).resolves.toEqual([]);
+  });
+
+  // Safari does this to pages that were in the background for a while.
+  it("opens the storage again when the browser has closed it", async () => {
+    const mood = createSqliteMoodRepository(await open(uniqueName()));
+    const closed = () => {
+      throw new DOMException("The database connection is closing.", "InvalidStateError");
+    };
+    const transaction = jest.spyOn(IDBDatabase.prototype, "transaction");
+    transaction.mockImplementationOnce(closed);
+    await mood.create({ level: 4 });
+    // While saving, not only while reading.
+    transaction.mockRestore();
+    const real = IDBDatabase.prototype.transaction;
+    let isClosed = true;
+    const later = jest.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(function (
+      this: IDBDatabase,
+      ...args
+    ) {
+      if (args[1] === "readwrite" && isClosed) {
+        isClosed = false;
+        return closed();
+      }
+      return real.apply(this, args);
+    });
+    await mood.create({ level: 5 });
+    later.mockRestore();
+    expect((await mood.list()).map(({ level }) => level).sort()).toEqual([4, 5]);
+  });
+
   it("exports every table that holds what people wrote", async () => {
     // A new table that is forgotten in the export should fail here.
     const db = await open(uniqueName());
