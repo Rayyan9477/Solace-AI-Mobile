@@ -2,6 +2,7 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
 import { logSilentFailure } from "../utils/logSilentFailure";
+import type { WebDatabase } from "./webDatabase";
 
 /** What people wrote or logged. Bookkeeping such as the sync queue is left out. */
 const EXPORTED_TABLES = [
@@ -56,6 +57,8 @@ export async function erasePersonalData(db: SQLiteDatabase): Promise<void> {
   await db.withTransactionAsync(async () => {
     for (const table of tables) await db.runAsync(`DELETE FROM ${table}`);
   });
+  // Browsers keep a second copy, and a damaged file if there was one.
+  await (db as Partial<Pick<WebDatabase, "eraseCopiesAsync">>).eraseCopiesAsync?.();
   // Makes the file small again. What was deleted is overwritten already
   // (`secure_delete`), so a full device must not turn this into "nothing was
   // erased".

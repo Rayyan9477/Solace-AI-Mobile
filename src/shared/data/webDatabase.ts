@@ -16,6 +16,10 @@
  *     reloads and applies its change again. Otherwise the last tab to save
  *     would silently erase the other's entries.
  *
+ *   A file can still be damaged, by the browser or by a fault of ours. So there
+ *   is a second copy, taken once a day from a file that was found sound. What
+ *   is deleted or changed leaves the copy in the same moment.
+ *
  * @module shared/data
  */
 
@@ -49,13 +53,35 @@ export interface WebDatabase {
   getFirstAsync<T>(sql: string, params?: readonly unknown[]): Promise<T | null>;
   withTransactionAsync(work: () => Promise<void>): Promise<void>;
   closeAsync(): Promise<void>;
+  /** The file was damaged. Known until {@link forgetDamagedAsync}. */
+  readonly recovery: Recovery | null;
+  forgetDamagedAsync(): Promise<void>;
+  /** Everything kept beside the database itself. Part of erasing it. */
+  eraseCopiesAsync(): Promise<void>;
+}
+
+export interface Recovery {
+  /** When the copy was taken that is in use now. Null: there was none, and the database is empty. */
+  readonly from: number | null;
+  /** The damaged file, in case somebody can still read it. */
+  readonly damaged: Uint8Array;
 }
 
 /** What is stored: the database file and a counter to spot other tabs' writes. */
 interface SavedFile {
   readonly bytes: Uint8Array;
   readonly revision: number;
+  /** Of the copy, and of the one put in place of a damaged file. */
+  readonly copiedAt?: number | null;
 }
+
+const copyOf = (name: string): string => `${name}#copy`;
+/** Beside the copy, so that its age can be told without reading it. */
+const copyDateOf = (name: string): string => `${name}#copied-at`;
+const damagedOf = (name: string): string => `${name}#damaged`;
+const COPY_AGE_MS = 20 * 60 * 60 * 1000;
+/** Then the old words must not live on in the copy. */
+const REMOVES = /^\s*(DELETE|UPDATE|DROP|VACUUM)\b/i;
 
 const IDB_NAME = "solace-storage";
 const STORE = "databases";
@@ -80,9 +106,63 @@ export async function openWebDatabase(
     return loaded;
   };
 
-  let db = load(null);
+  /** Null when it is damaged. */
+  const loadSound = (file: SavedFile | undefined): SqlJsDatabase | null => {
+    if (!file || file.bytes.length === 0) return null;
+    let loaded: SqlJsDatabase | undefined;
+    try {
+      loaded = load(file.bytes);
+      const check = loaded.prepare("PRAGMA quick_check(1)");
+      const isSound = check.step() && check.getAsObject().quick_check === "ok";
+      check.free();
+      if (isSound) return loaded;
+    } catch {
+      // "File is not a database", or worse.
+    }
+    try {
+      loaded?.close();
+    } catch {
+      // Nothing to close.
+    }
+    return null;
+  };
+
+  let db: SqlJsDatabase;
   let revision = 0;
   let inTransaction = false;
+  let isRemoving = false;
+
+  for (;;) {
+    const saved = await files.get(name);
+    if (!saved) {
+      db = load(null);
+      break;
+    }
+    const sound = loadSound(saved);
+    if (sound) {
+      db = sound;
+      revision = saved.revision;
+      break;
+    }
+    const copy = await files.get(copyOf(name));
+    const older = loadSound(copy);
+    db = older ?? load(null);
+    const isReplaced = await files.replaceDamaged(name, saved, {
+      bytes: db.export(),
+      copiedAt: older ? (copy?.copiedAt ?? null) : null,
+      revision: saved.revision + 1,
+    });
+    if (isReplaced) {
+      revision = saved.revision + 1;
+      break;
+    }
+    // Another tab did it first.
+    db.close();
+  }
+  const damaged = await files.get(damagedOf(name));
+  let recovery: Recovery | null = damaged
+    ? { damaged: damaged.bytes, from: damaged.copiedAt ?? null }
+    : null;
 
   const refresh = async (): Promise<void> => {
     const saved = await files.get(name);
@@ -94,11 +174,16 @@ export async function openWebDatabase(
 
   /** False when another tab saved since this one last read the file. */
   const save = async (): Promise<boolean> => {
-    const saved = await files.replace(name, revision, {
-      bytes: db.export(),
-      revision: revision + 1,
-    });
-    if (saved) revision += 1;
+    const saved = await files.replace(
+      name,
+      revision,
+      { bytes: db.export(), revision: revision + 1 },
+      isRemoving,
+    );
+    if (saved) {
+      revision += 1;
+      isRemoving = false;
+    }
     return saved;
   };
 
@@ -143,14 +228,33 @@ export async function openWebDatabase(
     }
   };
 
+  // Not waited for: nothing depends on it, and a full device may refuse it.
+  void inOrder(() => files.refreshCopy(name, revision)).catch(() => undefined);
+
   return {
+    get recovery() {
+      return recovery;
+    },
+    forgetDamagedAsync: () =>
+      inOrder(async () => {
+        await files.remove([damagedOf(name)]);
+        recovery = null;
+      }),
+    eraseCopiesAsync: () =>
+      inOrder(async () => {
+        await files.remove([copyOf(name), copyDateOf(name), damagedOf(name)]);
+        recovery = null;
+      }),
+
     execAsync: (statement) =>
       write(() => {
+        isRemoving ||= REMOVES.test(statement);
         db.run(statement);
       }),
 
     runAsync: (statement, params = []) =>
       write(() => {
+        isRemoving ||= REMOVES.test(statement);
         db.run(statement, params.map(toSqlValue));
         const changes = db.getRowsModified();
         const [row] = select<{ id: number }>(
@@ -217,8 +321,16 @@ function createQueue(): <T>(work: () => Promise<T>) => Promise<T> {
 
 interface FileStore {
   get(name: string): Promise<SavedFile | undefined>;
-  /** Save, but only over `expected`. Resolves to whether it was saved. */
-  replace(name: string, expected: number, file: SavedFile): Promise<boolean>;
+  /**
+   * Save, but only over `expected`. Resolves to whether it was saved.
+   * @param withCopy - the copy, if there is one, becomes the same
+   */
+  replace(name: string, expected: number, file: SavedFile, withCopy?: boolean): Promise<boolean>;
+  /** Like {@link replace}, and puts the damaged file aside. */
+  replaceDamaged(name: string, damaged: SavedFile, file: SavedFile): Promise<boolean>;
+  /** Copies the file if it is still `expected` and the copy is older than a day. */
+  refreshCopy(name: string, expected: number): Promise<void>;
+  remove(keys: readonly string[]): Promise<void>;
   close(): void;
 }
 
@@ -371,10 +483,11 @@ async function openFileStore(): Promise<FileStore> {
         });
       };
 
-      const replace = async (
+      /** `also` runs in the same transaction, so both are there or neither. */
+      const change = async (
         name: string,
         expected: number,
-        file: SavedFile,
+        also: (store: IDBObjectStore, found: SavedFile | undefined) => void,
       ): Promise<boolean> => {
         return new Promise((done, fail) => {
           // One transaction, so nothing can be saved between check and write.
@@ -386,7 +499,7 @@ async function openFileStore(): Promise<FileStore> {
             current.onsuccess = () => {
               const found = current.result as SavedFile | undefined;
               if ((found?.revision ?? 0) !== expected) return;
-              store.put(file, name);
+              also(store, found);
               saved = true;
             };
             // `oncomplete`, not the request's success: only then is it on disk.
@@ -407,6 +520,45 @@ async function openFileStore(): Promise<FileStore> {
       idb.close();
     },
     get,
-    replace,
+    refreshCopy: async (name, expected) => {
+      await change(name, expected, (store, found) => {
+        if (!found) return;
+        const date = store.get(copyDateOf(name));
+        date.onsuccess = () => {
+          const copiedAt = Date.now();
+          // A clock that was wrong once must not stop the copies.
+          if (Math.abs(copiedAt - Number(date.result ?? 0)) < COPY_AGE_MS) return;
+          store.put({ ...found, copiedAt }, copyOf(name));
+          store.put(copiedAt, copyDateOf(name));
+        };
+      });
+    },
+    remove: (keys) =>
+      new Promise((done, fail) => {
+        begin("readwrite", (transaction) => {
+          page.watch(transaction);
+          const store = transaction.objectStore(STORE);
+          keys.forEach((key) => store.delete(key));
+          transaction.oncomplete = () => done();
+          transaction.onabort = () => fail(transaction.error ?? new Error("Could not erase"));
+        }).catch(fail);
+      }),
+    replace: (name, expected, file, withCopy = false) =>
+      change(name, expected, (store) => {
+        store.put(file, name);
+        if (!withCopy) return;
+        const copy = store.getKey(copyOf(name));
+        copy.onsuccess = () => {
+          if (copy.result === undefined) return;
+          const copiedAt = Date.now();
+          store.put({ ...file, copiedAt }, copyOf(name));
+          store.put(copiedAt, copyDateOf(name));
+        };
+      }),
+    replaceDamaged: (name, damaged, file) =>
+      change(name, damaged.revision, (store) => {
+        store.put({ ...damaged, copiedAt: file.copiedAt ?? null }, damagedOf(name));
+        store.put({ bytes: file.bytes, revision: file.revision }, name);
+      }),
   };
 }

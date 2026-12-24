@@ -119,6 +119,66 @@ test("says so when nothing can be saved", async ({ app, page }) => {
   await expect(app.$("storage-notice")).toBeVisible();
 });
 
+test("a damaged diary goes back to its copy, and says so until it is read", async ({ app, page }) => {
+  await app.openSignedIn("/journal/new");
+  const write = async (text: string): Promise<void> => {
+    await page.goto("/journal/new");
+    await app.$("body-input").fill(text);
+    await app.$("save-button").click();
+    await expect(page).toHaveURL(/\/journal$/);
+  };
+  await write("The first day");
+  await page.reload();
+  await expect(page.getByText("The first day")).toBeVisible();
+  await write("After the copy");
+  // Far away from the app, which would write it again.
+  await page.goto("/manifest.json");
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        const request = indexedDB.open("solace-storage", 1);
+        request.onsuccess = () => {
+          const transaction = request.result.transaction("databases", "readwrite");
+          const store = transaction.objectStore("databases");
+          const read = store.get("solace.db");
+          read.onsuccess = () =>
+            store.put({ ...read.result, bytes: read.result.bytes.slice(0, 5000) }, "solace.db");
+          transaction.oncomplete = () => {
+            request.result.close();
+            done();
+          };
+        };
+      }),
+  );
+  await page.goto("/journal");
+  await expect(app.$("recovery-notice")).toContainText("copy from today");
+  await expect(page.getByText("The first day")).toBeVisible();
+  await expect(page.getByText("After the copy")).toHaveCount(0);
+  await page.reload();
+  await app.$("recovery-notice-action").click();
+  await expect(app.$("recovery-notice")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText("The first day")).toBeVisible();
+  await expect(app.$("recovery-notice")).toHaveCount(0);
+});
+
+test("says that the diary is still opening, and then keeps what was saved meanwhile", async ({ app, page }) => {
+  let arrive: () => void = () => undefined;
+  const isThere = new Promise<void>((done) => (arrive = done));
+  await page.route("**/*.wasm", async (route) => {
+    await isThere;
+    await route.continue();
+  });
+  await app.openSignedIn("/journal/new");
+  await app.$("body-input").fill("Written on a slow train");
+  await app.$("save-button").click();
+  await expect(app.$("opening-notice")).toBeVisible({ timeout: 10_000 });
+  arrive();
+  await expect(page).toHaveURL(/\/journal$/);
+  await expect(page.getByText("Written on a slow train")).toBeVisible();
+  await expect(app.$("opening-notice")).toHaveCount(0);
+});
+
 test("the lock hides everything but help", async ({ app, page }) => {
   await app.openSignedIn("/profile/lock");
   await app.$("pin-input").fill("2468");

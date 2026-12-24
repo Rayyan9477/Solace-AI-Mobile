@@ -22,6 +22,7 @@ import React, {
 } from "react";
 
 import { openDatabase } from "../../shared/data/db";
+import type { Recovery, WebDatabase } from "../../shared/data/webDatabase";
 import {
   createSqliteChatRepository,
   type ChatRepository,
@@ -81,6 +82,12 @@ export interface Repositories {
   /** The storage could not be opened. `isReady` stays false until a retry works. */
   readonly failed: boolean;
   readonly retry: () => void;
+  /** Still opening, which can take a while on a slow connection. */
+  readonly isOpening?: boolean;
+  /** The file was damaged, and something else is in its place. Browsers only. */
+  readonly recovery?: Recovery | null;
+  /** Once somebody has read about it. */
+  readonly forgetDamaged?: () => Promise<void>;
 }
 
 const NOOP_REPOSITORIES: Repositories = buildNoopRepositories();
@@ -165,6 +172,11 @@ export function RepositoryProvider(
           isReady: true,
           failed: false,
           retry: () => setAttempt((count) => count + 1),
+          recovery: (db as Partial<WebDatabase>).recovery,
+          forgetDamaged: async () => {
+            await (db as Partial<WebDatabase>).forgetDamagedAsync?.();
+            setRepos((current) => ({ ...current, recovery: null }));
+          },
         };
         open(repositories);
         setRepos(repositories);
@@ -222,7 +234,7 @@ const WRITES = /^(create|update|delete|set|save|append|add|mark)/;
  * Something saved meanwhile is saved as soon as it can be, instead of failing.
  */
 function createWaitingRepositories(opened: Promise<Repositories>): Repositories {
-  const waiting = { ...NOOP_REPOSITORIES } as Record<string, unknown>;
+  const waiting = { ...NOOP_REPOSITORIES, isOpening: true } as Record<string, unknown>;
   for (const name of WAITING) {
     waiting[name] = new Proxy(NOOP_REPOSITORIES[name], {
       get(target, method) {

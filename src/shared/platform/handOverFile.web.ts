@@ -1,6 +1,7 @@
 /** Saves a file where the browser saves its downloads. */
-export async function handOverFile(name: string, json: string): Promise<void> {
-  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+export async function handOverFile(name: string, content: string | Uint8Array): Promise<void> {
+  const type = typeof content === "string" ? "application/json" : "application/octet-stream";
+  const url = URL.createObjectURL(new Blob([content as BlobPart], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;

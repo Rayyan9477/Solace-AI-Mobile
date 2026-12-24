@@ -13,7 +13,7 @@ import { createSqliteMoodRepository } from "./repositories/MoodRepository";
 import { createSqliteSettingsRepository } from "./repositories/SettingsRepository";
 import { createSqliteThoughtRecordRepository } from "./repositories/ThoughtRecordRepository";
 import { erasePersonalData, exportPersonalData } from "./personalData";
-import { openWebDatabase, type SqlJsModule } from "./webDatabase";
+import { openWebDatabase, type SqlJsModule, type WebDatabase } from "./webDatabase";
 
 let sql: SqlJsModule;
 let counter = 0;
@@ -292,5 +292,122 @@ describe("browser database", () => {
     expect(tables.map(({ name }) => name).filter((name) => !(name in exported))).toEqual([
       "sync_queue",
     ]);
+  });
+});
+
+describe("a damaged file", () => {
+  const raw = () =>
+    new Promise<IDBDatabase>((done) => {
+      const request = indexedDB.open("solace-storage", 1);
+      request.onsuccess = () => done(request.result);
+    });
+  const stored = async (key: string): Promise<any> => {
+    const idb = await raw();
+    return new Promise((done) => {
+      const read = idb.transaction("databases").objectStore("databases").get(key);
+      read.onsuccess = () => {
+        idb.close();
+        done(read.result);
+      };
+    });
+  };
+  const put = async (key: string, value: unknown): Promise<void> => {
+    const idb = await raw();
+    await new Promise<void>((done) => {
+      const transaction = idb.transaction("databases", "readwrite");
+      transaction.objectStore("databases").put(value, key);
+      transaction.oncomplete = () => done();
+    });
+    idb.close();
+  };
+  const damage = async (name: string, how: (bytes: Uint8Array) => Uint8Array): Promise<void> => {
+    const file = await stored(name);
+    await put(name, { ...file, bytes: how(file.bytes) });
+  };
+  const web = (db: SQLiteDatabase) => db as unknown as WebDatabase;
+  /** Closes it once the copy is taken, which nobody waits for. */
+  const close = async (db: SQLiteDatabase) => {
+    await db.getAllAsync("SELECT 1");
+    await db.closeAsync();
+  };
+  const twoVisits = async (): Promise<string> => {
+    const name = uniqueName();
+    const first = await open(name);
+    await createSqliteJournalRepository(first).create({ body: "The first day" });
+    await close(first);
+    // The copy is taken when it is opened, and then left alone for a day.
+    const second = await open(name);
+    await close(second);
+    return name;
+  };
+
+  it.each([
+    ["full of nonsense", (bytes: Uint8Array) => bytes.map((_, at) => at % 251)],
+    ["cut in half", (bytes: Uint8Array) => bytes.slice(0, bytes.length / 2)],
+    ["empty", () => new Uint8Array(0)],
+  ])("%s gives way to the copy, and is kept aside", async (_name, how) => {
+    const name = await twoVisits();
+    const third = await open(name);
+    await createSqliteJournalRepository(third).create({ body: "Later that day" });
+    await close(third);
+    await damage(name, how);
+
+    const db = await open(name);
+    expect((await createSqliteJournalRepository(db).list()).map(({ body }) => body)).toEqual(["The first day"]);
+    expect(web(db).recovery?.from).toBeGreaterThan(Date.now() - 60_000);
+    // Still told after a reload, until someone has seen it.
+    await createSqliteJournalRepository(db).create({ body: "Again" });
+    await close(db);
+    const again = await open(name);
+    expect(await createSqliteJournalRepository(again).count()).toBe(2);
+    expect(web(again).recovery).not.toBeNull();
+    await web(again).forgetDamagedAsync();
+    await close(again);
+    expect(web(await open(name)).recovery).toBeNull();
+  });
+
+  it("without a copy starts empty, and says so", async () => {
+    const name = uniqueName();
+    const first = await open(name);
+    await createSqliteJournalRepository(first).create({ body: "Lost" });
+    await close(first);
+    await damage(name, (bytes) => bytes.slice(0, 100));
+    const db = await open(name);
+    expect(await createSqliteJournalRepository(db).count()).toBe(0);
+    expect(web(db).recovery).toMatchObject({ from: null });
+    expect(web(db).recovery?.damaged).toHaveLength(100);
+  });
+
+  it("nothing deleted, changed or erased lives on in the copy", async () => {
+    const name = await twoVisits();
+    const words = (bytes: Uint8Array): string => Buffer.from(bytes).toString("latin1");
+    const db = await open(name);
+    const journal = createSqliteJournalRepository(db);
+    expect(words((await stored(`${name}#copy`)).bytes)).toContain("The first day");
+    const [entry] = await journal.list();
+    await journal.update(entry!.id, { body: "Rewritten" });
+    expect(words((await stored(`${name}#copy`)).bytes)).not.toContain("The first day");
+    await journal.delete(entry!.id);
+    expect(words((await stored(`${name}#copy`)).bytes)).not.toContain("Rewritten");
+    await erasePersonalData(db);
+    expect(await stored(`${name}#copy`)).toBeUndefined();
+  });
+
+  it("a full device keeps the diary, without a copy", async () => {
+    const name = uniqueName();
+    const first = await open(name);
+    await createSqliteJournalRepository(first).create({ body: "Kept" });
+    await close(first);
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function put(value: unknown, key?: IDBValidKey) {
+      const request = original.call(this, value, key);
+      if (String(key).endsWith("#copied-at")) this.transaction.abort();
+      return request;
+    };
+    const db = await open(name);
+    expect(await createSqliteJournalRepository(db).count()).toBe(1);
+    await createSqliteJournalRepository(db).create({ body: "And more" });
+    IDBObjectStore.prototype.put = original;
+    expect(await createSqliteJournalRepository(db).count()).toBe(2);
   });
 });

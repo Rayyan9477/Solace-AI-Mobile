@@ -6,12 +6,12 @@ import { logSilentFailure } from "../utils/logSilentFailure";
 
 const folder = (): Directory => new Directory(Paths.cache, "handed-over");
 
-export async function handOverFile(name: string, json: string): Promise<void> {
+export async function handOverFile(name: string, content: string | Uint8Array): Promise<void> {
   forgetHandedOver();
   folder().create();
   const file = new File(folder(), name);
   file.create();
-  file.write(json);
+  file.write(content);
   // It stays for now: on Android the other app may only read it later.
   await shareAsync(file.uri, { mimeType: "application/json", UTI: "public.json" });
 }

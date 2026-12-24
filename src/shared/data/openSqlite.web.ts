@@ -4,6 +4,9 @@ import initSqlJs from "sql.js/dist/sql-wasm-browser.js";
 
 import { openWebDatabase } from "./webDatabase";
 
+/** Enough for a very slow connection: it is a third of a megabyte. */
+const DOWNLOAD_LIMIT_MS = 45_000;
+
 /** Metro turns the `.wasm` import into the URL it is served from. */
 const wasmUrl: string = require("sql.js/dist/sql-wasm-browser.wasm");
 
@@ -12,9 +15,16 @@ const wasmUrl: string = require("sql.js/dist/sql-wasm-browser.wasm");
  * no "Try again" could help. So it gets the file, and not its address.
  */
 async function downloadEngine(): Promise<ArrayBuffer> {
-  const response = await fetch(wasmUrl);
-  if (!response.ok) throw new Error(`The database engine did not load (${response.status})`);
-  return response.arrayBuffer();
+  // A connection can stop without ending. Then "Try again" has to come up.
+  const giveUp = new AbortController();
+  const limit = setTimeout(() => giveUp.abort(), DOWNLOAD_LIMIT_MS);
+  try {
+    const response = await fetch(wasmUrl, { signal: giveUp.signal });
+    if (!response.ok) throw new Error(`The database engine did not load (${response.status})`);
+    return await response.arrayBuffer();
+  } finally {
+    clearTimeout(limit);
+  }
 }
 
 export async function openSqlite(name: string): Promise<SQLiteDatabase> {
