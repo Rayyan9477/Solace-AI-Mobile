@@ -201,6 +201,12 @@ test.describe("far ahead of UTC", () => {
     await expect(page).toHaveURL(/\/journal$/);
     await expect(page.getByText("Today").first()).toBeVisible();
 
+    // At lunch there it is the next day in UTC, and still the same day here.
+    await page.clock.setFixedTime(new Date("2026-06-10T00:30:00Z"));
+    await page.reload();
+    await expect(page.getByText("Today").first()).toBeVisible();
+    await expect(page.getByText("Yesterday")).toHaveCount(0);
+
     // A minute past the next midnight it is yesterday's.
     await page.clock.setFixedTime(new Date("2026-06-10T12:01:00Z"));
     await page.reload();
