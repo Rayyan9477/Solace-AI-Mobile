@@ -63,7 +63,7 @@ it("puts a note into the journal, and asks before one is lost", async () => {
 it("starts with help after a crisis, and praises nobody for it", async () => {
   const view = await talk("finish_crisis.db", "I want to end my life");
   expect(view.getByTestId("talk-to-someone-button")).toBeTruthy();
-  expect(view.queryByTestId("check-hero")).toBeNull();
+  expect(view.queryByText(/Take care/)).toBeNull();
   expect(view.getByText("Before you go")).toBeTruthy();
 });
 
@@ -74,7 +74,7 @@ it("opens help for a note left unsaved, and praises nobody after", async () => {
   // Still here, and not asked about losing it: help comes first.
   expect(view.queryByTestId("discard-dialog")).toBeNull();
   expect(view.getByTestId("talk-to-someone-button")).toBeTruthy();
-  expect(view.queryByTestId("check-hero")).toBeNull();
+  expect(view.getByText("Before you go")).toBeTruthy();
   // Pressed again, it is an ordinary way out.
   fireEvent.press(view.getByTestId("done-button"));
   expect(await view.findByText("Leave without saving?")).toBeTruthy();

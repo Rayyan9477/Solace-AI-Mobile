@@ -11,7 +11,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { BracketLabel, ConcentricRings, WaveformBars } from "@/shared/components/primitives";
+import { ConcentricRings, WaveformBars } from "@/shared/components/primitives";
+import { HelpContext } from "@/shared/layout/Help";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useVoiceTalk, type VoicePhase } from "../useVoiceTalk";
 
@@ -72,41 +74,18 @@ export function VoiceSessionScreen({
   const canContinue =
     phase === "paused" || phase === "denied" || phase === "notHeard" || phase === "notSent";
   const explanation = EXPLANATIONS[phase];
-  const round = {
-    backgroundColor: palette.midnight[800],
-    borderColor: palette.midnight[600],
-  };
 
   return (
     <ScreenContainer testID="voice-session-screen" backgroundColor={palette.midnight[950]}>
-      <View style={styles.header}>
-        <TouchableOpacity
-          testID="type-instead-button"
-          onPress={() => onType(words)}
-          accessibilityRole="button"
-          accessibilityLabel="Back to typing"
-          style={[styles.small, round]}
-        >
-          <AppIcon name="x" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
-        <View style={{ alignItems: "center", flexShrink: 1 }}>
-          <BracketLabel variant="muted">On this device only</BracketLabel>
-          {replyNotice ? <BracketLabel variant="peach">{replyNotice}</BracketLabel> : null}
-        </View>
-        {onCrisisSupport ? (
-          <TouchableOpacity
-            testID="voice-support-button"
-            onPress={onCrisisSupport}
-            accessibilityRole="button"
-            accessibilityLabel="Crisis support"
-            style={[styles.small, round]}
-          >
-            <AppIcon name="phone" size={18} color={palette.peach[300]} />
-          </TouchableOpacity>
-        ) : (
-          <View style={styles.small} />
-        )}
-      </View>
+      <HelpContext.Provider value={onCrisisSupport ?? null}>
+        <PageHeader
+          title="Speak"
+          subtitle={replyNotice ? `On this device only. ${replyNotice}` : "On this device only"}
+          onClose={() => onType(words)}
+          leaveLabel="Back to typing"
+          leaveTestID="type-instead-button"
+        />
+      </HelpContext.Provider>
 
       <ScrollView contentContainerStyle={styles.center}>
         <View aria-hidden>
@@ -133,7 +112,7 @@ export function VoiceSessionScreen({
           accessibilityLiveRegion="polite"
           style={[
             styles.headline,
-            { color: palette.warm[50], fontFamily: fontFamily.displayItalic },
+            { color: palette.warm[50], fontFamily: fontFamily.display },
           ]}
         >
           {HEADLINES[phase]}
@@ -157,7 +136,7 @@ export function VoiceSessionScreen({
         ) : explanation ? (
           <Text
             testID="voice-explanation"
-            style={[styles.said, { color: palette.warm[400], fontFamily: fontFamily.sans }]}
+            style={[styles.said, { color: palette.warm[200], fontFamily: fontFamily.sans }]}
           >
             {explanation}
           </Text>
@@ -211,13 +190,6 @@ const styles = StyleSheet.create({
   },
   center: { alignItems: "center", flexGrow: 1, gap: 16, justifyContent: "center", padding: 24 },
   controls: { alignItems: "center", gap: 8, paddingBottom: 24 },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
   headline: { fontSize: 26, lineHeight: 34, textAlign: "center" },
   main: {
     alignItems: "center",
@@ -227,14 +199,5 @@ const styles = StyleSheet.create({
     width: 68,
   },
   said: { fontSize: 16, lineHeight: 24, maxWidth: 480, textAlign: "center" },
-  small: {
-    alignItems: "center",
-    borderColor: "transparent",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
   wave: { height: 40 },
 });
