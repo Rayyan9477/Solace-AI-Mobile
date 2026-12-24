@@ -51,26 +51,19 @@ describe("CbtThoughtRecordScreen (v4.2 #27)", () => {
     expect(getByTestId("cbt-thought-record-screen")).toBeTruthy();
   });
 
-  it("renders mini-header 'Thought record'", () => {
+  it("says what the page is", () => {
     const { getByText, getByTestId } = renderWithTheme(
       <CbtThoughtRecordScreen {...baseProps} />,
     );
-    expect(getByTestId("mini-header-title")).toBeTruthy();
+    expect(getByTestId("step-title")).toBeTruthy();
     expect(getByText("Thought record")).toBeTruthy();
   });
 
-  it("renders the step counter '{n} of 5'", () => {
+  it("says which step of five this is", () => {
     const { getByTestId } = renderWithTheme(
       <CbtThoughtRecordScreen {...baseProps} currentStep={3} />,
     );
-    expect(getByTestId("step-counter").props.children).toBe("3 of 5");
-  });
-
-  it("renders the editorial bracket kicker (aurora)", () => {
-    const { getByText } = renderWithTheme(
-      <CbtThoughtRecordScreen {...baseProps} />,
-    );
-    expect(getByText(/IDEAS FROM CBT/)).toBeTruthy();
+    expect(getByTestId("step-subtitle").props.children).toBe("Step 3 of 5");
   });
 
   it("renders the stepper organism", () => {
@@ -176,7 +169,7 @@ describe("CbtThoughtRecordScreen (v4.2 #27)", () => {
     );
     const btn = getByTestId("back-button");
     expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("Go back");
+    expect(btn.props.accessibilityLabel).toBe("Back");
   });
 
   it("invokes onBack when back is pressed", () => {
@@ -213,11 +206,4 @@ describe("CbtThoughtRecordScreen (v4.2 #27)", () => {
     expect(String(prompt)).toMatch(/friend/i);
   });
 
-  it("renders the headline 'Let's examine that thought.'", () => {
-    const { getByText } = renderWithTheme(
-      <CbtThoughtRecordScreen {...baseProps} />,
-    );
-    expect(getByText("that thought.")).toBeTruthy();
-    expect(getByText(/Let’s examine/)).toBeTruthy();
-  });
 });

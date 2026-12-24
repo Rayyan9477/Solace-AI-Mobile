@@ -16,7 +16,7 @@ const entry = (id: string, title: string, mood: string, date: string): JournalEn
   title,
   mood,
   date,
-  moodHue: "sage",
+  moodLevel: 4,
   preview: "…",
 });
 
@@ -45,7 +45,7 @@ describe("JournalDashboardScreen", () => {
   });
 
   // 2. Header heading
-  it("renders Fraunces heading with default count", () => {
+  it("says how many entries there are", () => {
     const { getByText } = render(<JournalDashboardScreen {...makeProps()} />);
     expect(getByText("3 entries")).toBeTruthy();
   });
@@ -68,14 +68,27 @@ describe("JournalDashboardScreen", () => {
     expect(onSearch).toHaveBeenCalledTimes(1);
   });
 
-  // 5. Streak subline
-  it("shows a streak only when there is one", () => {
-    const { getByTestId, queryByTestId, rerender } = render(
+  // 5. Days in a row
+  it("says how many days in a row only from the second on", () => {
+    const { getByText, queryByText, rerender } = render(
       <JournalDashboardScreen {...makeProps()} streakDays={9} />,
     );
-    expect(getByTestId("streak-subline").props.accessibilityLabel).toBe("9 day writing streak");
-    rerender(<JournalDashboardScreen {...makeProps()} streakDays={0} />);
-    expect(queryByTestId("streak-subline")).toBeNull();
+    expect(getByText("3 entries · 9 days in a row")).toBeTruthy();
+    rerender(<JournalDashboardScreen {...makeProps()} streakDays={1} />);
+    expect(queryByText(/in a row/)).toBeNull();
+  });
+
+  it("offers questions to start from while there is nothing", () => {
+    const onPromptPress = jest.fn();
+    const { getByTestId, queryByTestId } = render(
+      <JournalDashboardScreen
+        {...makeProps({ entries: [], onPromptPress, onViewAll: undefined, prompts: ["How was it?"] })}
+      />,
+    );
+    expect(getByTestId("journal-empty")).toBeTruthy();
+    expect(queryByTestId("search-button")).toBeNull();
+    fireEvent.press(getByTestId("empty-prompt-0"));
+    expect(onPromptPress).toHaveBeenCalledWith("How was it?");
   });
 
   // 6. Chart renders only with data behind it
@@ -165,7 +178,7 @@ describe("JournalDashboardScreen", () => {
         id: "custom-1",
         date: "Mar 12",
         mood: "Hopeful",
-        moodHue: "aurora",
+        moodLevel: 4,
         title: "Spring is coming",
         preview: "Saw the first daffodils today.",
       },
@@ -188,7 +201,7 @@ describe("JournalDashboardScreen", () => {
   // 15. a11y — heading is announced as header
   it("heading is announced as a header", () => {
     const { getByTestId } = render(<JournalDashboardScreen {...makeProps()} />);
-    const heading = getByTestId("entry-count-heading");
+    const heading = getByTestId("journal-header-title");
     expect(heading.props.accessibilityRole).toBe("header");
   });
 
@@ -197,7 +210,7 @@ describe("JournalDashboardScreen", () => {
     const { getByTestId } = render(<JournalDashboardScreen {...makeProps()} />);
     const fab = getByTestId("compose-fab");
     expect(fab.props.accessibilityRole).toBe("button");
-    expect(fab.props.accessibilityLabel).toBe("Write a new entry");
+    expect(fab.props.accessibilityLabel).toBe("Write");
   });
 
   // 17. a11y — entry has descriptive label

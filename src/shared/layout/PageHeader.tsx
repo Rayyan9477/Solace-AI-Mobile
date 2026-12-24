@@ -118,7 +118,6 @@ export function PageHeader({
         {icons.map((one) => (
           <RoundButton key={one.label} {...one} />
         ))}
-        {hideHelp ? null : <HelpButton />}
         {action ? (
           <TouchableOpacity
             testID={action.testID}
@@ -143,6 +142,8 @@ export function PageHeader({
             </Text>
           </TouchableOpacity>
         ) : null}
+        {/* Last, so that it never moves. */}
+        {hideHelp ? null : <HelpButton />}
       </View>
       {isOneLine ? null : words}
     </View>

@@ -25,6 +25,8 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  type NativeSyntheticEvent,
+  type TextInputKeyPressEventData,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 
@@ -33,8 +35,10 @@ import type {
   InputAttachment,
 } from "./MessageInput.types";
 import { formatDuration, canSendMessage } from "./MessageInput.types";
-import { palette } from "../../../theme";
+import { useTheme } from "../../../theme/useTheme";
+import { shape } from "../../../theme/shape";
 import { useMeasuredWidth } from "../../primitives/useChart";
+import { useIsWideWindow } from "../../../layout/layout";
 
 const PADDING_X = 12;
 /** On average, in the font of the field. */
@@ -45,33 +49,32 @@ export const linesOf = (text: string, perLine: number): number =>
     .split("\n")
     .reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / Math.max(1, perLine))), 0);
 
-/**
- * Color tokens from theme
- */
-const colors = {
-  // Background colors
-  background: palette.midnight[950],
-  inputBg: palette.midnight[700],
-  buttonBg: palette.sage[300],
+/** A browser with a mouse or trackpad, so with keys to press too: not a phone's. */
+const hasRealKeyboard = (): boolean =>
+  Platform.OS === "web" &&
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(hover: hover) and (pointer: fine)").matches === true;
 
-  // Text colors
-  text: palette.warm[100],
-  textSecondary: palette.warm[400],
-  placeholder: palette.warm[500],
+type KeyDown = NativeSyntheticEvent<
+  TextInputKeyPressEventData & { shiftKey?: boolean; isComposing?: boolean; keyCode?: number }
+>;
 
-  // Icon colors
-  iconDefault: palette.warm[400],
-  iconActive: palette.sage[300],
-
-  // Attachment
-  attachmentBg: palette.midnight[600],
-
-  // Recording
-  recordingIndicator: palette.red[500],
-
-  // Border
-  border: palette.midnight[600],
-};
+/** The colors of the theme in use. */
+function useColors() {
+  const { palette } = useTheme();
+  return {
+    background: palette.midnight[950],
+    inputBg: palette.midnight[700],
+    buttonBg: palette.sage[300],
+    text: palette.warm[100],
+    textSecondary: palette.warm[400],
+    placeholder: palette.warm[500],
+    iconDefault: palette.warm[200],
+    attachmentBg: palette.midnight[600],
+    recordingIndicator: palette.red[500],
+    border: palette.midnight[600],
+  };
+}
 
 /**
  * Attachment Preview Component
@@ -87,6 +90,7 @@ function AttachmentPreview({
   onRemove,
   testID,
 }: AttachmentPreviewProps) {
+  const colors = useColors();
   const getIconName = (): string => {
     switch (attachment.type) {
       case "image":
@@ -103,7 +107,7 @@ function AttachmentPreview({
   };
 
   return (
-    <View testID={testID} style={styles.attachmentPreview}>
+    <View testID={testID} style={[styles.attachmentPreview, { backgroundColor: colors.attachmentBg }]}>
       {attachment.type === "image" ? (
         <Image
           source={{ uri: attachment.uri }}
@@ -115,18 +119,18 @@ function AttachmentPreview({
         </View>
       )}
       {attachment.name && (
-        <Text style={styles.attachmentName} numberOfLines={1}>
+        <Text style={[styles.attachmentName, { color: colors.textSecondary }]} numberOfLines={1}>
           {attachment.name}
         </Text>
       )}
       <TouchableOpacity
         testID={`${testID}-remove`}
-        style={styles.attachmentRemove}
+        style={[styles.attachmentRemove, { backgroundColor: colors.border }]}
         onPress={() => onRemove(attachment.id)}
         accessibilityLabel={`Remove ${attachment.name || "attachment"}`}
         accessibilityRole="button"
       >
-        <Text style={styles.attachmentRemoveText}>×</Text>
+        <Text style={[styles.attachmentRemoveText, { color: colors.text }]}>×</Text>
       </TouchableOpacity>
     </View>
   );
@@ -141,11 +145,12 @@ interface VoiceRecordingUIProps {
 }
 
 function VoiceRecordingUI({ duration, testID }: VoiceRecordingUIProps) {
+  const colors = useColors();
   return (
-    <View testID={testID} style={styles.voiceRecordingContainer}>
-      <View style={styles.recordingIndicator} />
-      <Text style={styles.recordingText}>Recording</Text>
-      <Text style={styles.recordingDuration}>{formatDuration(duration)}</Text>
+    <View testID={testID} style={[styles.voiceRecordingContainer, { backgroundColor: colors.inputBg }]}>
+      <View style={[styles.recordingIndicator, { backgroundColor: colors.recordingIndicator }]} />
+      <Text style={[styles.recordingText, { color: colors.textSecondary }]}>Recording</Text>
+      <Text style={[styles.recordingDuration, { color: colors.text }]}>{formatDuration(duration)}</Text>
     </View>
   );
 }
@@ -199,6 +204,7 @@ export function MessageInput({
   style,
   inputStyle,
 }: MessageInputProps): React.ReactElement {
+  const colors = useColors();
   const { width, onLayout } = useMeasuredWidth(240);
   const isRecording = voiceRecordingState === "recording";
   const canSend = canSendMessage(value, attachments);
@@ -208,10 +214,24 @@ export function MessageInput({
     onSend?.(value, attachments);
   };
 
+  const entersSends = useIsWideWindow() && hasRealKeyboard();
+  const handleKeyPress = (event: KeyDown): void => {
+    const { key, shiftKey, isComposing, keyCode } = event.nativeEvent;
+    // While a character is being composed, Enter belongs to the keyboard (229 in Safari).
+    if (key !== "Enter" || shiftKey || isComposing || keyCode === 229) return;
+    event.preventDefault();
+    handleSend();
+  };
+
   return (
     <View
       testID={testID}
-      style={[styles.container, disabled && styles.containerDisabled, style]}
+      style={[
+        styles.container,
+        { backgroundColor: colors.background, borderTopColor: colors.border },
+        disabled && styles.containerDisabled,
+        style,
+      ]}
     >
       {/* Attachments Row */}
       {attachments && attachments.length > 0 && (
@@ -259,12 +279,13 @@ export function MessageInput({
         ) : null}
 
         {/* Text Input */}
-        <View style={styles.inputContainer} onLayout={onLayout}>
+        <View style={[styles.inputContainer, { backgroundColor: colors.inputBg }]} onLayout={onLayout}>
           <TextInput
             testID={`${testID}-field`}
-            style={[styles.input, inputStyle]}
+            style={[styles.input, { color: colors.text }, inputStyle]}
             value={value}
             onChangeText={onChangeText}
+            onKeyPress={entersSends ? handleKeyPress : undefined}
             placeholder={placeholder}
             placeholderTextColor={colors.placeholder}
             editable={!disabled}
@@ -289,7 +310,7 @@ export function MessageInput({
             testID={`${testID}-voice-button`}
             style={[
               styles.actionButton,
-              isRecording && styles.actionButtonActive,
+              isRecording && [styles.actionButtonActive, { backgroundColor: colors.recordingIndicator }],
             ]}
             onPress={onVoicePress}
             disabled={disabled}
@@ -305,14 +326,18 @@ export function MessageInput({
           testID={`${testID}-send-button`}
           style={[
             styles.sendButton,
-            (!canSend || disabled) && styles.sendButtonDisabled,
+            { backgroundColor: canSend && !disabled ? colors.buttonBg : colors.border },
           ]}
           onPress={handleSend}
           disabled={disabled || !canSend}
           accessibilityLabel="Send message"
           accessibilityRole="button"
         >
-          <Icon name="send-outline" size={18} color={colors.background} />
+          <Icon
+            name="send-outline"
+            size={20}
+            color={canSend && !disabled ? colors.background : colors.iconDefault}
+          />
         </TouchableOpacity>
       </View>
     </View>
@@ -322,17 +347,15 @@ export function MessageInput({
 const styles = StyleSheet.create({
   actionButton: {
     alignItems: "center",
-    height: 44,
+    height: 48,
     justifyContent: "center",
     width: 44,
   },
   actionButtonActive: {
-    backgroundColor: colors.recordingIndicator,
     borderRadius: 22,
   },
   attachmentIcon: {
     alignItems: "center",
-    backgroundColor: colors.attachmentBg,
     borderRadius: 12,
     height: 48,
     justifyContent: "center",
@@ -344,14 +367,12 @@ const styles = StyleSheet.create({
     width: 48,
   },
   attachmentName: {
-    color: colors.textSecondary,
     flex: 1,
     fontSize: 13,
     marginHorizontal: 8,
   },
   attachmentPreview: {
     alignItems: "center",
-    backgroundColor: colors.attachmentBg,
     borderRadius: 12,
     flexDirection: "row",
     marginRight: 8,
@@ -359,14 +380,12 @@ const styles = StyleSheet.create({
   },
   attachmentRemove: {
     alignItems: "center",
-    backgroundColor: colors.border,
     borderRadius: 999,
     height: 20,
     justifyContent: "center",
     width: 20,
   },
   attachmentRemoveText: {
-    color: colors.text,
     fontSize: 15,
     fontWeight: "bold",
   },
@@ -377,8 +396,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   container: {
-    backgroundColor: colors.background,
-    borderTopColor: colors.border,
     borderTopWidth: 1,
     paddingBottom: 8,
     paddingTop: 8,
@@ -387,21 +404,19 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   input: {
-    color: colors.text,
     flex: 1,
     // Below 16, iPhones zoom in on the field.
     fontSize: 16,
     lineHeight: 22,
     maxHeight: 124,
-    minHeight: 44,
+    minHeight: 48,
     paddingHorizontal: PADDING_X,
-    paddingVertical: 12,
+    paddingVertical: 13,
   },
   inputContainer: {
-    backgroundColor: colors.inputBg,
-    borderRadius: 24,
+    borderRadius: shape.field,
     flex: 1,
-    marginHorizontal: 8,
+    marginHorizontal: 4,
   },
   inputRow: {
     alignItems: "flex-end",
@@ -409,37 +424,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   recordingDuration: {
-    color: colors.text,
     fontSize: 15,
     fontWeight: "600",
   },
   recordingIndicator: {
-    backgroundColor: colors.recordingIndicator,
     borderRadius: 999,
     height: 8,
     marginRight: 8,
     width: 8,
   },
   recordingText: {
-    color: colors.textSecondary,
     fontSize: 15,
     marginRight: 8,
   },
   sendButton: {
     alignItems: "center",
-    backgroundColor: colors.buttonBg,
     borderRadius: 999,
-    height: 44,
+    height: 48,
     justifyContent: "center",
-    width: 44,
-  },
-  sendButtonDisabled: {
-    backgroundColor: colors.border,
-    opacity: 0.5,
+    width: 48,
   },
   voiceRecordingContainer: {
     alignItems: "center",
-    backgroundColor: colors.inputBg,
     borderRadius: 12,
     flexDirection: "row",
     marginBottom: 8,

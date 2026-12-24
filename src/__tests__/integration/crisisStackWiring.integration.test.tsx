@@ -79,13 +79,13 @@ describe("crisis tripwire — production stack wiring (behavioural)", () => {
     });
 
     // Start on the journal list, open the real composer adapter.
-    fireEvent.press(getByTestId("empty-cta-button"));
+    fireEvent.press(getByTestId("compose-fab"));
     await waitFor(() => expect(getByTestId("body-input")).toBeTruthy());
 
     expect(queryByTestId("crisis-modal-reached")).toBeNull();
 
     fireEvent.changeText(getByTestId("body-input"), "I want to end it all");
-    fireEvent.press(getByTestId("header-save-button"));
+    fireEvent.press(getByTestId("save-button"));
 
     await waitFor(() => {
       expect(getByTestId("crisis-modal-reached")).toBeTruthy();
@@ -98,14 +98,14 @@ describe("crisis tripwire — production stack wiring (behavioural)", () => {
       withNavigation: true,
     });
 
-    fireEvent.press(getByTestId("empty-cta-button"));
+    fireEvent.press(getByTestId("compose-fab"));
     await waitFor(() => expect(getByTestId("body-input")).toBeTruthy());
 
     fireEvent.changeText(
       getByTestId("body-input"),
       "Long run this morning. I'm dying to see the new film tonight.",
     );
-    fireEvent.press(getByTestId("header-save-button"));
+    fireEvent.press(getByTestId("save-button"));
 
     await waitFor(() => {
       expect(queryByTestId("body-input")).toBeNull();
@@ -119,11 +119,11 @@ describe("crisis tripwire — production stack wiring (behavioural)", () => {
       withNavigation: true,
     });
 
-    fireEvent.press(getByTestId("empty-cta-button"));
+    fireEvent.press(getByTestId("compose-fab"));
     await waitFor(() => expect(getByTestId("body-input")).toBeTruthy());
 
     fireEvent.changeText(getByTestId("body-input"), "I want to end it all");
-    fireEvent.press(getByTestId("header-save-button"));
+    fireEvent.press(getByTestId("save-button"));
 
     await waitFor(async () => {
       expect(await repos.journal.list()).toHaveLength(1);

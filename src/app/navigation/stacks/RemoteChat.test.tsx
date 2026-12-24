@@ -14,6 +14,7 @@ import {
 
 import { ApiError, getBackend } from "../../../shared/services/backend";
 import { createConversationIndex } from "../../../shared/services/backend/conversationIndex";
+import { forgetDrafts } from "../../../features/chat/drafts";
 import { ChatStack } from "./ChatStack";
 
 jest.mock("../../../shared/services/backend", () => ({
@@ -77,6 +78,7 @@ async function send(view: ReturnType<typeof render>, text: string) {
 beforeEach(async () => {
   await AsyncStorage.clear();
   jest.clearAllMocks();
+  forgetDrafts();
   jest.spyOn(console, "warn").mockImplementation(() => undefined);
   chat.loadHistory.mockResolvedValue([]);
   (getBackend as jest.Mock).mockReturnValue({
@@ -95,7 +97,7 @@ it("creates a server conversation, remembers its ids, and sends to it", async ()
   });
   chat.sendMessage.mockResolvedValue({ text: "Server reply", crisis: false });
   const view = renderChat();
-  fireEvent.press(await view.findByLabelText(/new conversation/i));
+  fireEvent.press(await view.findByLabelText(/new chat/i));
   await send(view, "Hello");
   expect(await view.findByText("Server reply")).toBeTruthy();
   expect(chat.sendMessage).toHaveBeenCalledWith(
@@ -213,10 +215,31 @@ it("can still send an earlier message after a later one went through", async () 
   expect(view.queryByText("Not sent")).toBeNull();
 });
 
+it("still has what was being written after a look at the list", async () => {
+  const view = await openSaved();
+  fireEvent.changeText(await view.findByTestId("message-input-field"), "not sent yet");
+  fireEvent.press(view.getByTestId("active-chat-screen-header-back"));
+  fireEvent.press(await view.findByTestId("conversation-row-session-1"));
+  await waitFor(() =>
+    expect(view.getByTestId("message-input-field").props.value).toBe("not sent yet"),
+  );
+});
+
+it("puts a message that never arrived back into the field on return", async () => {
+  chat.sendMessage.mockRejectedValue(new ApiError("network"));
+  const view = await openSaved();
+  await send(view, "Are you there");
+  fireEvent.press(view.getByTestId("active-chat-screen-header-back"));
+  fireEvent.press(await view.findByTestId("conversation-row-session-1"));
+  await waitFor(() =>
+    expect(view.getByTestId("message-input-field").props.value).toBe("Are you there"),
+  );
+});
+
 it("starts no second conversation while one is being created", async () => {
   chat.createConversation.mockReturnValue(new Promise(() => undefined));
   const view = renderChat();
-  const button = await view.findByLabelText(/new conversation/i);
+  const button = await view.findByLabelText(/new chat/i);
   fireEvent.press(button);
   fireEvent.press(button);
   await waitFor(() => expect(chat.createConversation).toHaveBeenCalled());

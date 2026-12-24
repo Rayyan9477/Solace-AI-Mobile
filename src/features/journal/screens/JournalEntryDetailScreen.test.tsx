@@ -181,7 +181,7 @@ describe("JournalEntryDetailScreen", () => {
     );
     const back = getByTestId("back-button");
     expect(back.props.accessibilityRole).toBe("button");
-    expect(back.props.accessibilityLabel).toBe("Go back");
+    expect(back.props.accessibilityLabel).toBe("Back");
   });
 
   // 18. Branding — no Freud

@@ -51,8 +51,8 @@ exports[`ReactionChip renders a stable snapshot (selected) 1`] = `
       [
         {
           "fontFamily": "Inter_500Medium",
-          "fontSize": 12,
-          "lineHeight": 16,
+          "fontSize": 13,
+          "lineHeight": 18,
         },
         {
           "color": "#040818",
@@ -117,8 +117,8 @@ exports[`ReactionChip renders a stable snapshot (unselected) 1`] = `
       [
         {
           "fontFamily": "Inter_500Medium",
-          "fontSize": 12,
-          "lineHeight": 16,
+          "fontSize": 13,
+          "lineHeight": 18,
         },
         {
           "color": "#EAE3D5",
@@ -184,8 +184,8 @@ exports[`ReactionChip renders a stable snapshot (with icon) 1`] = `
       [
         {
           "fontFamily": "Inter_500Medium",
-          "fontSize": 12,
-          "lineHeight": 16,
+          "fontSize": 13,
+          "lineHeight": 18,
         },
         {
           "color": "#EAE3D5",

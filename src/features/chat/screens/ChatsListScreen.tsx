@@ -1,13 +1,6 @@
 /**
- * ChatsListScreen — prototype v4.2 #24 Conversations list (Sprint 8).
- *
- * Cosmic v4.2 reskin of the chats list. Renders a peach FAB-anchored list of
- * past Solace sessions grouped by hue accent + filter pill row + optional
- * search. Each conversation is a glass card with a left vertical accent bar,
- * sparkles icon tile, title + unread dot, preview, and a footer of bracket
- * tag / msg count / time-ago in mono.
- *
- * Maps to `prototypes/screens/24-chat-list.js`.
+ * The conversations so far (prototype 24), the way to start a new one, and to
+ * the thought records.
  */
 
 import React, { useState } from "react";
@@ -24,29 +17,21 @@ import {
 
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
-import {
-  BracketLabel,
-  GlassCard,
-  SmokeBlob,
-} from "@/shared/components/primitives";
+import { MAIN_ACTION_SPACE, MainAction } from "@/shared/components/atoms/buttons/MainAction";
+import { GlassCard, IconTile } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
-import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
 
-export type ConversationHue = "sage" | "lavender" | "peach" | "aurora";
-
 export interface Conversation {
   id: string;
   title: string;
   preview: string;
-  /** Bracket tag color hue (sage / lavender / peach / aurora) */
-  hue: ConversationHue;
-  /** Tag label (e.g. CBT, Mindfulness, Support, Sleep, Growth) */
-  tag: string;
   /** Total message count */
   msgs: number;
   /** e.g. "now" or "2h ago" */
@@ -78,108 +63,44 @@ interface ConversationRowProps {
   onPress: (id: string) => void;
 }
 
-function ConversationRow({
-  item,
-  selected,
-  onPress,
-}: ConversationRowProps): React.ReactElement {
-  const { palette } = useTheme();
-
-  const hueColor = palette[item.hue][300];
-  const accentBg = `${hueColor}33`;
-  const tileBg = `${hueColor}1F`;
-  const tileBorder = `${hueColor}4D`;
-  const accentBar = `${hueColor}A6`;
-
-  const a11yLabel = `${item.title}. ${item.tag} session, ${item.msgs === 1 ? "1 message" : `${item.msgs} messages`}, ${item.time}${
-    item.unread ? ", unread" : ""
-  }.`;
+function ConversationRow({ item, selected, onPress }: ConversationRowProps): React.ReactElement {
+  const { palette, typography } = useTheme();
+  const messages = item.msgs === 1 ? "1 message" : `${item.msgs} messages`;
+  const meta = { color: palette.warm[400], fontFamily: typography.fontFamily.sans };
 
   return (
     <TouchableOpacity
       testID={`conversation-row-${item.id}`}
       onPress={() => onPress(item.id)}
       accessibilityRole="button"
-      accessibilityLabel={a11yLabel}
+      accessibilityLabel={`${item.title}. ${messages}, ${item.time}${item.unread ? ", unread" : ""}.`}
       {...a11yState({ selected }, "button")}
-      activeOpacity={0.85}
-      style={rowStyles.touchable}
-      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
     >
-      <GlassCard
-        radius={20}
-        style={[rowStyles.card, selected && { borderColor: palette.aurora[300] }]}
-      >
-        <View
-          style={[rowStyles.accentBar, { backgroundColor: accentBar }]}
-          accessibilityElementsHidden aria-hidden
-          importantForAccessibility="no-hide-descendants"
-        />
-
-        <View style={rowStyles.inner}>
-          <View
-            testID={`conversation-icon-${item.id}`}
-            style={[
-              rowStyles.iconTile,
-              { backgroundColor: tileBg, borderColor: tileBorder },
-            ]}
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
+      <GlassCard style={[styles.card, selected && { borderColor: palette.aurora[300], borderWidth: 2 }]}>
+        <View style={styles.titleRow}>
+          <Text
+            style={[styles.rowTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }]}
           >
-            <View style={[rowStyles.iconBg, { backgroundColor: accentBg }]} />
-            <AppIcon name="sparkles" size={18} color={hueColor} />
-          </View>
-
-          <View style={rowStyles.body}>
-            <View style={rowStyles.titleRow}>
-              <Text
-                style={[rowStyles.title, { color: palette.warm[50] }]}
-                numberOfLines={1}
-              >
-                {item.title}
-              </Text>
-              {item.unread ? (
-                <View
-                  testID={`unread-dot-${item.id}`}
-                  style={[
-                    rowStyles.unreadDot,
-                    { backgroundColor: palette.peach[300] },
-                  ]}
-                />
-              ) : null}
-            </View>
-
-            <Text
-              style={[rowStyles.preview, { color: palette.warm[400] }]}
-              numberOfLines={1}
-            >
-              {item.preview}
-            </Text>
-
-            <View style={rowStyles.footerRow}>
-              <Text
-                testID={`conversation-tag-${item.id}`}
-                style={[rowStyles.tag, { color: hueColor }]}
-              >
-                {`[ ${item.tag.toUpperCase()} ]`}
-              </Text>
-              <Text style={[rowStyles.dot, { color: palette.warm[500] }]}>·</Text>
-              <Text
-                style={[rowStyles.meta, { color: palette.warm[500] }]}
-              >
-                {item.msgs === 1 ? "1 message" : `${item.msgs} messages`}
-              </Text>
-              <Text
-                style={[
-                  rowStyles.meta,
-                  rowStyles.metaRight,
-                  { color: palette.warm[500] },
-                ]}
-              >
-                {item.time}
-              </Text>
-            </View>
-          </View>
+            {item.title}
+          </Text>
+          {item.unread ? (
+            <View
+              testID={`unread-dot-${item.id}`}
+              style={[styles.unreadDot, { backgroundColor: palette.peach[300] }]}
+            />
+          ) : null}
+        </View>
+        {item.preview ? (
+          <Text
+            style={[styles.preview, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}
+            numberOfLines={2}
+          >
+            {item.preview}
+          </Text>
+        ) : null}
+        <View style={styles.metaRow}>
+          <Text style={[styles.meta, meta]}>{messages}</Text>
+          <Text style={[styles.meta, meta]}>{item.time}</Text>
         </View>
       </GlassCard>
     </TouchableOpacity>
@@ -200,7 +121,6 @@ export function ChatsListScreen({
   style,
 }: ChatsListScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
-  useReducedMotion();
   /** Null while the search field is closed. */
   const [search, setSearch] = useState<string | null>(null);
 
@@ -216,63 +136,26 @@ export function ChatsListScreen({
       backgroundColor={palette.midnight[950]}
       style={style as ViewStyle | undefined}
     >
-      <SmokeBlob
-        testID="ambient-blob"
-        tint="lavender"
-        size={360}
-        opacity={0.18}
-        style={styles.ambientBlob}
+      <PageHeader
+        testID="header"
+        title="Chats"
+        // Beside a conversation, that one has the way to help.
+        hideHelp={selectedId !== undefined}
+        icons={
+          canSearch
+            ? [
+                {
+                  icon: search === null ? "search" : "x",
+                  label: search === null ? "Search conversations" : "Close search",
+                  onPress: () => setSearch(search === null ? "" : null),
+                  testID: "search-button",
+                },
+              ]
+            : []
+        }
       />
 
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header */}
-        <View style={styles.header}>
-          <View style={styles.headerText}>
-            <BracketLabel variant="muted">Conversations</BracketLabel>
-            <Text
-              testID="header-title"
-              accessibilityRole="header"
-              style={[
-                styles.title,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.display,
-                },
-              ]}
-            >
-              Your conversations
-            </Text>
-          </View>
-
-          {canSearch ? (
-          <TouchableOpacity
-            testID="search-button"
-            onPress={() => setSearch(search === null ? "" : null)}
-            accessibilityRole="button"
-            accessibilityLabel={
-              search === null ? "Search conversations" : "Close search"
-            }
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={[
-              styles.iconButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-          >
-            <AppIcon
-              name={search === null ? "search" : "x"}
-              size={18}
-              color={palette.warm[100]}
-            />
-          </TouchableOpacity>
-          ) : null}
-        </View>
-
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         {search !== null ? (
           <TextInput
             testID="search-input"
@@ -300,29 +183,37 @@ export function ChatsListScreen({
             onPress={onThoughtRecords}
             accessibilityRole="button"
             accessibilityLabel="Thought records"
-            style={styles.thoughtRecords}
+            accessibilityHint="Look at one hard thought, step by step"
           >
-            <AppIcon name="brain" size={18} color={palette.aurora[300]} />
-            <Text style={{ color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }}>
-              Thought records
-            </Text>
-            <AppIcon name="chevron-right" size={16} color={palette.warm[400]} />
+            <GlassCard style={styles.card}>
+              <View style={styles.records}>
+                <IconTile iconName="brain" hue="aurora" size={44} iconSize={22} />
+                <View style={styles.fill}>
+                  <Text
+                    style={[styles.rowTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }]}
+                  >
+                    Thought records
+                  </Text>
+                  <Text
+                    style={[styles.preview, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}
+                  >
+                    Look at one hard thought, step by step
+                  </Text>
+                </View>
+                <AppIcon name="chevron-right" size={20} color={palette.warm[400]} />
+              </View>
+            </GlassCard>
           </TouchableOpacity>
         ) : null}
 
-        {/* Conversation list */}
-        <View
-          testID="conversation-list"
-          accessibilityLabel="Conversation list"
-          style={styles.list}
-        >
+        <View testID="conversation-list" accessibilityLabel="Conversation list" style={styles.list}>
           {filtered.length === 0 ? (
             <Text
               testID="empty-state-text"
-              style={[styles.emptyText, { color: palette.warm[400] }]}
+              style={[styles.emptyText, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}
             >
               {conversations.length === 0
-                ? "No conversations yet. Start one with the + button."
+                ? "Whatever is on your mind, you can say it here."
                 : "Nothing matches."}
             </Text>
           ) : (
@@ -338,21 +229,7 @@ export function ChatsListScreen({
         </View>
       </ScrollView>
 
-      {/* FAB */}
-      <TouchableOpacity
-        testID="new-conversation-fab"
-        onPress={onNewConversation}
-        accessibilityRole="button"
-        accessibilityLabel="Start a new conversation"
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        activeOpacity={0.85}
-        style={[
-          styles.fab,
-          { backgroundColor: palette.peach[300] },
-        ]}
-      >
-        <AppIcon name="plus" size={24} color={palette.midnight[950]} />
-      </TouchableOpacity>
+      <MainAction testID="new-conversation-fab" icon="plus" label="New chat" onPress={onNewConversation} />
     </ScreenContainer>
   );
 }
@@ -368,165 +245,25 @@ export const ConversationsListScreen = ChatsListScreen;
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  ambientBlob: {
-    position: "absolute",
-    right: -80,
-    top: -60,
-  },
-  emptyText: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    paddingVertical: 32,
-    textAlign: "center",
-  },
-  fab: {
-    alignItems: "center",
-    borderRadius: 28,
-    bottom: 28,
-    elevation: 6,
-    height: 56,
-    justifyContent: "center",
-    position: "absolute",
-    right: 24,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    width: 56,
-  },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 16,
-  },
-  headerText: {
-    flex: 1,
-  },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  list: {
-    gap: 10,
-    marginTop: 8,
-  },
-  scroll: {
-    paddingBottom: 120,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
+  card: { padding: 16 },
+  emptyText: { fontSize: 16, lineHeight: 23, paddingVertical: 32, textAlign: "center" },
+  fill: { flex: 1, gap: 2 },
+  list: { gap: 12 },
+  meta: { fontSize: 13, lineHeight: 18 },
+  metaRow: { columnGap: 12, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", marginTop: 8 },
+  preview: { fontSize: 14, lineHeight: 20 },
+  records: { alignItems: "center", flexDirection: "row", gap: 12 },
+  rowTitle: { flexShrink: 1, fontSize: 18, lineHeight: 24 },
+  scroll: { gap: 24, paddingBottom: MAIN_ACTION_SPACE, paddingHorizontal: 20 },
   searchInput: {
-    borderRadius: 999,
+    borderRadius: shape.field,
     borderWidth: 1,
     fontSize: 16,
-    marginBottom: 16,
     minHeight: 48,
-    paddingHorizontal: 20,
-  },
-  thoughtRecords: { alignItems: "center", flexDirection: "row", gap: 10, marginBottom: 12, minHeight: 44 },
-  title: {
-    fontSize: 30,
-    fontWeight: "300",
-    lineHeight: 36,
-    marginTop: 4,
-  },
-});
-
-const rowStyles = StyleSheet.create({
-  accentBar: {
-    borderBottomLeftRadius: 0,
-    borderBottomRightRadius: 4,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 4,
-    bottom: 8,
-    left: 0,
-    position: "absolute",
-    top: 8,
-    width: 3,
-  },
-  body: {
-    flex: 1,
-    minWidth: 0,
-  },
-  card: {
-    minHeight: 76,
-    overflow: "hidden",
     paddingHorizontal: 16,
-    paddingVertical: 14,
   },
-  dot: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    opacity: 0.5,
-  },
-  footerRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 6,
-  },
-  iconBg: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: 12,
-    opacity: 0.4,
-  },
-  iconTile: {
-    alignItems: "center",
-    borderRadius: 12,
-    borderWidth: 1,
-    height: 40,
-    justifyContent: "center",
-    marginLeft: 6,
-    marginRight: 12,
-    overflow: "hidden",
-    width: 40,
-  },
-  inner: {
-    alignItems: "center",
-    flexDirection: "row",
-  },
-  meta: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 13,
-  },
-  metaRight: {
-    marginLeft: "auto",
-  },
-  preview: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
-    marginBottom: 6,
-  },
-  tag: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 13,
-    fontWeight: "500",
-    letterSpacing: 1,
-  },
-  title: {
-    flex: 1,
-    fontFamily: "Inter_500Medium",
-    fontSize: 14,
-    lineHeight: 19,
-  },
-  titleRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 8,
-    marginBottom: 4,
-  },
-  touchable: {
-    width: "100%",
-  },
-  unreadDot: {
-    borderRadius: 999,
-    height: 8,
-    width: 8,
-  },
+  titleRow: { alignItems: "center", flexDirection: "row", gap: 8, marginBottom: 4 },
+  unreadDot: { borderRadius: 4, height: 8, width: 8 },
 });
 
 export default ChatsListScreen;

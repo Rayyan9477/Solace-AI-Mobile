@@ -53,7 +53,7 @@ it("starts an empty journal with a prompt, then lists the entry", async () => {
     await renderWithRepos(<JournalStack />);
   await findByTestId("journal-empty");
   fireEvent.press(getByText("What's one small win from today?"));
-  const body = await waitFor(() => getByPlaceholderText("What's on your mind?"));
+  const body = await waitFor(() => getByPlaceholderText("Start anywhere"));
   expect(getByPlaceholderText("Title").props.value).toBe("What's one small win from today?");
   fireEvent.changeText(body, "I went outside.");
   fireEvent.press(getByText("Save"));

@@ -397,8 +397,8 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
             [
               {
                 "fontFamily": "Inter_500Medium",
-                "fontSize": 12,
-                "lineHeight": 16,
+                "fontSize": 13,
+                "lineHeight": 18,
                 "textAlign": "center",
               },
               {
@@ -417,8 +417,8 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
-            "lineHeight": 14,
+            "fontSize": 13,
+            "lineHeight": 18,
             "marginTop": 4,
             "textAlign": "center",
           },
@@ -519,8 +519,8 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
-            "lineHeight": 14,
+            "fontSize": 13,
+            "lineHeight": 18,
             "marginTop": 4,
             "textAlign": "center",
           },
@@ -663,8 +663,8 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "fontSize": 13,
+              "lineHeight": 18,
               "textAlign": "center",
             },
             {
@@ -733,8 +733,8 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "fontSize": 13,
+              "lineHeight": 18,
               "textAlign": "center",
             },
             {
@@ -803,8 +803,8 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "fontSize": 13,
+              "lineHeight": 18,
               "textAlign": "center",
             },
             {
@@ -1069,8 +1069,8 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
             [
               {
                 "fontFamily": "Inter_500Medium",
-                "fontSize": 12,
-                "lineHeight": 16,
+                "fontSize": 13,
+                "lineHeight": 18,
                 "textAlign": "center",
               },
               {
@@ -1089,8 +1089,8 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
-            "lineHeight": 14,
+            "fontSize": 13,
+            "lineHeight": 18,
             "marginTop": 4,
             "textAlign": "center",
           },
@@ -1159,8 +1159,8 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "fontSize": 13,
+              "lineHeight": 18,
               "textAlign": "center",
             },
             {
@@ -1229,8 +1229,8 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
           [
             {
               "fontFamily": "Inter_500Medium",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "fontSize": 13,
+              "lineHeight": 18,
               "textAlign": "center",
             },
             {

@@ -47,7 +47,7 @@ export interface ScatterPlotProps {
 const DOT = 5;
 /** Keeps dots at either end off the axes. */
 const INSET = 12;
-const TICK_GUTTER = 72;
+const TICK_GUTTER = 84;
 
 export function ScatterPlot({
   points,

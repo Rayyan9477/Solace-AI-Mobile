@@ -12,9 +12,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      {
-        "flex": 1,
-      },
+      undefined,
     ]
   }
   testID="mood-selector-screen"
@@ -34,458 +32,143 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
     }
   >
     <View
-      accessibilityElementsHidden={true}
-      aria-hidden={true}
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
       style={
-        {
-          "alignItems": "center",
-          "left": 0,
-          "opacity": 0.4,
-          "position": "absolute",
-          "right": 0,
-          "top": 80,
-        }
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
       }
+      testID="page-header"
     >
       <View
-        data-pulsing="true"
-        testID="breathing-orb"
-      />
-    </View>
-    <View
-      style={
-        {
-          "alignItems": "center",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
-        }
-      }
-    >
-      <View
-        accessibilityLabel="Close daily check-in"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#0E1430",
-            "borderColor": "#202A55",
-            "borderRadius": 22,
-            "borderWidth": 1,
-            "height": 44,
-            "justifyContent": "center",
+            "flexDirection": "row",
+            "gap": 8,
             "minHeight": 44,
-            "minWidth": 44,
-            "opacity": 1,
-            "width": 44,
           }
         }
-        testID="close-button"
       >
-        <Text
-          accessibilityElementsHidden={true}
-          accessibilityRole="none"
-          allowFontScaling={false}
-          aria-hidden={true}
-          importantForAccessibility="no-hide-descendants"
-          selectable={false}
+        <View
+          accessibilityLabel="Close daily check-in"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
-            [
-              {
-                "color": "#8B95A8",
-                "fontSize": 16,
-              },
-              undefined,
-              {
-                "fontFamily": "ionicons",
-                "fontStyle": "normal",
-                "fontWeight": "normal",
-              },
-              {},
-            ]
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
           }
+          testID="close-button"
         >
-          
-        </Text>
-      </View>
-      <Text
-        accessibilityLabel="Daily check-in"
-        accessibilityRole="text"
-        style={
-          [
+          <Text
+            accessibilityElementsHidden={true}
+            accessibilityRole="none"
+            allowFontScaling={false}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            selectable={false}
+            style={
+              [
+                {
+                  "color": "#EAE3D5",
+                  "fontSize": 20,
+                },
+                undefined,
+                {
+                  "fontFamily": "ionicons",
+                  "fontStyle": "normal",
+                  "fontWeight": "normal",
+                },
+                {},
+              ]
+            }
+          >
+            
+          </Text>
+        </View>
+        <View
+          style={
             {
-              "fontSize": 11,
-              "lineHeight": 12,
-            },
-            {
-              "color": "#7C8AA6",
-              "fontFamily": "FiraCode_500Medium",
-              "letterSpacing": 1.5,
-            },
-            undefined,
-          ]
-        }
-      >
-        [ DAILY CHECK-IN ]
-      </Text>
-      <View
-        style={
-          {
-            "height": 44,
-            "width": 44,
+              "flex": 1,
+            }
           }
-        }
-      />
+        />
+      </View>
     </View>
     <RCTScrollView
       contentContainerStyle={
         {
-          "paddingBottom": 8,
-          "paddingTop": 8,
+          "gap": 16,
+          "paddingBottom": 16,
+          "paddingHorizontal": 20,
         }
       }
       keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
     >
       <View>
-        <Text
-          accessibilityLabel="Right now"
-          accessibilityRole="text"
+        <View
           style={
-            [
-              {
-                "fontSize": 11,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "marginBottom": 8,
-                "marginTop": 16,
-                "textAlign": "center",
-              },
-            ]
+            {
+              "gap": 4,
+            }
           }
         >
-          [ RIGHT NOW ]
-        </Text>
-        <Text
-          accessibilityRole="header"
-          style={
-            [
-              {
-                "fontSize": 30,
-                "lineHeight": 34,
-                "marginBottom": 4,
-                "paddingHorizontal": 24,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-                "fontFamily": "Fraunces_400Regular",
-              },
-            ]
-          }
-        >
-          How are you
-
           <Text
+            accessibilityRole="header"
             style={
               [
                 {
-                  "fontStyle": "italic",
+                  "fontSize": 32,
+                  "lineHeight": 38,
                 },
                 {
-                  "fontFamily": "Fraunces_400Regular_Italic",
+                  "color": "#F5F1EA",
+                  "fontFamily": "Fraunces_500Medium",
                 },
               ]
             }
           >
-            right now?
+            How are you right now?
           </Text>
-        </Text>
-        <View
-          style={
-            [
-              {
-                "alignItems": "center",
-                "height": 220,
-                "justifyContent": "center",
-                "marginBottom": 8,
-                "marginTop": 8,
-              },
-              {
-                "height": 174,
-              },
-            ]
-          }
-        >
-          <View
-            data-pulsing="true"
-            style={
-              {
-                "position": "absolute",
-              }
-            }
-            testID="breathing-orb"
-          />
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "bottom": 0,
-                "justifyContent": "center",
-                "left": 0,
-                "position": "absolute",
-                "right": 0,
-                "top": 0,
-              }
-            }
-            testID="hero-mood-face"
-          >
-            <View
-              accessibilityLabel="Current mood: Happy"
-              accessibilityRole="image"
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "overflow": "hidden",
-                  },
-                  {
-                    "borderRadius": 42,
-                    "height": 84,
-                    "width": 84,
-                  },
-                ]
-              }
-            >
-              <RNSVGSvgView
-                align="xMidYMid"
-                bbHeight={84}
-                bbWidth={84}
-                focusable={false}
-                height={84}
-                meetOrSlice={0}
-                minX={0}
-                minY={0}
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                    },
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "flex": 0,
-                      "height": 84,
-                      "width": 84,
-                    },
-                  ]
-                }
-                vbHeight={100}
-                vbWidth={100}
-                width={84}
-              >
-                <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4278190080,
-                      "type": 0,
-                    }
-                  }
-                >
-                  <RNSVGDefs>
-                    <RNSVGLinearGradient
-                      gradient={
-                        [
-                          0,
-                          -6568784,
-                          1,
-                          -8738156,
-                        ]
-                      }
-                      gradientTransform={null}
-                      gradientUnits={0}
-                      name="MoodFace"
-                      x1="0"
-                      x2="1"
-                      y1="0"
-                      y2="1"
-                    />
-                  </RNSVGDefs>
-                  <RNSVGCircle
-                    cx={50}
-                    cy={50}
-                    fill={
-                      {
-                        "brushRef": "MoodFace",
-                        "type": 1,
-                      }
-                    }
-                    propList={
-                      [
-                        "fill",
-                      ]
-                    }
-                    r={50}
-                  />
-                  <RNSVGCircle
-                    cx={50}
-                    cy={42}
-                    fill={null}
-                    propList={
-                      [
-                        "fill",
-                        "stroke",
-                        "strokeWidth",
-                      ]
-                    }
-                    r={48}
-                    stroke={
-                      {
-                        "payload": 956301311,
-                        "type": 0,
-                      }
-                    }
-                    strokeWidth={0.5}
-                  />
-                  <RNSVGGroup
-                    fill={
-                      {
-                        "payload": 4278190080,
-                        "type": 0,
-                      }
-                    }
-                    matrix={
-                      [
-                        0.9,
-                        0,
-                        0,
-                        0.9,
-                        5,
-                        5,
-                      ]
-                    }
-                  >
-                    <RNSVGCircle
-                      cx={36}
-                      cy={44}
-                      fill={
-                        {
-                          "payload": 4278454296,
-                          "type": 0,
-                        }
-                      }
-                      propList={
-                        [
-                          "fill",
-                        ]
-                      }
-                      r={3.5}
-                    />
-                    <RNSVGCircle
-                      cx={64}
-                      cy={44}
-                      fill={
-                        {
-                          "payload": 4278454296,
-                          "type": 0,
-                        }
-                      }
-                      propList={
-                        [
-                          "fill",
-                        ]
-                      }
-                      r={3.5}
-                    />
-                    <RNSVGPath
-                      d="M35 60 Q50 70 65 60"
-                      fill={null}
-                      propList={
-                        [
-                          "fill",
-                          "stroke",
-                          "strokeWidth",
-                          "strokeLinecap",
-                        ]
-                      }
-                      stroke={
-                        {
-                          "payload": 4278454296,
-                          "type": 0,
-                        }
-                      }
-                      strokeLinecap={1}
-                      strokeWidth={3.5}
-                    />
-                  </RNSVGGroup>
-                </RNSVGGroup>
-              </RNSVGSvgView>
-            </View>
-          </View>
         </View>
-        <Text
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 24,
-                "fontStyle": "italic",
-                "marginBottom": 20,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-                "fontFamily": "Fraunces_400Regular_Italic",
-              },
-            ]
-          }
-          testID="mood-display-label"
-        >
-          Happy
-        </Text>
         <View
           accessibilityLabel="Mood intensity"
           accessibilityRole="radiogroup"
@@ -493,14 +176,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           style={
             [
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
+                "gap": 8,
               },
-              {
-                "marginBottom": 28,
-                "marginHorizontal": 24,
-              },
+              undefined,
             ]
           }
           testID="mood-intensity-radiogroup"
@@ -543,11 +221,15 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
                 "borderRadius": 999,
                 "borderWidth": 2,
+                "flexDirection": "row",
+                "gap": 16,
                 "opacity": 1,
-                "padding": 2,
+                "padding": 6,
               }
             }
             testID="mood-radio-1"
@@ -562,19 +244,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "overflow": "hidden",
                   },
                   {
-                    "borderRadius": 28,
-                    "height": 56,
-                    "width": 56,
+                    "borderRadius": 22,
+                    "height": 44,
+                    "width": 44,
                   },
                 ]
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={56}
-                bbWidth={56}
+                bbHeight={44}
+                bbWidth={44}
                 focusable={false}
-                height={56}
+                height={44}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -593,14 +275,14 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 56,
-                      "width": 56,
+                      "height": 44,
+                      "width": 44,
                     },
                   ]
                 }
                 vbHeight={100}
                 vbWidth={100}
-                width={56}
+                width={44}
               >
                 <RNSVGGroup
                   fill={
@@ -777,6 +459,23 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                 </RNSVGGroup>
               </RNSVGSvgView>
             </View>
+            <Text
+              style={
+                [
+                  {
+                    "flexShrink": 1,
+                    "fontSize": 18,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              Struggling
+            </Text>
           </View>
           <View
             accessibilityLabel="Down"
@@ -816,11 +515,15 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
                 "borderRadius": 999,
                 "borderWidth": 2,
+                "flexDirection": "row",
+                "gap": 16,
                 "opacity": 1,
-                "padding": 2,
+                "padding": 6,
               }
             }
             testID="mood-radio-2"
@@ -835,19 +538,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "overflow": "hidden",
                   },
                   {
-                    "borderRadius": 28,
-                    "height": 56,
-                    "width": 56,
+                    "borderRadius": 22,
+                    "height": 44,
+                    "width": 44,
                   },
                 ]
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={56}
-                bbWidth={56}
+                bbHeight={44}
+                bbWidth={44}
                 focusable={false}
-                height={56}
+                height={44}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -866,14 +569,14 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 56,
-                      "width": 56,
+                      "height": 44,
+                      "width": 44,
                     },
                   ]
                 }
                 vbHeight={100}
                 vbWidth={100}
-                width={56}
+                width={44}
               >
                 <RNSVGGroup
                   fill={
@@ -1020,6 +723,23 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                 </RNSVGGroup>
               </RNSVGSvgView>
             </View>
+            <Text
+              style={
+                [
+                  {
+                    "flexShrink": 1,
+                    "fontSize": 18,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              Down
+            </Text>
           </View>
           <View
             accessibilityLabel="Neutral"
@@ -1059,11 +779,15 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
                 "borderRadius": 999,
                 "borderWidth": 2,
+                "flexDirection": "row",
+                "gap": 16,
                 "opacity": 1,
-                "padding": 2,
+                "padding": 6,
               }
             }
             testID="mood-radio-3"
@@ -1078,19 +802,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "overflow": "hidden",
                   },
                   {
-                    "borderRadius": 28,
-                    "height": 56,
-                    "width": 56,
+                    "borderRadius": 22,
+                    "height": 44,
+                    "width": 44,
                   },
                 ]
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={56}
-                bbWidth={56}
+                bbHeight={44}
+                bbWidth={44}
                 focusable={false}
-                height={56}
+                height={44}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -1109,14 +833,14 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 56,
-                      "width": 56,
+                      "height": 44,
+                      "width": 44,
                     },
                   ]
                 }
                 vbHeight={100}
                 vbWidth={100}
-                width={56}
+                width={44}
               >
                 <RNSVGGroup
                   fill={
@@ -1262,6 +986,23 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                 </RNSVGGroup>
               </RNSVGSvgView>
             </View>
+            <Text
+              style={
+                [
+                  {
+                    "flexShrink": 1,
+                    "fontSize": 18,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              Neutral
+            </Text>
           </View>
           <View
             accessibilityLabel="Content"
@@ -1301,11 +1042,15 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
                 "borderColor": "#8AA3FF",
                 "borderRadius": 999,
                 "borderWidth": 2,
+                "flexDirection": "row",
+                "gap": 16,
                 "opacity": 1,
-                "padding": 2,
+                "padding": 6,
               }
             }
             testID="mood-radio-4"
@@ -1320,19 +1065,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "overflow": "hidden",
                   },
                   {
-                    "borderRadius": 28,
-                    "height": 56,
-                    "width": 56,
+                    "borderRadius": 22,
+                    "height": 44,
+                    "width": 44,
                   },
                 ]
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={56}
-                bbWidth={56}
+                bbHeight={44}
+                bbWidth={44}
                 focusable={false}
-                height={56}
+                height={44}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -1351,14 +1096,14 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 56,
-                      "width": 56,
+                      "height": 44,
+                      "width": 44,
                     },
                   ]
                 }
                 vbHeight={100}
                 vbWidth={100}
-                width={56}
+                width={44}
               >
                 <RNSVGGroup
                   fill={
@@ -1497,6 +1242,23 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                 </RNSVGGroup>
               </RNSVGSvgView>
             </View>
+            <Text
+              style={
+                [
+                  {
+                    "flexShrink": 1,
+                    "fontSize": 18,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              Content
+            </Text>
           </View>
           <View
             accessibilityLabel="Overjoyed"
@@ -1536,11 +1298,15 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
+                "alignItems": "center",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
                 "borderRadius": 999,
                 "borderWidth": 2,
+                "flexDirection": "row",
+                "gap": 16,
                 "opacity": 1,
-                "padding": 2,
+                "padding": 6,
               }
             }
             testID="mood-radio-5"
@@ -1555,19 +1321,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     "overflow": "hidden",
                   },
                   {
-                    "borderRadius": 28,
-                    "height": 56,
-                    "width": 56,
+                    "borderRadius": 22,
+                    "height": 44,
+                    "width": 44,
                   },
                 ]
               }
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={56}
-                bbWidth={56}
+                bbHeight={44}
+                bbWidth={44}
                 focusable={false}
-                height={56}
+                height={44}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -1586,14 +1352,14 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 56,
-                      "width": 56,
+                      "height": 44,
+                      "width": 44,
                     },
                   ]
                 }
                 vbHeight={100}
                 vbWidth={100}
-                width={56}
+                width={44}
               >
                 <RNSVGGroup
                   fill={
@@ -1732,37 +1498,66 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                 </RNSVGGroup>
               </RNSVGSvgView>
             </View>
+            <Text
+              style={
+                [
+                  {
+                    "flexShrink": 1,
+                    "fontSize": 18,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "color": "#F5F1EA",
+                    "fontFamily": "Inter_500Medium",
+                  },
+                ]
+              }
+            >
+              Overjoyed
+            </Text>
           </View>
         </View>
         <View
           style={
             {
-              "marginBottom": 16,
-              "paddingHorizontal": 24,
+              "gap": 12,
+              "marginTop": 8,
             }
           }
         >
           <Text
-            accessibilityLabel="Influences"
-            accessibilityRole="text"
+            accessibilityRole="header"
+            aria-level={2}
             style={
               [
                 {
-                  "fontSize": 11,
-                  "lineHeight": 12,
+                  "fontSize": 22,
+                  "lineHeight": 29,
                 },
                 {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 10,
+                  "color": "#F5F1EA",
+                  "fontFamily": "Fraunces_500Medium",
                 },
               ]
             }
           >
-            [ INFLUENCES ]
+            If you like
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                },
+                {
+                  "color": "#C7BEA9",
+                  "fontFamily": "Inter_400Regular",
+                },
+              ]
+            }
+          >
+            What played a part?
           </Text>
           <View
             accessibilityLabel="What's influencing you? Select all that apply."
@@ -1848,8 +1643,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -1933,8 +1728,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2018,8 +1813,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2103,8 +1898,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2188,8 +1983,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2273,8 +2068,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2358,8 +2153,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2443,8 +2238,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                     [
                       {
                         "fontFamily": "FiraCode_400Regular",
-                        "fontSize": 13,
-                        "lineHeight": 16,
+                        "fontSize": 14,
+                        "lineHeight": 19,
                       },
                       {
                         "color": "#C7BEA9",
@@ -2457,14 +2252,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               </View>
             </View>
           </View>
-        </View>
-        <View
-          style={
-            {
-              "paddingHorizontal": 24,
-            }
-          }
-        >
           <View
             testID="mood-note-input"
           >
@@ -2517,35 +2304,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             </View>
           </View>
         </View>
-        <View
-          style={
-            {
-              "height": 100,
-            }
-          }
-        />
       </View>
     </RCTScrollView>
     <View
       style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "paddingBottom": 32,
-            "paddingHorizontal": 24,
-            "paddingTop": 12,
-            "position": "absolute",
-            "right": 0,
-          },
-          {
-            "backgroundColor": "#040818",
-          },
-        ]
+        {
+          "paddingBottom": 16,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+        }
       }
     >
       <View
-        accessibilityLabel="Log this mood"
+        accessibilityLabel="Save"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -2627,7 +2398,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               ]
             }
           >
-            Log this mood
+            Save
           </Text>
         </View>
       </View>

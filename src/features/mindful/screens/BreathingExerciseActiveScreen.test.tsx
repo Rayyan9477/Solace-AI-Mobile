@@ -79,7 +79,7 @@ describe("BreathingExerciseActiveScreen", () => {
 
   it("shows the seconds that are left", () => {
     const { getByTestId } = renderScreen({ secondsRemaining: 4 });
-    expect(getByTestId("seconds-counter").props.children).toBe("4");
+    expect(getByTestId("seconds-counter", { includeHiddenElements: true }).props.children).toBe("4");
   });
 
   it("says when to breathe in and out, and does not count every second aloud", () => {
@@ -87,7 +87,7 @@ describe("BreathingExerciseActiveScreen", () => {
     const spoken = getByTestId("spoken-phase");
     expect(spoken.props.accessibilityLiveRegion).toBe("assertive");
     expect(spoken.props.children).toMatch(/^(Breathe in|Hold|Breathe out)/);
-    expect(getByTestId("seconds-counter").props.accessibilityLiveRegion).toBeUndefined();
+    expect(getByTestId("seconds-counter", { includeHiddenElements: true }).props.accessibilityLiveRegion).toBeUndefined();
   });
 
   it("calls onTogglePause when play/pause pressed", () => {
@@ -158,6 +158,6 @@ describe("BreathingExerciseActiveScreen", () => {
         onSettings={jest.fn()}
       />,
     );
-    expect(getByTestId("seconds-counter").props.children).toBe("4");
+    expect(getByTestId("seconds-counter", { includeHiddenElements: true }).props.children).toBe("4");
   });
 });

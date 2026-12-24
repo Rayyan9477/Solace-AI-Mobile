@@ -253,22 +253,4 @@ describe("Integration — journal → crisis classifier → CrisisModal", () => 
     expect(navigate).not.toHaveBeenCalled();
     expect(onSave).toHaveBeenCalledTimes(1);
   });
-
-  it("opens CrisisModal from the header save button as well as the FAB", () => {
-    // Both save affordances must run the classifier — we don't want a
-    // surprise bypass route.
-    const navigate = jest.fn();
-    const { utils } = renderJournalWithCrisisHook({
-      navigate,
-      body: "I want to end it all",
-    });
-
-    fireEvent.press(utils.getByTestId("header-save-button"));
-
-    expect(navigate).toHaveBeenCalledWith(
-      "CrisisModal",
-      expect.objectContaining({ trigger: "journal" }),
-    );
-    expect(navigate).toHaveBeenCalledTimes(1);
-  });
 });

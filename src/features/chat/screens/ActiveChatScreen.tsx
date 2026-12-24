@@ -7,7 +7,7 @@
  * reaction chips to match the visual ground truth.
  */
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -32,6 +32,7 @@ import {
 } from "@/shared/components/organisms/chat";
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
+import { keepDraft, onItsWay, takeDraft } from "@/features/chat/drafts";
 import { crisisSeenAt, describeSession, noteCrisis, type SessionFacts } from "@/features/chat/session";
 import { announce } from "@/shared/platform/announce";
 import { joinWords } from "@/shared/speech/types";
@@ -88,6 +89,8 @@ export type SendMessage = (text: string) => Promise<{
 
 export interface ActiveChatScreenProps {
   conversationId?: string;
+  /** Whose unsent words these are. See `drafts`. */
+  account?: string;
   /** Optional pre-populated messages */
   initialMessages?: ChatMessage[];
   onClose?: () => void;
@@ -203,6 +206,9 @@ export const DEFAULT_INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
+/** After a pause this long the time is worth saying again. */
+const TIME_GAP_MS = 10 * 60_000;
+
 /** How close to the end, in points, still counts as reading the latest. */
 const NEAR_BOTTOM = 80;
 
@@ -214,7 +220,7 @@ function EmptyState(): React.ReactElement {
   const { palette } = useTheme();
   return (
     <View style={styles.emptyState}>
-      <Text style={[styles.emptyText, { color: palette.warm[400] }]}>
+      <Text style={[styles.emptyText, { color: palette.warm[200] }]}>
         Say something. Solace is listening.
       </Text>
     </View>
@@ -227,6 +233,10 @@ function EmptyState(): React.ReactElement {
 
 interface MessageRowProps {
   item: ChatMessage;
+  /** The one above is from the same side. */
+  isSequential: boolean;
+  /** Time is shown only now and then: before a pause, and on the last. */
+  showTime: boolean;
   onReactionToggle: (msgId: string, reactionId: string) => void;
   /** Left out while an answer is on its way. */
   onRetry?: (message: ChatMessage) => void;
@@ -235,6 +245,8 @@ interface MessageRowProps {
 
 function MessageRow({
   item,
+  isSequential,
+  showTime,
   onReactionToggle,
   onRetry,
   onReport,
@@ -249,7 +261,9 @@ function MessageRow({
         message={item.text}
         sender={item.role === "user" ? "user" : "ai"}
         timestamp={new Date(item.timestamp)}
-        showTimestamp
+        showTimestamp={showTime}
+        showAvatar={!isUser}
+        isSequential={isSequential}
         accessibilityLabel={`${isUser ? "You" : "Solace"}: ${item.text}${
           item.failed ? ". Not sent" : ""
         }`}
@@ -330,6 +344,7 @@ function MessageRow({
 
 export function ActiveChatScreen({
   conversationId,
+  account = "demo",
   initialMessages = DEFAULT_INITIAL_MESSAGES,
   onClose,
   onPhonePress,
@@ -350,7 +365,25 @@ export function ActiveChatScreen({
   useReducedMotion();
 
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
-  const [inputValue, setInputValue] = useState<string>("");
+  const [inputValue, setValue] = useState(() =>
+    takeDraft(account, conversationId, initialMessages.filter(({ role }) => role === "user").pop()?.text),
+  );
+  const typed = useRef(inputValue);
+  /** Kept at once: the session can end before the page is drawn again. */
+  const setInputValue = (next: string): void => {
+    typed.current = next;
+    keepDraft(account, conversationId, next);
+    setValue(next);
+  };
+  // Written before the conversation had its id: it moves along.
+  const idBefore = useRef(conversationId);
+  useEffect(() => {
+    if (idBefore.current === undefined && conversationId !== undefined) {
+      keepDraft(account, conversationId, typed.current);
+      keepDraft(account, undefined, "");
+    }
+    idBefore.current = conversationId;
+  }, [account, conversationId]);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [failure, setFailure] = useState<{
     readonly messageId: string;
@@ -460,7 +493,7 @@ export function ActiveChatScreen({
   ): Promise<string | null> => {
     setFailure(null);
     setIsTyping(true);
-
+    const unsent = onItsWay(account, conversationId, trimmed);
 
     try {
       let reply: string;
@@ -475,6 +508,7 @@ export function ActiveChatScreen({
         const result = await sendMessage({ input: trimmed, mode: "cbt" });
         reply = result.text;
       }
+      unsent.sent();
 
       // 600ms typing pause minimum (mockChatService already delays, but
       // onSendMessage override may not — keep the indicator visible briefly)
@@ -499,6 +533,7 @@ export function ActiveChatScreen({
       if (!isTalkingRef.current) announce(`Solace: ${reply}`);
       return reply;
     } catch (error) {
+      unsent.failed();
       // Only a positive counts here: an outage says nothing about the user.
       if (error instanceof SendMessageError && error.crisis) {
         reportServiceCrisis(trimmed, true);
@@ -526,16 +561,18 @@ export function ActiveChatScreen({
     void deliver(message.text, message.id, onRetryMessage ?? onSendMessage);
 
   const renderItem = useCallback(
-    ({ item }: { item: ChatMessage }) => (
+    ({ item, index }: { item: ChatMessage; index: number }) => (
       <MessageRow
         item={item}
+        isSequential={messages[index - 1]?.role === item.role}
+        showTime={(messages[index + 1]?.timestamp ?? Infinity) - item.timestamp > TIME_GAP_MS}
         onReactionToggle={handleReactionToggle}
         // The notice below has the button for the latest one.
         onRetry={isTyping || item.id === failure?.messageId ? undefined : (message) => resend.current(message)}
         onReport={onReportReply}
       />
     ),
-    [failure?.messageId, handleReactionToggle, isTyping, onReportReply],
+    [failure?.messageId, handleReactionToggle, isTyping, messages, onReportReply],
   );
 
   const session = describeSession(messages, crisisSeenAt(conversationId));
@@ -565,7 +602,7 @@ export function ActiveChatScreen({
         onType={(unsent) => {
           if (unsent) lookAtUnsent(unsent);
           setIsTalking(false);
-          setInputValue((typed) => joinWords(typed, unsent));
+          setInputValue(joinWords(typed.current, unsent));
         }}
       />
     );
@@ -580,13 +617,12 @@ export function ActiveChatScreen({
       <ChatHeader
         testID={`${testID}-header`}
         title="Solace"
-        status={statusLabel ?? "CBT mode · Online"}
+        status={statusLabel}
         onBack={onClose}
-        onPhonePress={onCrisisSupport ?? onPhonePress}
-        phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
+        onHelp={onCrisisSupport ?? onPhonePress}
         onFinish={session && onFinish ? () => onFinish(session) : undefined}
-        onMorePress={onMorePress}
-        moreAccessibilityLabel={moreLabel}
+        onDelete={onMorePress}
+        deleteLabel={moreLabel}
       />
 
       <KeyboardAvoidingView
@@ -596,7 +632,7 @@ export function ActiveChatScreen({
         {notice ? (
           <Text
             testID="chat-notice"
-            style={[styles.notice, { color: palette.warm[400] }]}
+            style={[styles.notice, { color: palette.warm[200] }]}
           >
             {notice}
           </Text>
@@ -715,7 +751,8 @@ export function ActiveChatScreen({
 const styles = StyleSheet.create({
   actionWrapper: {
     marginBottom: 4,
-    marginHorizontal: 16,
+    marginLeft: 40,
+    marginRight: 16,
     marginTop: 2,
   },
   container: {
@@ -766,10 +803,11 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
     marginBottom: 4,
-    marginHorizontal: 16,
+    marginLeft: 40,
+    marginRight: 16,
     marginTop: 4,
   },
-  report: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 44, minHeight: 44, minWidth: 44 },
+  report: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 40, minHeight: 44, minWidth: 44 },
   reportText: { fontFamily: "Inter_400Regular", fontSize: 13 },
   resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
   resendText: { fontFamily: "Inter_500Medium", fontSize: 14 },

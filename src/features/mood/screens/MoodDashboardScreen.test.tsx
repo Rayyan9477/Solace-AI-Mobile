@@ -141,10 +141,10 @@ describe("MoodDashboardScreen — truthfulness with no data", () => {
   });
 
   it("does not fabricate an average score with no entries", () => {
-    // The pill renders `Avg ${averageScore}` as one interpolated string, so
+    // The pill renders `Average ${averageScore}` as one interpolated string, so
     // querying the bare score is a false pass — assert on the rendered text.
     const { queryByText } = render(<MoodDashboardScreen {...baseProps} />);
-    expect(queryByText("Avg 3.8/5")).toBeNull();
+    expect(queryByText("Average 3.8/5")).toBeNull();
   });
 
   it("renders an empty weekly chart rather than seven invented bars", () => {
@@ -171,11 +171,10 @@ describe("MoodDashboardScreen", () => {
     expect(getByTestId("mood-dashboard-screen")).toBeTruthy();
   });
 
-  it("has a title, as a heading", () => {
-    const { getByText } = render(<MoodDashboardScreen {...baseProps} />);
-    const headline = getByText("Your mood");
-    expect(headline).toBeTruthy();
-    expect(headline.props.accessibilityRole).toBe("header");
+  it("says in its heading what the page is", () => {
+    const { getByRole, getByText } = render(<MoodDashboardScreen {...baseProps} />);
+    expect(getByRole("header", { name: "Your mood" })).toBeTruthy();
+    expect(getByText("This week")).toBeTruthy();
   });
 
   it("displays the calendar button with proper a11y", () => {

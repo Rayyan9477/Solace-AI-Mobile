@@ -84,15 +84,15 @@ describe("TopicSummaryCard", () => {
           items={defaultItems}
         />,
       );
-      // BracketLabel uppercases and brackets the text
-      expect(getByText("[ INSIGHT ]")).toBeTruthy();
+      // Plain words, as written.
+      expect(getByText("INSIGHT")).toBeTruthy();
     });
 
     it("does not render BracketLabel when bracket is absent", () => {
       const { queryByText } = renderWithTheme(
         <TopicSummaryCard topic="What we explored" items={defaultItems} />,
       );
-      expect(queryByText("[ INSIGHT ]")).toBeNull();
+      expect(queryByText("INSIGHT")).toBeNull();
     });
   });
 

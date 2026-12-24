@@ -1,13 +1,6 @@
 /**
- * CbtThoughtRecordScreen — prototype v4.2 #27 CBT 5-step flow (Sprint 8).
- *
- * Editorial header with bracket kicker + Fraunces italic headline, the
- * shared CbtStepper organism for 5 segments (Situation / Thought / Emotion /
- * Reframe / Action), an optional "Previous answer" GlassCard, a peach-
- * bordered HeroCard for the current step's textarea (and on step 2,
- * cognitive-distortion chips), and a primary "Next step" CTA at the bottom.
- *
- * Maps to `prototypes/screens/27-cbt.js`.
+ * A thought record in five steps (prototype 27): one question at a time, and
+ * what was answered just before.
  */
 
 import React from "react";
@@ -23,16 +16,12 @@ import {
 } from "react-native";
 
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { Button } from "@/shared/components/atoms/buttons/Button";
-import {
-  BracketLabel,
-  GlassCard,
-  HeroCard,
-} from "@/shared/components/primitives";
+import { GlassCard } from "@/shared/components/primitives";
 import { CbtStepper } from "@/shared/components/organisms/chat/CbtStepper";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
-import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
@@ -90,34 +79,28 @@ const STEP_FIELDS: readonly CbtField[] = [
 ];
 
 interface StepCopy {
-  bracket: string;
   prompt: string;
   placeholder: string;
 }
 
 const STEP_COPY: Record<CbtField, StepCopy> = {
   situation: {
-    bracket: "First → what's the situation?",
     prompt: "What's happening right now?",
     placeholder: "Describe the situation in a sentence or two…",
   },
   thought: {
-    bracket: "Now → what's the thought?",
     prompt: "What was running through your mind?",
     placeholder: "I'm going to mess this up and everyone will judge me…",
   },
   emotion: {
-    bracket: "Then → how do you feel?",
     prompt: "What emotion is showing up, and how strong is it?",
     placeholder: "Anxious (8/10), a little frustrated…",
   },
   reframe: {
-    bracket: "Reframe → a kinder lens",
     prompt: "If a friend felt this way, what would you tell them?",
     placeholder: "Even if I stumble, my team has my back…",
   },
   action: {
-    bracket: "Action → one small step",
     prompt: "What is one tiny thing you can do next?",
     placeholder: "Take three slow breaths before joining the call…",
   },
@@ -194,7 +177,6 @@ export function CbtThoughtRecordScreen({
   style,
 }: CbtThoughtRecordScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
-  useReducedMotion();
 
   const stepIdx = currentStep - 1;
   const currentField = STEP_FIELDS[stepIdx];
@@ -223,10 +205,6 @@ export function CbtThoughtRecordScreen({
     completed: i < stepIdx,
   }));
 
-  const peachBorder = `${palette.peach[300]}38`;
-  const inputBg = `${palette.warm[50]}0A`;
-  const inputBorder = `${palette.warm[50]}14`;
-
   const showDistortions = currentField === "thought";
 
   return (
@@ -235,83 +213,13 @@ export function CbtThoughtRecordScreen({
       backgroundColor={palette.midnight[950]}
       style={style as ViewStyle | undefined}
     >
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* Mini-header */}
-        <View style={styles.miniHeader}>
-          <TouchableOpacity
-            testID="back-button"
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={[
-              styles.iconButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-          >
-            <AppIcon name="chevron-left" size={18} color={palette.warm[100]} />
-          </TouchableOpacity>
-
-          <Text
-            testID="mini-header-title"
-            accessibilityRole="header"
-            style={[styles.miniHeaderText, { color: palette.warm[400] }]}
-          >
-            Thought record
-          </Text>
-
-          <Text
-            testID="step-counter"
-            style={[
-              styles.stepCounter,
-              {
-                color: palette.warm[500],
-                fontFamily: typography.fontFamily.mono,
-              },
-            ]}
-            accessibilityLabel={`Step ${currentStep} of 5`}
-          >
-            {`${currentStep} of 5`}
-          </Text>
-        </View>
-
-        {/* Editorial kicker + headline */}
-        <BracketLabel variant="aurora" style={styles.kicker}>
-          Ideas from CBT
-        </BracketLabel>
-
-        <Text
-          testID="headline"
-          {...SUBHEADING}
-          style={[
-            styles.headline,
-            {
-              color: palette.warm[50],
-              fontFamily: typography.fontFamily.display,
-            },
-          ]}
-        >
-          {"Let’s examine\n"}
-          <Text
-            style={[
-              styles.headlineItalic,
-              {
-                color: palette.warm[50],
-                fontFamily: typography.fontFamily.displayItalic,
-              },
-            ]}
-          >
-            that thought.
-          </Text>
-        </Text>
-
+      <PageHeader
+        testID="step"
+        title="Thought record"
+        subtitle={`Step ${currentStep} of 5`}
+        onBack={onBack}
+      />
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         {/* Stepper */}
         <View style={styles.stepperWrap}>
           <CbtStepper
@@ -323,100 +231,66 @@ export function CbtThoughtRecordScreen({
 
         {/* Previous answer card (only after step 1) */}
         {prevField && prevValue ? (
-          <GlassCard
-            testID="previous-answer-card"
-            radius={20}
-            style={styles.previousCard}
-          >
-            <View style={styles.previousInner}>
-              <AppIcon
-                name="rotate-ccw"
-                size={14}
-                color={palette.warm[500]}
-                accessibilityLabel="Previous step"
-              />
-              <View style={styles.previousText}>
-                <BracketLabel variant="muted">{prevLabel}</BracketLabel>
-                <Text
-                  style={[
-                    styles.previousValue,
-                    { color: palette.warm[200] },
-                  ]}
-                >
-                  {prevValue}
-                </Text>
-              </View>
-            </View>
+          <GlassCard testID="previous-answer-card" style={styles.previousCard}>
+            <Text style={[styles.previousLabel, { color: palette.warm[400], fontFamily: typography.fontFamily.sans }]}>
+              {prevLabel}
+            </Text>
+            <Text style={[styles.previousValue, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+              {prevValue}
+            </Text>
           </GlassCard>
         ) : null}
 
-        {/* Current question card */}
-        <HeroCard
-          testID="current-question-hero"
-          radius={20}
-          style={styles.questionHero}
+        <Text
+          testID="question-prompt"
+          {...SUBHEADING}
+          style={[styles.questionPrompt, { color: palette.warm[50], fontFamily: typography.fontFamily.display }]}
         >
-          <GlassCard
-            variant="strong"
-            radius={19}
-            style={[
-              styles.questionCard,
-              { borderColor: peachBorder },
-            ]}
-          >
-            <BracketLabel variant="peach">{copy.bracket}</BracketLabel>
+          {copy.prompt}
+        </Text>
 
-            <Text
-              testID="question-prompt"
-              style={[styles.questionPrompt, { color: palette.warm[50] }]}
-            >
-              {copy.prompt}
+        <TextInput
+          testID="thought-input"
+          accessibilityLabel={copy.prompt}
+          value={currentValue}
+          onChangeText={(value) => onTextChange(currentField, value)}
+          placeholder={copy.placeholder}
+          placeholderTextColor={palette.warm[500]}
+          multiline
+          textAlignVertical="top"
+          style={[
+            styles.textarea,
+            {
+              backgroundColor: palette.midnight[800],
+              borderColor: palette.midnight[600],
+              color: palette.warm[50],
+              fontFamily: typography.fontFamily.sans,
+            },
+          ]}
+        />
+
+        {showDistortions ? (
+          <View style={styles.distortionWrap}>
+            <Text style={[styles.previousValue, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+              Any of these feel familiar?
             </Text>
-
-            <TextInput
-              testID="thought-input"
-              accessibilityLabel={copy.prompt}
-              value={currentValue}
-              onChangeText={(value) => onTextChange(currentField, value)}
-              placeholder={copy.placeholder}
-              placeholderTextColor={palette.warm[400]}
-              multiline
-              textAlignVertical="top"
-              style={[
-                styles.textarea,
-                {
-                  backgroundColor: inputBg,
-                  borderColor: inputBorder,
-                  color: palette.warm[50],
-                },
-              ]}
-            />
-
-            {showDistortions ? (
-              <View style={styles.distortionWrap}>
-                <BracketLabel variant="muted">
-                  Any of these feel familiar?
-                </BracketLabel>
-
-                <View
-                  testID="distortion-chips"
-                  accessibilityRole="radiogroup"
-                  accessibilityLabel="Cognitive distortions"
-                  style={styles.distortionRow}
-                >
-                  {COGNITIVE_DISTORTIONS.map((label) => (
-                    <DistortionChip
-                      key={label}
-                      label={label}
-                      selected={selectedDistortions.includes(label)}
-                      onPress={() => onToggleDistortion(label)}
-                    />
-                  ))}
-                </View>
-              </View>
-            ) : null}
-          </GlassCard>
-        </HeroCard>
+            <View
+              testID="distortion-chips"
+              accessibilityRole="radiogroup"
+              accessibilityLabel="Cognitive distortions"
+              style={styles.distortionRow}
+            >
+              {COGNITIVE_DISTORTIONS.map((label) => (
+                <DistortionChip
+                  key={label}
+                  label={label}
+                  selected={selectedDistortions.includes(label)}
+                  onPress={() => onToggleDistortion(label)}
+                />
+              ))}
+            </View>
+          </View>
+        ) : null}
 
         {/* Bottom CTA */}
         <Button
@@ -429,14 +303,6 @@ export function CbtThoughtRecordScreen({
           accessibilityLabel={
             currentStep === 5 ? "Finish thought record" : "Next step"
           }
-          rightIcon={
-            <AppIcon
-              name="arrow-right"
-              size={16}
-              color={palette.midnight[950]}
-            />
-          }
-          style={styles.primaryButton}
         />
         {onDelete ? (
           <Button
@@ -457,105 +323,21 @@ export function CbtThoughtRecordScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  distortionRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 10,
-  },
-  distortionWrap: {
-    marginTop: 16,
-  },
-  headline: {
-    fontSize: 26,
-    fontWeight: "300",
-    lineHeight: 31,
-    marginBottom: 24,
-  },
-  headlineItalic: {
-    fontSize: 26,
-    fontStyle: "italic",
-    lineHeight: 31,
-  },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  kicker: {
-    marginBottom: 8,
-  },
-  miniHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 8,
-  },
-  miniHeaderText: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 14,
-  },
-  previousCard: {
-    marginBottom: 12,
-    padding: 14,
-  },
-  previousInner: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    gap: 12,
-  },
-  previousText: {
-    flex: 1,
-    gap: 4,
-  },
-  previousValue: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 4,
-  },
-  primaryButton: {
-    borderRadius: 24,
-    marginTop: 8,
-  },
-  questionCard: {
-    borderWidth: 1,
-    padding: 18,
-  },
-  questionHero: {
-    marginBottom: 16,
-  },
-  questionPrompt: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    lineHeight: 21,
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  scroll: {
-    paddingBottom: 40,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
-  stepCounter: {
-    fontSize: 13,
-    letterSpacing: 0.5,
-  },
-  stepperWrap: {
-    marginBottom: 18,
-    marginHorizontal: -16,
-  },
+  distortionRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  distortionWrap: { gap: 8 },
+  previousCard: { padding: 16 },
+  previousLabel: { fontSize: 13, lineHeight: 18 },
+  previousValue: { fontSize: 14, lineHeight: 20 },
+  questionPrompt: { fontSize: 22, lineHeight: 29 },
+  scroll: { gap: 16, paddingBottom: 40, paddingHorizontal: 20 },
+  stepperWrap: { marginHorizontal: -16 },
   textarea: {
-    borderRadius: 12,
+    borderRadius: shape.field,
     borderWidth: 1,
-    fontFamily: "Inter_400Regular",
     fontSize: 16,
-    lineHeight: 22,
-    minHeight: 96,
-    padding: 12,
+    lineHeight: 23,
+    minHeight: 120,
+    padding: 16,
   },
 });
 
@@ -565,8 +347,8 @@ const chipStyles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     justifyContent: "center",
-    minHeight: 36,
-    paddingHorizontal: 12,
+    minHeight: 44,
+    paddingHorizontal: 14,
     paddingVertical: 8,
   },
   label: {

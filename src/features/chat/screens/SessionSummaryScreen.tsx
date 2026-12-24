@@ -13,8 +13,6 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import {
-  BracketLabel,
-  ConcentricRings,
   GlassCard,
   IconTile,
   MOOD_LABELS,
@@ -22,6 +20,7 @@ import {
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
 
@@ -78,49 +77,14 @@ export function SessionSummaryScreen({
 
   return (
     <ScreenContainer testID="session-summary-screen" backgroundColor={palette.midnight[950]}>
+      <PageHeader
+        testID="summary"
+        title={hadCrisis ? "Before you go" : firstName ? `Take care, ${firstName}.` : "Take care."}
+        subtitle={when}
+        onBack={onBack}
+        leaveLabel="Back to the conversation"
+      />
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity
-          testID="back-button"
-          onPress={onBack}
-          accessibilityRole="button"
-          accessibilityLabel="Back to the conversation"
-          style={[
-            styles.back,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-        >
-          <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
-
-        {hadCrisis ? null : (
-          <View style={styles.hero} testID="check-hero" aria-hidden>
-            <ConcentricRings size={104} tint="sage" rings={3}>
-              <View
-                style={[
-                  styles.check,
-                  { backgroundColor: `${palette.sage[300]}26`, borderColor: `${palette.sage[300]}59` },
-                ]}
-              >
-                <AppIcon name="check" size={28} color={palette.sage[300]} />
-              </View>
-            </ConcentricRings>
-          </View>
-        )}
-
-        <View style={styles.center}>
-          <BracketLabel variant="muted">{when}</BracketLabel>
-        </View>
-        <Text
-          testID="summary-headline"
-          accessibilityRole="header"
-          style={[
-            styles.headline,
-            { color: palette.warm[50], fontFamily: fontFamily.displayRegular },
-          ]}
-        >
-          {hadCrisis ? "Before you go" : firstName ? `Take care, ${firstName}.` : "Take care."}
-        </Text>
-
         {hadCrisis ? (
           <Card testID="crisis-first">
             <Text style={[styles.body, text]}>
@@ -222,7 +186,7 @@ function Card({
   testID: string;
 }): React.ReactElement {
   return (
-    <GlassCard radius={20} testID={testID}>
+    <GlassCard testID={testID}>
       <View style={styles.card}>{children}</View>
     </GlassCard>
   );
@@ -243,7 +207,7 @@ function Row({ row }: { row: SummaryRow }): React.ReactElement {
         {label}
       </Text>
       {detail ? (
-        <Text style={{ color: palette.warm[400], fontFamily: typography.fontFamily.mono }}>
+        <Text style={{ color: palette.warm[400], fontFamily: typography.fontFamily.sans }}>
           {detail}
         </Text>
       ) : null}
@@ -268,31 +232,12 @@ function Row({ row }: { row: SummaryRow }): React.ReactElement {
 }
 
 const styles = StyleSheet.create({
-  back: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
   body: { fontSize: 16, lineHeight: 23 },
   card: { gap: 12, padding: 16 },
   cardTitle: { fontSize: 16, lineHeight: 22 },
-  center: { alignItems: "center" },
-  check: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 56,
-    justifyContent: "center",
-    width: 56,
-  },
-  headline: { fontSize: 30, lineHeight: 38, textAlign: "center" },
-  hero: { alignItems: "center" },
   link: { alignItems: "center", justifyContent: "center", minHeight: 44 },
   row: { alignItems: "center", flexDirection: "row", gap: 12, minHeight: 44 },
   rowLabel: { flex: 1, fontSize: 16, lineHeight: 22 },
-  scroll: { gap: 16, padding: 24 },
+  scroll: { gap: 12, paddingBottom: 24, paddingHorizontal: 20 },
   small: { fontSize: 14, lineHeight: 19 },
 });

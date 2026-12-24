@@ -35,18 +35,16 @@ import { JournalEntryDetailScreen } from "../../../features/journal/screens/Jour
 import { TextJournalComposerScreen } from "../../../features/journal/screens/TextJournalComposerScreen";
 import type {
   JournalEntry as ScreenJournalEntry,
-  JournalMoodHue,
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
-import { DEFAULT_PROMPTS, EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
+import { DEFAULT_PROMPTS } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { ConfirmDelete } from "../ConfirmDelete";
 import { MissingPage } from "../MissingPage";
-import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
@@ -247,26 +245,13 @@ function JournalDashboardScreenAdapter({
     );
   }
 
-  if (entries.length === 0) {
-    return (
-      <EmptyStateScreen
-        headerTitle="Journal"
-        onPromptPress={(prompt) =>
-          navigation.navigate("CreateJournalEntry", { prompt })
-        }
-        onCta={() => navigation.navigate("CreateJournalEntry")}
-        headerAction={<SupportButton navigation={navigation} />}
-        testID="journal-empty"
-      />
-    );
-  }
-
   const shown = entries.slice(0, shownCount);
 
   return (
     <JournalDashboardScreen
-      headerAction={<SupportButton navigation={navigation} />}
       entries={shown.map(toScreenEntry)}
+      prompts={DEFAULT_PROMPTS}
+      onPromptPress={(prompt) => navigation.navigate("CreateJournalEntry", { prompt })}
       entryCount={entries.length}
       streakDays={countStreak(entries.map((entry) => entry.createdAt))}
       moodTrend={toMoodTrend(entries)}
@@ -371,21 +356,26 @@ function JournalEntryDetailScreenAdapter({
 // Mappers
 // ---------------------------------------------------------------------------
 
-const HUE_BY_LEVEL: Record<number, JournalMoodHue> = {
-  1: "lavender",
-  2: "lavender",
-  3: "peach",
-  4: "sage",
-  5: "aurora",
-};
+/** "Today", "Yesterday", or the day in full words. */
+function dayInWords(time: number): string {
+  const short = formatDay(time);
+  if (short === "Today" || short === "Yesterday") return short;
+  const date = new Date(time);
+  return date.toLocaleDateString([], {
+    day: "numeric",
+    month: "long",
+    weekday: "long",
+    ...(date.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }),
+  });
+}
 
 function toScreenEntry(entry: JournalEntry): ScreenJournalEntry {
   const { moodLevel } = entry;
   return {
     id: entry.id,
-    date: formatDay(entry.createdAt),
+    date: dayInWords(entry.createdAt),
     mood: moodLevel ? MOOD_LABELS[moodLevel] : undefined,
-    moodHue: (moodLevel && HUE_BY_LEVEL[moodLevel]) || "aurora",
+    moodLevel,
     title: entry.title ?? "Untitled",
     preview: entry.body.slice(0, 120),
   };
@@ -396,7 +386,7 @@ function toDetailEntry(entry: JournalEntry): DetailJournalEntry {
   const wordCount = entry.body.trim().split(/\s+/).filter(Boolean).length;
   return {
     id: entry.id,
-    date: formatDay(date),
+    date: dayInWords(entry.createdAt),
     time: date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     moodLevel: entry.moodLevel,
     moodLabel: entry.moodLevel ? MOOD_LABELS[entry.moodLevel] : undefined,

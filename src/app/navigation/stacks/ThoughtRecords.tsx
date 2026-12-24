@@ -7,10 +7,10 @@ import {
   CbtThoughtRecordScreen,
   type CbtStepIndex,
 } from "../../../features/chat/screens/CbtThoughtRecordScreen";
-import { Button } from "../../../shared/components/atoms/buttons/Button";
-import { AppIcon } from "../../../shared/components/atoms/display/AppIcon";
+import { MAIN_ACTION_SPACE, MainAction } from "../../../shared/components/atoms/buttons/MainAction";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
-import { BracketLabel, GlassCard } from "../../../shared/components/primitives";
+import { GlassCard } from "../../../shared/components/primitives";
+import { PageHeader } from "../../../shared/layout/PageHeader";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { ThoughtRecordContent } from "../../../shared/data/repositories/ThoughtRecordRepository";
 import { useTheme } from "../../../shared/theme/useTheme";
@@ -54,40 +54,16 @@ export function ThoughtRecordsRoute({
   const { palette, typography } = useTheme();
   const records = useStoredData(({ thoughts }) => thoughts.list());
   if (!records) return <ScreenSkeleton testID="thought-records-skeleton" />;
-  const muted = { color: palette.warm[400], fontFamily: typography.fontFamily.sans };
+  const muted = [styles.text, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }];
 
   return (
     <ScreenContainer testID="thought-records-screen">
+      <PageHeader
+        title="Thought records"
+        subtitle="Look at one hard moment, step by step. Kept on this device."
+        onBack={() => navigation.navigate("ChatsList", undefined, { pop: true })}
+      />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <TouchableOpacity
-          testID="back-button"
-          onPress={() => navigation.navigate("ChatsList", undefined, { pop: true })}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          style={[styles.back, { backgroundColor: palette.midnight[800] }]}
-        >
-          <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
-        <BracketLabel variant="aurora">Ideas from CBT</BracketLabel>
-        <Text
-          accessibilityRole="header"
-          style={[
-            styles.title,
-            { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-          ]}
-        >
-          Thought records
-        </Text>
-        <Text style={muted}>
-          Take one hard moment and look at it step by step. Kept on this device.
-        </Text>
-        <Button
-          testID="new-record-button"
-          label="New record"
-          fullWidth
-          onPress={() => navigation.navigate("CbtThoughtRecord", {})}
-          style={styles.newRecord}
-        />
         {records.length === 0 ? (
           <Text testID="no-records" style={muted}>
             Nothing here yet. A record takes about five minutes.
@@ -100,13 +76,13 @@ export function ThoughtRecordsRoute({
             onPress={() => navigation.navigate("CbtThoughtRecord", { recordId: record.id })}
             accessibilityRole="button"
           >
-            <GlassCard radius={20} style={styles.card}>
-              <BracketLabel variant="muted">
+            <GlassCard style={styles.card}>
+              <Text style={[styles.date, { color: palette.warm[400], fontFamily: typography.fontFamily.sans }]}>
                 {formatDay(record.createdAt)}
-              </BracketLabel>
+              </Text>
               <Text
                 numberOfLines={2}
-                style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}
+                style={[styles.text, { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }]}
               >
                 {record.situation}
               </Text>
@@ -117,6 +93,12 @@ export function ThoughtRecordsRoute({
           </TouchableOpacity>
         ))}
       </ScrollView>
+      <MainAction
+        testID="new-record-button"
+        icon="plus"
+        label="New record"
+        onPress={() => navigation.navigate("CbtThoughtRecord", {})}
+      />
     </ScreenContainer>
   );
 }
@@ -246,16 +228,8 @@ export function ThoughtRecordRoute({
 }
 
 const styles = StyleSheet.create({
-  back: {
-    alignItems: "center",
-    borderRadius: 999,
-    height: 44,
-    justifyContent: "center",
-    marginBottom: 20,
-    width: 44,
-  },
-  card: { marginBottom: 12, padding: 16 },
-  newRecord: { marginVertical: 20 },
-  scroll: { padding: 24 },
-  title: { fontSize: 30, lineHeight: 36, marginVertical: 4 },
+  card: { gap: 4, padding: 16 },
+  date: { fontSize: 13, lineHeight: 18 },
+  scroll: { gap: 12, paddingBottom: MAIN_ACTION_SPACE, paddingHorizontal: 20 },
+  text: { fontSize: 16, lineHeight: 23 },
 });

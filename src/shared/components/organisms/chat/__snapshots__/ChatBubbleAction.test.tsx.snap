@@ -42,20 +42,11 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
     style={
       [
         {
-          "borderWidth": 1,
-          "elevation": 12,
           "overflow": "hidden",
           "position": "relative",
-          "shadowColor": "#6B8FFF",
-          "shadowOffset": {
-            "height": 16,
-            "width": 0,
-          },
-          "shadowOpacity": 0.28,
-          "shadowRadius": 32,
         },
         {
-          "borderColor": "rgba(107, 143, 255, 0.2)",
+          "backgroundColor": "#161D3D",
           "borderRadius": 16,
         },
         {},
@@ -63,28 +54,10 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
     }
   >
     <View
-      intensity={28}
-      style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "borderRadius": 16,
-          },
-        ]
-      }
-      tint="dark"
-    />
-    <View
       colors={
         [
-          "rgba(107, 143, 255, 0.1)",
-          "rgba(22, 29, 61, 0.78)",
+          "rgba(107, 143, 255, 0.3)",
+          "#161D3D00",
         ]
       }
       end={
@@ -192,8 +165,8 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
               [
                 {
                   "fontFamily": "Fraunces_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
+                  "fontSize": 15,
+                  "lineHeight": 20,
                 },
                 {
                   "color": "#F5F1EA",
@@ -209,8 +182,8 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 12,
-                  "lineHeight": 16,
+                  "fontSize": 13,
+                  "lineHeight": 18,
                   "marginTop": 2,
                 },
                 {
@@ -241,8 +214,8 @@ exports[`ChatBubbleAction renders a stable snapshot with all props 1`] = `
               [
                 {
                   "fontFamily": "Inter_600SemiBold",
-                  "fontSize": 12,
-                  "lineHeight": 16,
+                  "fontSize": 13,
+                  "lineHeight": 18,
                 },
                 {
                   "color": "#040818",
@@ -301,20 +274,11 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
     style={
       [
         {
-          "borderWidth": 1,
-          "elevation": 12,
           "overflow": "hidden",
           "position": "relative",
-          "shadowColor": "#6B8FFF",
-          "shadowOffset": {
-            "height": 16,
-            "width": 0,
-          },
-          "shadowOpacity": 0.28,
-          "shadowRadius": 32,
         },
         {
-          "borderColor": "rgba(107, 143, 255, 0.2)",
+          "backgroundColor": "#161D3D",
           "borderRadius": 16,
         },
         {},
@@ -322,28 +286,10 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
     }
   >
     <View
-      intensity={28}
-      style={
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "borderRadius": 16,
-          },
-        ]
-      }
-      tint="dark"
-    />
-    <View
       colors={
         [
-          "rgba(107, 143, 255, 0.1)",
-          "rgba(22, 29, 61, 0.78)",
+          "rgba(107, 143, 255, 0.3)",
+          "#161D3D00",
         ]
       }
       end={
@@ -451,8 +397,8 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
               [
                 {
                   "fontFamily": "Fraunces_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
+                  "fontSize": 15,
+                  "lineHeight": 20,
                 },
                 {
                   "color": "#F5F1EA",
@@ -482,8 +428,8 @@ exports[`ChatBubbleAction renders a stable snapshot with defaults 1`] = `
               [
                 {
                   "fontFamily": "Inter_600SemiBold",
-                  "fontSize": 12,
-                  "lineHeight": 16,
+                  "fontSize": 13,
+                  "lineHeight": 18,
                 },
                 {
                   "color": "#040818",

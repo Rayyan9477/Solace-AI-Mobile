@@ -1,49 +1,36 @@
 /**
- * ChatHeader — top navigation header for screen 07 AI Chat (prototype v4.2).
- *
- * Displays the Solace avatar (with AvatarRing), session title + status, and
- * back/phone/more action buttons. The title is the heading of the page; the
- * start of the chat screen to screen readers.
- *
- * @task Sprint 5: Chat organisms — ChatHeader
+ * The top of a conversation (prototype 07): the way back, who is answering, help,
+ * and behind "More" what is done seldom.
  */
 
-import React from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
-  StyleSheet,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from "react-native";
 
+import { RoundButton } from "@/shared/layout/PageHeader";
+import { HelpButton, HelpContext } from "@/shared/layout/Help";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
-import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
-import { AvatarRing } from "@/shared/components/primitives";
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
 export interface ChatHeaderProps {
-  /** Null/undefined → sage gradient ring with sparkles placeholder. */
-  avatarUri?: string | null;
   /** Screen title. Defaults to "Solace". */
   title?: string;
-  /** Status line. Defaults to "CBT mode · Online". */
+  /** One line under it. Say truthfully what is answering. */
   status?: string;
   /** Left out when there is nothing to go back to. */
   onBack?: () => void;
-  onPhonePress?: () => void;
-  /** Defaults to "Start phone call". */
-  phoneAccessibilityLabel?: string;
+  /** Opens help. */
+  onHelp?: () => void;
   /** Ends the talk. Left out while there is nothing to end. */
   onFinish?: () => void;
-  onMorePress?: () => void;
-  moreAccessibilityLabel?: string;
+  /** Deletes the conversation, or takes it off the list. */
+  onDelete?: () => void;
+  /** What `onDelete` does, in words. */
+  deleteLabel?: string;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -53,129 +40,75 @@ export interface ChatHeaderProps {
 // ---------------------------------------------------------------------------
 
 export function ChatHeader({
-  avatarUri,
   title = "Solace",
-  status = "CBT mode · Online",
+  status = "AI companion",
   onBack,
-  onPhonePress,
-  phoneAccessibilityLabel = "Start phone call",
+  onHelp,
   onFinish,
-  onMorePress,
-  moreAccessibilityLabel = "More options",
-  testID,
+  onDelete,
+  deleteLabel = "Delete this conversation",
+  testID = "chat-header",
   style,
 }: ChatHeaderProps): React.ReactElement {
-  const { palette } = useTheme();
-  // useReducedMotion consumed so consumers know the component respects it;
-  // this component has no animation, but the hook is required per spec.
-  useReducedMotion();
+  const { palette, typography } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const choice = (label: string, id: string, onPress: () => void, color: string) => (
+    <TouchableOpacity
+      testID={`${testID}-${id}`}
+      onPress={() => {
+        setIsOpen(false);
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[styles.pill, { backgroundColor: palette.midnight[700] }]}
+    >
+      <Text style={[styles.pillText, { color, fontFamily: typography.fontFamily.sansMedium }]}>{label}</Text>
+    </TouchableOpacity>
+  );
 
   return (
-    <View
-      testID={testID}
-      style={[
-        styles.container,
-        { borderBottomColor: palette.midnight[700] },
-        style,
-      ]}
-    >
-      {/* Back button */}
-      {onBack ? (
-      <TouchableOpacity
-        testID={testID ? `${testID}-back` : undefined}
-        style={styles.iconButton}
-        onPress={onBack}
-        accessibilityRole="button"
-        accessibilityLabel="Go back"
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-      >
-        <AppIcon name="chevron-left" size={24} color={palette.warm[50]} />
-      </TouchableOpacity>
-      ) : null}
-
-      {/* Avatar + identity block */}
-      <View style={styles.identity}>
-        <AvatarRing size={36} ringWidth={2} glow={false} variant="sage-aurora-peach">
-          {avatarUri ? (
-            <Image
-              source={{ uri: avatarUri }}
-              style={styles.avatarImage}
-              accessibilityElementsHidden
-            />
-          ) : (
-            <View
-              style={[
-                styles.avatarFallback,
-                { backgroundColor: palette.sage[300] },
-              ]}
-            >
-              <AppIcon name="sparkles" size={16} color={palette.midnight[950]} />
-            </View>
-          )}
-        </AvatarRing>
-
-        <View style={styles.textBlock}>
+    <View testID={testID} style={[styles.container, style]}>
+      <View style={styles.bar}>
+        {onBack ? (
+          <RoundButton icon="arrow-left" label="Back" onPress={onBack} testID={`${testID}-back`} />
+        ) : null}
+        <View style={styles.identity}>
           <Text
             accessibilityRole="header"
-            style={[
-              styles.title,
-              { color: palette.warm[50] },
-            ]}
-            numberOfLines={1}
+            style={[styles.title, { color: palette.warm[50], fontFamily: typography.fontFamily.display }]}
           >
             {title}
           </Text>
-          <Text
-            style={[
-              styles.status,
-              { color: palette.sage[300] },
-            ]}
-            numberOfLines={2}
-          >
+          <Text style={[styles.status, { color: palette.sage[300], fontFamily: typography.fontFamily.sans }]}>
             {status}
           </Text>
         </View>
-      </View>
-
-      {/* Right actions */}
-      <View style={styles.actions}>
-        {onFinish ? (
+        <HelpContext.Provider value={onHelp ?? null}>
+          <HelpButton />
+        </HelpContext.Provider>
+        {onFinish || onDelete ? (
           <TouchableOpacity
-            testID={testID ? `${testID}-finish` : undefined}
-            style={styles.finish}
-            onPress={onFinish}
+            testID={`${testID}-more`}
+            onPress={() => setIsOpen(!isOpen)}
             accessibilityRole="button"
-            accessibilityLabel="Finish this conversation"
+            accessibilityLabel="More"
+            {...a11yState({ expanded: isOpen }, "button")}
+            style={[styles.pill, { backgroundColor: palette.midnight[700] }]}
           >
-            <Text style={[styles.finishText, { color: palette.sage[300] }]}>Finish</Text>
+            <Text style={[styles.pillText, { color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }]}>
+              More
+            </Text>
           </TouchableOpacity>
         ) : null}
-        {onPhonePress && (
-          <TouchableOpacity
-            testID={testID ? `${testID}-phone` : undefined}
-            style={styles.iconButton}
-            onPress={onPhonePress}
-            accessibilityRole="button"
-            accessibilityLabel={phoneAccessibilityLabel}
-            hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-          >
-            <AppIcon name="phone" size={22} color={palette.warm[100]} />
-          </TouchableOpacity>
-        )}
-
-        {onMorePress && (
-          <TouchableOpacity
-            testID={testID ? `${testID}-more` : undefined}
-            style={styles.iconButton}
-            onPress={onMorePress}
-            accessibilityRole="button"
-            accessibilityLabel={moreAccessibilityLabel}
-            hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-          >
-            <AppIcon name="trash-2" size={22} color={palette.warm[100]} />
-          </TouchableOpacity>
-        )}
       </View>
+      {isOpen ? (
+        <View testID={`${testID}-menu`} style={styles.menu}>
+          {onFinish ? choice("Finish this conversation", "finish", onFinish, palette.sage[300]) : null}
+          {onDelete ? choice(deleteLabel, "delete", onDelete, palette.peach[300]) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -185,60 +118,20 @@ export function ChatHeader({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
-  actions: {
+  bar: { alignItems: "center", flexDirection: "row", gap: 8, minHeight: 44 },
+  container: { gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  identity: { flex: 1, paddingLeft: 4 },
+  menu: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end" },
+  pill: {
     alignItems: "center",
-    flexDirection: "row",
-    marginLeft: "auto",
-  },
-  avatarFallback: {
-    alignItems: "center",
-    borderRadius: 999,
-    height: 32,
+    borderRadius: shape.pill,
     justifyContent: "center",
-    width: 32,
+    minHeight: 44,
+    paddingHorizontal: 14,
   },
-  avatarImage: {
-    borderRadius: 999,
-    height: 32,
-    width: 32,
-  },
-  container: {
-    alignItems: "center",
-    borderBottomWidth: 1,
-    flexDirection: "row",
-    height: 64,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  finish: { justifyContent: "center", minHeight: 44, paddingHorizontal: 8 },
-  finishText: { fontFamily: "Inter_500Medium", fontSize: 15 },
-  iconButton: {
-    alignItems: "center",
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  identity: {
-    alignItems: "center",
-    flexDirection: "row",
-    flex: 1,
-    gap: 10,
-    marginLeft: 4,
-  },
-  status: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  textBlock: {
-    flex: 1,
-    justifyContent: "center",
-  },
-  title: {
-    fontFamily: "Fraunces_500Medium",
-    fontSize: 16,
-    lineHeight: 22,
-  },
+  pillText: { fontSize: 14, lineHeight: 20 },
+  status: { fontSize: 13, lineHeight: 18 },
+  title: { fontSize: 20, lineHeight: 26 },
 });
 
 export default ChatHeader;

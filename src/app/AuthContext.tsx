@@ -28,6 +28,7 @@ import {
   type NewAccount,
 } from "../shared/services/backend";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
+import { draftsBelongTo, forgetDrafts } from "../features/chat/drafts";
 import { describeServiceFailure, type ActionResult } from "./accountActions";
 
 const AUTH_STORAGE_KEY = "@solace/auth_state";
@@ -256,6 +257,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       setAuthState(DEFAULT_AUTH_STATE);
       setSessionExpired(reason === "expired");
       setSessionNotice(reason === "expired" ? null : "You signed out in another tab.");
+      if (reason !== "expired") forgetDrafts();
     });
     void (async () => {
       const restored = await backend.auth.restore();
@@ -267,6 +269,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         : [false, false];
       if (cancelled) return;
       if (restored) {
+        draftsBelongTo(restored.id);
         setUser(restored);
         setAuthState({
           hasCompletedOnboarding: onboarded,
@@ -336,6 +339,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         ),
       ]);
       setHasFreshPassword(true);
+      draftsBelongTo(signedIn.id);
       setUser(signedIn);
       setSessionExpired(false);
       setSessionNotice(null);
@@ -479,6 +483,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       return { message: describePasswordFailure(error), ok: false };
     }
     const isErased = await eraseLocal();
+    forgetDrafts();
     if (current) {
       await Promise.all([
         forgetOnThisDevice(current.id),
@@ -500,6 +505,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     setHasFreshPassword(false);
     setSignUpName(null);
     setSessionNotice(null);
+    forgetDrafts();
     if (backend.mode !== "remote") {
       void persistState(DEFAULT_AUTH_STATE);
       return;
