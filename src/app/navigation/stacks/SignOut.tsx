@@ -51,7 +51,7 @@ export function useSignOut(): { ask: () => void; dialog: React.ReactElement } {
             },
           ]}
         >
-          <Text style={{ color: palette.warm[200], lineHeight: 22 }}>
+          <Text style={{ color: palette.warm[200], fontSize: 16, lineHeight: 24 }}>
             What you wrote and logged stays {place}, for when you come back. If other people use it
             too, erase it. It can&apos;t be brought back then, because there is no other copy.
           </Text>

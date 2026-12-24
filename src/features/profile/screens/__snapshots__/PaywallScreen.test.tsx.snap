@@ -303,18 +303,16 @@ exports[`PaywallScreen matches snapshot 1`] = `
           </View>
         </View>
         <Text
-          accessibilityLabel="SOLACE PLUS"
           accessibilityRole="text"
           style={
             [
               {
-                "fontSize": 11,
-                "lineHeight": 12,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#8AA3FF",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
+                "fontFamily": "Inter_500Medium",
               },
               {
                 "marginTop": 16,
@@ -323,7 +321,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ SOLACE PLUS ]
+          SOLACE PLUS
         </Text>
         <Text
           accessibilityRole="header"
@@ -750,18 +748,16 @@ exports[`PaywallScreen matches snapshot 1`] = `
               }
             >
               <Text
-                accessibilityLabel="ANNUAL"
                 accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
+                      "fontSize": 15,
+                      "lineHeight": 21,
                     },
                     {
                       "color": "#9BC4B0",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
+                      "fontFamily": "Inter_500Medium",
                     },
                     {
                       "marginBottom": 4,
@@ -769,7 +765,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
                   ]
                 }
               >
-                [ ANNUAL ]
+                ANNUAL
               </Text>
               <Text
                 style={
@@ -946,18 +942,16 @@ exports[`PaywallScreen matches snapshot 1`] = `
               }
             >
               <Text
-                accessibilityLabel="MONTHLY"
                 accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
+                      "fontSize": 15,
+                      "lineHeight": 21,
                     },
                     {
-                      "color": "#7C8AA6",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
+                      "color": "#8B95A8",
+                      "fontFamily": "Inter_500Medium",
                     },
                     {
                       "marginBottom": 4,
@@ -965,7 +959,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
                   ]
                 }
               >
-                [ MONTHLY ]
+                MONTHLY
               </Text>
               <Text
                 style={

@@ -50,10 +50,10 @@ describe("PaywallScreen", () => {
     expect(tree.toJSON()).toMatchSnapshot();
   });
 
-  // 3. Bracket "SOLACE PLUS" present
-  it('renders the "[ SOLACE PLUS ]" bracket label', () => {
+  // 3. The name of the plan
+  it("renders the name of the plan", () => {
     const { getByText } = renderScreen();
-    expect(getByText("[ SOLACE PLUS ]")).toBeTruthy();
+    expect(getByText("SOLACE PLUS")).toBeTruthy();
   });
 
   // 4. Title "Your fullest practice" present
@@ -226,7 +226,7 @@ describe("PaywallScreen", () => {
       { id: "annual" as const, bracket: "YEARLY", price: "$39.99/year" },
     ];
     const { getByText, queryByTestId } = renderScreen({ plans: customPlans });
-    expect(getByText("[ YEARLY ]")).toBeTruthy();
+    expect(getByText("YEARLY")).toBeTruthy();
     expect(queryByTestId("plan-card-monthly")).toBeNull();
   });
 
