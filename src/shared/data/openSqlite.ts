@@ -7,3 +7,6 @@ export async function openSqlite(name: string): Promise<SQLiteDatabase> {
   await db.execAsync("PRAGMA secure_delete = ON");
   return db;
 }
+
+/** Browsers download their database engine; here it is part of the app. */
+export function startEngineDownload(): void {}

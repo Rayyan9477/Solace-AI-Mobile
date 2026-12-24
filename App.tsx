@@ -29,6 +29,7 @@ import { LockProvider } from "./src/app/LockProvider";
 import { CrashBoundary } from "./src/app/CrashScreen";
 import { AuthProvider, useAuth } from "./src/app/AuthContext";
 import { RepositoryProvider } from "./src/app/providers/RepositoryProvider";
+import { startEngineDownload } from "./src/shared/data/openSqlite";
 import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
 import { documentTitle } from "./src/app/navigation/documentTitle";
@@ -40,6 +41,8 @@ import { logSilentFailure } from "./src/shared/utils/logSilentFailure";
 
 startErrorReports();
 forgetHandedOver();
+// Nothing of the diary can be shown before this has arrived.
+startEngineDownload();
 
 // Keep the splash visible until fonts resolve so headlines never flash in the
 // system fallback face.
