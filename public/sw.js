@@ -14,14 +14,20 @@ const PAGE = "/index.html";
 /** A connection that hangs is worse than none. */
 const PAGE_TIMEOUT_MS = 4000;
 
+/**
+ * A file with a hash in its name never changes: the copy the browser has just
+ * downloaded for the page will do, and a first visit does not load everything
+ * twice. The others are asked for past the browser's cache, which may still
+ * have the last version.
+ */
+const toKeep = (file) =>
+  /^\/(_expo\/static|assets)\//.test(file) ? file : new Request(file, { cache: "reload" });
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      // Past the browser's own cache, which may still have the last version.
-      .then((cache) =>
-        cache.addAll(FILES.map((file) => new Request(file, { cache: "reload" }))),
-      )
+      .then((cache) => cache.addAll(FILES.map(toKeep)))
       .then(() => self.skipWaiting()),
   );
 });

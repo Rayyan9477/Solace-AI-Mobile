@@ -52,3 +52,33 @@ it("asks the network also in browsers that cannot limit the wait", async () => {
   const page = { ok: true, type: "basic" };
   await expect(open(page, {})).resolves.toBe(page);
 });
+
+// A first visit on a slow line: what has a hash in its name is not loaded twice.
+it("takes files with a hash in their name from the browser's cache", async () => {
+  const listeners: Record<string, (event: object) => void> = {};
+  let asked: unknown[] = [];
+  const source = SOURCE.replace('["__FILES__"]', '["/index.html", "/manifest.json", "/_expo/static/a.js", "/assets/b.wasm"]');
+  vm.runInNewContext(source, {
+    Request: class {
+      constructor(
+        readonly url: string,
+        readonly options: object,
+      ) {}
+    },
+    caches: { open: async () => ({ addAll: async (files: unknown[]) => void (asked = files) }) },
+    self: {
+      addEventListener: (name: string, listener: (event: object) => void) => {
+        listeners[name] = listener;
+      },
+      skipWaiting: () => undefined,
+    },
+  });
+  await new Promise((resolve) => listeners.install!({ waitUntil: resolve }));
+  await new Promise((resolve) => setImmediate(resolve));
+  expect(JSON.parse(JSON.stringify(asked))).toEqual([
+    { options: { cache: "reload" }, url: "/index.html" },
+    { options: { cache: "reload" }, url: "/manifest.json" },
+    "/_expo/static/a.js",
+    "/assets/b.wasm",
+  ]);
+});
