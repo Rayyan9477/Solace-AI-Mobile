@@ -7,8 +7,8 @@
  */
 const { defineConfig } = require("@playwright/test");
 
-const PORT = 8091;
-const ACCOUNTS_PORT = 8092;
+const PORT = Number(process.env.WEB_TEST_PORT ?? 8091);
+const ACCOUNTS_PORT = PORT + 1;
 const ACCOUNTS = "**/accounts.spec.ts";
 const at = (name, width, height) => ({
   name,
