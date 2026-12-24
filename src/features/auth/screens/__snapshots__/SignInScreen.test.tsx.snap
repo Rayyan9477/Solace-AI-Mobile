@@ -557,7 +557,7 @@ exports[`renders and matches snapshot 1`] = `
           </View>
           <View
             accessibilityHint="Enter your email address and password to enable sign in"
-            accessibilityLabel="Sign In"
+            accessibilityLabel="Sign in"
             accessibilityRole="button"
             accessibilityState={
               {
@@ -653,12 +653,12 @@ exports[`renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                Sign In
+                Sign in
               </Text>
             </View>
           </View>
           <View
-            accessibilityLabel="Don't have an account? Sign Up"
+            accessibilityLabel="Don't have an account? Sign up"
             accessibilityRole="link"
             accessibilityState={
               {
@@ -734,7 +734,7 @@ exports[`renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                Sign Up.
+                Sign up
               </Text>
             </Text>
           </View>

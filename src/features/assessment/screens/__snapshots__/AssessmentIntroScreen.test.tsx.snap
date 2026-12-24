@@ -100,7 +100,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
         <Text />
       </View>
       <Text
-        accessibilityLabel="ASSESSMENT"
+        accessibilityLabel="HOW YOU ARE DOING"
         accessibilityRole="text"
         style={
           [
@@ -119,7 +119,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
           ]
         }
       >
-        [ ASSESSMENT ]
+        [ HOW YOU ARE DOING ]
       </Text>
       <View
         style={
@@ -151,11 +151,9 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
           }
         >
           <View
-            accessibilityElementsHidden={false}
-            accessibilityLabel="Assessment shield"
-            accessibilityRole="image"
-            aria-hidden={false}
-            importantForAccessibility="yes"
+            accessibilityElementsHidden={true}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
             style={
               [
                 {
@@ -174,7 +172,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             <Text />
           </View>
           <Text
-            accessibilityLabel="5 QUESTIONS · CONFIDENTIAL · OPTIONAL"
+            accessibilityLabel="5 QUESTIONS · ALL OPTIONAL"
             accessibilityRole="text"
             style={
               [
@@ -194,7 +192,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            [ 5 QUESTIONS · CONFIDENTIAL · OPTIONAL ]
+            [ 5 QUESTIONS · ALL OPTIONAL ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -244,7 +242,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            A short check-in to help Solace personalize your experience. There are no wrong answers.
+            A few questions about how things are for you. There are no wrong answers.
           </Text>
           <View
             style={
@@ -373,7 +371,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                Confidential
+                Stays on this device
               </Text>
             </View>
             <View
@@ -449,7 +447,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
       }
     >
       <View
-        accessibilityLabel="Begin mental health assessment"
+        accessibilityLabel="Begin the five questions"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -540,12 +538,12 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            Begin assessment
+            Begin
           </Text>
         </View>
       </View>
       <View
-        accessibilityLabel="Skip assessment for now"
+        accessibilityLabel="Skip the questions for now"
         accessibilityRole="button"
         accessibilityState={
           {

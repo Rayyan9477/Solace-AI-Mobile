@@ -537,7 +537,7 @@ exports[`renders and matches snapshot 1`] = `
           }
         />
         <View
-          accessibilityLabel="Get Started"
+          accessibilityLabel="Get started"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -628,12 +628,12 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              Get Started →
+              Get started →
             </Text>
           </View>
         </View>
         <View
-          accessibilityLabel="Already have an account? Sign In"
+          accessibilityLabel="Already have an account? Sign in"
           accessibilityRole="link"
           accessibilityState={
             {
@@ -709,7 +709,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              Sign In.
+              Sign in
             </Text>
           </Text>
         </View>

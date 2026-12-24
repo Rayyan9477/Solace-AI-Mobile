@@ -161,7 +161,7 @@ function CheckInbox({
         setSubmitting(false);
         setMessage(
           result.ok
-            ? { isError: false, text: "Sent again. Please check your spam folder too." }
+            ? { isError: false, text: "If this address still needs confirming, another email is on its way." }
             : { isError: true, text: result.message },
         );
       }}

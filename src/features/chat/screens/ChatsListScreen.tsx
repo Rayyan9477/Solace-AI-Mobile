@@ -243,7 +243,7 @@ export function ChatsListScreen({
                 },
               ]}
             >
-              Your sessions
+              Your conversations
             </Text>
           </View>
 

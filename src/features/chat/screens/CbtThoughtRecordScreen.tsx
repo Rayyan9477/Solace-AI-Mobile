@@ -285,7 +285,7 @@ export function CbtThoughtRecordScreen({
 
         {/* Editorial kicker + headline */}
         <BracketLabel variant="aurora" style={styles.kicker}>
-          Cognitive behavioral therapy
+          Ideas from CBT
         </BracketLabel>
 
         <Text

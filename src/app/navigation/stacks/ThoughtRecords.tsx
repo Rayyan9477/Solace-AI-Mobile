@@ -68,7 +68,7 @@ export function ThoughtRecordsRoute({
         >
           <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
         </TouchableOpacity>
-        <BracketLabel variant="aurora">Cognitive behavioral therapy</BracketLabel>
+        <BracketLabel variant="aurora">Ideas from CBT</BracketLabel>
         <Text
           accessibilityRole="header"
           style={[

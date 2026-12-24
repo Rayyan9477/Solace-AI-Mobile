@@ -46,7 +46,7 @@ const GUIDANCE: Readonly<Record<string, readonly string[]>> = {
     "Now, if it feels all right, turn the same words to yourself.",
     "May I be safe. May I be well. May I have some ease today.",
     "If that is hard, imagine a friend saying it to you.",
-    "Now someone you hardly know. A neighbour, someone in a shop.",
+    "Now someone you hardly know. A neighbor, someone in a shop.",
     "May you be safe. May you be well.",
     "Let it widen, to anyone who is having a hard day.",
     "Come back to your own breath.",

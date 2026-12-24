@@ -43,14 +43,14 @@ describe("AssessmentIntroScreen", () => {
     expect(getByTestId("meta-chip-optional")).toBeTruthy();
   });
 
-  // 4. Bracket "[ ASSESSMENT ]" present
-  it("displays the ASSESSMENT bracket label", () => {
+  // 4. Bracket label, called what Home calls it
+  it("says what the questions are about", () => {
     const { getByText } = render(<AssessmentIntroScreen {...defaultProps} />);
-    expect(getByText(/\[\s*ASSESSMENT\s*\]/i)).toBeTruthy();
+    expect(getByText(/\[\s*HOW YOU ARE DOING\s*\]/i)).toBeTruthy();
   });
 
   // 5. Begin button calls onStart
-  it("calls onStart when Begin assessment button is pressed", () => {
+  it("calls onStart when the Begin button is pressed", () => {
     const { getByTestId } = render(<AssessmentIntroScreen {...defaultProps} />);
     fireEvent.press(getByTestId("begin-button"));
     expect(mockOnStart).toHaveBeenCalledTimes(1);
@@ -74,7 +74,7 @@ describe("AssessmentIntroScreen", () => {
   it("begin button has correct accessibilityLabel", () => {
     const { getByTestId } = render(<AssessmentIntroScreen {...defaultProps} />);
     const btn = getByTestId("begin-button");
-    expect(btn.props.accessibilityLabel).toBe("Begin mental health assessment");
+    expect(btn.props.accessibilityLabel).toBe("Begin the five questions");
   });
 
   // 9. CTA ≥44pt touch target
@@ -133,10 +133,10 @@ describe("AssessmentIntroScreen", () => {
   });
 
   // 16. Meta chip labels present
-  it("displays chip labels: About a minute, Confidential, Optional questions", () => {
+  it("displays chip labels: About a minute, Stays on this device, Optional questions", () => {
     const { getByText } = render(<AssessmentIntroScreen {...defaultProps} />);
     expect(getByText("About a minute")).toBeTruthy();
-    expect(getByText("Confidential")).toBeTruthy();
+    expect(getByText("Stays on this device")).toBeTruthy();
     expect(getByText("Optional questions")).toBeTruthy();
   });
 });
