@@ -78,6 +78,14 @@ describe("ChatHeader", () => {
     });
   });
 
+  it("has Help last in the bar, at the far right", () => {
+    const { getAllByRole } = renderWithTheme(
+      <ChatHeader onBack={noop} onHelp={noop} onDelete={noop} />,
+    );
+    const names = getAllByRole("button").map(({ props }) => props.accessibilityLabel);
+    expect(names).toEqual(["Back", "More", "Get help"]);
+  });
+
   describe("interactions", () => {
     it("goes back and opens help", () => {
       const onBack = jest.fn();

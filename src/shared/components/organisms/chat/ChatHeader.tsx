@@ -8,6 +8,7 @@ import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyl
 
 import { RoundButton } from "@/shared/layout/PageHeader";
 import { HelpButton, HelpContext } from "@/shared/layout/Help";
+import { useLayoutWidth } from "@/shared/layout/layout";
 import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
@@ -52,6 +53,13 @@ export function ChatHeader({
 }: ChatHeaderProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  // On a small phone there is no room for the line between the buttons.
+  const isNarrow = useLayoutWidth() < 360;
+  const line = (
+    <Text style={[styles.status, { color: palette.sage[300], fontFamily: typography.fontFamily.sans }]}>
+      {status}
+    </Text>
+  );
 
   const choice = (label: string, id: string, onPress: () => void, color: string) => (
     <TouchableOpacity
@@ -81,13 +89,8 @@ export function ChatHeader({
           >
             {title}
           </Text>
-          <Text style={[styles.status, { color: palette.sage[300], fontFamily: typography.fontFamily.sans }]}>
-            {status}
-          </Text>
+          {isNarrow ? null : line}
         </View>
-        <HelpContext.Provider value={onHelp ?? null}>
-          <HelpButton />
-        </HelpContext.Provider>
         {onFinish || onDelete ? (
           <TouchableOpacity
             testID={`${testID}-more`}
@@ -102,7 +105,12 @@ export function ChatHeader({
             </Text>
           </TouchableOpacity>
         ) : null}
+        {/* Help last, at the far right, as on every page. */}
+        <HelpContext.Provider value={onHelp ?? null}>
+          <HelpButton />
+        </HelpContext.Provider>
       </View>
+      {isNarrow ? line : null}
       {isOpen ? (
         <View testID={`${testID}-menu`} style={styles.menu}>
           {onFinish ? choice("Finish this conversation", "finish", onFinish, palette.sage[300]) : null}

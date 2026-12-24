@@ -460,21 +460,24 @@ const styles = StyleSheet.create({
     borderRadius: shape.field,
     // Gives way to long words and links, which then break.
     flexShrink: 1,
-    maxWidth: "85%",
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
   bubbleAI: {
+    alignSelf: "flex-start",
     borderTopLeftRadius: 4,
   },
   bubbleUser: {
+    alignSelf: "flex-end",
     borderTopRightRadius: 4,
   },
   container: {
     flexDirection: "row",
     marginBottom: 8,
     marginTop: 8,
-    maxWidth: "100%",
+    // Here, where the whole row is the measure: further in, a share of the
+    // bubble's own width would keep it off its side.
+    maxWidth: "88%",
     paddingHorizontal: 8,
   },
   containerAI: {

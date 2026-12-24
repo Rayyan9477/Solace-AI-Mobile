@@ -275,6 +275,66 @@ exports[`ChatHeader renders a stable snapshot with everything 1`] = `
       </Text>
     </View>
     <View
+      accessibilityLabel="More"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": false,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#161D3D",
+          "borderRadius": 999,
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 1,
+          "paddingHorizontal": 14,
+        }
+      }
+      testID="header-more"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "lineHeight": 20,
+            },
+            {
+              "color": "#EAE3D5",
+              "fontFamily": "Inter_500Medium",
+            },
+          ]
+        }
+      >
+        More
+      </Text>
+    </View>
+    <View
       accessibilityHint="People to call or text, day and night"
       accessibilityLabel="Get help"
       accessibilityRole="button"
@@ -355,66 +415,6 @@ exports[`ChatHeader renders a stable snapshot with everything 1`] = `
         }
       >
         Help
-      </Text>
-    </View>
-    <View
-      accessibilityLabel="More"
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": false,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      collapsable={false}
-      focusable={true}
-      onClick={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        {
-          "alignItems": "center",
-          "backgroundColor": "#161D3D",
-          "borderRadius": 999,
-          "justifyContent": "center",
-          "minHeight": 44,
-          "opacity": 1,
-          "paddingHorizontal": 14,
-        }
-      }
-      testID="header-more"
-    >
-      <Text
-        style={
-          [
-            {
-              "fontSize": 14,
-              "lineHeight": 20,
-            },
-            {
-              "color": "#EAE3D5",
-              "fontFamily": "Inter_500Medium",
-            },
-          ]
-        }
-      >
-        More
       </Text>
     </View>
   </View>
