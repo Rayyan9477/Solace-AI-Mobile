@@ -12,9 +12,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      {
-        "flex": 1,
-      },
+      undefined,
     ]
   }
   testID="assessment-intro-screen"
@@ -35,404 +33,294 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
   >
     <View
       style={
-        {
-          "alignItems": "center",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
-        }
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
       }
+      testID="page-header"
     >
       <View
-        accessibilityLabel="Go back"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#0E1430",
-            "borderColor": "#202A55",
-            "borderRadius": 22,
-            "borderWidth": 1,
-            "height": 44,
-            "justifyContent": "center",
-            "opacity": 1,
-            "width": 44,
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
           }
         }
-        testID="back-button"
       >
-        <Text />
+        <View
+          accessibilityLabel="Go back"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
+          }
+          testID="back-button"
+        >
+          <Text />
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        />
       </View>
-      <Text
-        accessibilityLabel="HOW YOU ARE DOING"
-        accessibilityRole="text"
-        style={
-          [
-            {
-              "fontSize": 11,
-              "lineHeight": 12,
-            },
-            {
-              "color": "#F4A77E",
-              "fontFamily": "FiraCode_500Medium",
-              "letterSpacing": 1.5,
-            },
-            {
-              "textAlign": "center",
-            },
-          ]
-        }
-      >
-        [ HOW YOU ARE DOING ]
-      </Text>
-      <View
-        style={
-          {
-            "height": 44,
-            "width": 44,
-          }
-        }
-      />
     </View>
     <RCTScrollView
       contentContainerStyle={
         {
+          "alignSelf": "center",
           "flexGrow": 1,
+          "gap": 16,
+          "justifyContent": "center",
+          "maxWidth": 480,
+          "padding": 20,
+          "width": "100%",
         }
       }
       showsVerticalScrollIndicator={false}
     >
       <View>
+        <Text
+          accessibilityRole="header"
+          style={
+            [
+              {
+                "fontFamily": "Fraunces_400Regular",
+                "fontSize": 32,
+                "lineHeight": 38,
+              },
+              {
+                "color": "#F5F1EA",
+              },
+            ]
+          }
+          testID="headline"
+        >
+          Let's understand 
+          <Text
+            style={
+              {
+                "fontFamily": "Fraunces_400Regular_Italic",
+                "fontStyle": "italic",
+              }
+            }
+          >
+            where you are.
+          </Text>
+        </Text>
+        <Text
+          accessibilityRole="text"
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 16,
+                "lineHeight": 23,
+              },
+              {
+                "color": "#C7BEA9",
+              },
+            ]
+          }
+        >
+          Five short questions about how things are for you. There are no wrong answers.
+        </Text>
         <View
           style={
             {
-              "alignItems": "center",
-              "flex": 1,
-              "justifyContent": "center",
-              "paddingHorizontal": 24,
-              "paddingVertical": 32,
+              "gap": 12,
+              "marginTop": 8,
             }
           }
+          testID="meta-chips"
         >
-          <View
-            accessibilityElementsHidden={true}
-            aria-hidden={true}
-            importantForAccessibility="no-hide-descendants"
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#D8EADF",
-                  "borderRadius": 40,
-                  "height": 80,
-                  "justifyContent": "center",
-                  "width": 80,
-                },
-                undefined,
-              ]
-            }
-            testID="hero-icon"
-          >
-            <Text />
-          </View>
-          <Text
-            accessibilityLabel="5 QUESTIONS · ALL OPTIONAL"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#7C8AA6",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginTop": 20,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ 5 QUESTIONS · ALL OPTIONAL ]
-          </Text>
-          <Text
-            accessibilityRole="header"
-            style={
-              [
-                {
-                  "fontFamily": "Fraunces_400Regular",
-                  "fontSize": 30,
-                  "lineHeight": 36,
-                  "marginBottom": 12,
-                  "marginTop": 16,
-                  "textAlign": "center",
-                },
-                {
-                  "color": "#F5F1EA",
-                },
-              ]
-            }
-            testID="headline"
-          >
-            Let's understand 
-            <Text
-              style={
-                {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontStyle": "italic",
-                }
-              }
-            >
-              where you are.
-            </Text>
-          </Text>
-          <Text
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 20,
-                  "maxWidth": 300,
-                  "textAlign": "center",
-                },
-                {
-                  "color": "#8B95A8",
-                },
-              ]
-            }
-          >
-            A few questions about how things are for you. There are no wrong answers.
-          </Text>
           <View
             style={
               {
+                "alignItems": "center",
                 "flexDirection": "row",
-                "gap": 8,
-                "justifyContent": "center",
-                "marginTop": 24,
-                "width": "100%",
+                "gap": 12,
               }
             }
-            testID="meta-chips"
+            testID="meta-chip-duration"
           >
             <View
+              accessibilityElementsHidden={true}
+              aria-hidden={true}
+              importantForAccessibility="no-hide-descendants"
               style={
                 [
                   {
                     "alignItems": "center",
+                    "backgroundColor": "#D8EADF",
                     "borderRadius": 12,
-                    "borderWidth": 1,
-                    "gap": 6,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 10,
-                    "width": "30%",
+                    "height": 40,
+                    "justifyContent": "center",
+                    "width": 40,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              <Text />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "flex": 1,
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 23,
                   },
                   {
-                    "backgroundColor": "#0E1430",
-                    "borderColor": "#202A55",
+                    "color": "#EAE3D5",
                   },
                 ]
               }
-              testID="meta-chip-duration"
             >
-              <View
-                accessibilityElementsHidden={true}
-                aria-hidden={true}
-                importantForAccessibility="no-hide-descendants"
-                style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#D8EADF",
-                      "borderRadius": 12,
-                      "height": 32,
-                      "justifyContent": "center",
-                      "width": 32,
-                    },
-                    undefined,
-                  ]
-                }
-              >
-                <Text />
-              </View>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "lineHeight": 14,
-                      "textAlign": "center",
-                    },
-                    {
-                      "color": "#8B95A8",
-                    },
-                  ]
-                }
-              >
-                About a minute
-              </Text>
-            </View>
+              About a minute
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 12,
+              }
+            }
+            testID="meta-chip-privacy"
+          >
             <View
+              accessibilityElementsHidden={true}
+              aria-hidden={true}
+              importantForAccessibility="no-hide-descendants"
               style={
                 [
                   {
                     "alignItems": "center",
+                    "backgroundColor": "#D8EADF",
                     "borderRadius": 12,
-                    "borderWidth": 1,
-                    "gap": 6,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 10,
-                    "width": "30%",
+                    "height": 40,
+                    "justifyContent": "center",
+                    "width": 40,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              <Text />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "flex": 1,
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 23,
                   },
                   {
-                    "backgroundColor": "#0E1430",
-                    "borderColor": "#202A55",
+                    "color": "#EAE3D5",
                   },
                 ]
               }
-              testID="meta-chip-privacy"
             >
-              <View
-                accessibilityElementsHidden={true}
-                aria-hidden={true}
-                importantForAccessibility="no-hide-descendants"
-                style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#D8EADF",
-                      "borderRadius": 12,
-                      "height": 32,
-                      "justifyContent": "center",
-                      "width": 32,
-                    },
-                    undefined,
-                  ]
-                }
-              >
-                <Text />
-              </View>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "lineHeight": 14,
-                      "textAlign": "center",
-                    },
-                    {
-                      "color": "#8B95A8",
-                    },
-                  ]
-                }
-              >
-                Stays on this device
-              </Text>
-            </View>
+              Stays on this device
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 12,
+              }
+            }
+            testID="meta-chip-optional"
+          >
             <View
+              accessibilityElementsHidden={true}
+              aria-hidden={true}
+              importantForAccessibility="no-hide-descendants"
               style={
                 [
                   {
                     "alignItems": "center",
+                    "backgroundColor": "#D8EADF",
                     "borderRadius": 12,
-                    "borderWidth": 1,
-                    "gap": 6,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 10,
-                    "width": "30%",
+                    "height": 40,
+                    "justifyContent": "center",
+                    "width": 40,
+                  },
+                  undefined,
+                ]
+              }
+            >
+              <Text />
+            </View>
+            <Text
+              style={
+                [
+                  {
+                    "flex": 1,
+                    "fontFamily": "Inter_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 23,
                   },
                   {
-                    "backgroundColor": "#0E1430",
-                    "borderColor": "#202A55",
+                    "color": "#EAE3D5",
                   },
                 ]
               }
-              testID="meta-chip-optional"
             >
-              <View
-                accessibilityElementsHidden={true}
-                aria-hidden={true}
-                importantForAccessibility="no-hide-descendants"
-                style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#D8EADF",
-                      "borderRadius": 12,
-                      "height": 32,
-                      "justifyContent": "center",
-                      "width": 32,
-                    },
-                    undefined,
-                  ]
-                }
-              >
-                <Text />
-              </View>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "lineHeight": 14,
-                      "textAlign": "center",
-                    },
-                    {
-                      "color": "#8B95A8",
-                    },
-                  ]
-                }
-              >
-                Optional questions
-              </Text>
-            </View>
+              Every question can be skipped
+            </Text>
           </View>
         </View>
       </View>
@@ -440,9 +328,13 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
     <View
       style={
         {
-          "paddingBottom": 28,
-          "paddingHorizontal": 24,
+          "alignSelf": "center",
+          "gap": 4,
+          "maxWidth": 480,
+          "paddingBottom": 8,
+          "paddingHorizontal": 20,
           "paddingTop": 8,
+          "width": "100%",
         }
       }
     >
@@ -488,16 +380,12 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               "borderWidth": 0,
               "flexDirection": "row",
               "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
+              "minHeight": 52,
+              "paddingHorizontal": 24,
               "width": "100%",
             },
             {},
-            {
-              "backgroundColor": "#7AAA94",
-              "borderRadius": 28,
-              "marginBottom": 4,
-            },
+            undefined,
             false,
           ]
         }
@@ -524,13 +412,11 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               [
                 {
                   "color": "#040818",
-                  "fontSize": 16,
+                  "fontSize": 18,
                   "fontWeight": "600",
                   "textAlign": "center",
                 },
-                {
-                  "color": "#040818",
-                },
+                undefined,
                 false,
               ]
             }
@@ -562,14 +448,6 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
         accessible={true}
         collapsable={false}
         focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 16,
-            "right": 16,
-            "top": 8,
-          }
-        }
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -580,25 +458,20 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
         style={
           {
             "alignItems": "center",
+            "justifyContent": "center",
             "minHeight": 44,
             "opacity": 1,
-            "paddingVertical": 10,
           }
         }
         testID="skip-link"
       >
         <Text
           style={
-            [
-              {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "textAlign": "center",
-              },
-              {
-                "color": "#8B95A8",
-              },
-            ]
+            {
+              "color": "#C7BEA9",
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 16,
+            }
           }
         >
           Skip for now

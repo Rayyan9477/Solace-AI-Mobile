@@ -238,9 +238,9 @@ function NameDialog({
       >
         <GlassInput
           testID="name"
+          label="Your name"
           value={draft}
           onChangeText={setDraft}
-          placeholder="Your name"
           iconName="user"
           autoComplete="name"
           maxLength={60}
@@ -264,7 +264,7 @@ function AppearanceRoute({ navigation }: any): React.ReactElement {
       onBack={() => navigation.goBack()}
       onContinue={() => navigation.goBack()}
       ctaLabel="Done"
-      stepLabel="APPEARANCE"
+      title="Appearance"
     />
   );
 }

@@ -34,10 +34,9 @@ describe("OnboardingCarouselScreen", () => {
     expect(getByTestId("step-title-0")).toBeTruthy();
   });
 
-  // 3. Step 0 displays welcome content
-  it("step 0 displays WELCOME bracket content", () => {
+  it("says in words how far along it is", () => {
     const { getByText } = renderScreen({ initialStep: 0 });
-    expect(getByText(/WELCOME/i)).toBeTruthy();
+    expect(getByText("Step 1 of 4")).toBeTruthy();
   });
 
   // 4. Continue advances to step 1 (verify by reading title testID)
@@ -84,56 +83,17 @@ describe("OnboardingCarouselScreen", () => {
     expect(btn.props.accessibilityLabel).toContain("Get started");
   });
 
-  // 9. Pager dots — active dot has different style on each step
-  it("active pager dot for step 0 has sage backgroundColor", () => {
-    const { getByTestId } = renderScreen({ initialStep: 0 });
-    const dot0 = getByTestId("pager-dot-0");
-    const styles = Array.isArray(dot0.props.style)
-      ? dot0.props.style.flat()
-      : [dot0.props.style];
-    const merged = styles.reduce(
-      (acc: Record<string, unknown>, s: Record<string, unknown> | null) => ({ ...acc, ...(s ?? {}) }),
-      {},
-    );
-    // Active dot should not have a border (borderWidth: 0 overrides 1.5)
-    expect(merged.borderWidth).toBe(0);
-  });
-
-  it("inactive pager dot has borderColor set (not active)", () => {
-    const { getByTestId } = renderScreen({ initialStep: 0 });
-    const dot1 = getByTestId("pager-dot-1");
-    const styles = Array.isArray(dot1.props.style)
-      ? dot1.props.style.flat()
-      : [dot1.props.style];
-    const merged = styles.reduce(
-      (acc: Record<string, unknown>, s: Record<string, unknown> | null) => ({ ...acc, ...(s ?? {}) }),
-      {},
-    );
-    expect(merged.backgroundColor).toBe("transparent");
-  });
-
   // 10. initialStep prop respected
   it("initialStep=2 renders step 2 content immediately", () => {
     const { getByTestId } = renderScreen({ initialStep: 2 });
     expect(getByTestId("step-title-2")).toBeTruthy();
   });
 
-  // 11. Position counter updates correctly
-  it('position counter shows "1 / 4" on step 0', () => {
-    const { getByTestId } = renderScreen({ initialStep: 0 });
-    expect(getByTestId("position-counter").props.children).toBe("1 / 4");
-  });
-
-  it('position counter shows "4 / 4" on step 3', () => {
-    const { getByTestId } = renderScreen({ initialStep: 3 });
-    expect(getByTestId("position-counter").props.children).toBe("4 / 4");
-  });
-
-  it("position counter increments when Continue is pressed", () => {
-    const { getByTestId } = renderScreen({ initialStep: 0 });
-    expect(getByTestId("position-counter").props.children).toBe("1 / 4");
+  it("moves the count and the bar on with each page", () => {
+    const { getByTestId, getByText } = renderScreen({ initialStep: 0 });
     fireEvent.press(getByTestId("continue-button"));
-    expect(getByTestId("position-counter").props.children).toBe("2 / 4");
+    expect(getByText("Step 2 of 4")).toBeTruthy();
+    expect(getByTestId("step-progress").props.accessibilityLabel).toBe("Step 2 of 4");
   });
 
   // 12. CTA has >= 44pt touch target and proper a11y role

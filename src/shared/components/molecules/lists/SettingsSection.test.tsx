@@ -33,14 +33,13 @@ describe("SettingsSection", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("renders section title via BracketLabel", () => {
+  it("renders section title in words", () => {
     const { getByText } = renderWithTheme(
-      <SettingsSection title="ACCOUNT">
+      <SettingsSection title="Account">
         <SettingsRow iconName="user" label="Profile" />
       </SettingsSection>,
     );
-    // BracketLabel uppercases and wraps in brackets
-    expect(getByText("[ ACCOUNT ]")).toBeTruthy();
+    expect(getByText("Account")).toBeTruthy();
   });
 
   it("renders all children", () => {

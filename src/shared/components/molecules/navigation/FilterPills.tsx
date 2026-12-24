@@ -15,8 +15,8 @@ import {
   StyleSheet,
 } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
 import { useHaptic } from "@/shared/hooks/useHaptic";
+import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ export function FilterPills({
                 style={[
                   styles.label,
                   {
-                    color: isActive ? palette.aurora[300] : palette.warm[400],
+                    color: isActive ? palette.aurora[300] : palette.warm[200],
                     fontWeight: isActive ? "600" : "400",
                   },
                 ]}
@@ -128,9 +128,7 @@ export function FilterPills({
               style={[
                 styles.label,
                 {
-                  color: isActive
-                    ? palette.midnight[950]
-                    : palette.warm[400],
+                  color: isActive ? palette.midnight[950] : palette.warm[200],
                 },
               ]}
             >
@@ -142,7 +140,7 @@ export function FilterPills({
                     {
                       color: isActive
                         ? palette.midnight[950]
-                        : palette.warm[400],
+                        : palette.warm[200],
                     },
                   ]}
                 >
@@ -165,7 +163,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   count: {
-    fontFamily: "FiraCode_400Regular",
     fontSize: 13,
   },
   label: {
@@ -176,17 +173,16 @@ const styles = StyleSheet.create({
   pill: {
     alignItems: "center",
     borderRadius: 999,
-    height: 36,
     justifyContent: "center",
-    paddingHorizontal: 14,
-    // Ensure 44pt minimum touch target via hitSlop
+    minHeight: 44,
+    paddingHorizontal: 16,
   },
   underlinePill: {
     alignItems: "center",
     borderBottomColor: "transparent",
     borderBottomWidth: 2,
-    height: 36,
     justifyContent: "center",
+    minHeight: 44,
     paddingHorizontal: 14,
   },
 });

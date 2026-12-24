@@ -10,16 +10,11 @@
  */
 
 import React from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-} from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
-import { useHaptic } from "@/shared/hooks/useHaptic";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { useHaptic } from "@/shared/hooks/useHaptic";
+import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
@@ -76,12 +71,18 @@ export function HashtagChip({
       // A ring as well as the colour, which not everyone can tell apart.
       style={[
         styles.inner,
-        { backgroundColor, borderColor: selected ? palette.aurora[300] : "transparent" },
+        {
+          backgroundColor,
+          borderColor: selected ? palette.aurora[300] : "transparent",
+        },
       ]}
       accessible={!onPress}
       accessibilityRole={!onPress ? "text" : undefined}
       accessibilityLabel={!onPress ? name : undefined}
-      {...a11yState(!onPress ? { selected } : undefined, !onPress ? "text" : undefined)}
+      {...a11yState(
+        !onPress ? { selected } : undefined,
+        !onPress ? "text" : undefined,
+      )}
     >
       <Text style={[styles.label, { color: textColor }]}>
         {isTag ? `#${label}` : label}
@@ -117,11 +118,7 @@ export function HashtagChip({
     );
   }
 
-  return (
-    <View testID={testID}>
-      {inner}
-    </View>
-  );
+  return <View testID={testID}>{inner}</View>;
 }
 
 const styles = StyleSheet.create({
@@ -132,12 +129,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: "row",
     gap: 8,
-    height: 36,
-    paddingHorizontal: 11,
-    paddingVertical: 5,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
   },
   label: {
-    fontFamily: "FiraCode_400Regular",
+    fontFamily: "Inter_500Medium",
     fontSize: 14,
     lineHeight: 19,
   },

@@ -29,7 +29,7 @@ test("signing up, agreeing and setting up leads to Home", async ({ app, page }) 
   await app.$("skip-button").click();
   await expect(app.$("onboarding-carousel-screen")).toBeVisible();
   for (let step = 0; step < 4; step += 1) {
-    await page.locator('[data-testid="onboarding-carousel-screen"]:visible [role="button"]').last().click();
+    await app.$("continue-button").click();
   }
   await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByRole("heading", { name: /, Sam$/ })).toBeVisible();

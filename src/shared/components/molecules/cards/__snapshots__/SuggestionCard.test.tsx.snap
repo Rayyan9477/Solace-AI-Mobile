@@ -7,7 +7,7 @@ exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
   accessible={true}
   style={
     {
-      "borderRadius": 20,
+      "borderRadius": 24,
       "overflow": "hidden",
       "padding": 1,
     }
@@ -43,7 +43,7 @@ exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
           "top": 0,
         },
         {
-          "borderRadius": 20,
+          "borderRadius": 24,
         },
       ]
     }
@@ -134,9 +134,9 @@ exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontSize": 17,
-                  "lineHeight": 22,
+                  "fontFamily": "Fraunces_400Regular",
+                  "fontSize": 18,
+                  "lineHeight": 24,
                   "marginBottom": 4,
                 },
                 {
@@ -152,11 +152,11 @@ exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 20,
+                  "fontSize": 15,
+                  "lineHeight": 21,
                 },
                 {
-                  "color": "#8B95A8",
+                  "color": "#C7BEA9",
                 },
               ]
             }
@@ -178,92 +178,17 @@ exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
   style={
     [
       {
-        "borderWidth": 1,
         "overflow": "hidden",
-        "position": "relative",
       },
       {
-        "borderColor": "rgba(255,255,255,0.06)",
-        "borderRadius": 20,
+        "backgroundColor": "#0E1430",
+        "borderRadius": 24,
       },
       undefined,
     ]
   }
   testID="suggestion-card"
 >
-  <View
-    style={
-      [
-        {
-          "backgroundColor": "transparent",
-        },
-        [
-          {
-            "bottom": 0,
-            "left": 0,
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-          {
-            "borderRadius": 20,
-          },
-        ],
-      ]
-    }
-  >
-    <ViewManagerAdapter_ExpoBlurView
-      blurReductionFactor={4}
-      experimentalBlurMethod="none"
-      intensity={20}
-      style={
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        }
-      }
-      tint="dark"
-    />
-  </View>
-  <View
-    style={
-      [
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "backgroundColor": "rgba(22, 29, 61, 0.5)",
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
-  <View
-    pointerEvents="none"
-    style={
-      [
-        {
-          "borderTopColor": "rgba(255,255,255,0.05)",
-          "borderTopWidth": 1,
-          "height": 1,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
   <View
     style={
       {
@@ -345,9 +270,9 @@ exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontSize": 17,
-                  "lineHeight": 22,
+                  "fontFamily": "Fraunces_400Regular",
+                  "fontSize": 18,
+                  "lineHeight": 24,
                   "marginBottom": 4,
                 },
                 {
@@ -363,11 +288,11 @@ exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 20,
+                  "fontSize": 15,
+                  "lineHeight": 21,
                 },
                 {
-                  "color": "#8B95A8",
+                  "color": "#C7BEA9",
                 },
               ]
             }

@@ -135,9 +135,8 @@ describe("ThemePickerScreen", () => {
 
   // 12. Step label rendered when provided
   it("renders custom stepLabel when provided", () => {
-    const { getByText } = renderScreen({ stepLabel: "Step 4 of 4" });
-    // BracketLabel uppercases the text and wraps it in brackets
-    expect(getByText(/STEP 4 OF 4/i)).toBeTruthy();
+    const { getByText } = renderScreen({ step: { number: 4, total: 4 } });
+    expect(getByText("Step 4 of 4")).toBeTruthy();
   });
 
   // 13. CTA ≥ 44pt (minHeight on the continue button style)
@@ -200,10 +199,9 @@ describe("ThemePickerScreen", () => {
     });
   });
 
-  // 20. Default step label renders when stepLabel prop omitted
-  it("renders default step label when stepLabel prop is omitted", () => {
-    const { getByText } = renderScreen({ stepLabel: undefined });
-    expect(getByText(/STEP 4 OF 4/i)).toBeTruthy();
+  it("counts no steps when it is opened from Settings", () => {
+    const { queryByTestId } = renderScreen({ step: undefined });
+    expect(queryByTestId("step-progress")).toBeNull();
   });
 
   // Radio semantics — VoiceOver/TalkBack read `checked` on a radio; `selected`

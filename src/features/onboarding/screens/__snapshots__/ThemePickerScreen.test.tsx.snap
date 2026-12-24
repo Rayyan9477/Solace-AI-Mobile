@@ -35,160 +35,80 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
   >
     <View
       style={
-        {
-          "alignItems": "center",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
-        }
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
       }
+      testID="page-header"
     >
       <View
-        accessibilityLabel="Go back"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#0E1430",
-            "borderColor": "#202A55",
-            "borderRadius": 22,
-            "borderWidth": 1,
-            "height": 44,
-            "justifyContent": "center",
-            "opacity": 1,
-            "width": 44,
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
           }
         }
-        testID="back-button"
       >
-        <Text />
-      </View>
-      <View
-        testID="step-label-wrapper"
-      >
-        <Text
-          accessibilityLabel="STEP 4 OF 4"
-          accessibilityRole="text"
+        <View
+          accessibilityLabel="Go back"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
-            [
-              {
-                "fontSize": 11,
-                "lineHeight": 12,
-              },
-              {
-                "color": "#7C8AA6",
-                "fontFamily": "FiraCode_500Medium",
-                "letterSpacing": 1.5,
-              },
-              {
-                "textAlign": "center",
-              },
-            ]
+            {
+              "alignItems": "center",
+              "backgroundColor": "#161D3D",
+              "borderRadius": 999,
+              "height": 44,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": 44,
+            }
           }
+          testID="back-button"
         >
-          [ STEP 4 OF 4 ]
-        </Text>
-      </View>
-      <View
-        accessibilityLabel="Skip theme selection"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "alignItems": "flex-end",
-            "height": 44,
-            "justifyContent": "center",
-            "opacity": 1,
-            "width": 44,
-          }
-        }
-        testID="skip-link"
-      >
-        <Text
+          <Text />
+        </View>
+        <View
           style={
-            [
-              {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-              },
-              {
-                "color": "#8B95A8",
-              },
-            ]
+            {
+              "flex": 1,
+            }
           }
-        >
-          Skip
-        </Text>
+        />
       </View>
     </View>
     <RCTScrollView
@@ -203,46 +123,21 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
         <View
           style={
             {
-              "alignItems": "center",
-              "paddingBottom": 20,
-              "paddingHorizontal": 24,
-              "paddingTop": 24,
+              "gap": 12,
+              "paddingBottom": 24,
+              "paddingHorizontal": 20,
+              "paddingTop": 16,
             }
           }
         >
-          <Text
-            accessibilityLabel="THEME"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#F4A77E",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ THEME ]
-          </Text>
           <Text
             accessibilityRole="header"
             style={
               [
                 {
                   "fontFamily": "Fraunces_400Regular",
-                  "fontSize": 30,
-                  "lineHeight": 36,
-                  "marginBottom": 8,
-                  "textAlign": "center",
+                  "fontSize": 32,
+                  "lineHeight": 38,
                 },
                 {
                   "color": "#F5F1EA",
@@ -251,17 +146,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             }
             testID="headline"
           >
-            Your 
-            <Text
-              style={
-                {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontStyle": "italic",
-                }
-              }
-            >
-              cosmic mood.
-            </Text>
+            Choose your colors
           </Text>
           <Text
             accessibilityRole="text"
@@ -269,26 +154,28 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 20,
-                  "maxWidth": 300,
-                  "textAlign": "center",
+                  "fontSize": 16,
+                  "lineHeight": 23,
                 },
                 {
-                  "color": "#8B95A8",
+                  "color": "#C7BEA9",
                 },
               ]
             }
           >
-            Pick a vibe. You can change it any time in Settings.
+            You can change them any time in Settings.
           </Text>
         </View>
         <View
           accessibilityRole="none"
           style={
             {
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 12,
+              "justifyContent": "center",
               "paddingBottom": 8,
-              "paddingHorizontal": 24,
+              "paddingHorizontal": 20,
             }
           }
           testID="theme-card-list"
@@ -325,72 +212,62 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
                 "backgroundColor": "#0E1430",
                 "borderColor": "#8AA3FF",
-                "borderRadius": 16,
-                "borderWidth": 2,
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 12,
-                "minHeight": 44,
+                "borderRadius": 24,
+                "borderWidth": 3,
+                "flexBasis": 128,
+                "flexGrow": 1,
+                "gap": 8,
+                "maxWidth": 240,
                 "opacity": 1,
-                "padding": 16,
+                "padding": 8,
               }
             }
             testID="theme-card-cosmic"
           >
             <View
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "borderRadius": 8,
-                    "height": 18,
-                    "justifyContent": "center",
-                    "position": "absolute",
-                    "right": 10,
-                    "top": 10,
-                    "width": 18,
-                    "zIndex": 2,
-                  },
-                  {
-                    "backgroundColor": "#9BC4B0",
-                  },
-                ]
-              }
-              testID="card-check-cosmic"
-            >
-              <Text />
-            </View>
-            <View
               accessibilityElementsHidden={true}
               aria-hidden={true}
               style={
-                {
-                  "borderRadius": 8,
-                  "height": 60,
-                  "overflow": "hidden",
-                  "width": 60,
-                }
+                [
+                  {
+                    "borderRadius": 16,
+                    "gap": 8,
+                    "height": 108,
+                    "justifyContent": "space-between",
+                    "padding": 10,
+                  },
+                  {
+                    "backgroundColor": "#040818",
+                  },
+                ]
               }
             >
               <View
                 style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
+                  [
+                    {
+                      "borderRadius": 12,
+                      "gap": 8,
+                      "padding": 10,
+                    },
+                    {
+                      "backgroundColor": "#0E1430",
+                    },
+                  ]
                 }
               >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#040818",
+                        "backgroundColor": "#F5F1EA",
+                        "width": "70%",
                       },
                     ]
                   }
@@ -399,7 +276,32 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
+                      },
+                      {
+                        "backgroundColor": "#8B95A8",
+                        "width": "50%",
+                      },
+                    ]
+                  }
+                />
+              </View>
+              <View
+                style={
+                  {
+                    "flexDirection": "row",
+                    "gap": 6,
+                  }
+                }
+              >
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
                         "backgroundColor": "#8AA3FF",
@@ -407,23 +309,16 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                     ]
                   }
                 />
-              </View>
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
-                }
-              >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
-                        "backgroundColor": "#9BC4B0",
+                        "backgroundColor": "#F4A77E",
                       },
                     ]
                   }
@@ -432,10 +327,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
+                        "borderRadius": 999,
                         "flex": 1,
+                        "height": 16,
                       },
                       {
-                        "backgroundColor": "#F4A77E",
+                        "backgroundColor": "#9BC4B0",
                       },
                     ]
                   }
@@ -445,42 +342,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             <View
               style={
                 {
-                  "flex": 1,
-                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "justifyContent": "space-between",
+                  "minHeight": 24,
+                  "paddingHorizontal": 4,
                 }
               }
             >
               <Text
-                accessibilityLabel="COSMIC NIGHT"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
-                    },
-                    {
-                      "color": "#8AA3FF",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
-                    },
-                    {
-                      "marginBottom": 4,
-                    },
-                  ]
-                }
-              >
-                [ COSMIC NIGHT ]
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={
-                  [
-                    {
-                      "fontFamily": "Fraunces_400Regular",
-                      "fontSize": 18,
-                      "lineHeight": 22,
-                      "marginBottom": 2,
+                      "flexShrink": 1,
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 16,
                     },
                     {
                       "color": "#F5F1EA",
@@ -490,23 +367,25 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               >
                 Cosmic Night
               </Text>
-              <Text
-                numberOfLines={2}
+              <View
                 style={
                   [
                     {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 12,
-                      "lineHeight": 16,
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "height": 24,
+                      "justifyContent": "center",
+                      "width": 24,
                     },
                     {
-                      "color": "#8B95A8",
+                      "backgroundColor": "#9BC4B0",
                     },
                   ]
                 }
+                testID="card-check-cosmic"
               >
-                Deep midnight, aurora glow
-              </Text>
+                <Text />
+              </View>
             </View>
           </View>
           <View
@@ -541,17 +420,16 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "backgroundColor": "#2A1F15",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
-                "borderRadius": 16,
-                "borderWidth": 2,
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 12,
-                "minHeight": 44,
+                "borderRadius": 24,
+                "borderWidth": 3,
+                "flexBasis": 128,
+                "flexGrow": 1,
+                "gap": 8,
+                "maxWidth": 240,
                 "opacity": 1,
-                "padding": 16,
+                "padding": 8,
               }
             }
             testID="theme-card-warmEarth"
@@ -560,30 +438,44 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               accessibilityElementsHidden={true}
               aria-hidden={true}
               style={
-                {
-                  "borderRadius": 8,
-                  "height": 60,
-                  "overflow": "hidden",
-                  "width": 60,
-                }
+                [
+                  {
+                    "borderRadius": 16,
+                    "gap": 8,
+                    "height": 108,
+                    "justifyContent": "space-between",
+                    "padding": 10,
+                  },
+                  {
+                    "backgroundColor": "#0F0B08",
+                  },
+                ]
               }
             >
               <View
                 style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
+                  [
+                    {
+                      "borderRadius": 12,
+                      "gap": 8,
+                      "padding": 10,
+                    },
+                    {
+                      "backgroundColor": "#2A1F15",
+                    },
+                  ]
                 }
               >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#0F0B08",
+                        "backgroundColor": "#F5F1EA",
+                        "width": "70%",
                       },
                     ]
                   }
@@ -592,10 +484,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#E5B089",
+                        "backgroundColor": "#A9B3C8",
+                        "width": "50%",
                       },
                     ]
                   }
@@ -604,8 +498,8 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               <View
                 style={
                   {
-                    "flex": 1,
                     "flexDirection": "row",
+                    "gap": 6,
                   }
                 }
               >
@@ -613,10 +507,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
-                        "backgroundColor": "#8BA67A",
+                        "backgroundColor": "#E5B089",
                       },
                     ]
                   }
@@ -625,10 +521,26 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
                         "backgroundColor": "#F4A77E",
+                      },
+                    ]
+                  }
+                />
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "flex": 1,
+                        "height": 16,
+                      },
+                      {
+                        "backgroundColor": "#8BA67A",
                       },
                     ]
                   }
@@ -638,42 +550,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             <View
               style={
                 {
-                  "flex": 1,
-                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "justifyContent": "space-between",
+                  "minHeight": 24,
+                  "paddingHorizontal": 4,
                 }
               }
             >
               <Text
-                accessibilityLabel="WARM EARTH"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
-                    },
-                    {
-                      "color": "#F4A77E",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
-                    },
-                    {
-                      "marginBottom": 4,
-                    },
-                  ]
-                }
-              >
-                [ WARM EARTH ]
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={
-                  [
-                    {
-                      "fontFamily": "Fraunces_400Regular",
-                      "fontSize": 18,
-                      "lineHeight": 22,
-                      "marginBottom": 2,
+                      "flexShrink": 1,
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 16,
                     },
                     {
                       "color": "#F5F1EA",
@@ -682,23 +574,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 }
               >
                 Warm Earth
-              </Text>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 12,
-                      "lineHeight": 16,
-                    },
-                    {
-                      "color": "#A9B3C8",
-                    },
-                  ]
-                }
-              >
-                Walnut brown, terracotta, olive
               </Text>
             </View>
           </View>
@@ -734,17 +609,16 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "backgroundColor": "#0A2333",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
-                "borderRadius": 16,
-                "borderWidth": 2,
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 12,
-                "minHeight": 44,
+                "borderRadius": 24,
+                "borderWidth": 3,
+                "flexBasis": 128,
+                "flexGrow": 1,
+                "gap": 8,
+                "maxWidth": 240,
                 "opacity": 1,
-                "padding": 16,
+                "padding": 8,
               }
             }
             testID="theme-card-oceanCalm"
@@ -753,30 +627,44 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               accessibilityElementsHidden={true}
               aria-hidden={true}
               style={
-                {
-                  "borderRadius": 8,
-                  "height": 60,
-                  "overflow": "hidden",
-                  "width": 60,
-                }
+                [
+                  {
+                    "borderRadius": 16,
+                    "gap": 8,
+                    "height": 108,
+                    "justifyContent": "space-between",
+                    "padding": 10,
+                  },
+                  {
+                    "backgroundColor": "#030D14",
+                  },
+                ]
               }
             >
               <View
                 style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
+                  [
+                    {
+                      "borderRadius": 12,
+                      "gap": 8,
+                      "padding": 10,
+                    },
+                    {
+                      "backgroundColor": "#0A2333",
+                    },
+                  ]
                 }
               >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#030D14",
+                        "backgroundColor": "#F5F1EA",
+                        "width": "70%",
                       },
                     ]
                   }
@@ -785,10 +673,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#7FCAD8",
+                        "backgroundColor": "#A9B3C8",
+                        "width": "50%",
                       },
                     ]
                   }
@@ -797,8 +687,8 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               <View
                 style={
                   {
-                    "flex": 1,
                     "flexDirection": "row",
+                    "gap": 6,
                   }
                 }
               >
@@ -806,10 +696,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
-                        "backgroundColor": "#6EC5A8",
+                        "backgroundColor": "#7FCAD8",
                       },
                     ]
                   }
@@ -818,10 +710,26 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
                         "backgroundColor": "#F4A77E",
+                      },
+                    ]
+                  }
+                />
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "flex": 1,
+                        "height": 16,
+                      },
+                      {
+                        "backgroundColor": "#6EC5A8",
                       },
                     ]
                   }
@@ -831,42 +739,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             <View
               style={
                 {
-                  "flex": 1,
-                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "justifyContent": "space-between",
+                  "minHeight": 24,
+                  "paddingHorizontal": 4,
                 }
               }
             >
               <Text
-                accessibilityLabel="OCEAN CALM"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
-                    },
-                    {
-                      "color": "#8AA3FF",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
-                    },
-                    {
-                      "marginBottom": 4,
-                    },
-                  ]
-                }
-              >
-                [ OCEAN CALM ]
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={
-                  [
-                    {
-                      "fontFamily": "Fraunces_400Regular",
-                      "fontSize": 18,
-                      "lineHeight": 22,
-                      "marginBottom": 2,
+                      "flexShrink": 1,
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 16,
                     },
                     {
                       "color": "#F5F1EA",
@@ -875,23 +763,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 }
               >
                 Ocean Calm
-              </Text>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 12,
-                      "lineHeight": 16,
-                    },
-                    {
-                      "color": "#A9B3C8",
-                    },
-                  ]
-                }
-              >
-                Deep sea, teal, seafoam
               </Text>
             </View>
           </View>
@@ -927,17 +798,16 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "backgroundColor": "#0D2B1B",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
-                "borderRadius": 16,
-                "borderWidth": 2,
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 12,
-                "minHeight": 44,
+                "borderRadius": 24,
+                "borderWidth": 3,
+                "flexBasis": 128,
+                "flexGrow": 1,
+                "gap": 8,
+                "maxWidth": 240,
                 "opacity": 1,
-                "padding": 16,
+                "padding": 8,
               }
             }
             testID="theme-card-deepForest"
@@ -946,30 +816,44 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               accessibilityElementsHidden={true}
               aria-hidden={true}
               style={
-                {
-                  "borderRadius": 8,
-                  "height": 60,
-                  "overflow": "hidden",
-                  "width": 60,
-                }
+                [
+                  {
+                    "borderRadius": 16,
+                    "gap": 8,
+                    "height": 108,
+                    "justifyContent": "space-between",
+                    "padding": 10,
+                  },
+                  {
+                    "backgroundColor": "#040E08",
+                  },
+                ]
               }
             >
               <View
                 style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
+                  [
+                    {
+                      "borderRadius": 12,
+                      "gap": 8,
+                      "padding": 10,
+                    },
+                    {
+                      "backgroundColor": "#0D2B1B",
+                    },
+                  ]
                 }
               >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#040E08",
+                        "backgroundColor": "#F5F1EA",
+                        "width": "70%",
                       },
                     ]
                   }
@@ -978,10 +862,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#DFB771",
+                        "backgroundColor": "#A9B3C8",
+                        "width": "50%",
                       },
                     ]
                   }
@@ -990,8 +876,8 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               <View
                 style={
                   {
-                    "flex": 1,
                     "flexDirection": "row",
+                    "gap": 6,
                   }
                 }
               >
@@ -999,10 +885,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
-                        "backgroundColor": "#68B088",
+                        "backgroundColor": "#DFB771",
                       },
                     ]
                   }
@@ -1011,10 +899,26 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
                         "backgroundColor": "#F4A77E",
+                      },
+                    ]
+                  }
+                />
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "flex": 1,
+                        "height": 16,
+                      },
+                      {
+                        "backgroundColor": "#68B088",
                       },
                     ]
                   }
@@ -1024,42 +928,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             <View
               style={
                 {
-                  "flex": 1,
-                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "justifyContent": "space-between",
+                  "minHeight": 24,
+                  "paddingHorizontal": 4,
                 }
               }
             >
               <Text
-                accessibilityLabel="DEEP FOREST"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
-                    },
-                    {
-                      "color": "#9BC4B0",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
-                    },
-                    {
-                      "marginBottom": 4,
-                    },
-                  ]
-                }
-              >
-                [ DEEP FOREST ]
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={
-                  [
-                    {
-                      "fontFamily": "Fraunces_400Regular",
-                      "fontSize": 18,
-                      "lineHeight": 22,
-                      "marginBottom": 2,
+                      "flexShrink": 1,
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 16,
                     },
                     {
                       "color": "#F5F1EA",
@@ -1068,23 +952,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 }
               >
                 Deep Forest
-              </Text>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 12,
-                      "lineHeight": 16,
-                    },
-                    {
-                      "color": "#A9B3C8",
-                    },
-                  ]
-                }
-              >
-                Emerald, warm amber
               </Text>
             </View>
           </View>
@@ -1120,17 +987,16 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "backgroundColor": "#2A1226",
+                "backgroundColor": "#0E1430",
                 "borderColor": "transparent",
-                "borderRadius": 16,
-                "borderWidth": 2,
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 12,
-                "minHeight": 44,
+                "borderRadius": 24,
+                "borderWidth": 3,
+                "flexBasis": 128,
+                "flexGrow": 1,
+                "gap": 8,
+                "maxWidth": 240,
                 "opacity": 1,
-                "padding": 16,
+                "padding": 8,
               }
             }
             testID="theme-card-softRose"
@@ -1139,30 +1005,44 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               accessibilityElementsHidden={true}
               aria-hidden={true}
               style={
-                {
-                  "borderRadius": 8,
-                  "height": 60,
-                  "overflow": "hidden",
-                  "width": 60,
-                }
+                [
+                  {
+                    "borderRadius": 16,
+                    "gap": 8,
+                    "height": 108,
+                    "justifyContent": "space-between",
+                    "padding": 10,
+                  },
+                  {
+                    "backgroundColor": "#0E0610",
+                  },
+                ]
               }
             >
               <View
                 style={
-                  {
-                    "flex": 1,
-                    "flexDirection": "row",
-                  }
+                  [
+                    {
+                      "borderRadius": 12,
+                      "gap": 8,
+                      "padding": 10,
+                    },
+                    {
+                      "backgroundColor": "#2A1226",
+                    },
+                  ]
                 }
               >
                 <View
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#0E0610",
+                        "backgroundColor": "#F5F1EA",
+                        "width": "70%",
                       },
                     ]
                   }
@@ -1171,10 +1051,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 4,
+                        "height": 8,
                       },
                       {
-                        "backgroundColor": "#E39CB2",
+                        "backgroundColor": "#A9B3C8",
+                        "width": "50%",
                       },
                     ]
                   }
@@ -1183,8 +1065,8 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               <View
                 style={
                   {
-                    "flex": 1,
                     "flexDirection": "row",
+                    "gap": 6,
                   }
                 }
               >
@@ -1192,10 +1074,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
-                        "backgroundColor": "#B8909A",
+                        "backgroundColor": "#E39CB2",
                       },
                     ]
                   }
@@ -1204,10 +1088,26 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   style={
                     [
                       {
-                        "flex": 1,
+                        "borderRadius": 999,
+                        "height": 16,
+                        "width": 16,
                       },
                       {
                         "backgroundColor": "#F4A77E",
+                      },
+                    ]
+                  }
+                />
+                <View
+                  style={
+                    [
+                      {
+                        "borderRadius": 999,
+                        "flex": 1,
+                        "height": 16,
+                      },
+                      {
+                        "backgroundColor": "#B8909A",
                       },
                     ]
                   }
@@ -1217,42 +1117,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             <View
               style={
                 {
-                  "flex": 1,
-                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "justifyContent": "space-between",
+                  "minHeight": 24,
+                  "paddingHorizontal": 4,
                 }
               }
             >
               <Text
-                accessibilityLabel="SOFT ROSE"
-                accessibilityRole="text"
                 style={
                   [
                     {
-                      "fontSize": 11,
-                      "lineHeight": 12,
-                    },
-                    {
-                      "color": "#F4A77E",
-                      "fontFamily": "FiraCode_500Medium",
-                      "letterSpacing": 1.5,
-                    },
-                    {
-                      "marginBottom": 4,
-                    },
-                  ]
-                }
-              >
-                [ SOFT ROSE ]
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={
-                  [
-                    {
-                      "fontFamily": "Fraunces_400Regular",
-                      "fontSize": 18,
-                      "lineHeight": 22,
-                      "marginBottom": 2,
+                      "flexShrink": 1,
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 16,
                     },
                     {
                       "color": "#F5F1EA",
@@ -1262,34 +1142,77 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               >
                 Soft Rose
               </Text>
-              <Text
-                numberOfLines={2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 12,
-                      "lineHeight": 16,
-                    },
-                    {
-                      "color": "#A9B3C8",
-                    },
-                  ]
-                }
-              >
-                Plum, dusty rose, gold
-              </Text>
             </View>
           </View>
+        </View>
+        <View
+          accessibilityLabel="Use the default theme"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": 44,
+              "opacity": 1,
+            }
+          }
+          testID="system-default-link"
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Inter_500Medium",
+                  "fontSize": 16,
+                },
+                {
+                  "color": "#8AA3FF",
+                },
+              ]
+            }
+          >
+            Use the default theme
+          </Text>
         </View>
       </View>
     </RCTScrollView>
     <View
       style={
         {
-          "paddingBottom": 28,
-          "paddingHorizontal": 24,
+          "alignSelf": "center",
+          "gap": 4,
+          "maxWidth": 480,
+          "paddingBottom": 8,
+          "paddingHorizontal": 20,
           "paddingTop": 8,
+          "width": "100%",
         }
       }
     >
@@ -1335,16 +1258,12 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               "borderWidth": 0,
               "flexDirection": "row",
               "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
+              "minHeight": 52,
+              "paddingHorizontal": 24,
               "width": "100%",
             },
             {},
-            {
-              "backgroundColor": "#7AAA94",
-              "borderRadius": 28,
-              "minHeight": 44,
-            },
+            undefined,
             false,
           ]
         }
@@ -1371,23 +1290,21 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               [
                 {
                   "color": "#040818",
-                  "fontSize": 16,
+                  "fontSize": 18,
                   "fontWeight": "600",
                   "textAlign": "center",
                 },
-                {
-                  "color": "#040818",
-                },
+                undefined,
                 false,
               ]
             }
           >
-            Continue with Cosmic Night
+            Continue
           </Text>
         </View>
       </View>
       <View
-        accessibilityLabel="Use the default theme"
+        accessibilityLabel="Skip theme selection"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -1409,14 +1326,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
         accessible={true}
         collapsable={false}
         focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
         onClick={[Function]}
         onResponderGrant={[Function]}
         onResponderMove={[Function]}
@@ -1428,27 +1337,22 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           {
             "alignItems": "center",
             "justifyContent": "center",
-            "marginTop": 12,
             "minHeight": 44,
             "opacity": 1,
           }
         }
-        testID="system-default-link"
+        testID="skip-link"
       >
         <Text
           style={
-            [
-              {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-              },
-              {
-                "color": "#8B95A8",
-              },
-            ]
+            {
+              "color": "#C7BEA9",
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 16,
+            }
           }
         >
-          Use the default theme
+          Skip
         </Text>
       </View>
     </View>

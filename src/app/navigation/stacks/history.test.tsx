@@ -6,6 +6,7 @@ import { closeDatabase } from "@/shared/data/db";
 import { renderWithRepos } from "@/test/renderWithRepos";
 import { localDateKey } from "@/shared/utils/dates";
 import { ChatStack } from "./ChatStack";
+import { DashboardStack } from "./DashboardStack";
 import { CheckStack } from "./CheckStack";
 import { JournalStack } from "./JournalStack";
 import { MoodStack } from "./MoodStack";
@@ -163,8 +164,16 @@ it("keeps when the short check was done", async () => {
     fireEvent.press(await view.findByTestId(`option-${answer}`));
     fireEvent.press(view.getByTestId("continue-button"));
   }
-  expect(await view.findByTestId("breakdown-section")).toBeTruthy();
+  expect(await view.findByTestId("recommendations-section")).toBeTruthy();
   await waitFor(async () =>
     expect(Number(await view.repos.settings.getValue("solaceScoreAt"))).toBeGreaterThan(at(0)),
   );
+});
+
+it("deletes a score kept from before when Home meets it", async () => {
+  const view = await renderWithRepos(<DashboardStack />);
+  await view.repos.settings.set({ key: "solaceScore", value: "12" });
+  view.unmount();
+  const again = await renderWithRepos(<DashboardStack />);
+  await waitFor(async () => expect(await again.repos.settings.getValue("solaceScore")).toBeNull());
 });

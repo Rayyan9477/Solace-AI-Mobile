@@ -34,7 +34,6 @@ export function ForgotPasswordScreen({
   return (
     <AuthForm
       testID="forgot-password-screen"
-      label="Password"
       headline="Forgot your password?"
       subtitle="It happens. Tell us your email address and we'll send a link to choose a new one."
       onBack={onBack}
@@ -42,6 +41,7 @@ export function ForgotPasswordScreen({
     >
       <GlassInput
         testID="email"
+        label="Email address"
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"

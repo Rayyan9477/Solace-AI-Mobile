@@ -2,23 +2,21 @@
  * SettingsRow — settings list row molecule (prototype v4.2)
  *
  * Used on screens 09 Profile and 37 Account Settings. Renders an icon tile +
- * label column + optional right slot (value / badge / chevron / custom node).
+ * name and value + optional right slot (badge / chevron / custom node).
  *
- * Min height 64px, 44×44 touch target enforced via minHeight on outer press.
+ * Min height 56px, 44×44 touch target enforced via minHeight on outer press.
  */
 
 import React from "react";
-import {
-  TouchableOpacity,
-  View,
-  Text,
-  StyleSheet,
-} from "react-native";
+import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
-import { useHaptic } from "@/shared/hooks/useHaptic";
-import { IconTile, type IconTileHue } from "@/shared/components/primitives/IconTile";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import {
+  IconTile,
+  type IconTileHue,
+} from "@/shared/components/primitives/IconTile";
+import { useHaptic } from "@/shared/hooks/useHaptic";
+import { useTheme } from "@/shared/theme/useTheme";
 
 export interface SettingsRowProps {
   /** Lucide name for the leading IconTile */
@@ -27,7 +25,7 @@ export interface SettingsRowProps {
   iconHue?: IconTileHue;
   label: string;
   description?: string;
-  /** Right-aligned mono value (e.g., "English", "v1.0.0") */
+  /** How it is set now, e.g. "On". */
   value?: string;
   /** Peach pill badge count */
   badgeCount?: number;
@@ -59,11 +57,8 @@ export function SettingsRow({
   const { palette } = useTheme();
   const haptic = useHaptic();
 
-  // Chevron defaults to true, but is suppressed when there's a rightSlot or value
-  const resolvedShowChevron =
-    showChevron !== undefined
-      ? showChevron
-      : !rightSlot && !value && !badgeCount;
+  // An arrow says that pressing leads somewhere.
+  const resolvedShowChevron = showChevron ?? Boolean(onPress && !rightSlot);
 
   const handlePress = onPress
     ? () => {
@@ -90,46 +85,46 @@ export function SettingsRow({
       <IconTile
         iconName={iconName}
         hue={effectiveHue}
-        size={36}
+        size={40}
         variant="soft"
         style={styles.iconTile}
       />
 
-      {/* Label column */}
+      {/* The name, and under it how it is set: nothing is cut off. */}
       <View style={styles.labelColumn}>
-        <Text style={[styles.label, { color: labelColor }]}>
-          {label}
-        </Text>
+        <Text style={[styles.label, { color: labelColor }]}>{label}</Text>
+        {value !== undefined ? (
+          <Text style={[styles.description, { color: palette.warm[200] }]}>
+            {value}
+          </Text>
+        ) : null}
         {description ? (
-          <Text
-            style={[styles.description, { color: palette.warm[400] }]}
-            numberOfLines={2}
-          >
+          <Text style={[styles.description, { color: palette.warm[200] }]}>
             {description}
           </Text>
         ) : null}
       </View>
 
-      {/* Right section */}
       {rightSlot ? (
         <View style={styles.rightSlot}>{rightSlot}</View>
-      ) : value !== undefined ? (
-        <Text numberOfLines={1} style={[styles.valueText, { color: palette.warm[400] }]}>
-          {value}
-        </Text>
       ) : badgeCount ? (
         <View
           style={[styles.badge, { backgroundColor: palette.peach[300] }]}
           accessibilityLabel={`${badgeCount} notifications`}
         >
-          <Text style={[styles.badgeText, { color: palette.warm[50] }]}>
+          <Text style={[styles.badgeText, { color: palette.midnight[950] }]}>
             {badgeCount}
           </Text>
         </View>
       ) : null}
 
       {resolvedShowChevron ? (
-        <View style={styles.chevron} accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
+        <View
+          style={styles.chevron}
+          accessibilityElementsHidden
+          aria-hidden
+          importantForAccessibility="no-hide-descendants"
+        >
           <AppIcon name="chevron-forward" size={20} color={palette.warm[400]} />
         </View>
       ) : null}
@@ -155,22 +150,23 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   description: {
+    fontFamily: "Inter_400Regular",
     fontSize: 14,
-    marginTop: 2,
+    lineHeight: 20,
   },
   iconTile: {
     flexShrink: 0,
     marginRight: 14,
   },
   label: {
+    fontFamily: "Inter_500Medium",
     fontSize: 16,
-    fontWeight: "500",
+    lineHeight: 22,
   },
   labelColumn: {
-    flexGrow: 1,
-    flexShrink: 0,
+    flex: 1,
+    gap: 2,
     justifyContent: "center",
-    maxWidth: "70%",
   },
   rightSlot: {
     marginLeft: 8,
@@ -178,14 +174,9 @@ const styles = StyleSheet.create({
   row: {
     alignItems: "center",
     flexDirection: "row",
-    minHeight: 64,
+    minHeight: 56,
     paddingHorizontal: 16,
-  },
-  valueText: {
-    flexShrink: 1,
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 15,
-    marginLeft: 8,
+    paddingVertical: 10,
   },
 });
 

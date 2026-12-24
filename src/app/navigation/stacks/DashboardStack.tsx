@@ -35,7 +35,7 @@ import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
 import { formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
-import { CHECKED_AT_KEY } from "../Assessment";
+import { CHECKED_AT_KEY, OLD_SCORE_KEY } from "../Assessment";
 import { practiceRoute } from "../practiceRoute";
 import { useUnreadCount } from "../../ReminderRunner";
 import { useAccountProfile } from "../useAccountProfile";
@@ -65,6 +65,8 @@ function HomeDashboardScreenContainer(): React.ReactElement {
   /** One after the other, or two quick taps would not know of each other. */
   const lastWrite = React.useRef<Promise<void>>(Promise.resolve());
   const data = useStoredData(async ({ mood: moods, settings }) => {
+    // Nobody is given a score any more, and one kept from before goes.
+    await settings.delete(OLD_SCORE_KEY).catch(() => undefined);
     const [latest, streakDays, checkedAt, goals] = await Promise.all([
       moods.list({ limit: 1 }),
       moods.getStreak(),

@@ -120,9 +120,8 @@ describe("GoalsPickerScreen", () => {
 
   // 11. Step label rendered when provided
   it("renders custom stepLabel when provided", () => {
-    const { getByText } = renderScreen({ stepLabel: "Step 2 of 4" });
-    // BracketLabel uppercases the text and wraps it in brackets
-    expect(getByText(/STEP 2 OF 4/i)).toBeTruthy();
+    const { getByText } = renderScreen({ step: { number: 2, total: 4 } });
+    expect(getByText("Step 2 of 4")).toBeTruthy();
   });
 
   // 12. Back button calls onBack when provided

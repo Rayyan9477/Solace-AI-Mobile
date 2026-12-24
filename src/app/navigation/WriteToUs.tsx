@@ -44,7 +44,7 @@ export function useWriteToUs(): {
           { label: "Open my mail", onPress: write, variant: "primary" },
         ]}
       >
-        <Text style={{ color: palette.warm[200], lineHeight: 22 }}>
+        <Text style={{ color: palette.warm[200], fontSize: 16, lineHeight: 24 }}>
           {reply === undefined
             ? "Questions, ideas and problems are welcome. Write to "
             : "This opens a mail with the reply in it. You can change it before you send it to "}

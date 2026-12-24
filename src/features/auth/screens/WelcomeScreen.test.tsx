@@ -44,17 +44,10 @@ it("shows 'Welcome to Solace' headline", () => {
 
 it("renders all three trust-row chips", () => {
   const { getByText } = render(<WelcomeScreen {...defaultProps} />);
-  // BracketLabel uppercases internally; rendered text includes brackets
+  // The three promises, in plain words
   expect(getByText(/YOUR DIARY STAYS ON THIS DEVICE/i)).toBeTruthy();
   expect(getByText(/NO ADS, NO TRACKERS/i)).toBeTruthy();
   expect(getByText(/CRISIS SUPPORT WITHOUT AN ACCOUNT/i)).toBeTruthy();
-});
-
-// 4 ── wordmark bracket ────────────────────────────────────────────────────────
-
-it("renders '[ SOLACE AI ]' wordmark bracket", () => {
-  const { getByText } = render(<WelcomeScreen {...defaultProps} />);
-  expect(getByText(/SOLACE AI/i)).toBeTruthy();
 });
 
 // 5 ── CTA press ───────────────────────────────────────────────────────────────

@@ -22,6 +22,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
+
 import type { ToastProps, ToastVariant } from "./Toast.types";
 import { palette } from "../../../theme";
 
@@ -183,15 +184,16 @@ export function Toast({
           testID={testID ? `${testID}-icon` : "toast-icon"}
           style={styles.icon}
         >
-          <Icon name={variantIconNames[variant]} size={18} color={colors.icon} />
+          <Icon
+            name={variantIconNames[variant]}
+            size={18}
+            color={colors.icon}
+          />
         </View>
       )}
 
       {/* Message */}
-      <Text
-        style={[styles.message, { color: colors.text }]}
-        numberOfLines={4}
-      >
+      <Text style={[styles.message, { color: colors.text }]} numberOfLines={4}>
         {message}
       </Text>
 
@@ -236,9 +238,10 @@ export function Toast({
 
 const styles = StyleSheet.create({
   actionButton: {
+    justifyContent: "center",
     marginLeft: 12,
+    minHeight: 44,
     paddingHorizontal: 8,
-    paddingVertical: 4,
   },
   actionButtonPressed: {
     opacity: 0.7,
@@ -248,8 +251,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   closeButton: {
+    alignItems: "center",
+    height: 44,
+    justifyContent: "center",
     marginLeft: 8,
-    padding: 4,
+    width: 44,
   },
   closeButtonPressed: {
     opacity: 0.7,
@@ -257,14 +263,14 @@ const styles = StyleSheet.create({
   closeButtonText: {},
   container: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
     elevation: 6,
     flexDirection: "row",
     left: 16,
     minHeight: 48,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 8,
     position: "absolute",
     right: 16,
     shadowColor: palette.midnight[950],

@@ -39,7 +39,7 @@ describe("ProfileStack — truthfulness with no account data", () => {
       expect(getByTestId("profile-dashboard-screen")).toBeTruthy();
     });
     expect(queryByText("Rayyan Ahmed")).toBeNull();
-    expect(getByTestId("profile-name").props.children).toBe("Your profile");
+    expect(getByTestId("page-header-title").props.children).toBe("Your profile");
   });
 
   it("does not claim premium membership or unread notifications", async () => {
@@ -71,9 +71,8 @@ describe("ProfileStack — truthfulness with no account data", () => {
     });
 
     await waitFor(() => {
-      expect(getByTestId("profile-name").props.children).toBe("Sam Okonkwo");
+      expect(getByTestId("page-header-title").props.children).toBe("Sam Okonkwo");
     });
-    expect(getByTestId("avatar-initial").props.children).toBe("S");
   });
 });
 
@@ -151,7 +150,7 @@ describe("ProfileStack — writing to us", () => {
 
   it("is offered only when there is an address", async () => {
     const view = await renderWithRepos(<ProfileStack />, { databaseName: "no_support.db" });
-    await view.findByTestId("profile-name");
+    await view.findByTestId("page-header-title");
     expect(view.queryByTestId("row-write-to-us")).toBeNull();
   });
 

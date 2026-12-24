@@ -12,9 +12,7 @@ exports[`renders and matches snapshot 1`] = `
         "paddingBottom": 0,
         "paddingTop": 0,
       },
-      {
-        "flex": 1,
-      },
+      undefined,
     ]
   }
   testID="welcome-screen"
@@ -33,285 +31,159 @@ exports[`renders and matches snapshot 1`] = `
       ]
     }
   >
-    <View
-      accessibilityElementsHidden={true}
-      aria-hidden={true}
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={
-        [
-          {
-            "height": 320,
-            "width": 320,
-          },
-          {
-            "left": -60,
-            "position": "absolute",
-            "top": -40,
-          },
-        ]
-      }
-    >
-      <RNSVGSvgView
-        bbHeight={320}
-        bbWidth={320}
-        focusable={false}
-        height={320}
-        style={
-          [
-            {
-              "backgroundColor": "transparent",
-              "borderWidth": 0,
-            },
-            {
-              "bottom": 0,
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            },
-            {
-              "flex": 0,
-              "height": 320,
-              "width": 320,
-            },
-          ]
-        }
-        width={320}
-      >
-        <RNSVGGroup
-          fill={
-            {
-              "payload": 4278190080,
-              "type": 0,
-            }
-          }
-        >
-          <RNSVGDefs>
-            <RNSVGRadialGradient
-              cx="50%"
-              cy="50%"
-              fx="42%"
-              fy="42%"
-              gradient={
-                [
-                  0,
-                  778801151,
-                  0.5,
-                  275484671,
-                  1,
-                  7049215,
-                ]
-              }
-              gradientTransform={null}
-              gradientUnits={0}
-              name="SmokeBlob"
-              rx="50%"
-              ry="50%"
-            />
-          </RNSVGDefs>
-          <RNSVGEllipse
-            cx={160}
-            cy={160}
-            fill={
-              {
-                "brushRef": "SmokeBlob",
-                "type": 1,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-            rx={160}
-            ry={160}
-          />
-        </RNSVGGroup>
-      </RNSVGSvgView>
-    </View>
-    <View
-      pointerEvents="none"
-      style={
-        {
-          "alignItems": "center",
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 60,
-        }
-      }
-    >
-      <View
-        accessibilityElementsHidden={true}
-        aria-hidden={true}
-        importantForAccessibility="no-hide-descendants"
-        pointerEvents="none"
-        style={
-          [
-            {
-              "height": 280,
-              "width": 280,
-            },
-            undefined,
-          ]
-        }
-        testID="breathing-orb"
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "bottom": 0,
-              "left": 0,
-              "opacity": 1,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-              "transform": [
-                {
-                  "scale": 1,
-                },
-              ],
-            }
-          }
-        >
-          <RNSVGSvgView
-            bbHeight={280}
-            bbWidth={280}
-            focusable={false}
-            height={280}
-            style={
-              [
-                {
-                  "backgroundColor": "transparent",
-                  "borderWidth": 0,
-                },
-                {
-                  "flex": 0,
-                  "height": 280,
-                  "width": 280,
-                },
-              ]
-            }
-            width={280}
-          >
-            <RNSVGGroup
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-            >
-              <RNSVGDefs>
-                <RNSVGRadialGradient
-                  cx="50%"
-                  cy="50%"
-                  fx="36%"
-                  fy="34%"
-                  gradient={
-                    [
-                      0,
-                      -1801730896,
-                      0.45,
-                      1466667007,
-                      0.75,
-                      866687712,
-                      1,
-                      11049696,
-                    ]
-                  }
-                  gradientTransform={null}
-                  gradientUnits={0}
-                  name="BreathingOrb"
-                  rx="50%"
-                  ry="50%"
-                />
-              </RNSVGDefs>
-              <RNSVGEllipse
-                cx={140}
-                cy={140}
-                fill={
-                  {
-                    "brushRef": "BreathingOrb",
-                    "type": 1,
-                  }
-                }
-                propList={
-                  [
-                    "fill",
-                  ]
-                }
-                rx={140}
-                ry={140}
-              />
-            </RNSVGGroup>
-          </RNSVGSvgView>
-        </View>
-      </View>
-    </View>
     <RCTScrollView
       contentContainerStyle={
         {
           "alignItems": "center",
           "flexGrow": 1,
-          "justifyContent": "flex-end",
-          "paddingBottom": 40,
-          "paddingHorizontal": 24,
-          "paddingTop": 60,
+          "justifyContent": "center",
+          "paddingHorizontal": 20,
+          "paddingVertical": 24,
         }
       }
       showsVerticalScrollIndicator={false}
     >
       <View>
-        <Text
-          accessibilityRole="text"
+        <View
           style={
-            [
-              {
-                "fontSize": 15,
-                "lineHeight": 21,
-              },
-              {
-                "color": "#F4A77E",
-                "fontFamily": "Inter_500Medium",
-              },
-              {
-                "marginBottom": 4,
-                "textAlign": "center",
-              },
-            ]
+            {
+              "alignItems": "center",
+              "gap": 16,
+            }
           }
         >
-          SOLACE AI
-        </Text>
-        <Text
-          accessibilityRole="header"
-          style={
-            [
+          <View
+            pointerEvents="none"
+            style={
               {
-                "fontFamily": "Fraunces_400Regular",
-                "fontSize": 32,
-                "lineHeight": 38,
-                "marginBottom": 12,
-                "marginTop": 16,
-                "textAlign": "center",
-              },
-              {
-                "color": "#F5F1EA",
-              },
-            ]
-          }
-        >
-          Welcome to 
+                "alignItems": "center",
+                "height": 160,
+                "justifyContent": "center",
+                "marginBottom": 8,
+              }
+            }
+          >
+            <View
+              accessibilityElementsHidden={true}
+              aria-hidden={true}
+              importantForAccessibility="no-hide-descendants"
+              pointerEvents="none"
+              style={
+                [
+                  {
+                    "height": 160,
+                    "width": 160,
+                  },
+                  undefined,
+                ]
+              }
+              testID="breathing-orb"
+            >
+              <View
+                style={
+                  [
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  bbHeight={160}
+                  bbWidth={160}
+                  focusable={false}
+                  height={160}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 160,
+                        "width": 160,
+                      },
+                    ]
+                  }
+                  width={160}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGRadialGradient
+                        cx="50%"
+                        cy="50%"
+                        fx="36%"
+                        fy="34%"
+                        gradient={
+                          [
+                            0,
+                            -1801730896,
+                            0.45,
+                            1466667007,
+                            0.75,
+                            866687712,
+                            1,
+                            11049696,
+                          ]
+                        }
+                        gradientTransform={null}
+                        gradientUnits={0}
+                        name="BreathingOrb"
+                        rx="50%"
+                        ry="50%"
+                      />
+                    </RNSVGDefs>
+                    <RNSVGEllipse
+                      cx={80}
+                      cy={80}
+                      fill={
+                        {
+                          "brushRef": "BreathingOrb",
+                          "type": 1,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      rx={80}
+                      ry={80}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+          </View>
           <Text
+            accessibilityRole="header"
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular_Italic",
-                  "fontStyle": "italic",
+                  "fontFamily": "Fraunces_400Regular",
+                  "fontSize": 32,
+                  "lineHeight": 38,
+                  "textAlign": "center",
                 },
                 {
                   "color": "#F5F1EA",
@@ -319,442 +191,362 @@ exports[`renders and matches snapshot 1`] = `
               ]
             }
           >
-            Solace
+            Welcome to 
+            <Text
+              style={
+                {
+                  "fontFamily": "Fraunces_400Regular_Italic",
+                  "fontStyle": "italic",
+                }
+              }
+            >
+              Solace
+            </Text>
           </Text>
-        </Text>
-        <Text
-          accessibilityRole="text"
-          style={
-            [
+          <Text
+            accessibilityRole="text"
+            style={
+              [
+                {
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 16,
+                  "lineHeight": 23,
+                },
+                {
+                  "maxWidth": 320,
+                  "textAlign": "center",
+                },
+                {
+                  "color": "#C7BEA9",
+                },
+              ]
+            }
+          >
+            Your mindful companion for daily mental wellness
+          </Text>
+          <View
+            style={
               {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 15,
-                "lineHeight": 23,
-                "marginBottom": 28,
-                "maxWidth": 280,
-                "textAlign": "center",
-              },
-              {
-                "color": "#8B95A8",
-              },
-            ]
-          }
-        >
-          Your mindful companion for daily mental wellness
-        </Text>
-        <View
-          accessibilityLabel="Trust signals"
-          style={
-            {
-              "flexDirection": "row",
-              "flexWrap": "wrap",
-              "gap": 8,
-              "justifyContent": "center",
-              "marginBottom": 32,
-            }
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 24,
-                  "borderWidth": 1,
-                  "flexDirection": "row",
-                  "gap": 5,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 6,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                  "borderColor": "#202A55",
-                },
-              ]
+                "gap": 12,
+                "marginTop": 8,
+              }
             }
           >
             <View
-              accessibilityElementsHidden={true}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
               style={
-                [
-                  {
-                    "borderRadius": 3,
-                    "height": 6,
-                    "width": 6,
-                  },
-                  {
-                    "backgroundColor": "#9BC4B0",
-                  },
-                ]
-              }
-            />
-            <Text
-              accessibilityRole="text"
-              style={
-                [
-                  {
-                    "fontSize": 15,
-                    "lineHeight": 21,
-                  },
-                  {
-                    "color": "#9BC4B0",
-                    "fontFamily": "Inter_500Medium",
-                  },
-                  undefined,
-                ]
-              }
-            >
-              Your diary stays on this device
-            </Text>
-          </View>
-          <View
-            style={
-              [
                 {
                   "alignItems": "center",
-                  "borderRadius": 24,
-                  "borderWidth": 1,
                   "flexDirection": "row",
-                  "gap": 5,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 6,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                  "borderColor": "#202A55",
-                },
-              ]
-            }
-          >
-            <View
-              accessibilityElementsHidden={true}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              style={
-                [
-                  {
-                    "borderRadius": 3,
-                    "height": 6,
-                    "width": 6,
-                  },
-                  {
-                    "backgroundColor": "#9BC4B0",
-                  },
-                ]
-              }
-            />
-            <Text
-              accessibilityRole="text"
-              style={
-                [
-                  {
-                    "fontSize": 15,
-                    "lineHeight": 21,
-                  },
-                  {
-                    "color": "#9BC4B0",
-                    "fontFamily": "Inter_500Medium",
-                  },
-                  undefined,
-                ]
+                  "gap": 10,
+                }
               }
             >
-              No ads, no trackers
-            </Text>
-          </View>
-          <View
-            style={
-              [
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 23,
+                    },
+                    {
+                      "flexShrink": 1,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                Your diary stays on this device
+              </Text>
+            </View>
+            <View
+              style={
                 {
                   "alignItems": "center",
-                  "borderRadius": 24,
-                  "borderWidth": 1,
                   "flexDirection": "row",
-                  "gap": 5,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 6,
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                  "borderColor": "#202A55",
-                },
-              ]
-            }
-          >
-            <View
-              accessibilityElementsHidden={true}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              style={
-                [
-                  {
-                    "borderRadius": 3,
-                    "height": 6,
-                    "width": 6,
-                  },
-                  {
-                    "backgroundColor": "#9BC4B0",
-                  },
-                ]
-              }
-            />
-            <Text
-              accessibilityRole="text"
-              style={
-                [
-                  {
-                    "fontSize": 15,
-                    "lineHeight": 21,
-                  },
-                  {
-                    "color": "#9BC4B0",
-                    "fontFamily": "Inter_500Medium",
-                  },
-                  undefined,
-                ]
+                  "gap": 10,
+                }
               }
             >
-              Crisis support without an account
-            </Text>
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 23,
+                    },
+                    {
+                      "flexShrink": 1,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                No ads, no trackers
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 10,
+                }
+              }
+            >
+              <Text />
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 23,
+                    },
+                    {
+                      "flexShrink": 1,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                    },
+                  ]
+                }
+              >
+                Crisis support without an account
+              </Text>
+            </View>
           </View>
         </View>
+      </View>
+    </RCTScrollView>
+    <View
+      style={
+        {
+          "alignSelf": "center",
+          "gap": 4,
+          "maxWidth": 480,
+          "paddingBottom": 8,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Get started"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#9BC4B0",
+              "borderColor": "transparent",
+              "borderRadius": 999,
+              "borderWidth": 0,
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 52,
+              "paddingHorizontal": 24,
+              "width": "100%",
+            },
+            {},
+            undefined,
+            false,
+          ]
+        }
+        testID="get-started-button"
+      >
         <View
-          style={
-            {
-              "flex": 1,
-              "minHeight": 40,
-            }
-          }
-        />
-        <View
-          accessibilityLabel="Get started"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": false,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
           style={
             [
               {
                 "alignItems": "center",
-                "backgroundColor": "#9BC4B0",
-                "borderColor": "transparent",
-                "borderRadius": 999,
-                "borderWidth": 0,
                 "flexDirection": "row",
                 "justifyContent": "center",
-                "minHeight": 44,
-                "paddingHorizontal": 16,
-                "width": "100%",
               },
-              {},
               {
-                "backgroundColor": "#F4A77E",
-                "borderRadius": 24,
-                "marginBottom": 4,
-              },
-              false,
-            ]
-          }
-          testID="get-started-button"
-        >
-          <View
-            collapsable={false}
-            style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
                 "transform": [
                   {
                     "scale": 1,
                   },
                 ],
-              }
-            }
-          >
-            <Text
-              numberOfLines={2}
-              style={
-                [
-                  {
-                    "color": "#040818",
-                    "fontSize": 16,
-                    "fontWeight": "600",
-                    "textAlign": "center",
-                  },
-                  {
-                    "color": "#040818",
-                  },
-                  false,
-                ]
-              }
-            >
-              Get started →
-            </Text>
-          </View>
-        </View>
-        <View
-          accessibilityLabel="Already have an account? Sign in"
-          accessibilityRole="link"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
+              },
+            ]
           }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          hitSlop={
-            {
-              "bottom": 8,
-              "left": 16,
-              "right": 16,
-              "top": 8,
-            }
-          }
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "marginTop": 16,
-              "minHeight": 44,
-              "opacity": 1,
-              "paddingVertical": 10,
-            }
-          }
-          testID="sign-in-link"
         >
           <Text
+            numberOfLines={2}
             style={
               [
                 {
-                  "fontFamily": "Inter_400Regular",
-                  "fontSize": 15,
+                  "color": "#040818",
+                  "fontSize": 18,
+                  "fontWeight": "600",
                   "textAlign": "center",
                 },
-                {
-                  "color": "#8B95A8",
-                },
+                undefined,
+                false,
               ]
             }
           >
-            Already have an account? 
-            <Text
-              style={
-                [
-                  {
-                    "fontFamily": "Inter_500Medium",
-                    "textDecorationLine": "underline",
-                  },
-                  {
-                    "color": "#F4A77E",
-                  },
-                ]
-              }
-            >
-              Sign in
-            </Text>
-          </Text>
-        </View>
-        <View
-          accessibilityHint="Opens phone and text lines. No account needed"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "minHeight": 44,
-              "opacity": 1,
-            }
-          }
-          testID="crisis-support-link"
-        >
-          <Text
-            style={
-              {
-                "color": "#F4A77E",
-                "fontFamily": "Inter_500Medium",
-              }
-            }
-          >
-            Need help now? Crisis support
+            Get started
           </Text>
         </View>
       </View>
-    </RCTScrollView>
+      <View
+        accessibilityLabel="Already have an account? Sign in"
+        accessibilityRole="link"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 1,
+          }
+        }
+        testID="sign-in-link"
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Inter_400Regular",
+                "fontSize": 16,
+                "lineHeight": 23,
+              },
+              {
+                "color": "#C7BEA9",
+              },
+            ]
+          }
+        >
+          Already have an account? 
+          <Text
+            style={
+              {
+                "color": "#8AA3FF",
+              }
+            }
+          >
+            Sign in
+          </Text>
+        </Text>
+      </View>
+    </View>
+    <View
+      accessibilityHint="Opens phone and text lines. No account needed"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "opacity": 1,
+        }
+      }
+      testID="crisis-support-link"
+    >
+      <Text
+        style={
+          {
+            "color": "#F4A77E",
+            "fontFamily": "Inter_500Medium",
+          }
+        }
+      >
+        Need help now? Crisis support
+      </Text>
+    </View>
   </View>
 </View>
 `;

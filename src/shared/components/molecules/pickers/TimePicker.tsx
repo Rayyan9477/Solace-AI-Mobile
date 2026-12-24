@@ -14,7 +14,13 @@
  * - Dark mode first design
  */
 
-import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
+import React, {
+  useState,
+  useMemo,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 import {
   View,
   Text,
@@ -29,38 +35,10 @@ import type {
   MinuteInterval,
 } from "./TimePicker.types";
 import { to12Hour } from "./TimePicker.types";
-import { palette } from "../../../theme";
+
+import { shape } from "@/shared/theme/shape";
+import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
-
-/**
- * Color tokens from theme
- */
-const colors = {
-  // Background colors
-  background: palette.midnight[950],
-  surface: palette.midnight[700],
-  surfaceLight: palette.midnight[600],
-
-  // Text colors
-  text: palette.warm[100],
-  textSecondary: palette.warm[400],
-  textDisabled: palette.warm[500],
-  error: palette.red[500],
-
-  // Selection colors
-  selected: palette.sage[500],
-  selectedText: palette.midnight[950],
-
-  // Border colors
-  border: palette.midnight[600],
-  borderError: palette.red[500],
-
-  // Button colors
-  buttonPrimary: palette.sage[300],
-  buttonPrimaryText: palette.midnight[950],
-  buttonSecondary: "transparent",
-  buttonSecondaryText: palette.sage[300],
-};
 
 /**
  * Generate array of hours based on format
@@ -104,6 +82,7 @@ function WheelItem({
   disabled,
   testID,
 }: WheelItemProps) {
+  const styles = useStyles();
   return (
     <TouchableOpacity
       testID={testID}
@@ -151,20 +130,19 @@ function Wheel({
   testID,
 }: WheelProps) {
   const scroller = useRef<ScrollView>(null);
+  const styles = useStyles();
   // Open on the chosen value, one row down so its neighbours show too.
   const showSelected = useCallback(() => {
     const row = values.indexOf(selectedValue) - 1;
-    scroller.current?.scrollTo({ animated: false, y: Math.max(0, row) * WHEEL_ROW });
+    scroller.current?.scrollTo({
+      animated: false,
+      y: Math.max(0, row) * WHEEL_ROW,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only on opening
   }, []);
 
   return (
-    <View
-      testID={testID}
-      style={styles.wheel}
-      role="group"
-      aria-label={label}
-    >
+    <View testID={testID} style={styles.wheel} role="group" aria-label={label}>
       <ScrollView
         ref={scroller}
         onLayout={showSelected}
@@ -226,6 +204,7 @@ export function TimePicker({
   accessibilityLabel,
   style,
 }: TimePickerProps): React.ReactElement {
+  const styles = useStyles();
   // Internal state
   const [selectedHour, setSelectedHour] = useState<number>(() => {
     if (value) {
@@ -452,154 +431,159 @@ export function TimePicker({
   );
 }
 
-const styles = StyleSheet.create({
-  actionsContainer: {
-    borderTopColor: colors.border,
-    borderTopWidth: 1,
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "flex-end",
-    paddingTop: 12,
-  },
-  buttonDisabled: {
-    opacity: 0.5,
-  },
-  cancelButton: {
-    alignItems: "center",
-    backgroundColor: colors.buttonSecondary,
-    borderColor: colors.buttonPrimary,
-    borderRadius: 12,
-    borderWidth: 1,
-    minWidth: 80,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  cancelButtonText: {
-    color: colors.buttonSecondaryText,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  confirmButton: {
-    alignItems: "center",
-    backgroundColor: colors.buttonPrimary,
-    borderRadius: 12,
-    minWidth: 80,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  confirmButtonText: {
-    color: colors.buttonPrimaryText,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  container: {
-    backgroundColor: colors.background,
-    borderColor: colors.border,
-    borderRadius: 12,
-    borderWidth: 1,
-    padding: 16,
-  },
-  containerError: {
-    borderColor: colors.borderError,
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  errorText: {
-    color: colors.error,
-    fontSize: 13,
-    marginBottom: 12,
-  },
-  helperText: {
-    color: colors.textSecondary,
-    fontSize: 13,
-    marginBottom: 12,
-  },
-  label: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "600",
-    marginBottom: 12,
-  },
-  periodButton: {
-    alignItems: "center",
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: 12,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 50,
-  },
-  periodButtonSelected: {
-    backgroundColor: colors.selected,
-    borderColor: colors.selected,
-  },
-  periodContainer: {
-    gap: 4,
-    marginLeft: 8,
-  },
-  periodText: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  periodTextSelected: {
-    color: colors.selectedText,
-  },
-  separator: {
-    color: colors.text,
-    fontSize: 32,
-    fontWeight: "600",
-    marginHorizontal: 4,
-  },
-  wheel: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    height: 150,
-    overflow: "hidden",
-    width: 70,
-  },
-  wheelContent: {
-    paddingVertical: 8,
-  },
-  wheelItem: {
-    alignItems: "center",
-    borderRadius: 12,
-    height: 44,
-    justifyContent: "center",
-    marginHorizontal: 4,
-    marginVertical: 2,
-    paddingHorizontal: 8,
-  },
-  wheelItemDisabled: {
-    opacity: 0.5,
-  },
-  wheelItemSelected: {
-    backgroundColor: colors.selected,
-  },
-  wheelItemText: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "500",
-  },
-  wheelItemTextDisabled: {
-    color: colors.textDisabled,
-  },
-  wheelItemTextSelected: {
-    color: colors.selectedText,
-    fontWeight: "600",
-  },
-  wheelScroll: {
-    flex: 1,
-  },
-  wheelsContainer: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "center",
-    marginBottom: 16,
-  },
-});
+const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
+  StyleSheet.create({
+    actionsContainer: {
+      borderTopColor: midnight[600],
+      borderTopWidth: 1,
+      flexDirection: "row",
+      gap: 12,
+      justifyContent: "flex-end",
+      paddingTop: 12,
+    },
+    buttonDisabled: {
+      opacity: 0.5,
+    },
+    cancelButton: {
+      alignItems: "center",
+      backgroundColor: midnight[700],
+      borderRadius: shape.pill,
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 96,
+      paddingHorizontal: 20,
+    },
+    cancelButtonText: {
+      color: warm[50],
+      fontSize: 15,
+      fontWeight: "600",
+    },
+    confirmButton: {
+      alignItems: "center",
+      backgroundColor: sage[300],
+      borderRadius: shape.pill,
+      justifyContent: "center",
+      minHeight: 48,
+      minWidth: 96,
+      paddingHorizontal: 20,
+    },
+    confirmButtonText: {
+      color: midnight[950],
+      fontSize: 15,
+      fontWeight: "600",
+    },
+    container: {},
+    containerError: {
+      borderColor: peach[300],
+      borderRadius: shape.field,
+      borderWidth: 1,
+      padding: 12,
+    },
+    disabled: {
+      opacity: 0.5,
+    },
+    errorText: {
+      color: peach[300],
+      fontSize: 13,
+      marginBottom: 12,
+    },
+    helperText: {
+      color: warm[200],
+      fontSize: 13,
+      marginBottom: 12,
+    },
+    label: {
+      color: warm[100],
+      fontSize: 15,
+      fontWeight: "600",
+      marginBottom: 12,
+    },
+    periodButton: {
+      alignItems: "center",
+      backgroundColor: midnight[700],
+      borderColor: midnight[600],
+      borderRadius: shape.tile,
+      borderWidth: 1,
+      height: 44,
+      justifyContent: "center",
+      width: 50,
+    },
+    periodButtonSelected: {
+      backgroundColor: sage[300],
+      borderColor: sage[300],
+    },
+    periodContainer: {
+      gap: 4,
+      marginLeft: 8,
+    },
+    periodText: {
+      color: warm[100],
+      fontSize: 15,
+      fontWeight: "600",
+    },
+    periodTextSelected: {
+      color: midnight[950],
+    },
+    separator: {
+      color: warm[100],
+      fontSize: 32,
+      fontWeight: "600",
+      marginHorizontal: 4,
+    },
+    wheel: {
+      backgroundColor: midnight[700],
+      borderRadius: shape.tile,
+      height: 150,
+      overflow: "hidden",
+      width: 70,
+    },
+    wheelContent: {
+      paddingVertical: 8,
+    },
+    wheelItem: {
+      alignItems: "center",
+      borderRadius: shape.tile,
+      height: 44,
+      justifyContent: "center",
+      marginHorizontal: 4,
+      marginVertical: 2,
+      paddingHorizontal: 8,
+    },
+    wheelItemDisabled: {
+      opacity: 0.5,
+    },
+    wheelItemSelected: {
+      backgroundColor: sage[300],
+    },
+    wheelItemText: {
+      color: warm[100],
+      fontSize: 20,
+      fontWeight: "500",
+    },
+    wheelItemTextDisabled: {
+      color: warm[400],
+    },
+    wheelItemTextSelected: {
+      color: midnight[950],
+      fontWeight: "600",
+    },
+    wheelScroll: {
+      flex: 1,
+    },
+    wheelsContainer: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: 8,
+      justifyContent: "center",
+      marginBottom: 16,
+    },
+  });
+
+type Palette = ReturnType<typeof useTheme>["palette"];
+
+function useStyles(): ReturnType<typeof makeStyles> {
+  const { palette } = useTheme();
+  return useMemo(() => makeStyles(palette), [palette]);
+}
 
 export default TimePicker;

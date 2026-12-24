@@ -22,9 +22,9 @@ exports[`HashtagChip matches snapshot (default variant) 1`] = `
           "borderWidth": 1,
           "flexDirection": "row",
           "gap": 8,
-          "height": 36,
-          "paddingHorizontal": 11,
-          "paddingVertical": 5,
+          "minHeight": 44,
+          "paddingHorizontal": 14,
+          "paddingVertical": 6,
         },
         {
           "backgroundColor": "#161D3D",
@@ -37,9 +37,9 @@ exports[`HashtagChip matches snapshot (default variant) 1`] = `
       style={
         [
           {
-            "fontFamily": "FiraCode_400Regular",
-            "fontSize": 13,
-            "lineHeight": 16,
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 14,
+            "lineHeight": 19,
           },
           {
             "color": "#C7BEA9",
@@ -75,9 +75,9 @@ exports[`HashtagChip matches snapshot (selected) 1`] = `
           "borderWidth": 1,
           "flexDirection": "row",
           "gap": 8,
-          "height": 36,
-          "paddingHorizontal": 11,
-          "paddingVertical": 5,
+          "minHeight": 44,
+          "paddingHorizontal": 14,
+          "paddingVertical": 6,
         },
         {
           "backgroundColor": "#8AA3FF2E",
@@ -90,9 +90,9 @@ exports[`HashtagChip matches snapshot (selected) 1`] = `
       style={
         [
           {
-            "fontFamily": "FiraCode_400Regular",
-            "fontSize": 13,
-            "lineHeight": 16,
+            "fontFamily": "Inter_500Medium",
+            "fontSize": 14,
+            "lineHeight": 19,
           },
           {
             "color": "#8AA3FF",

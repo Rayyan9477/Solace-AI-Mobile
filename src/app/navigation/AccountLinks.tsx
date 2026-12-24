@@ -88,6 +88,7 @@ function NewLinkForm({
     <>
       <GlassInput
         testID="email"
+        label="Email address"
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"
@@ -127,7 +128,6 @@ function VerifyEmailRoute({ navigation, route }: Props<"VerifyEmail">): React.Re
   return (
     <AuthForm
       testID="verify-email-screen"
-      label="Email"
       headline={
         result === null
           ? "Checking your link"
@@ -181,7 +181,6 @@ function ResetPasswordRoute({
     return (
       <AuthForm
         testID="password-changed-screen"
-        label="Password"
         headline="Your password is changed"
         subtitle="You've been signed out everywhere. Sign in with the new one."
         onCrisisSupport={() => openCrisisSupport(navigation)}
@@ -199,7 +198,6 @@ function ResetPasswordRoute({
     return (
       <AuthForm
         testID="reset-link-dead-screen"
-        label="Password"
         headline="That didn't work"
         onBack={() => closeFlow(navigation)}
         onCrisisSupport={() => openCrisisSupport(navigation)}

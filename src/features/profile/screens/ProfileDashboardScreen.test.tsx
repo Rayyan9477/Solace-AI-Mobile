@@ -9,7 +9,6 @@ import React from "react";
 import { ProfileDashboardScreen } from "./ProfileDashboardScreen";
 
 const makeProps = (overrides = {}) => ({
-  onChangePhoto: jest.fn(),
   onPersonalInfo: jest.fn(),
   onNotifications: jest.fn(),
   onPrivacy: jest.fn(),
@@ -48,15 +47,7 @@ describe("ProfileDashboardScreen — truthfulness with no account data", () => {
 
   it("shows a neutral header instead of a name it does not have", () => {
     const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
-    expect(getByTestId("profile-name").props.children).toBe("Your profile");
-  });
-
-  it("shows a placeholder avatar rather than someone else's initial", () => {
-    const { getByTestId, queryByTestId } = render(
-      <ProfileDashboardScreen {...makeProps()} />,
-    );
-    expect(getByTestId("avatar-placeholder")).toBeTruthy();
-    expect(queryByTestId("avatar-initial")).toBeNull();
+    expect(getByTestId("page-header-title").props.children).toBe("Your profile");
   });
 
   it("does not claim a premium subscription that does not exist", () => {
@@ -69,12 +60,11 @@ describe("ProfileDashboardScreen — truthfulness with no account data", () => {
     expect(queryByText("3")).toBeNull();
   });
 
-  it("still renders a supplied name and initial", () => {
+  it("still renders a supplied name", () => {
     const { getByTestId } = render(
       <ProfileDashboardScreen {...makeProps()} userName="Sam Okonkwo" />,
     );
-    expect(getByTestId("profile-name").props.children).toBe("Sam Okonkwo");
-    expect(getByTestId("avatar-initial").props.children).toBe("S");
+    expect(getByTestId("page-header-title").props.children).toBe("Sam Okonkwo");
   });
 });
 
@@ -99,52 +89,6 @@ describe("ProfileDashboardScreen", () => {
     expect(getByText("Alex Smith")).toBeTruthy();
   });
 
-  // 4. Avatar initial defaults from name
-  it("uses first character of name as avatar initial", () => {
-    const { getByTestId } = render(
-      <ProfileDashboardScreen {...makeProps()} userName="Maya Lin" />,
-    );
-    expect(getByTestId("avatar-initial").props.children).toBe("M");
-  });
-
-  // 5. Custom initial
-  it("respects userInitial override", () => {
-    const { getByTestId } = render(
-      <ProfileDashboardScreen
-        {...makeProps()}
-        userName="Rayyan"
-        userInitial="X"
-      />,
-    );
-    expect(getByTestId("avatar-initial").props.children).toBe("X");
-  });
-
-  // 6. Premium chip renders when the account really is premium
-  it("renders premium chip when isPremium is true", () => {
-    const { getByTestId } = render(
-      <ProfileDashboardScreen {...makeProps()} isPremium />,
-    );
-    expect(getByTestId("premium-chip")).toBeTruthy();
-  });
-
-  // 7. Premium chip hides when not premium
-  it("does not render premium chip when isPremium is false", () => {
-    const { queryByTestId } = render(
-      <ProfileDashboardScreen {...makeProps()} isPremium={false} />,
-    );
-    expect(queryByTestId("premium-chip")).toBeNull();
-  });
-
-  // 8. Camera badge fires onChangePhoto
-  it("calls onChangePhoto when camera badge pressed", () => {
-    const onChangePhoto = jest.fn();
-    const { getByTestId } = render(
-      <ProfileDashboardScreen {...makeProps({ onChangePhoto })} />,
-    );
-    fireEvent.press(getByTestId("change-photo-button"));
-    expect(onChangePhoto).toHaveBeenCalledTimes(1);
-  });
-
   // 9. Stats grid — three tiles
   it("renders three stat tiles", () => {
     const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
@@ -159,7 +103,7 @@ describe("ProfileDashboardScreen", () => {
       <ProfileDashboardScreen {...makeProps()} streakDays={23} />,
     );
     expect(getByTestId("stat-streak").props.accessibilityLabel).toBe(
-      "Streak: 23d",
+      "23 days in a row with a check-in",
     );
   });
 
@@ -169,7 +113,7 @@ describe("ProfileDashboardScreen", () => {
       <ProfileDashboardScreen {...makeProps()} sessionCount={142} />,
     );
     expect(getByTestId("stat-sessions").props.accessibilityLabel).toBe(
-      "Journal: 142",
+      "142 journal entries",
     );
   });
 
@@ -179,7 +123,7 @@ describe("ProfileDashboardScreen", () => {
       <ProfileDashboardScreen {...makeProps()} mindfulHours={12} />,
     );
     expect(getByTestId("stat-mindful").props.accessibilityLabel).toBe(
-      "Mindful: 12h",
+      "12 h of practice in the last 30 days",
     );
   });
 
@@ -187,7 +131,7 @@ describe("ProfileDashboardScreen", () => {
     const { getByTestId } = render(
       <ProfileDashboardScreen {...makeProps()} mindfulHours={3 / 60} />,
     );
-    expect(getByTestId("stat-mindful").props.accessibilityLabel).toBe("Mindful: 3min");
+    expect(getByTestId("stat-mindful").props.accessibilityLabel).toBe("3 min of practice in the last 30 days");
   });
 
   // 13. Settings rows — account
@@ -242,20 +186,9 @@ describe("ProfileDashboardScreen", () => {
     expect(getByText(/Solace \d+\.\d+\.\d+/)).toBeTruthy();
   });
 
-  // 19. a11y — name is announced as header
   it("name is announced as a header", () => {
     const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
-    expect(getByTestId("profile-name").props.accessibilityRole).toBe("header");
-  });
-
-  // 20. a11y — camera badge meets touch target
-  it("camera badge button meets 44pt minimum touch target", () => {
-    const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
-    const btn = getByTestId("change-photo-button");
-    const { StyleSheet } = require("react-native");
-    const flat = StyleSheet.flatten(btn.props.style);
-    expect(flat.minHeight).toBeGreaterThanOrEqual(44);
-    expect(flat.minWidth).toBeGreaterThanOrEqual(44);
+    expect(getByTestId("page-header-title").props.accessibilityRole).toBe("header");
   });
 
   // 21. Branding — no Freud

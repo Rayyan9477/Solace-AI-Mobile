@@ -9,7 +9,9 @@
  */
 
 import React, { useState } from "react";
-import { Platform, type TextStyle,
+import {
+  Platform,
+  type TextStyle,
   View,
   TextInput,
   Text,
@@ -17,20 +19,29 @@ import { Platform, type TextStyle,
   StyleSheet,
 } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
-import { useHaptic } from "@/shared/hooks/useHaptic";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { useHaptic } from "@/shared/hooks/useHaptic";
+import { shape } from "@/shared/theme/shape";
+import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
 
 export interface GlassInputProps {
   value: string;
   onChangeText: (text: string) => void;
+  /** Stays in sight above the field while it is filled in. */
+  label?: string;
+  /** An example, where one helps. */
   placeholder?: string;
   /** Lucide icon name for prefix; rendered via AppIcon */
   iconName?: string;
   /** Password mode; auto-shows eye/eye-off toggle */
   secureTextEntry?: boolean;
-  keyboardType?: "default" | "email-address" | "numeric" | "number-pad" | "phone-pad";
+  keyboardType?:
+    | "default"
+    | "email-address"
+    | "numeric"
+    | "number-pad"
+    | "phone-pad";
   autoComplete?:
     | "email"
     | "password"
@@ -49,11 +60,14 @@ export interface GlassInputProps {
 }
 
 /** The whole field shows the focus, not just the text part of it. */
-const NO_OUTLINE = (Platform.OS === "web" ? { outlineStyle: "none" } : null) as TextStyle | null;
+const NO_OUTLINE = (
+  Platform.OS === "web" ? { outlineStyle: "none" } : null
+) as TextStyle | null;
 
 export function GlassInput({
   value,
   onChangeText,
+  label,
   placeholder,
   iconName,
   secureTextEntry = false,
@@ -69,7 +83,8 @@ export function GlassInput({
   const { palette } = useTheme();
   const haptic = useHaptic();
   // Never "Sam@Example.com" or a corrected password. Notes are written normally.
-  const isCredential = autoComplete === "email" || Boolean(autoComplete?.includes("password"));
+  const isCredential =
+    autoComplete === "email" || Boolean(autoComplete?.includes("password"));
   const [isFocused, setIsFocused] = useState(false);
   const [hidden, setHidden] = useState(secureTextEntry);
 
@@ -80,17 +95,36 @@ export function GlassInput({
 
   return (
     <View testID={testID}>
+      {label ? (
+        // The field carries the name for screen readers.
+        <Text
+          style={[styles.label, { color: palette.warm[100] }]}
+          aria-hidden
+          accessibilityElementsHidden
+        >
+          {label}
+        </Text>
+      ) : null}
       <View
         style={[
           styles.container,
           {
             backgroundColor: palette.midnight[700],
-            borderColor: isFocused ? palette.aurora[300] : "rgba(255,255,255,0.08)",
+            borderColor: isFocused
+              ? palette.aurora[300]
+              : errorText
+                ? palette.peach[300]
+                : palette.midnight[600],
           },
         ]}
       >
         {iconName ? (
-          <View style={styles.prefixIcon} accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants">
+          <View
+            style={styles.prefixIcon}
+            accessibilityElementsHidden
+            aria-hidden
+            importantForAccessibility="no-hide-descendants"
+          >
             <AppIcon name={iconName} size={24} color={palette.warm[400]} />
           </View>
         ) : null}
@@ -104,7 +138,13 @@ export function GlassInput({
           secureTextEntry={secureTextEntry ? hidden : false}
           keyboardType={keyboardType}
           autoComplete={autoComplete}
-          autoCapitalize={isCredential ? "none" : autoComplete === "name" ? "words" : undefined}
+          autoCapitalize={
+            isCredential
+              ? "none"
+              : autoComplete === "name"
+                ? "words"
+                : undefined
+          }
           autoCorrect={isCredential ? false : undefined}
           maxLength={maxLength}
           autoFocus={autoFocus}
@@ -157,8 +197,9 @@ export function GlassInput({
 const styles = StyleSheet.create({
   container: {
     alignItems: "center",
-    borderRadius: 12,
-    borderWidth: 1,
+    borderRadius: shape.field,
+    // Always this wide, so that nothing moves when the ring appears.
+    borderWidth: 2,
     flexDirection: "row",
     minHeight: 52,
     paddingHorizontal: 14,
@@ -173,8 +214,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     // Browsers give a field a width of its own, and push what follows out.
     minWidth: 0,
-    paddingVertical: 14,
+    paddingVertical: 13,
   },
+  label: { fontFamily: "Inter_500Medium", fontSize: 16, marginBottom: 6 },
   prefixIcon: {
     marginRight: 10,
   },

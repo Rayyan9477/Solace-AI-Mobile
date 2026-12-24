@@ -1,22 +1,10 @@
-/**
- * OnboardingStack assessment tests (Phase 1, item 1.3).
- *
- * `AssessmentQuestionScreen` has always emitted the chosen option through
- * `onContinue(answerId)`, but the adapter dropped the argument and both call
- * sites invoked `calculateSolaceScore({})`. The five-question assessment was
- * therefore decorative: every user, whatever they answered, scored exactly 50
- * and was told they were "unstable".
- *
- * These tests drive the real flow — tapping an option, tapping Continue, five
- * times — and assert the score responds to what was actually said.
- */
+/** The setting-up flow, driven as a person would: the answers count, and are kept. */
 
 import React from "react";
 import { fireEvent, waitFor } from "@testing-library/react-native";
 
 import { OnboardingStack } from "./OnboardingStack";
 import { closeDatabase } from "@/shared/data/db";
-import type { Repositories } from "../providers/RepositoryProvider";
 import { renderWithRepos } from "@/test/renderWithRepos";
 
 /** Option ids to pick, in question order, for a "doing well" respondent. */
@@ -53,103 +41,62 @@ async function completeAssessment(
     fireEvent.press(view.getByTestId("continue-button"));
   }
 
-  await waitFor(() => expect(view.getByTestId("breakdown-section")).toBeTruthy());
+  await waitFor(() => expect(view.getByTestId("recommendations-section")).toBeTruthy());
   return view;
 }
 
-/** The score is not shown to anyone, only kept. */
-async function scoreOf(view: { repos: Repositories }): Promise<number> {
-  let score: string | null = null;
-  await waitFor(async () => {
-    score = await view.repos.settings.getValue("solaceScore");
-    expect(score).not.toBeNull();
-  });
-  return Number(score);
-}
-
-describe("OnboardingStack — the assessment score reflects the answers", () => {
+describe("OnboardingStack — what is said follows the answers", () => {
   afterEach(async () => {
     await closeDatabase();
   });
 
-  it("scores a struggling respondent below a healthy one", async () => {
-    const healthy = await completeAssessment(
-      HEALTHY_ANSWERS,
-      "onboarding_healthy.db",
-    );
-    const healthyScore = await scoreOf(healthy);
-    healthy.unmount();
-    await closeDatabase();
-
-    const struggling = await completeAssessment(
-      STRUGGLING_ANSWERS,
-      "onboarding_struggling.db",
-    );
-    expect(await scoreOf(struggling)).toBeLessThan(healthyScore);
-  });
-
-  it("does not return the base score of 50 regardless of input", async () => {
-    const view = await completeAssessment(
-      HEALTHY_ANSWERS,
-      "onboarding_not50.db",
-    );
-    expect(await scoreOf(view)).not.toBe(50);
-  });
-
-  it("returns 50 for a genuinely neutral respondent", async () => {
-    // Worth pinning explicitly: 50 is the neutral midpoint of the model, so a
-    // 50 here is right for the right reason. The old bug returned the same 50
-    // for every input, which no single-profile test could tell apart from
-    // this one.
-    const view = await completeAssessment(
-      ["anxiety", "neutral", "mixed", "sometimes", "weekly"],
-      "onboarding_neutral.db",
-    );
-    expect(await scoreOf(view)).toBe(50);
-  });
-
-  it("spans the scale across answer profiles", async () => {
-    const high = await completeAssessment(HEALTHY_ANSWERS, "onboarding_hi.db");
-    const highScore = await scoreOf(high);
-    high.unmount();
-    await closeDatabase();
-
-    const low = await completeAssessment(
-      STRUGGLING_ANSWERS,
-      "onboarding_lo.db",
-    );
-    expect(highScore).toBe(80);
-    expect(await scoreOf(low)).toBe(0);
-  });
-
-  it("describes a healthy respondent as healthy", async () => {
-    const view = await completeAssessment(
-      HEALTHY_ANSWERS,
-      "onboarding_category.db",
-    );
-    expect(await scoreOf(view)).toBeGreaterThanOrEqual(70);
-    // The base-50 result always recommended the "unstable" copy.
-    expect(view.queryByText(/reaching out to a mental health professional/i))
-      .toBeNull();
-  });
-
-  it("offers support for a low mood even when the total is not low", async () => {
-    // Exercise and a day without much stress lift the total over the line.
-    const low = await completeAssessment(["focus", "neutral", "low", "rare", "daily"], "low.db");
-    expect(await scoreOf(low)).toBeGreaterThanOrEqual(40);
+  it("offers a person first to someone who is struggling, and not to someone who is fine", async () => {
+    const low = await completeAssessment(STRUGGLING_ANSWERS, "struggling.db");
     expect(low.getByText("Talk to someone now")).toBeTruthy();
+    expect(low.getByText(/You said you've been feeling low/)).toBeTruthy();
     low.unmount();
     await closeDatabase();
     const fine = await completeAssessment(HEALTHY_ANSWERS, "fine.db");
     expect(fine.queryByText("Talk to someone now")).toBeNull();
   });
 
-  it("persists the score that was actually calculated", async () => {
-    const view = await completeAssessment(
-      HEALTHY_ANSWERS,
-      "onboarding_persist.db",
+  it("keeps the day it was answered, and no score", async () => {
+    const view = await completeAssessment(HEALTHY_ANSWERS, "date.db");
+    await waitFor(async () =>
+      expect(Number(await view.repos.settings.getValue("solaceScoreAt"))).toBeGreaterThan(0),
     );
-    expect(await scoreOf(view)).toBe(80);
+    expect(await view.repos.settings.getValue("solaceScore")).toBeNull();
+  });
+
+  it("deletes a score kept from before", async () => {
+    const view = await renderWithRepos(<OnboardingStack />, {
+      databaseName: "old_score.db",
+      navigationState: { index: 0, routes: [{ name: "AssessmentIntro" }] },
+    });
+    await view.repos.settings.set({ key: "solaceScore", value: "12" });
+    fireEvent.press(await view.findByTestId("begin-button"));
+    for (const answer of HEALTHY_ANSWERS) {
+      fireEvent.press(await view.findByTestId(`option-${answer}`));
+      fireEvent.press(view.getByTestId("continue-button"));
+    }
+    await waitFor(async () =>
+      expect(await view.repos.settings.getValue("solaceScore")).toBeNull(),
+    );
+  });
+
+  it("lets every question be skipped, and keeps no day for it", async () => {
+    const view = await renderWithRepos(<OnboardingStack />, {
+      databaseName: "all_skipped.db",
+      navigationState: { index: 0, routes: [{ name: "AssessmentIntro" }] },
+    });
+    fireEvent.press(await view.findByTestId("begin-button"));
+    for (let step = 1; step <= 5; step += 1) {
+      await view.findByLabelText(`Question ${step} of 5`);
+      fireEvent.press(view.getByTestId("skip-link"));
+    }
+    await view.findByText("You skipped the questions, and that's fine.");
+    expect(view.queryByText("Talk to someone now")).toBeNull();
+    expect(await view.repos.settings.getValue("solaceScoreAt")).toBeNull();
   });
 
   it("keeps an answer selected when the user navigates back to it", async () => {
@@ -249,7 +196,7 @@ describe("OnboardingStack — settings writes that fail", () => {
     );
   });
 
-  it("surfaces a failure when the assessment score cannot be saved", async () => {
+  it("surfaces a failure when the day of answering cannot be saved", async () => {
     const view = await renderWithRepos(<OnboardingStack />, {
       databaseName: "onboarding_score_fail.db",
       navigationState: { index: 0, routes: [{ name: "AssessmentIntro" }] },

@@ -56,7 +56,6 @@ export function ChangePasswordRoute({
     return (
       <AuthForm
         testID="password-changed-screen"
-        label="Password"
         headline="Your password is changed"
         subtitle="You're still signed in here, and signed out everywhere else."
         onCrisisSupport={() => openCrisisSupport(navigation)}
@@ -89,7 +88,6 @@ export function AgreementsRoute({ navigation }: Props<"Agreements">): React.Reac
   return (
     <AuthForm
       testID="agreements-screen"
-      label="Agreements"
       headline="What you agreed to"
       onBack={() => navigation.navigate("AccountSettings", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
@@ -146,7 +144,7 @@ export function GoalsRoute({ navigation }: Props<"Goals">): React.ReactElement {
         onBack={() => navigation.goBack()}
         onContinue={() => void save()}
         ctaLabel="Save"
-        stepLabel="Goals"
+        title="Your goals"
       />
       {failureToast}
     </>
@@ -260,9 +258,9 @@ export function DeleteAccountDialog({
       </Text>
       <GlassInput
         testID="delete-password"
+        label="Your password"
         value={password}
         onChangeText={setPassword}
-        placeholder="Your password"
         iconName="lock"
         secureTextEntry
         autoComplete="current-password"
@@ -275,5 +273,5 @@ export function DeleteAccountDialog({
 }
 
 const styles = StyleSheet.create({
-  warning: { fontSize: 15, lineHeight: 22, marginBottom: 16 },
+  warning: { fontSize: 16, lineHeight: 24, marginBottom: 16 },
 });

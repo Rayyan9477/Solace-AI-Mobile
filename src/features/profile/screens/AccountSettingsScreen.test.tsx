@@ -55,9 +55,10 @@ describe("AccountSettingsScreen — truthfulness with no account data", () => {
   });
 
   it("prompts for the details it does not have", () => {
-    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByTestId("profile-name").props.children).toBe("Add your name");
-    expect(getByTestId("profile-email").props.children).toBe("No email added");
+    const { getByText, queryByText } = render(<AccountSettingsScreen {...makeProps()} />);
+    expect(getByText("Not added yet")).toBeTruthy();
+    // No address is made up, and there is no row for one.
+    expect(queryByText("Email address")).toBeNull();
   });
 
   it("does not claim a paid plan when no subscription system exists", () => {
@@ -85,26 +86,16 @@ describe("AccountSettingsScreen — truthfulness with no account data", () => {
     expect(queryByText("9:00 AM")).toBeNull();
   });
 
-  it("shows the same placeholder avatar the dashboard uses, not a '?'", () => {
-    const { getByTestId, queryByTestId, queryByText } = render(
-      <AccountSettingsScreen {...makeProps()} />,
-    );
-    expect(getByTestId("profile-avatar-placeholder")).toBeTruthy();
-    expect(queryByTestId("profile-avatar-initial")).toBeNull();
-    expect(queryByText("?")).toBeNull();
-  });
-
   it("still renders supplied account details", () => {
-    const { getByTestId } = render(
+    const { getByText } = render(
       <AccountSettingsScreen
         {...makeProps()}
         userName="Sam Okonkwo"
         userEmail="sam@example.com"
       />,
     );
-    expect(getByTestId("profile-name").props.children).toBe("Sam Okonkwo");
-    expect(getByTestId("profile-email").props.children).toBe("sam@example.com");
-    expect(getByTestId("profile-avatar-initial").props.children).toBe("S");
+    expect(getByText("Sam Okonkwo")).toBeTruthy();
+    expect(getByText("sam@example.com")).toBeTruthy();
   });
 });
 
@@ -115,16 +106,11 @@ describe("AccountSettingsScreen", () => {
     expect(getByTestId("account-settings-screen")).toBeTruthy();
   });
 
-  // 2. Headline
-  it("renders the 'Account' headline", () => {
-    const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByText("Account")).toBeTruthy();
-  });
-
-  // 3. Mini header label
-  it("renders the Settings bracket label", () => {
-    const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByText(/SETTINGS/)).toBeTruthy();
+  it("says in the title bar what the page is", () => {
+    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
+    const title = getByTestId("page-header-title");
+    expect(title.props.children).toBe("Settings");
+    expect(title.props.accessibilityRole).toBe("header");
   });
 
   // 4. Back press
@@ -162,34 +148,6 @@ describe("AccountSettingsScreen", () => {
     );
     expect(getByText("Maya Lin")).toBeTruthy();
     expect(getAllByText("maya@example.com").length).toBeGreaterThanOrEqual(1);
-  });
-
-  // 7. Avatar initial defaults from name
-  it("uses first character of name as avatar initial", () => {
-    const { getByTestId } = render(
-      <AccountSettingsScreen {...makeProps()} userName="Alex Kim" />,
-    );
-    expect(getByTestId("profile-avatar-initial").props.children).toBe("A");
-  });
-
-  // 8. Custom initial wins
-  it("respects userInitial override", () => {
-    const { getByTestId } = render(
-      <AccountSettingsScreen
-        {...makeProps()}
-        userName="Rayyan"
-        userInitial="X"
-      />,
-    );
-    expect(getByTestId("profile-avatar-initial").props.children).toBe("X");
-  });
-
-  // 9. Plus chip renders
-  it("renders the Plus chip for a subscribed account", () => {
-    const { getByTestId } = render(
-      <AccountSettingsScreen {...makeProps()} subscriptionLabel="Plus Annual" />,
-    );
-    expect(getByTestId("plus-chip")).toBeTruthy();
   });
 
   // 10. Account section rows
@@ -279,14 +237,6 @@ describe("AccountSettingsScreen", () => {
   it("renders the version footer", () => {
     const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
     expect(getByText(/Solace \d+\.\d+\.\d+/)).toBeTruthy();
-  });
-
-  // 21. Headline a11y
-  it("'Account' headline is announced as a header", () => {
-    const { getByTestId } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByTestId("account-headline").props.accessibilityRole).toBe(
-      "header",
-    );
   });
 
   // 22. Touch target — back button
