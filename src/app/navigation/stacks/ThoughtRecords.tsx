@@ -19,6 +19,7 @@ import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { formatDay } from "../../../shared/utils/dates";
+import { MissingPage } from "../MissingPage";
 import { ConfirmDelete } from "../ConfirmDelete";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -87,6 +88,11 @@ export function ThoughtRecordsRoute({
           onPress={() => navigation.navigate("CbtThoughtRecord", {})}
           style={styles.newRecord}
         />
+        {records.length === 0 ? (
+          <Text testID="no-records" style={muted}>
+            Nothing here yet. A record takes about five minutes.
+          </Text>
+        ) : null}
         {records.map((record) => (
           <TouchableOpacity
             key={record.id}
@@ -180,6 +186,16 @@ export function ThoughtRecordRoute({
   };
 
   if (!loaded) return <ScreenSkeleton testID="thought-record-skeleton" />;
+  if (recordId && !record) {
+    return (
+      <MissingPage
+        what="This record"
+        back="All thought records"
+        onBack={() => navigation.navigate("ThoughtRecords")}
+        testID="record-missing"
+      />
+    );
+  }
 
   return (
     <>

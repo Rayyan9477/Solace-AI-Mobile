@@ -278,7 +278,7 @@ describe("AccountSettingsScreen", () => {
   // 20. Footer
   it("renders the version footer", () => {
     const { getByText } = render(<AccountSettingsScreen {...makeProps()} />);
-    expect(getByText(/Solace v4\.2\.0/)).toBeTruthy();
+    expect(getByText(/Solace \d+\.\d+\.\d+/)).toBeTruthy();
   });
 
   // 21. Headline a11y

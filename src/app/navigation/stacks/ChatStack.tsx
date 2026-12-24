@@ -43,7 +43,8 @@ import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { getBackend } from "../../../shared/services/backend";
-import { useRepositories } from "../../providers/RepositoryProvider";
+import { useReadTrouble, useRepositories } from "../../providers/RepositoryProvider";
+import { MissingPage } from "../MissingPage";
 import { useStoredData } from "../useStoredData";
 import { ThoughtRecordRoute, ThoughtRecordsRoute } from "./ThoughtRecords";
 import {
@@ -150,18 +151,30 @@ function ActiveChatScreenContainer({
     readonly ChatMessage[] | null
   >(null);
 
+  const [isMissing, setIsMissing] = useState(false);
+  const { report } = useReadTrouble();
+
   React.useEffect(() => {
     if (!isReady || !conversationId) return;
     let cancelled = false;
     void (async () => {
-      const list = await chat.listMessages(conversationId);
-      if (cancelled) return;
-      setMessages(list);
+      try {
+        const [all, list] = await Promise.all([
+          chat.listConversations(),
+          chat.listMessages(conversationId),
+        ]);
+        if (cancelled) return;
+        setIsMissing(!all.some(({ id }) => id === conversationId));
+        setMessages(list);
+      } catch (error) {
+        logSilentFailure("chat.listMessages", error);
+        if (!cancelled) report(true);
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [chat, conversationId, isReady]);
+  }, [chat, conversationId, isReady, report]);
 
   // Write path: persist every user message + every AI reply.
   const handleSendMessage = useCallback(
@@ -252,6 +265,17 @@ function ActiveChatScreenContainer({
   if (!isReady || !messages) {
     return (
       <ScreenSkeleton testID="active-chat-skeleton" />
+    );
+  }
+
+  if (isMissing) {
+    return (
+      <MissingPage
+        what="This conversation"
+        back="All conversations"
+        onBack={() => navigation.navigate("ChatsList")}
+        testID="conversation-missing"
+      />
     );
   }
 

@@ -413,7 +413,7 @@ export function SleepDashboardScreen({
             </Text>
           </View>
           <View style={styles.historyBarsWrap}>
-            <HistoryBars days={history} goalHours={8} height={120} />
+            <HistoryBars days={history} height={120} />
           </View>
         </GlassCard>
         ) : null}

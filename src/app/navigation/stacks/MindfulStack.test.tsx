@@ -13,7 +13,7 @@
  */
 
 import React from "react";
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createAudioPlayer } from "expo-audio";
 
@@ -94,6 +94,41 @@ describe("MindfulStack — a practice is saved", () => {
     const [session] = await repos.mindful.list();
     expect(session?.type).toBe("breathing");
     expect(Math.round(session!.durationMs / 1000)).toBe(40);
+  });
+
+  it.each([
+    ["skipped to the end", 1, "mindfulness-library-screen", 0],
+    ["really done", 115, "session-complete-screen", 1],
+  ])("tells the truth about a practice that was %s", async (_how, seconds, page, saved) => {
+    jest.useFakeTimers({ doNotFake: ["nextTick", "setImmediate", "queueMicrotask"] });
+    try {
+      const view = await renderWithRepos(<MindfulStack />, {
+        navigationState: {
+          index: 1,
+          routes: [
+            { name: "MindfulnessLibrary" },
+            { name: "MindfulPlayer", params: { sessionId: "quick-reset" } },
+          ],
+        },
+      });
+      fireEvent.press(await view.findByLabelText("Play"));
+      act(() => void jest.advanceTimersByTime(seconds * 1000));
+      while (view.queryByLabelText(/forward/i)) {
+        fireEvent.press(view.getByLabelText(/forward/i));
+        await act(async () => void (await jest.advanceTimersByTimeAsync(300)));
+      }
+      expect(await view.findByTestId(page)).toBeTruthy();
+      expect(await view.repos.mindful.count()).toBe(saved);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("congratulates nobody who only opened the address", async () => {
+    const view = await renderWithRepos(<MindfulStack />, {
+      navigationState: { index: 0, routes: [{ name: "SessionComplete" }] },
+    });
+    expect(await view.findByTestId("mindfulness-library-screen")).toBeTruthy();
   });
 
   it("stops a sound when it is switched off, changed, or the screen closes", async () => {

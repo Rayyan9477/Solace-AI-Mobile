@@ -96,23 +96,41 @@ export function searchContent(
 ): SearchResults {
   const needle = query.trim();
   if (needle.length === 0) {
-    return { practices: [], journal: [], articles: [] };
+    return { practices: [], journal: [] };
   }
 
-  const practices = practiceIndex
-    .search(needle)
-    .map(({ item }) => toPracticeResult(item));
+  // Too short to be fuzzy about: "Jo" is a name, and in Chinese or Japanese
+  // two characters are a word.
+  const isShort = needle.length < MIN_MATCH_LENGTH;
+  const startsWord = wordStart(needle);
+  const practices = isShort
+    ? PRACTICE_CATALOG.filter(({ title }) => startsWord.test(title))
+    : practiceIndex.search(needle).map(({ item }) => item);
+  const journal = isShort
+    ? sources.journal.filter(({ body, hashtags = [], title = "" }) =>
+        [title, body, ...hashtags].some((text) => startsWord.test(text)),
+      )
+    : journalIndex(sources.journal)
+        .search(needle)
+        .map(({ item }) => item);
+  return { journal: journal.map(toJournalResult), practices: practices.map(toPracticeResult) };
+}
 
-  const journalIndex = new Fuse(
-    sources.journal as JournalEntry[],
-    JOURNAL_OPTIONS,
-  );
-  const journal = journalIndex
-    .search(needle)
-    .map(({ item }) => toJournalResult(item));
+/** Building the index is the slow part, and the entries stay while typing. */
+const journalIndexes = new WeakMap<readonly JournalEntry[], Fuse<JournalEntry>>();
+function journalIndex(entries: readonly JournalEntry[]): Fuse<JournalEntry> {
+  const known = journalIndexes.get(entries) ?? new Fuse(entries, JOURNAL_OPTIONS);
+  journalIndexes.set(entries, known);
+  return known;
+}
 
-  // Articles: see the note in `shared/content/catalog` — none are bundled.
-  return { practices, journal, articles: [] };
+/** Matches at the start of a word, or anywhere in writing without spaces. */
+function wordStart(needle: string): RegExp {
+  const literal = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasSpaces = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}]/u.test(needle);
+  // One letter would find nearly everything.
+  if (hasSpaces && needle.length < 2) return /(?!)/;
+  return new RegExp(hasSpaces ? `(^|[^\\p{L}\\p{N}])${literal}` : literal, "iu");
 }
 
 // ---------------------------------------------------------------------------

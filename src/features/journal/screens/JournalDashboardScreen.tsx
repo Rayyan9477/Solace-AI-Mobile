@@ -262,11 +262,11 @@ export function JournalDashboardScreen({
             testID="streak-subline"
             style={styles.subline}
             accessibilityRole="text"
-            accessibilityLabel={`${streakDays} day streak`}
+            accessibilityLabel={`${streakDays} day writing streak`}
           >
             <AppIcon name="flame" size={12} color={palette.peach[300]} />
             <Text style={[styles.sublineText, { color: palette.warm[400] }]}>
-              {`${streakDays}-day streak`}
+              {`${streakDays}-day writing streak`}
             </Text>
           </View>
         ) : null}

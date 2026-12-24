@@ -40,7 +40,7 @@ interface MetaChip {
 }
 
 const META_CHIPS: MetaChip[] = [
-  { id: "duration", iconName: "clock", label: "5 minutes" },
+  { id: "duration", iconName: "clock", label: "About a minute" },
   { id: "privacy", iconName: "lock", label: "Confidential" },
   { id: "optional", iconName: "check-circle", label: "Optional questions" },
 ];
@@ -106,7 +106,7 @@ export function AssessmentIntroScreen({
 
           {/* Metadata kicker */}
           <BracketLabel variant="muted" style={styles.metaKicker}>
-            5 MIN · CONFIDENTIAL · OPTIONAL
+            5 QUESTIONS · CONFIDENTIAL · OPTIONAL
           </BracketLabel>
 
           {/* Headline */}

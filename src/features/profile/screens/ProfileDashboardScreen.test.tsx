@@ -170,7 +170,7 @@ describe("ProfileDashboardScreen", () => {
       <ProfileDashboardScreen {...makeProps()} sessionCount={142} />,
     );
     expect(getByTestId("stat-sessions").props.accessibilityLabel).toBe(
-      "Entries: 142",
+      "Journal: 142",
     );
   });
 
@@ -234,7 +234,7 @@ describe("ProfileDashboardScreen", () => {
   // 18. Footer
   it("renders the version footer", () => {
     const { getByText } = render(<ProfileDashboardScreen {...makeProps()} />);
-    expect(getByText(/Solace v4\.2\.0/)).toBeTruthy();
+    expect(getByText(/Solace \d+\.\d+\.\d+/)).toBeTruthy();
   });
 
   // 19. a11y — name is announced as header

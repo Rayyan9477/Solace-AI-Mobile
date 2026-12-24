@@ -99,7 +99,6 @@ export const linking: LinkingOptions<RootStackParamList> = {
               CreateJournalEntry: "new",
               EditJournalEntry: "edit/:entryId",
               JournalEntryDetail: ":entryId",
-              TextJournalComposer: "compose",
             },
           },
 
@@ -256,7 +255,6 @@ const screenPaths: Record<string, string> = {
   CreateJournalEntry: "journal/new",
   EditJournalEntry: "journal/edit/:entryId",
   JournalEntryDetail: "journal/:entryId",
-  TextJournalComposer: "journal/compose",
 
   // Profile
   ProfileDashboard: "profile",

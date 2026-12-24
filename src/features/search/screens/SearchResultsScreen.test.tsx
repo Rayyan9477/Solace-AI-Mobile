@@ -29,7 +29,6 @@ const makeProps = (overrides = {}) => ({
 const EMPTY_RESULTS = {
   practices: [],
   journal: [],
-  articles: [],
 };
 
 /**
@@ -64,15 +63,6 @@ const SAMPLE_RESULTS = {
       mood: "Stressed",
       title: "Handling work anxiety",
       preview: "I’ve been feeling more on-edge than usual…",
-    },
-  ],
-  articles: [
-    {
-      id: "article-triggers",
-      type: "article" as const,
-      iconName: "book-open",
-      title: "Understanding your anxiety triggers",
-      readMinutes: 6,
     },
   ],
 };
@@ -127,7 +117,6 @@ describe("SearchResultsScreen — truthfulness with no results", () => {
     expect(queryByText("Understanding your anxiety triggers")).toBeNull();
     expect(queryByTestId("journal-section")).toBeNull();
     expect(queryByTestId("practices-section")).toBeNull();
-    expect(queryByTestId("articles-section")).toBeNull();
   });
 
   it("reports zero results for a query that matches nothing", () => {
@@ -221,7 +210,7 @@ describe("SearchResultsScreen", () => {
   // 7. Result count line — derived from the rows, not supplied
   it("renders the bracket result-count line", () => {
     const { getByText } = render(<SearchResultsScreen {...searched()} />);
-    expect(getByText(/4 RESULTS FOR "ANXIETY"/)).toBeTruthy();
+    expect(getByText(/3 RESULTS FOR "ANXIETY"/)).toBeTruthy();
   });
 
   // 8. Result count is announced live
@@ -239,16 +228,15 @@ describe("SearchResultsScreen", () => {
   });
 
   // 10. Each category pill renders
-  it("renders all 4 category labels", () => {
+  it("renders a label for each kind of result", () => {
     const { getAllByText, queryByText } = render(
       <SearchResultsScreen {...searched()} />,
     );
     expect(getAllByText(/All/).length).toBeGreaterThan(0);
     expect(getAllByText(/Journal/).length).toBeGreaterThan(0);
     expect(getAllByText(/Practices/).length).toBeGreaterThan(0);
-    expect(getAllByText(/Articles/).length).toBeGreaterThan(0);
-    // "Chats" was removed — the screen has no chat-result renderer.
-    expect(queryByText(/Chats/)).toBeNull();
+    // Nothing the app does not have.
+    expect(queryByText(/Chats|Articles/i)).toBeNull();
   });
 
   // 10b. Category filter actually filters
@@ -258,7 +246,6 @@ describe("SearchResultsScreen", () => {
     );
     expect(getByTestId("journal-section")).toBeTruthy();
     expect(queryByTestId("practices-section")).toBeNull();
-    expect(queryByTestId("articles-section")).toBeNull();
   });
 
   // 11. Category change fires callback
@@ -272,12 +259,11 @@ describe("SearchResultsScreen", () => {
     expect(onCategoryChange).toHaveBeenCalledWith("practices");
   });
 
-  // 12. Three sections render
-  it("renders Practices, Journal, and Articles sections", () => {
+  // 12. Both sections render
+  it("renders the Practices and Journal sections", () => {
     const { getByTestId } = render(<SearchResultsScreen {...searched()} />);
     expect(getByTestId("practices-section")).toBeTruthy();
     expect(getByTestId("journal-section")).toBeTruthy();
-    expect(getByTestId("articles-section")).toBeTruthy();
   });
 
   // 13. Practice rows render
@@ -307,22 +293,11 @@ describe("SearchResultsScreen", () => {
     expect(onResultPress).toHaveBeenCalledWith("journal-apr-3", "journal");
   });
 
-  // 16. Article row press
-  it("calls onResultPress with 'article' type when article row pressed", () => {
-    const onResultPress = jest.fn();
-    const { getByTestId } = render(
-      <SearchResultsScreen {...searched({ onResultPress })} />,
-    );
-    fireEvent.press(getByTestId("result-row-article-triggers"));
-    expect(onResultPress).toHaveBeenCalledWith("article-triggers", "article");
-  });
-
   // 17. All-N section links render
   it("renders the All-N link buttons for each section", () => {
     const { getByTestId } = render(<SearchResultsScreen {...searched()} />);
     expect(getByTestId("practices-all-link")).toBeTruthy();
     expect(getByTestId("journal-all-link")).toBeTruthy();
-    expect(getByTestId("articles-all-link")).toBeTruthy();
   });
 
   // 18. All-N link redirects to category
@@ -335,11 +310,10 @@ describe("SearchResultsScreen", () => {
     expect(onCategoryChange).toHaveBeenCalledWith("practices");
   });
 
-  // 19. Journal mood + article read-time render
-  it("renders journal mood and article read-time", () => {
+  // 19. Journal mood
+  it("renders the journal mood", () => {
     const { getByText } = render(<SearchResultsScreen {...searched()} />);
     expect(getByText("Stressed")).toBeTruthy();
-    expect(getByText(/6 min read/)).toBeTruthy();
   });
 
   // 20. Touch target — back
@@ -355,7 +329,6 @@ describe("SearchResultsScreen", () => {
   it("EMPTY_SEARCH_RESULTS carries no rows", () => {
     expect(EMPTY_SEARCH_RESULTS.practices).toHaveLength(0);
     expect(EMPTY_SEARCH_RESULTS.journal).toHaveLength(0);
-    expect(EMPTY_SEARCH_RESULTS.articles).toHaveLength(0);
   });
 
   // 22. Branding — no Freud

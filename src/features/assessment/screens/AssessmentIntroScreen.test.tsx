@@ -133,9 +133,9 @@ describe("AssessmentIntroScreen", () => {
   });
 
   // 16. Meta chip labels present
-  it("displays chip labels: 5 minutes, Confidential, Optional questions", () => {
+  it("displays chip labels: About a minute, Confidential, Optional questions", () => {
     const { getByText } = render(<AssessmentIntroScreen {...defaultProps} />);
-    expect(getByText("5 minutes")).toBeTruthy();
+    expect(getByText("About a minute")).toBeTruthy();
     expect(getByText("Confidential")).toBeTruthy();
     expect(getByText("Optional questions")).toBeTruthy();
   });

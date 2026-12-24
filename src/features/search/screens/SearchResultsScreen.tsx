@@ -4,7 +4,7 @@
  * Cosmic search surface. Top row: back IconButton + glass-strong rounded search
  * input with aurora search icon and X clear. Bracket "N results for "{query}""
  * with `accessibilityLiveRegion="polite"`. Horizontal FilterPills (All /
- * Journal / Practices / Articles) with counts. Then three category sections
+ * Journal / Practices) with counts. Then the category sections
  * each with bracket label + "All N" link aurora and glass result rows.
  *
  * Maps to `prototypes/screens/36-search.js`.
@@ -42,9 +42,9 @@ import { useTheme } from "@/shared/theme/useTheme";
 // Public types
 // ---------------------------------------------------------------------------
 
-export type SearchCategory = "all" | "journal" | "practices" | "articles";
+export type SearchCategory = "all" | "journal" | "practices";
 
-export type SearchResultType = "practice" | "journal" | "article";
+export type SearchResultType = "practice" | "journal";
 
 export interface PracticeResult {
   id: string;
@@ -64,15 +64,7 @@ export interface JournalResult {
   preview: string;
 }
 
-export interface ArticleResult {
-  id: string;
-  type: "article";
-  iconName: string;
-  title: string;
-  readMinutes: number;
-}
-
-export type SearchResult = PracticeResult | JournalResult | ArticleResult;
+export type SearchResult = PracticeResult | JournalResult;
 
 /**
  * A search result set.
@@ -85,14 +77,12 @@ export type SearchResult = PracticeResult | JournalResult | ArticleResult;
 export interface SearchResults {
   practices: PracticeResult[];
   journal: JournalResult[];
-  articles: ArticleResult[];
 }
 
 /** An empty result set. Shared so callers never hand-roll a partial literal. */
 export const EMPTY_SEARCH_RESULTS: SearchResults = {
   practices: [],
   journal: [],
-  articles: [],
 };
 
 export interface SearchResultsScreenProps {
@@ -214,11 +204,8 @@ export function SearchResultsScreen({
     () => ({
       practices: results.practices.length,
       journal: results.journal.length,
-      articles: results.articles.length,
       all:
-        results.practices.length +
-        results.journal.length +
-        results.articles.length,
+        results.practices.length + results.journal.length,
     }),
     [results],
   );
@@ -231,7 +218,6 @@ export function SearchResultsScreen({
       { id: "all", label: "All", count: counts.all },
       { id: "journal", label: "Journal", count: counts.journal },
       { id: "practices", label: "Practices", count: counts.practices },
-      { id: "articles", label: "Articles", count: counts.articles },
     ],
     [counts],
   );
@@ -368,7 +354,7 @@ export function SearchResultsScreen({
                 },
               ]}
             >
-              Search your journal entries, practices and articles.
+              Search your journal entries and practices.
             </Text>
           </View>
         ) : null}
@@ -398,7 +384,7 @@ export function SearchResultsScreen({
                 },
               ]}
             >
-              {`No journal entries, practices or articles match "${query}". Try a different word.`}
+              {`No journal entries or practices match "${query}". Try a different word.`}
             </Text>
           </View>
         ) : null}
@@ -532,63 +518,6 @@ export function SearchResultsScreen({
                         numberOfLines={1}
                       >
                         {j.preview}
-                      </Text>
-                    </View>
-                  </View>
-                </ResultRow>
-              ))}
-            </View>
-          </View>
-        ) : null}
-
-        {/* Articles section */}
-        {showsCategory("articles") && results.articles.length > 0 ? (
-          <View testID="articles-section" style={styles.section}>
-            <SectionHeader
-              title="Articles"
-              link={`All ${counts.articles}`}
-              testID="articles-all-link"
-              onPress={() => handleCategoryChange("articles")}
-            />
-            <View style={styles.list}>
-              {results.articles.map((a) => (
-                <ResultRow
-                  key={a.id}
-                  testID={`result-row-${a.id}`}
-                  accessibilityLabel={`${a.title}, ${a.readMinutes} minute read.`}
-                  onPress={() => handleResultPress(a.id, "article")}
-                >
-                  <View style={sectionStyles.rowInner}>
-                    <IconTile
-                      iconName={a.iconName}
-                      hue="peach"
-                      size={36}
-                      iconSize={16}
-                      style={sectionStyles.rowIcon}
-                    />
-                    <View style={sectionStyles.rowBody}>
-                      <Text
-                        style={[
-                          sectionStyles.rowTitle,
-                          {
-                            color: palette.warm[50],
-                            fontFamily: typography.fontFamily.sansMedium,
-                          },
-                        ]}
-                        numberOfLines={2}
-                      >
-                        {a.title}
-                      </Text>
-                      <Text
-                        style={[
-                          sectionStyles.rowCaption,
-                          {
-                            color: palette.warm[500],
-                            fontFamily: typography.fontFamily.mono,
-                          },
-                        ]}
-                      >
-                        {`${a.readMinutes} min read`}
                       </Text>
                     </View>
                   </View>

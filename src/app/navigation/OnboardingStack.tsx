@@ -36,7 +36,6 @@ import { GoalsPickerScreen } from "../../features/onboarding/screens/GoalsPicker
 import type { GoalId } from "../../features/onboarding/screens/GoalsPickerScreen";
 import { ThemePickerScreen } from "../../features/onboarding/screens/ThemePickerScreen";
 import { OnboardingCarouselScreen } from "../../features/onboarding/screens/OnboardingCarouselScreen";
-import { colors } from "../../shared/theme";
 import type { ThemeId } from "../../shared/theme/presets";
 import { useTheme } from "../../shared/theme/useTheme";
 import { useWriteFailureToast } from "../../shared/utils/useWriteFailureToast";
@@ -192,6 +191,7 @@ function OnboardingCarouselRoute(): React.ReactElement {
 /** OnboardingStack Navigator Component */
 export function OnboardingStack(): React.ReactElement {
   const { signOut, user } = useAuth();
+  const { palette } = useTheme();
   const root = useNavigation<NavigationProp<RootStackParamList>>();
   return (
     <AssessmentProvider
@@ -207,7 +207,7 @@ export function OnboardingStack(): React.ReactElement {
         screenOptions={{
           animation: "slide_from_right",
           contentStyle: {
-            backgroundColor: colors.background.primary,
+            backgroundColor: palette.midnight[950],
           },
           gestureEnabled: false,
           headerShown: false,
@@ -237,7 +237,7 @@ export function OnboardingStack(): React.ReactElement {
         />
       </Stack.Navigator>
       {/* Below every step, so that none can be without it. */}
-      <View style={styles.help}>
+      <View style={[styles.help, { backgroundColor: palette.midnight[950] }]}>
         <CrisisLink
           testID="onboarding-crisis-link"
           onPress={() => root.navigate("CrisisModal", { screen: "CrisisSupport" })}
@@ -248,5 +248,5 @@ export function OnboardingStack(): React.ReactElement {
 }
 
 const styles = StyleSheet.create({
-  help: { backgroundColor: colors.background.primary, paddingBottom: 8 },
+  help: { paddingBottom: 8 },
 });

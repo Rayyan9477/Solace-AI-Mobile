@@ -149,7 +149,7 @@ test("the browser's Back button does not throw away what was written", async ({ 
 });
 
 test("a check-in after a practice is saved, and so is the next one", async ({ app, page }) => {
-  await app.openSignedIn("/mindful/complete");
+  await app.openSignedIn("/mindful/complete?sessionMinutes=2&isSaved=true");
   await page.getByText(/how do you feel now/i).click();
   for (const note of ["after the practice", "a little later"]) {
     await page.getByRole("textbox").last().fill(note);

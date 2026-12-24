@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Icon from "react-native-vector-icons/Ionicons";
 
 import { LayoutWidth, RAIL_WIDTH, useIsWideWindow } from "../../shared/layout/layout";
-import { colors, palette } from "../../shared/theme";
+import { useTheme } from "../../shared/theme/useTheme";
 import type { MainTabParamList } from "../../shared/types/navigation";
 import { NavigationRail } from "./NavigationRail";
 import { ChatStack } from "./stacks/ChatStack";
@@ -90,9 +90,10 @@ export function MainTabNavigator(): React.ReactElement {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isWide = useIsWideWindow();
+  const { palette } = useTheme();
 
   const tabBarStyle: BottomTabNavigationOptions["tabBarStyle"] = {
-    backgroundColor: colors.background.primary,
+    backgroundColor: palette.midnight[950],
     borderTopColor: palette.aurora[300],
     borderTopWidth: 1,
     height: 60 + insets.bottom,

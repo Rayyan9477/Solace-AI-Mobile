@@ -19,6 +19,7 @@ import {
 } from "react-native";
 
 import { useAuth } from "@/app/AuthContext";
+import { APP_VERSION } from "@/shared/platform/version";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { SettingsRow } from "@/shared/components/molecules/lists/SettingsRow";
@@ -221,7 +222,7 @@ export function ProfileDashboardScreen({
             iconColor={palette.sage[300]}
             value={String(sessionCount)}
             unit=""
-            label="Entries"
+            label="Journal"
           />
           <StatTile
             testID="stat-mindful"
@@ -366,7 +367,7 @@ export function ProfileDashboardScreen({
           style={[styles.footer, { color: palette.warm[500] }]}
           accessibilityRole="text"
         >
-          Solace v4.2.0 · Made with care
+          {`Solace ${APP_VERSION}`}
         </Text>
       </ScrollView>
     </ScreenContainer>

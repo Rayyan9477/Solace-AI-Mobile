@@ -16,7 +16,7 @@ exports[`HistoryBars matches snapshot 1`] = `
     }
   >
     <View
-      accessibilityLabel="Sleep history for the last 7 days, goal 8 hours: Mon 6.5h, Tue 7.2h, Wed 5.8h, Thu 8.1h, Fri 7.5h, Sat 9.0h, Sun 7.8h"
+      accessibilityLabel="Sleep history for the last 7 days: Mon 6.5h, Tue 7.2h, Wed 5.8h, Thu 8.1h, Fri 7.5h, Sat 9.0h, Sun 7.8h"
       accessibilityRole="image"
       style={
         {
@@ -49,7 +49,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 4.285714285714285,
+                "left": 8,
                 "opacity": 1,
                 "width": 24,
               },
@@ -73,10 +73,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
+                "color": "#EAE3D5",
                 "left": 0,
-                "top": 101,
-                "width": 32.57142857142857,
+                "top": 38,
+                "width": 40,
               },
             ]
           }
@@ -101,7 +101,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "color": "#8B95A8",
                 "left": 0,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -119,7 +119,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 36.857142857142854,
+                "left": 48,
                 "opacity": 1,
                 "width": 24,
               },
@@ -143,10 +143,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 32.57142857142857,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 40,
+                "top": 31,
+                "width": 40,
               },
             ]
           }
@@ -169,9 +169,9 @@ exports[`HistoryBars matches snapshot 1`] = `
               undefined,
               {
                 "color": "#8B95A8",
-                "left": 32.57142857142857,
+                "left": 40,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -189,7 +189,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 69.42857142857142,
+                "left": 88,
                 "opacity": 1,
                 "width": 24,
               },
@@ -213,10 +213,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 65.14285714285714,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 80,
+                "top": 45.00000000000001,
+                "width": 40,
               },
             ]
           }
@@ -239,9 +239,9 @@ exports[`HistoryBars matches snapshot 1`] = `
               undefined,
               {
                 "color": "#8B95A8",
-                "left": 65.14285714285714,
+                "left": 80,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -259,7 +259,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 102,
+                "left": 128,
                 "opacity": 1,
                 "width": 24,
               },
@@ -283,10 +283,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 97.71428571428571,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 120,
+                "top": 22.000000000000007,
+                "width": 40,
               },
             ]
           }
@@ -309,9 +309,9 @@ exports[`HistoryBars matches snapshot 1`] = `
               undefined,
               {
                 "color": "#8B95A8",
-                "left": 97.71428571428571,
+                "left": 120,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -329,7 +329,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 134.57142857142856,
+                "left": 168,
                 "opacity": 1,
                 "width": 24,
               },
@@ -353,10 +353,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 130.28571428571428,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 160,
+                "top": 28,
+                "width": 40,
               },
             ]
           }
@@ -379,9 +379,9 @@ exports[`HistoryBars matches snapshot 1`] = `
               undefined,
               {
                 "color": "#8B95A8",
-                "left": 130.28571428571428,
+                "left": 160,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -399,7 +399,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 167.1428571428571,
+                "left": 208,
                 "opacity": 1,
                 "width": 24,
               },
@@ -423,10 +423,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 162.85714285714283,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 200,
+                "top": 13,
+                "width": 40,
               },
             ]
           }
@@ -449,9 +449,9 @@ exports[`HistoryBars matches snapshot 1`] = `
               undefined,
               {
                 "color": "#8B95A8",
-                "left": 162.85714285714283,
+                "left": 200,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
@@ -469,7 +469,7 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "backgroundColor": "#A89AE0",
                 "borderTopLeftRadius": 4,
                 "borderTopRightRadius": 4,
-                "left": 199.7142857142857,
+                "left": 248,
                 "opacity": 1,
                 "width": 24,
               },
@@ -493,10 +493,10 @@ exports[`HistoryBars matches snapshot 1`] = `
                 "textAlign": "center",
               },
               {
-                "color": "#040818",
-                "left": 195.42857142857142,
-                "top": 101,
-                "width": 32.57142857142857,
+                "color": "#EAE3D5",
+                "left": 240,
+                "top": 25,
+                "width": 40,
               },
             ]
           }
@@ -521,105 +521,14 @@ exports[`HistoryBars matches snapshot 1`] = `
               },
               {
                 "color": "#F5F1EA",
-                "left": 195.42857142857142,
+                "left": 240,
                 "top": 125,
-                "width": 32.57142857142857,
+                "width": 40,
               },
             ]
           }
         >
           Sun
-        </Text>
-        <RNSVGSvgView
-          bbHeight={140}
-          bbWidth={280}
-          focusable={false}
-          height={140}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "bottom": 0,
-                "left": 0,
-                "position": "absolute",
-                "right": 0,
-                "top": 0,
-              },
-              {
-                "flex": 0,
-                "height": 140,
-                "width": 280,
-              },
-            ]
-          }
-          width={280}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4278190080,
-                "type": 0,
-              }
-            }
-          >
-            <RNSVGLine
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeDasharray",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4291280553,
-                  "type": 0,
-                }
-              }
-              strokeDasharray={
-                [
-                  "6",
-                  "4",
-                ]
-              }
-              strokeWidth={1.5}
-              x1={0}
-              x2={232}
-              y1={40}
-              y2={40}
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "Inter_500Medium",
-                "fontSize": 11,
-                "lineHeight": 15,
-              },
-              {
-                "position": "absolute",
-                "right": 0,
-              },
-              {
-                "color": "#C7BEA9",
-                "top": 32,
-                "width": 44,
-              },
-            ]
-          }
-        >
-          Goal: 8h
         </Text>
       </View>
     </View>

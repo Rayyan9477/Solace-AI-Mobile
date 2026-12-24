@@ -142,9 +142,14 @@ export function useUnreadCount(): number {
     };
     read();
     const stop = inbox.subscribe(read);
+    // Another tab may have shown one meanwhile.
+    const returning = AppState.addEventListener("change", (state) => {
+      if (state === "active") read();
+    });
     return () => {
       cancelled = true;
       stop();
+      returning.remove();
     };
   }, [inbox, isReady]);
   return count;

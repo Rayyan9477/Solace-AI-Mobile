@@ -45,6 +45,7 @@ import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScr
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { ConfirmDelete } from "../ConfirmDelete";
+import { MissingPage } from "../MissingPage";
 import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -55,6 +56,8 @@ const Stack = createNativeStackNavigator<JournalStackParamList>();
 
 /** How many entries the journal opens with. */
 const RECENT_ENTRIES = 10;
+/** How many more at a time. All of them at once would take seconds to draw. */
+const MORE_ENTRIES = 50;
 
 const MOOD_LABELS: Record<number, string> = {
   1: "Struggling",
@@ -90,7 +93,7 @@ function TextJournalComposerScreenAdapter({
   route,
 }: NativeStackScreenProps<
   JournalStackParamList,
-  "TextJournalComposer" | "CreateJournalEntry" | "EditJournalEntry"
+  "CreateJournalEntry" | "EditJournalEntry"
 >): React.ReactElement {
   const { journal, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
@@ -232,8 +235,8 @@ function JournalDashboardScreenAdapter({
   JournalStackParamList,
   "JournalList"
 >): React.ReactElement {
-  const [showAll, setShowAll] = useState(false);
-  const entries = useStoredData(({ journal }) => journal.list({ limit: 1000 }));
+  const [shownCount, setShownCount] = useState(RECENT_ENTRIES);
+  const entries = useStoredData(({ journal }) => journal.list());
 
   if (!entries) {
     return (
@@ -255,7 +258,7 @@ function JournalDashboardScreenAdapter({
     );
   }
 
-  const shown = showAll ? entries : entries.slice(0, RECENT_ENTRIES);
+  const shown = entries.slice(0, shownCount);
 
   return (
     <JournalDashboardScreen
@@ -271,7 +274,9 @@ function JournalDashboardScreenAdapter({
       }
       onCompose={() => navigation.navigate("CreateJournalEntry")}
       onViewAll={
-        shown.length < entries.length ? () => setShowAll(true) : undefined
+        shown.length < entries.length
+          ? () => setShownCount((count) => count + MORE_ENTRIES)
+          : undefined
       }
       onEntryPress={(id) =>
         navigation.navigate("JournalEntryDetail", { entryId: id })
@@ -282,14 +287,10 @@ function JournalDashboardScreenAdapter({
 
 function EntryMissing({ onBack }: { onBack: () => void }): React.ReactElement {
   return (
-    <EmptyStateScreen
-      headerTitle="Journal"
-      bracketLabel="Not found"
-      headline={{ first: "This entry", second: "isn't here." }}
-      subtitle="It may have been deleted, or written on another device. Entries stay on the device they were written on."
-      prompts={[]}
-      ctaLabel="Back to journal"
-      onCta={onBack}
+    <MissingPage
+      what="This entry"
+      back="Back to journal"
+      onBack={onBack}
       testID="journal-entry-missing"
     />
   );
@@ -448,7 +449,6 @@ export function JournalStack(): React.ReactElement {
       <Stack.Screen name="CreateJournalEntry" component={TextJournalComposerScreenAdapter} />
       <Stack.Screen name="EditJournalEntry" component={TextJournalComposerScreenAdapter} />
       <Stack.Screen name="JournalEntryDetail" component={JournalEntryDetailScreenAdapter} />
-      <Stack.Screen name="TextJournalComposer" component={TextJournalComposerScreenAdapter} />
     </Stack.Navigator>
   );
 }

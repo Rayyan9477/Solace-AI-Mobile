@@ -204,8 +204,6 @@ export type JournalStackParamList = {
     entryId: string;
   };
 
-  /** Text journal composer (canonical route) */
-  TextJournalComposer: undefined;
 };
 
 // ============================================================================
@@ -253,10 +251,12 @@ export type MindfulStackParamList = {
     sessionMinutes?: number;
     /** Title displayed in the celebration */
     sessionTitle?: string;
+    /** It is in the history now. */
+    isSaved?: boolean;
   };
 
   /** Soundscape browser */
-  Soundscapes: undefined;
+  Soundscapes: { /** To play at once. */ soundId?: string } | undefined;
 };
 
 // ============================================================================

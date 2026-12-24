@@ -221,6 +221,8 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
       headerAction={<SupportButton navigation={navigation} />}
       currentMoodLevel={latestLevel}
       currentMoodLabel={latestLabel}
+      // A mood from weeks ago is not how someone is now.
+      timestampLabel={recent[0] ? formatDay(recent[0].createdAt) : undefined}
       weeklyData={weekly}
       averageScore={averageScore}
       insights={describePatterns(patterns).insights.slice(0, 3)}
@@ -492,7 +494,7 @@ function describePatterns(
       id: `${difference.kind}-${difference.subject}`,
       iconName: difference.kind === "weekday" ? "calendar-days" : "hash",
       hue: higher ? ("sage" as const) : ("lavender" as const),
-      title: `Your mood is ${higher ? "higher" : "lower"} ${name}`,
+      title: `Your mood was ${higher ? "higher" : "lower"} ${name}`,
       description: `Average ${difference.withAverage.toFixed(1)} on those ${difference.days} days, ${difference.withoutAverage.toFixed(1)} on the others.`,
     };
   });
@@ -506,8 +508,8 @@ function describePatterns(
     pattern: sleepDifference
       ? {
           title: longerIsBetter
-            ? "Your mood is higher after 7+ hours of sleep."
-            : "Your mood is higher after shorter nights.",
+            ? "Your mood was higher after 7+ hours of sleep."
+            : "Your mood was higher after shorter nights.",
           body: "Average mood after nights of 7 hours or more, then after shorter ones. This is what your entries show, not a diagnosis.",
           high: sleepDifference.long.toFixed(1),
           low: sleepDifference.short.toFixed(1),
@@ -517,7 +519,7 @@ function describePatterns(
     insights,
     notYet:
       insights.length === 0 && !sleepDifference
-        ? "No clear patterns yet. Log your mood, what influenced it and how you slept for a week or two, and anything that stands out will appear here."
+        ? "No clear patterns yet. Log your mood, what influenced it and how you slept for a few weeks, and anything that stands out will appear here."
         : undefined,
   };
 }

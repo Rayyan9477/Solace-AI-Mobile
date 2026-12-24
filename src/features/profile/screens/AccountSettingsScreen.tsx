@@ -20,6 +20,7 @@ import {
   type ViewStyle,
 } from "react-native";
 
+import { APP_VERSION } from "@/shared/platform/version";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { SettingsRow } from "@/shared/components/molecules/lists/SettingsRow";
@@ -489,7 +490,7 @@ export function AccountSettingsScreen({
           ]}
           accessibilityRole="text"
         >
-          Solace v4.2.0 · Made with care
+          {`Solace ${APP_VERSION}`}
         </Text>
       </ScrollView>
     </ScreenContainer>

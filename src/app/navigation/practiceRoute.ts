@@ -9,7 +9,9 @@ export function practiceRoute(
 ): NavigatorScreenParams<MindfulStackParamList> {
   const practice = findPractice(id);
   if (!practice) return { screen: "MindfulnessLibrary" };
-  if (practice.kind === "soundscape") return { screen: "Soundscapes" };
+  if (practice.kind === "soundscape") {
+    return { screen: "Soundscapes", params: { soundId: id } };
+  }
   if (practice.category === "BREATHING") {
     return { screen: "BreathingExerciseActive", params: { patternId: id } };
   }

@@ -76,19 +76,16 @@ function ProfileDashboardRoute({
   const profile = useAccountProfile();
   const root = navigation.getParent<NavigationProp<RootStackParamList>>();
   const data = useStoredData<ProfileAggregates>(
-    async ({ mood, journal, chat, mindful }) => {
+    async ({ mood, journal, mindful }) => {
       const since = Date.now() - MINDFUL_WINDOW_MS;
-      const [moods, journals, conversations, streakDays, mindfulMs] =
-        await Promise.all([
-          mood.list({ limit: 365 }),
-          journal.list({ limit: 365 }),
-          chat.listConversations(),
-          mood.getStreak(),
-          mindful.totalDurationMs({ since }),
-        ]);
+      const [sessionCount, streakDays, mindfulMs] = await Promise.all([
+        journal.count(),
+        mood.getStreak(),
+        mindful.totalDurationMs({ since }),
+      ]);
       return {
         streakDays,
-        sessionCount: conversations.length + journals.length + moods.length,
+        sessionCount,
         mindfulHours: mindfulMs / MS_PER_HOUR,
       };
     },

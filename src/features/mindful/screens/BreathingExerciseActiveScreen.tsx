@@ -210,13 +210,12 @@ export function BreathingExerciseActiveScreen({
 
       {/* Center stack */}
       <View style={styles.center}>
+        {/* The one thing to hear while breathing with closed eyes. */}
+        <Text testID="spoken-phase" accessibilityLiveRegion="assertive" style={styles.onlyHeard}>
+          {phaseLabel}
+        </Text>
         {/* Concentric rings + inner orb */}
-        <View
-          testID="breathing-circle"
-          accessibilityRole="image"
-          accessibilityLabel={`${phaseLabel}, ${secondsRemaining} seconds remaining`}
-          style={styles.ringsWrap}
-        >
+        <View testID="breathing-circle" aria-hidden style={styles.ringsWrap}>
           <ConcentricRings size={288} rings={3} tint="sage">
             <Animated.View style={[styles.innerOrb, orbAnimStyle]}>
               <LinearGradient
@@ -244,7 +243,6 @@ export function BreathingExerciseActiveScreen({
         {/* Counter */}
         <Text
           testID="seconds-counter"
-          accessibilityLiveRegion="polite"
           accessibilityLabel={`${secondsRemaining} seconds`}
           style={[
             styles.secondsValue,
@@ -407,6 +405,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     width: 128,
   },
+  onlyHeard: { height: 1, opacity: 0, overflow: "hidden", position: "absolute", width: 1 },
   phaseLabel: {
     fontSize: 22,
     fontStyle: "italic",

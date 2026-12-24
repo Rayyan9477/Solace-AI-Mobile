@@ -197,10 +197,10 @@ export function JournalEntryDetailScreen({
           style={styles.metadataRow}
           testID="metadata-row"
           accessibilityRole="text"
-          accessibilityLabel={`${entry.wordCount} words`}
+          accessibilityLabel={entry.wordCount === 1 ? "1 word" : `${entry.wordCount} words`}
         >
           <Text style={[styles.metadataText, { color: palette.warm[500] }]}>
-            {`${entry.wordCount} words`}
+            {entry.wordCount === 1 ? "1 word" : `${entry.wordCount} words`}
           </Text>
         </View>
         {onDelete ? (

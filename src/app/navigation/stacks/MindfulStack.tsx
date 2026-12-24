@@ -39,6 +39,7 @@ import { countStreak } from "../../../shared/utils/dates";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { closeFlow } from "../closeFlow";
+import { MissingPage } from "../MissingPage";
 import { practiceRoute } from "../practiceRoute";
 import { useStoredData } from "../useStoredData";
 import { a11yState } from "@/shared/utils/a11y";
@@ -73,16 +74,20 @@ const SOUND_FILES: Readonly<Record<string, number>> = {
   "white-noise": require("../../../../assets/sounds/white-noise.wav"),
 };
 
+type PracticeRecord = "saved" | "tooShort" | "failed";
+
 /** Saves time practised. Losing it never gets in the way of the practice. */
-function useRecordPractice(): (type: MindfulSessionType, seconds: number) => Promise<void> {
+function useRecordPractice(): (type: MindfulSessionType, seconds: number) => Promise<PracticeRecord> {
   const { mindful } = useRepositories();
   return React.useCallback(
     async (type, seconds) => {
-      if (seconds < MIN_RECORDED_SECONDS) return;
+      if (seconds < MIN_RECORDED_SECONDS) return "tooShort";
       try {
         await mindful.create({ durationMs: Math.round(seconds * 1000), type });
+        return "saved";
       } catch (error) {
         logSilentFailure("mindful.create", error, { type });
+        return "failed";
       }
     },
     [mindful],
@@ -154,11 +159,15 @@ function MindfulPlayerRoute({
   const clock = usePracticeClock(length, () => {
     const seconds = clock.practised();
     hasRecorded();
-    void record("meditation", seconds).then(() =>
-      navigation.replace("SessionComplete", {
-        sessionMinutes: Math.max(1, Math.round(seconds / 60)),
-        sessionTitle: title,
-      }),
+    void record("meditation", seconds).then((result) =>
+      // Skipped to the end: there is nothing to congratulate anyone on.
+      result === "tooShort"
+        ? navigation.goBack()
+        : navigation.replace("SessionComplete", {
+            isSaved: result === "saved",
+            sessionMinutes: Math.max(1, Math.round(seconds / 60)),
+            sessionTitle: title,
+          }),
     );
   });
 
@@ -173,6 +182,18 @@ function MindfulPlayerRoute({
     Speech.speak(words, { language: "en", rate: 0.85 });
     return () => void Speech.stop();
   }, [clock.isRunning, isReadAloud, words]);
+
+  if (!practice) {
+    return (
+      <MissingPage
+        what="This practice"
+        text="The address may be mistyped, or the practice has been replaced."
+        back="All practices"
+        onBack={() => navigation.navigate("MindfulnessLibrary")}
+        testID="practice-missing"
+      />
+    );
+  }
 
   return (
     <MindfulPlayerScreen
@@ -239,8 +260,9 @@ function Breathing({
     length,
     () => {
       hasRecorded();
-      void record("breathing", clock.practised()).then(() =>
+      void record("breathing", clock.practised()).then((result) =>
         navigation.replace("SessionComplete", {
+          isSaved: result === "saved",
           sessionMinutes: Math.max(1, Math.round(length / 60)),
           sessionTitle: pattern.title,
         }),
@@ -313,7 +335,13 @@ function SessionCompleteRoute({
   route,
 }: Props<"SessionComplete">): React.ReactElement {
   const history = useStoredData(({ mindful }) => mindful.list());
-  if (!history) return <ScreenSkeleton testID="session-complete-skeleton" />;
+  // Opened by its address, or again after a reload long after.
+  const { isSaved, sessionMinutes, sessionTitle } = route.params ?? {};
+  const isAfterPractice = Number(sessionMinutes) > 0;
+  React.useEffect(() => {
+    if (!isAfterPractice) navigation.replace("MindfulnessLibrary");
+  }, [isAfterPractice, navigation]);
+  if (!history || !isAfterPractice) return <ScreenSkeleton testID="session-complete-skeleton" />;
 
   const midnight = new Date().setHours(0, 0, 0, 0);
   const todayMs = history
@@ -322,8 +350,9 @@ function SessionCompleteRoute({
   const finish = (): void => navigation.popToTop();
   return (
     <SessionCompleteScreen
-      sessionMinutes={route.params?.sessionMinutes ?? 0}
-      sessionTitle={route.params?.sessionTitle ?? "practice"}
+      sessionMinutes={Number(sessionMinutes)}
+      sessionTitle={sessionTitle ?? "practice"}
+      isSaved={String(isSaved) === "true"}
       totalMinutes={Math.round(todayMs / 60_000)}
       streakDays={countStreak(history.map(({ completedAt }) => completedAt))}
       sessionCount={history.length}
@@ -344,8 +373,17 @@ function SessionCompleteRoute({
 
 function SoundscapesRoute({
   navigation,
+  route,
 }: Props<"Soundscapes">): React.ReactElement {
-  const [soundId, setSoundId] = React.useState<string | null>(null);
+  const asked = route.params?.soundId;
+  const [soundId, setSoundId] = React.useState<string | null>(
+    asked && asked in SOUND_FILES ? asked : null,
+  );
+  React.useEffect(() => {
+    // Only when it was picked just now. After a reload, browsers play nothing
+    // until someone presses something, and the page would say otherwise.
+    if (asked) navigation.setParams({ soundId: undefined });
+  }, [asked, navigation]);
   const record = useRecordPractice();
   const startedAt = React.useRef<number | null>(null);
   const [now, setNow] = React.useState(Date.now());

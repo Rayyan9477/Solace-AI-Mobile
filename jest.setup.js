@@ -415,3 +415,10 @@ jest.mock("expo-crypto", () => {
 jest.mock("./src/shared/components/primitives/useSvgId", () => ({
   useSvgId: (name) => name,
 }));
+
+// There is no app around the tests to ask for its version.
+jest.mock("expo-constants", () => {
+  const actual = jest.requireActual("expo-constants");
+  const { version } = require("./app.json").expo;
+  return { ...actual, __esModule: true, default: { ...actual.default, expoConfig: { version } } };
+});

@@ -10,11 +10,17 @@ import type { MoodEntry, MoodLevel, SleepEntry } from "@/shared/data/types";
 import { localDateKey } from "@/shared/utils/dates";
 
 /** Days needed on each side before two groups are compared. */
-const MIN_DAYS_PER_GROUP = 3;
+const MIN_DAYS_PER_GROUP = 7;
 /** Nights with a mood the next day before the sleep chart is drawn. */
 export const MIN_SLEEP_PAIRS = 5;
 /** Smallest difference on the 1–5 scale worth mentioning. */
 const MIN_DIFFERENCE = 0.5;
+/**
+ * How far apart two averages have to be, measured in how much they would move
+ * by chance. Many comparisons are made at once, so the usual 2 is too little:
+ * someone would be told about "Mondays" that are nothing but noise.
+ */
+const MIN_CLEARNESS = 3.5;
 const GOOD_NIGHT_HOURS = 7;
 /** Narrowest stretch of hours on the chart, so that 7:00 and 7:10 look alike. */
 const MIN_CHART_SPAN = 4;
@@ -29,6 +35,11 @@ const WEEKDAYS = [
   "Fridays",
   "Saturdays",
 ];
+
+const variance = (values: readonly number[]): number => {
+  const mean = average(values);
+  return values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1);
+};
 
 export interface SleepPair {
   /** The morning, `YYYY-MM-DD`. */
@@ -58,6 +69,21 @@ export interface MoodPatterns {
 const average = (values: readonly number[]): number =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
 
+/** The averages of two groups, if they really differ. */
+function clearlyDifferent(
+  first: readonly number[],
+  second: readonly number[],
+): { first: number; second: number } | null {
+  if (Math.min(first.length, second.length) < MIN_DAYS_PER_GROUP) return null;
+  const averages = { first: average(first), second: average(second) };
+  const difference = Math.abs(averages.first - averages.second);
+  if (difference < MIN_DIFFERENCE) return null;
+  const byChance = Math.sqrt(
+    variance(first) / first.length + variance(second) / second.length,
+  );
+  return difference >= MIN_CLEARNESS * byChance ? averages : null;
+}
+
 export function findMoodPatterns(
   moods: readonly MoodEntry[],
   nights: readonly SleepEntry[],
@@ -83,11 +109,15 @@ export function findMoodPatterns(
   ): MoodDifference | null => {
     const inside = daily.filter(belongs).map((day) => day.mood);
     const outside = daily.filter((day) => !belongs(day)).map((day) => day.mood);
-    if (Math.min(inside.length, outside.length) < MIN_DAYS_PER_GROUP) return null;
-    const withAverage = average(inside);
-    const withoutAverage = average(outside);
-    if (Math.abs(withAverage - withoutAverage) < MIN_DIFFERENCE) return null;
-    return { subject, kind, withAverage, withoutAverage, days: inside.length };
+    const averages = clearlyDifferent(inside, outside);
+    if (!averages) return null;
+    return {
+      days: inside.length,
+      kind,
+      subject,
+      withAverage: averages.first,
+      withoutAverage: averages.second,
+    };
   };
 
   const influences = new Set(daily.flatMap((day) => [...day.influences]));
@@ -114,11 +144,8 @@ export function findMoodPatterns(
   });
   const long = sleepPairs.filter((p) => p.hours >= GOOD_NIGHT_HOURS).map((p) => p.mood);
   const short = sleepPairs.filter((p) => p.hours < GOOD_NIGHT_HOURS).map((p) => p.mood);
-  const comparable = Math.min(long.length, short.length) >= MIN_DAYS_PER_GROUP;
-  const sleepDifference =
-    comparable && Math.abs(average(long) - average(short)) >= MIN_DIFFERENCE
-      ? { long: average(long), short: average(short) }
-      : null;
+  const nightly = clearlyDifferent(long, short);
+  const sleepDifference = nightly && { long: nightly.first, short: nightly.second };
 
   return { daysLogged: daily.length, sleepPairs, sleepDifference, differences };
 }

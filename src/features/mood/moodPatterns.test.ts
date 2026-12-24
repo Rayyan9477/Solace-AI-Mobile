@@ -34,13 +34,13 @@ describe("findMoodPatterns", () => {
     expect(findMoodPatterns(moods, []).differences).toEqual([]);
   });
 
-  it("reports an influence once each side has three days", () => {
-    const moods = [
-      ...[1, 2, 3].map((d) => mood(d, 5, "exercise")),
-      ...[4, 5, 6].map((d) => mood(d, 2)),
-    ];
+  it("reports an influence once each side has a week of days", () => {
+    const six = [1, 2, 3, 4, 5, 6].map((d) => mood(d, 5, "exercise"));
+    const others = [8, 9, 10, 11, 12, 13, 14].map((d) => mood(d, 2));
+    expect(findMoodPatterns([...six, ...others], []).differences).toEqual([]);
+    const moods = [...six, mood(7, 5, "exercise"), ...others];
     expect(findMoodPatterns(moods, []).differences).toEqual([
-      { subject: "exercise", kind: "influence", withAverage: 5, withoutAverage: 2, days: 3 },
+      { subject: "exercise", kind: "influence", withAverage: 5, withoutAverage: 2, days: 7 },
     ]);
   });
 
@@ -55,9 +55,28 @@ describe("findMoodPatterns", () => {
     expect(result.sleepPairs).toEqual([expect.objectContaining({ hours: 8, mood: 3 })]);
   });
 
+  it("finds next to nothing in moods that come and go by chance", () => {
+    // The same made-up people every time: 200 of them, 60 days each.
+    let seed = 7;
+    const random = (): number => {
+      seed = (seed * 16_807) % 2_147_483_647;
+      return seed / 2_147_483_647;
+    };
+    const tags = ["work", "sleep", "family", "food", "friends"];
+    let told = 0;
+    for (let person = 0; person < 200; person += 1) {
+      const moods = Array.from({ length: 60 }, (_, day) =>
+        mood(day + 1, 1 + Math.floor(random() * 5), ...tags.filter(() => random() < 0.3)),
+      );
+      if (findMoodPatterns(moods, []).differences.length > 0) told += 1;
+    }
+    expect(told).toBeLessThan(20);
+  });
+
   it("compares long and short nights", () => {
-    const moods = [1, 2, 3].map((d) => mood(d, 4)).concat([4, 5, 6].map((d) => mood(d, 2)));
-    const nights = [1, 2, 3].map((d) => night(d, 8)).concat([4, 5, 6].map((d) => night(d, 5)));
+    const [good, bad] = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14]];
+    const moods = good!.map((d) => mood(d, 4)).concat(bad!.map((d) => mood(d, 2)));
+    const nights = good!.map((d) => night(d, 8)).concat(bad!.map((d) => night(d, 5)));
     expect(findMoodPatterns(moods, nights).sleepDifference).toEqual({ long: 4, short: 2 });
   });
 

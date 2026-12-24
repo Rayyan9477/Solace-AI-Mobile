@@ -1,4 +1,4 @@
-/** Hours slept, one bar per night, against a goal. */
+/** Hours slept, one bar per night. */
 import React from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 
@@ -16,8 +16,6 @@ export interface SleepHistoryDay {
 
 export interface HistoryBarsProps {
   days: readonly SleepHistoryDay[];
-  /** Default 8. */
-  goalHours?: number;
   /** Default 140. */
   height?: number;
   /** Below a chart with many bars, until one is pointed at. */
@@ -32,7 +30,6 @@ const TICK_HOURS = 4;
 
 export function HistoryBars({
   days,
-  goalHours = 8,
   height = 140,
   caption,
   testID,
@@ -59,9 +56,8 @@ export function HistoryBars({
         height={height}
         variant="lavender"
         ticks={ticks}
-        reference={{ label: `Goal: ${goalHours}h`, value: goalHours / ceiling }}
         caption={caption}
-        accessibilityLabel={`Sleep history for the last ${days.length} days, goal ${goalHours} hours`}
+        accessibilityLabel={`Sleep history for the last ${days.length} days`}
       />
     </View>
   );

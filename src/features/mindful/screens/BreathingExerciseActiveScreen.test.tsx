@@ -62,15 +62,6 @@ describe("BreathingExerciseActiveScreen", () => {
     expect(progress.props.accessibilityValue).toEqual({ min: 0, max: 8, now: 2 });
   });
 
-  it("renders the breathing circle with phase a11y label", () => {
-    const { getByTestId } = renderScreen({ currentPhase: "exhale", secondsRemaining: 8 });
-    const circle = getByTestId("breathing-circle");
-    expect(circle.props.accessibilityRole).toBe("image");
-    expect(circle.props.accessibilityLabel).toBe(
-      "Breathe out, 8 seconds remaining",
-    );
-  });
-
   it("displays the inhale phase label by default", () => {
     const { UNSAFE_root } = renderScreen();
     const node = UNSAFE_root.find(
@@ -92,11 +83,12 @@ describe("BreathingExerciseActiveScreen", () => {
     expect(getByTestId("seconds-counter").props.children).toBe("04");
   });
 
-  it("renders seconds counter as a polite live region", () => {
+  it("says when to breathe in and out, and does not count every second aloud", () => {
     const { getByTestId } = renderScreen();
-    expect(getByTestId("seconds-counter").props.accessibilityLiveRegion).toBe(
-      "polite",
-    );
+    const spoken = getByTestId("spoken-phase");
+    expect(spoken.props.accessibilityLiveRegion).toBe("assertive");
+    expect(spoken.props.children).toMatch(/^(Breathe in|Hold|Breathe out)/);
+    expect(getByTestId("seconds-counter").props.accessibilityLiveRegion).toBeUndefined();
   });
 
   it("calls onTogglePause when play/pause pressed", () => {

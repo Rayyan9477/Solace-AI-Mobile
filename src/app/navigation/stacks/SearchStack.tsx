@@ -30,18 +30,11 @@ import { useStoredData } from "../useStoredData";
 
 const Stack = createNativeStackNavigator<SearchStackParamList>();
 
-/**
- * How many journal rows are searchable. The index is rebuilt in memory on every
- * keystroke, so this bounds the work; it is far above any realistic local
- * journal, and the cap is logged here rather than hidden.
- */
-const JOURNAL_SEARCH_LIMIT = 500;
-
 function SearchResultsRoute({ navigation }: any): React.ReactElement {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<SearchCategory>("all");
   const entries = useStoredData<readonly JournalEntry[]>(({ journal }) =>
-    journal.list({ limit: JOURNAL_SEARCH_LIMIT }),
+    journal.list(),
   );
 
   const results = React.useMemo(

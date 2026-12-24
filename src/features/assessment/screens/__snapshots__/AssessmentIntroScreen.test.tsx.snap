@@ -174,7 +174,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
             <Text />
           </View>
           <Text
-            accessibilityLabel="5 MIN · CONFIDENTIAL · OPTIONAL"
+            accessibilityLabel="5 QUESTIONS · CONFIDENTIAL · OPTIONAL"
             accessibilityRole="text"
             style={
               [
@@ -194,7 +194,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            [ 5 MIN · CONFIDENTIAL · OPTIONAL ]
+            [ 5 QUESTIONS · CONFIDENTIAL · OPTIONAL ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -314,7 +314,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                5 minutes
+                About a minute
               </Text>
             </View>
             <View

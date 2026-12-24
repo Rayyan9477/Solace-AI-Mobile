@@ -29,25 +29,13 @@ describe("HistoryBars", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("renders goal text with default goalHours", () => {
-    const { getByText } = render(<HistoryBars days={sevenDays} />);
-    expect(getByText("Goal: 8h")).toBeTruthy();
-  });
-
-  it("renders goal text with custom goalHours", () => {
-    const { getByText } = render(
-      <HistoryBars days={sevenDays} goalHours={7} />,
-    );
-    expect(getByText("Goal: 7h")).toBeTruthy();
-  });
-
   it("passes accessibility label to inner BarChart", () => {
     const { UNSAFE_getByProps } = render(
-      <HistoryBars days={sevenDays} goalHours={8} />,
+      <HistoryBars days={sevenDays} />,
     );
     const chart = UNSAFE_getByProps({ accessibilityRole: "image" });
     expect(chart.props.accessibilityLabel).toContain(
-      "Sleep history for the last 7 days, goal 8 hours",
+      "Sleep history for the last 7 days",
     );
   });
 

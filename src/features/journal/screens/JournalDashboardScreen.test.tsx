@@ -73,7 +73,7 @@ describe("JournalDashboardScreen", () => {
     const { getByTestId, queryByTestId, rerender } = render(
       <JournalDashboardScreen {...makeProps()} streakDays={9} />,
     );
-    expect(getByTestId("streak-subline").props.accessibilityLabel).toBe("9 day streak");
+    expect(getByTestId("streak-subline").props.accessibilityLabel).toBe("9 day writing streak");
     rerender(<JournalDashboardScreen {...makeProps()} streakDays={0} />);
     expect(queryByTestId("streak-subline")).toBeNull();
   });

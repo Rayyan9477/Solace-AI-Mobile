@@ -42,6 +42,8 @@ export interface SessionCompleteScreenProps {
   sessionMinutes: number;
   /** Title displayed in the body copy. */
   sessionTitle: string;
+  /** Default true. */
+  isSaved?: boolean;
   /** Minutes practised today. */
   totalMinutes: number;
   /** Days in a row with a practice. */
@@ -62,6 +64,7 @@ export interface SessionCompleteScreenProps {
 export function SessionCompleteScreen({
   sessionMinutes,
   sessionTitle,
+  isSaved = true,
   totalMinutes,
   streakDays,
   sessionCount,
@@ -225,7 +228,9 @@ export function SessionCompleteScreen({
             { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
           ]}
         >
-          {`You completed the ${sessionTitle}. It is saved in your history.`}
+          {isSaved
+            ? `You completed the ${sessionTitle}. It is saved in your history.`
+            : `You completed the ${sessionTitle}. We couldn't save it in your history this time.`}
         </Text>
 
         {/* Stats grid */}

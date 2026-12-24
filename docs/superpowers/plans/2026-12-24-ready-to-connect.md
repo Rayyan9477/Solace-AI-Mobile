@@ -48,13 +48,13 @@
 - [x] First-day check: dated, can be done again, or later if it was skipped
 
 ### Task 4: Only true statements, and small faults
-- [ ] "Saved" and minutes come from what was recorded; pages opened with an unknown id say not found
-- [ ] An old mood has its date and is not "now"; patterns need more days and a clearer difference
-- [ ] Real counts for entries, conversations, minutes; "now ago", "Step 1 of undefined", "New Entry" while editing
-- [ ] Gone: Archived tab, Articles, "share with the community", a sleep goal nobody set, a question whose answer is not used, unused buttons
-- [ ] Search finds two-letter words and all entries; chat search looks through all messages
-- [ ] Screen readers: no "Trending up" without a trend; breathing says "Breathe in / out"
-- [ ] Tab bar and onboarding follow the chosen theme; the bell counts across tabs; one real version number
+- [x] "Saved" and minutes come from what was recorded; pages opened with an unknown id say not found
+- [x] An old mood has its date and is not "now"; patterns need more days and a clearer difference
+- [x] Real counts for entries, conversations, minutes; "now ago", "Step 1 of undefined", "New Entry" while editing
+- [x] Gone: Archived tab, Articles, "share with the community", a sleep goal nobody set, a question whose answer is not used, unused buttons
+- [x] Search finds two-letter words and all entries; chat search looks through all messages
+- [x] Screen readers: no "Trending up" without a trend; breathing says "Breathe in / out"
+- [x] Tab bar and onboarding follow the chosen theme; the bell counts across tabs; one real version number
 
 ### Task 5: Connection
 **Files:** `AuthContext`, `authSession`, `chatApi`, `ActiveChatScreen`, `linking`

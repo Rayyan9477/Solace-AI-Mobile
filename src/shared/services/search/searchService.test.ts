@@ -28,20 +28,17 @@ describe("searchContent — honesty", () => {
     const results = searchContent("zzzzqqq", { journal: [] });
     expect(results.practices).toHaveLength(0);
     expect(results.journal).toHaveLength(0);
-    expect(results.articles).toHaveLength(0);
   });
 
   it("returns nothing for an empty query rather than dumping the catalogue", () => {
     const results = searchContent("", { journal: [entry()] });
     expect(results.practices).toHaveLength(0);
     expect(results.journal).toHaveLength(0);
-    expect(results.articles).toHaveLength(0);
   });
 
   it("treats a whitespace-only query as empty", () => {
     const results = searchContent("   ", { journal: [entry()] });
     expect(results.practices).toHaveLength(0);
-    expect(results.articles).toHaveLength(0);
   });
 
   it("does not match a journal entry whose text is unrelated to the query", () => {
@@ -125,17 +122,15 @@ describe("searchContent — bundled catalogue", () => {
     expect(results.practices.length).toBeGreaterThan(0);
   });
 
-  // The app bundles no article content. The three "articles" on the home
-  // carousel are practices — the sprint plan calls that row a "3-article
-  // carousel" but every item maps to a mindful session, and `onArticlePress` is
-  // a no-op. Indexing them would return duplicate practices under a second
-  // label and produce rows that navigate nowhere, which is the class of bug
-  // this whole phase exists to remove. The bucket stays in the result type so
-  // a real article library (Phase 2) drops straight in.
-  it("returns no articles, because none are bundled yet", () => {
-    const results = searchContent("meditation", { journal: [] });
-    expect(results.articles).toHaveLength(0);
-    expect(results.practices.length).toBeGreaterThan(0);
+  it.each([
+    ["a name of two letters", "Jo", "Lunch with Jo at noon", "I enjoyed it"],
+    ["two characters without spaces", "散步", "今天去散步了", "今天在家"],
+  ])("finds %s, at the start of a word", (_name, query, body, other) => {
+    const make = (id: string, text: string) => ({
+      body: text, createdAt: 0, id, syncStatus: "pending" as const, updatedAt: 0,
+    });
+    const { journal } = searchContent(query, { journal: [make("a", body), make("b", other)] });
+    expect(journal.map(({ id }) => id)).toEqual(["a"]);
   });
 
   it("finds a soundscape, which is playable bundled content", () => {

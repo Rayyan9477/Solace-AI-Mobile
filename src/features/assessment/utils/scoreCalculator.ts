@@ -135,9 +135,9 @@ export function calculateSolaceScore(answers: AssessmentAnswers): ScoreResult {
     recommendations.push('Regular physical activity can improve your mood');
     recommendations.push('Consider journaling to track your emotional patterns');
   } else {
-    recommendations.push('Keep up your great mental health habits');
+    recommendations.push('Keep up what is working for you');
     recommendations.push('Explore new mindfulness techniques to stay balanced');
-    recommendations.push('Share your wellness strategies with the community');
+    recommendations.push('Write down what helps you, for a harder day');
   }
 
   return { score: totalScore, category, breakdown, recommendations };
