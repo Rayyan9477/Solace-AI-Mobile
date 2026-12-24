@@ -3,7 +3,7 @@
  *
  * Replaces the old MoodAnalyticsScreen. Covers: render, miniHeader,
  * pattern hero, scatter plot, supporting insights, accessibility,
- * reduced-motion path, prop variants.
+ * prop variants.
  */
 
 import React from "react";
@@ -22,10 +22,6 @@ interface ViewProps {
   accessibilityRole?: string;
 }
 
-interface OrbProps extends ViewProps {
-  pulsing?: boolean;
-}
-
 interface ScatterMockProps extends ViewProps {
   points?: Array<{ x: number; y: number; moodLevel: number }>;
 }
@@ -36,12 +32,6 @@ jest.mock("@/shared/components/primitives", () => {
 
   const Mock = (_name: string) => (props: ViewProps) =>
     ReactLib.createElement(View, { testID: props.testID, ...props }, props.children);
-
-  const BreathingOrbMock = (props: OrbProps) =>
-    ReactLib.createElement(View, {
-      testID: props.testID ?? "breathing-orb",
-      "data-pulsing": String(props.pulsing ?? true),
-    });
 
   const ScatterMock = (props: ScatterMockProps) =>
     ReactLib.createElement(
@@ -61,7 +51,6 @@ jest.mock("@/shared/components/primitives", () => {
 
   return {
     BracketLabel: BracketLabelMock,
-    BreathingOrb: BreathingOrbMock,
     ChartTable: Mock("ChartTable"),
     GlassCard: Mock("GlassCard"),
     HeroCard: Mock("HeroCard"),
@@ -70,21 +59,6 @@ jest.mock("@/shared/components/primitives", () => {
   };
 });
 
-// Mock expo-linear-gradient so we don't transitively pull native code.
-jest.mock("expo-linear-gradient", () => {
-  const ReactLib = require("react");
-  const { View } = require("react-native");
-  return {
-    LinearGradient: (props: ViewProps) =>
-      ReactLib.createElement(View, props, props.children),
-  };
-});
-
-let mockReducedMotion = false;
-jest.mock("@/shared/hooks/useReducedMotion", () => ({
-  useReducedMotion: () => mockReducedMotion,
-}));
-
 // ---------------------------------------------------------------------------
 // Fixture
 // ---------------------------------------------------------------------------
@@ -92,10 +66,8 @@ jest.mock("@/shared/hooks/useReducedMotion", () => ({
 const baseProps = {
   pageSubtitle: "From 23 days you logged",
   pattern: {
-    title: "Your mood is higher after 7+ hours of sleep.",
-    body: "Average mood after longer nights, then shorter ones.",
-    high: "3.9",
-    low: "3.1",
+    title: "After 7 hours of sleep or more, you felt better.",
+    body: "Based on 12 days.",
   },
   scatterPoints: [
     { x: 0.15, y: 0.55, moodLevel: 2 as const },
@@ -115,7 +87,6 @@ const baseProps = {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockReducedMotion = false;
 });
 
 // ---------------------------------------------------------------------------
@@ -132,7 +103,7 @@ describe("MoodInsightsScreen", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     const btn = getByTestId("back-button");
     expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("Go back");
+    expect(btn.props.accessibilityLabel).toBe("Back");
   });
 
   it("calls onBack when back button is tapped", () => {
@@ -142,10 +113,10 @@ describe("MoodInsightsScreen", () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
-  it("renders the page title 'What we've learned'", () => {
+  it("renders the page title 'What we noticed'", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     const title = getByTestId("page-title");
-    expect(title.props.children).toBe("What we've learned");
+    expect(title.props.children).toBe("What we noticed");
     expect(title.props.accessibilityRole).toBe("header");
   });
 
@@ -172,30 +143,13 @@ describe("MoodInsightsScreen", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     expect(getByTestId("pattern-hero")).toBeTruthy();
     expect(getByTestId("pattern-title").props.children).toBe(
-      "Your mood is higher after 7+ hours of sleep.",
+      "After 7 hours of sleep or more, you felt better.",
     );
   });
 
   it("renders pattern body content", () => {
     const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
     expect(getByTestId("pattern-body")).toBeTruthy();
-  });
-
-  it("renders the BreathingOrb in pattern hero", () => {
-    const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
-    expect(getByTestId("pattern-orb")).toBeTruthy();
-  });
-
-  it("BreathingOrb is static when useReducedMotion returns true", () => {
-    mockReducedMotion = true;
-    const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
-    expect(getByTestId("pattern-orb").props["data-pulsing"]).toBe("false");
-  });
-
-  it("BreathingOrb pulses when useReducedMotion returns false", () => {
-    mockReducedMotion = false;
-    const { getByTestId } = render(<MoodInsightsScreen {...baseProps} />);
-    expect(getByTestId("pattern-orb").props["data-pulsing"]).toBe("true");
   });
 
   it("renders one dot per day", () => {

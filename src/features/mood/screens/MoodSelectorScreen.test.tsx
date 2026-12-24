@@ -8,61 +8,15 @@
  */
 
 import React from "react";
-import { render, fireEvent, within } from "@testing-library/react-native";
+import { render, fireEvent } from "@testing-library/react-native";
 import { MoodSelectorScreen } from "./MoodSelectorScreen";
-
-// ---------------------------------------------------------------------------
-// Mocks — avoid loading expo-blur (GlassCard) transitively; mock the whole
-// primitives barrel with just the pieces MoodSelectorScreen needs.
-// BreathingOrb is mocked to a View so we can inspect the pulsing prop.
-// ---------------------------------------------------------------------------
-
-interface BreathingOrbMockProps {
-  testID?: string;
-  pulsing?: boolean;
-  size?: number;
-  tint?: string;
-  style?: object;
-}
-
-jest.mock("@/shared/components/primitives", () => {
-  const React = require("react");
-  const { View } = require("react-native");
-
-  const BreathingOrbMock = (props: BreathingOrbMockProps) =>
-    React.createElement(View, {
-      testID: props.testID ?? "breathing-orb",
-      "data-pulsing": String(props.pulsing ?? true),
-      style: props.style,
-    });
-
-  return {
-    ...jest.requireActual("@/shared/components/primitives"),
-    BreathingOrb: BreathingOrbMock,
-  };
-});
-
-// Mock useReducedMotion so we can toggle it per test.
-let mockReducedMotion = false;
-jest.mock("@/shared/hooks/useReducedMotion", () => ({
-  useReducedMotion: () => mockReducedMotion,
-}));
 
 // ---------------------------------------------------------------------------
 // Shared fixture
 // ---------------------------------------------------------------------------
 
-const mockMoodOptions = [
-  { index: 0, label: "Depressed", emoji: "😵", color: "#7B68B5" },
-  { index: 1, label: "Sad", emoji: "😢", color: "#E8853A" },
-  { index: 2, label: "Neutral", emoji: "😐", color: "#8B7355" },
-  { index: 3, label: "Happy", emoji: "🙂", color: "#F5C563" },
-  { index: 4, label: "Overjoyed", emoji: "😄", color: "#9AAD5C" },
-];
-
 const defaultProps = {
   selectedMoodIndex: 3,
-  moodOptions: mockMoodOptions,
   onBack: jest.fn(),
   onMoodChange: jest.fn(),
   onSetMood: jest.fn(),
@@ -70,7 +24,6 @@ const defaultProps = {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockReducedMotion = false;
 });
 
 // ---------------------------------------------------------------------------
@@ -96,13 +49,11 @@ describe("MoodSelectorScreen", () => {
     expect(getByText(/How are you/i)).toBeTruthy();
   });
 
-  // 4. MoodFace big preview matches selected level
-  it("big MoodFace hero area renders and contains the correct mood level", () => {
-    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
-    // selectedMoodIndex=3 → level 4
-    expect(
-      within(getByTestId("hero-mood-face")).getByLabelText(/^Current mood: /).props.accessibilityLabel,
-    ).toBe("Current mood: Happy");
+  it("shows every face with its word", () => {
+    const { getByText } = render(<MoodSelectorScreen {...defaultProps} />);
+    for (const word of ["Struggling", "Down", "Neutral", "Content", "Overjoyed"]) {
+      expect(getByText(word)).toBeTruthy();
+    }
   });
 
   // 5. 5 mood radio circles render
@@ -217,69 +168,13 @@ describe("MoodSelectorScreen", () => {
   it("CTA button has accessibilityLabel", () => {
     const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
     const btn = getByTestId("log-mood-button");
-    expect(btn.props.accessibilityLabel).toBe("Log this mood");
+    expect(btn.props.accessibilityLabel).toBe("Save");
   });
 
   it("CTA button has accessibilityRole 'button'", () => {
     const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
     const btn = getByTestId("log-mood-button");
     expect(btn.props.accessibilityRole).toBe("button");
-  });
-
-  // 14. CTA meets 44pt touch target
-  it("CTA button meets 44pt minimum touch target via size 'lg'", () => {
-    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
-    const btn = getByTestId("log-mood-button");
-    // Button size="lg" enforces minHeight ≥44 via its internal sizeSpec
-    // The rendered Pressable style has minHeight=52 (lg height=52 >= 44)
-    const flatStyle = Array.isArray(btn.props.style)
-      ? Object.assign({}, ...(btn.props.style as object[]).filter(Boolean))
-      : btn.props.style ?? {};
-    expect(
-      (flatStyle as { minHeight?: number }).minHeight ?? 52,
-    ).toBeGreaterThanOrEqual(44);
-  });
-
-  // 15. Reduced-motion: BreathingOrb is static
-  it("BreathingOrb is static when useReducedMotion returns true", () => {
-    mockReducedMotion = true;
-    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
-    const orb = getByTestId("breathing-orb");
-    // Our mock forwards pulsing as data-pulsing="false" when reducedMotion=true
-    expect(orb.props["data-pulsing"]).toBe("false");
-  });
-
-  it("BreathingOrb is animated when useReducedMotion returns false", () => {
-    mockReducedMotion = false;
-    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
-    const orb = getByTestId("breathing-orb");
-    expect(orb.props["data-pulsing"]).toBe("true");
-  });
-
-  // 16. Theme tokens — component uses useTheme palette (smoke test with valid render)
-  it("renders without errors when theme tokens are applied (cosmic default)", () => {
-    expect(() => render(<MoodSelectorScreen {...defaultProps} />)).not.toThrow();
-  });
-
-  // Backward-compat — legacy API still works
-  it("displays the legacy moodOptions label via moodDisplayLabel", () => {
-    // selectedMoodIndex=3 → moodOptions[3].label = "Happy"
-    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
-    const label = getByTestId("mood-display-label");
-    expect(label.props.children).toBe("Happy");
-  });
-
-  it("falls back to MOOD_LABELS when selectedMoodIndex is out of moodOptions range", () => {
-    const { getByTestId } = render(
-      <MoodSelectorScreen
-        {...defaultProps}
-        selectedMoodIndex={10}
-        moodOptions={[]}
-      />,
-    );
-    // level = clamp(10+1,1,5)=5 → "Overjoyed"
-    const label = getByTestId("mood-display-label");
-    expect(label.props.children).toBe("Overjoyed");
   });
 
   // Radio strip a11y

@@ -115,7 +115,7 @@ describe("MoodCalendarScreen", () => {
     const { getByTestId } = render(<MoodCalendarScreen {...baseProps} />);
     const back = getByTestId("back-button");
     expect(back.props.accessibilityRole).toBe("button");
-    expect(back.props.accessibilityLabel).toBe("Go back");
+    expect(back.props.accessibilityLabel).toBe("Back");
   });
 
   it("calls onBack when back button is tapped", () => {

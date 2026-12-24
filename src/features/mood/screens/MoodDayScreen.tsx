@@ -2,15 +2,14 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
-  BracketLabel,
   GlassCard,
   MOOD_LABELS,
   MoodFace,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 
 export interface DayCheckIn {
@@ -42,29 +41,8 @@ export function MoodDayScreen({
   const { fontFamily } = typography;
   return (
     <ScreenContainer testID="mood-day-screen" backgroundColor={palette.midnight[950]}>
+      <PageHeader title={dayLabel} onBack={onBack} />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <TouchableOpacity
-          testID="back-button"
-          onPress={onBack}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          style={[
-            styles.back,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-        >
-          <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
-        </TouchableOpacity>
-        <BracketLabel variant="muted">Mood</BracketLabel>
-        <Text
-          accessibilityRole="header"
-          style={[
-            styles.title,
-            { color: palette.warm[50], fontFamily: fontFamily.displayRegular },
-          ]}
-        >
-          {dayLabel}
-        </Text>
         {checkIns.length === 0 ? (
           <Text
             testID="mood-day-empty"
@@ -74,7 +52,7 @@ export function MoodDayScreen({
           </Text>
         ) : null}
         {checkIns.map(({ id, influences, level, note, time }) => (
-          <GlassCard key={id} radius={20} style={styles.card} testID={`check-in-${id}`}>
+          <GlassCard key={id} style={styles.card} testID={`check-in-${id}`}>
             <View style={styles.row}>
               <MoodFace level={level} size={44} accessibilityLabel={MOOD_LABELS[level]} />
               <View style={styles.grow}>
@@ -124,20 +102,10 @@ export function MoodDayScreen({
 
 const styles = StyleSheet.create({
   action: { justifyContent: "center", minHeight: 44, minWidth: 64 },
-  back: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    marginBottom: 20,
-    width: 44,
-  },
   card: { gap: 8, marginBottom: 12, padding: 16 },
   grow: { flex: 1 },
   mood: { fontSize: 16, lineHeight: 22 },
   row: { alignItems: "center", flexDirection: "row", gap: 12 },
-  scroll: { padding: 24 },
+  scroll: { paddingBottom: 24, paddingHorizontal: 20 },
   text: { fontSize: 16, lineHeight: 23 },
-  title: { fontSize: 28, lineHeight: 34, marginBottom: 20, marginTop: 4 },
 });

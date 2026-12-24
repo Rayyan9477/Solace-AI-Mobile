@@ -1,11 +1,4 @@
-/**
- * MoodCalendarScreen — prototype v4.2 #22 Mood calendar reskin (Sprint 8).
- *
- * Cosmic editorial month grid: miniHeader (back + title + calendar-view icon),
- * Fraunces "Your month" subtitle, HeatmapGrid month view inside a HeroCard,
- * legend with 5 mood swatches, and a sage-trending summary card.
- * Maps to `prototypes/screens/22-mood-calendar.js`.
- */
+/** The month at a glance (prototype 22): a face on every day with a check-in. */
 
 import React, { useMemo } from "react";
 import {
@@ -21,17 +14,16 @@ import {
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
-  BracketLabel,
   ChartTable,
   GlassCard,
   HeatmapGrid,
   type HeatmapCell,
-  HeroCard,
   IconTile,
   MoodFeatures,
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useMeasuredWidth } from "@/shared/components/primitives/useChart";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING, a11yState } from "@/shared/utils/a11y";
@@ -164,75 +156,15 @@ function legendColor(
 // Private subcomponents
 // ---------------------------------------------------------------------------
 
-interface MiniHeaderProps {
-  monthLabel: string;
-  onBack: () => void;
-  onChangeView?: () => void;
-}
-
-function MiniHeader({ monthLabel, onBack, onChangeView }: MiniHeaderProps): React.ReactElement {
-  const { palette, typography } = useTheme();
-  return (
-    <View style={styles.miniHeader}>
-      <TouchableOpacity
-        testID="back-button"
-        onPress={onBack}
-        accessibilityRole="button"
-        accessibilityLabel="Go back"
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        style={[
-          styles.iconButton,
-          { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-        ]}
-      >
-        <AppIcon name="chevron-left" size={18} color={palette.warm[100]} />
-      </TouchableOpacity>
-
-      <Text
-        testID="month-title"
-        {...SUBHEADING}
-        // Said again when another month is shown.
-        accessibilityLiveRegion="polite"
-        style={[
-          styles.miniTitle,
-          { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold },
-        ]}
-      >
-        {monthLabel}
-      </Text>
-
-      {onChangeView ? (
-        <TouchableOpacity
-          testID="change-view-button"
-          onPress={onChangeView}
-          accessibilityRole="button"
-          accessibilityLabel="Insights"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          style={[
-            styles.iconButton,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-        >
-          <AppIcon name="calendar-days" size={18} color={palette.warm[400]} />
-        </TouchableOpacity>
-      ) : (
-        <View style={styles.iconButtonSpacer} />
-      )}
-    </View>
-  );
-}
-
 function Legend(): React.ReactElement {
   const { palette, typography } = useTheme();
   return (
     <GlassCard
       testID="legend-card"
-      radius={16}
       style={styles.legendCard}
       accessibilityRole="text"
       accessibilityLabel="Mood legend"
     >
-      <BracketLabel variant="muted">Legend</BracketLabel>
       <View style={styles.legendRow}>
         {LEGEND_ITEMS.map((item) => (
           <View
@@ -253,7 +185,7 @@ function Legend(): React.ReactElement {
             <Text
               style={[
                 styles.legendLabel,
-                { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
+                { color: palette.warm[200], fontFamily: typography.fontFamily.sans },
               ]}
             >
               {item.label}
@@ -323,39 +255,35 @@ export function MoodCalendarScreen({
       style={style}
       wide
     >
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <MiniHeader monthLabel={monthLabel} onBack={onBack} onChangeView={onChangeView} />
-
-        <Text
-          testID="month-summary-title"
-          accessibilityRole="header"
-          style={[
-            styles.summaryTitle,
-            { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-          ]}
-        >
-          {summaryTitle}
-        </Text>
-        <Text
-          testID="month-summary-subtitle"
-          style={[
-            styles.summarySubtitle,
-            { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
-          ]}
-        >
-          {summarySubtitle}
-        </Text>
-
+      <PageHeader
+        testID="month-summary"
+        title={summaryTitle}
+        subtitle={summarySubtitle}
+        onBack={onBack}
+        action={
+          onChangeView ? { label: "Insights", onPress: onChangeView, testID: "change-view-button" } : undefined
+        }
+      />
+      <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.monthNav}>
           <TouchableOpacity
             testID="previous-month-button"
             onPress={onPreviousMonth}
             accessibilityRole="button"
             accessibilityLabel="Previous month"
-            style={[styles.monthNavButton, { borderColor: palette.midnight[600] }]}
+            style={[styles.monthNavButton, { backgroundColor: palette.midnight[700] }]}
           >
-            <AppIcon name="chevron-left" size={16} color={palette.warm[200]} />
+            <AppIcon name="chevron-left" size={20} color={palette.warm[100]} />
           </TouchableOpacity>
+          <Text
+            testID="month-title"
+            {...SUBHEADING}
+            // Said again when another month is shown.
+            accessibilityLiveRegion="polite"
+            style={[styles.monthTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.display }]}
+          >
+            {monthLabel}
+          </Text>
           <TouchableOpacity
             testID="next-month-button"
             onPress={onNextMonth}
@@ -365,18 +293,17 @@ export function MoodCalendarScreen({
             {...a11yState({ disabled: !onNextMonth }, "button")}
             style={[
               styles.monthNavButton,
-              { borderColor: palette.midnight[600], opacity: onNextMonth ? 1 : 0.35 },
+              { backgroundColor: palette.midnight[700], opacity: onNextMonth ? 1 : 0.35 },
             ]}
           >
-            <AppIcon name="chevron-right" size={16} color={palette.warm[200]} />
+            <AppIcon name="chevron-right" size={20} color={palette.warm[100]} />
           </TouchableOpacity>
         </View>
 
         <View style={twoColumns && styles.columns}>
         <View onLayout={onLayout} style={twoColumns && styles.gridColumn}>
         {/* Month grid */}
-        <HeroCard radius={24} style={styles.gridCard}>
-          <GlassCard variant="strong" radius={23} style={styles.gridInner}>
+        <GlassCard style={[styles.gridCard, styles.gridInner]}>
             <View pointerEvents="none" style={styles.weekdayRow}>
               {WEEKDAY_LABELS.map((label, idx) => (
                 <Text
@@ -384,7 +311,7 @@ export function MoodCalendarScreen({
                   style={[
                     styles.weekdayText,
                     { width: cellSize + 4 },
-                    { color: palette.warm[400], fontFamily: typography.fontFamily.monoMedium },
+                    { color: palette.warm[400], fontFamily: typography.fontFamily.sansMedium },
                   ]}
                 >
                   {label}
@@ -401,8 +328,7 @@ export function MoodCalendarScreen({
               accessibilityLabel={`${monthLabel} mood heatmap`}
               onCellPress={onDayPress && (({ date }) => onDayPress(date))}
             />
-          </GlassCard>
-        </HeroCard>
+        </GlassCard>
         {logged.length > 0 ? (
           <ChartTable testID="month-table" label={`${monthLabel}, day by day`} rows={logged} />
         ) : null}
@@ -413,7 +339,7 @@ export function MoodCalendarScreen({
 
         {/* Summary callout */}
         {highlight ? (
-        <GlassCard testID="summary-card" radius={16} style={styles.summaryCard}>
+        <GlassCard testID="summary-card" style={styles.summaryCard}>
           <View style={styles.summaryRow}>
             <IconTile iconName={highlight.improved ? "trending-up" : "trending-down"} hue="sage" size={40} iconSize={20} />
             <View style={styles.summaryTextCol}>
@@ -429,7 +355,7 @@ export function MoodCalendarScreen({
               <Text
                 style={[
                   styles.highlightSubtitle,
-                  { color: palette.warm[500], fontFamily: typography.fontFamily.sans },
+                  { color: palette.warm[200], fontFamily: typography.fontFamily.sans },
                 ]}
               >
                 {highlight.subtitle}
@@ -456,23 +382,13 @@ const styles = StyleSheet.create({
   gridInner: { alignItems: "center", paddingHorizontal: 8, paddingVertical: 16 },
   highlightSubtitle: { fontSize: 13, lineHeight: 19, marginTop: 2 },
   highlightTitle: { fontSize: 14, lineHeight: 19 },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  iconButtonSpacer: { height: 44, width: 44 },
-  legendCard: { gap: 12, marginBottom: 16, padding: 14 },
+  legendCard: { marginBottom: 12, padding: 16 },
   legendItem: { alignItems: "center", gap: 6 },
   legendLabel: { fontSize: 13 },
   legendRow: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 8,
   },
   legendSwatch: {
     alignItems: "center",
@@ -481,29 +397,20 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 26,
   },
-  miniHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 16,
-  },
-  miniTitle: { fontSize: 15 },
-  monthNav: { flexDirection: "row", gap: 8, justifyContent: "flex-end", marginBottom: 12 },
+  monthNav: { alignItems: "center", flexDirection: "row", gap: 8, marginBottom: 12 },
   monthNavButton: {
     alignItems: "center",
     borderRadius: 999,
-    borderWidth: 1,
     height: 44,
     justifyContent: "center",
     width: 44,
   },
-  scroll: { paddingBottom: 32, paddingHorizontal: 24, paddingTop: 12 },
+  monthTitle: { flex: 1, fontSize: 22, lineHeight: 29, textAlign: "center" },
+  scroll: { paddingBottom: 32, paddingHorizontal: 20 },
   sideColumn: { flex: 3 },
-  summaryCard: { marginBottom: 16, padding: 14 },
+  summaryCard: { marginBottom: 16, padding: 16 },
   summaryRow: { alignItems: "center", flexDirection: "row", gap: 12 },
-  summarySubtitle: { fontSize: 14, lineHeight: 19, marginBottom: 20, marginTop: 4 },
   summaryTextCol: { flex: 1 },
-  summaryTitle: { fontSize: 30, lineHeight: 36 },
   weekdayRow: { flexDirection: "row", marginBottom: 8 },
   weekdayText: {
     fontSize: 13,

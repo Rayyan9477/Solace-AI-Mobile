@@ -24,7 +24,6 @@ import {
 } from "@react-navigation/native-stack";
 import type { MoodStackParamList } from "../../../shared/types/navigation";
 
-import { palette } from "../../../shared/theme";
 import { MoodDashboardScreen } from "../../../features/mood/screens/MoodDashboardScreen";
 import { MoodSelectorScreen } from "../../../features/mood/screens/MoodSelectorScreen";
 import { MoodCalendarScreen } from "../../../features/mood/screens/MoodCalendarScreen";
@@ -59,15 +58,6 @@ import type {
 } from "../../../shared/data/types";
 
 const Stack = createNativeStackNavigator<MoodStackParamList>();
-
-// Cosmic palette mapping: 5-level mood gradient (grief → energy)
-const DEFAULT_MOOD_OPTIONS = [
-  { index: 0, label: "Struggling", emoji: "😢", color: palette.lavender[500] },
-  { index: 1, label: "Down", emoji: "😕", color: palette.warm[200] },
-  { index: 2, label: "Neutral", emoji: "😐", color: palette.warm[200] },
-  { index: 3, label: "Content", emoji: "🙂", color: palette.sage[300] },
-  { index: 4, label: "Overjoyed", emoji: "😄", color: palette.peach[300] },
-];
 
 const MOOD_LABELS: Record<MoodLevel, string> = {
   1: "Struggling",
@@ -180,7 +170,6 @@ function MoodSelectorRoute({
       <MoodSelectorScreen
         editingLabel={entry ? formatDay(entry.createdAt) : undefined}
         selectedMoodIndex={selectedIndex}
-        moodOptions={DEFAULT_MOOD_OPTIONS}
         onBack={() => navigation.goBack()}
         onMoodChange={setSelectedIndex}
         onSetMood={handleSetMood}
@@ -494,8 +483,8 @@ function describePatterns(
       id: `${difference.kind}-${difference.subject}`,
       iconName: difference.kind === "weekday" ? "calendar-days" : "hash",
       hue: higher ? ("sage" as const) : ("lavender" as const),
-      title: `Your mood was ${higher ? "higher" : "lower"} ${name}`,
-      description: `Average ${difference.withAverage.toFixed(1)} on those ${difference.days} days, ${difference.withoutAverage.toFixed(1)} on the others.`,
+      title: `You felt ${higher ? "better" : "lower"} ${name}`,
+      description: `Based on ${difference.days} days: average mood ${difference.withAverage.toFixed(1)} out of 5, and ${difference.withoutAverage.toFixed(1)} on the other days.`,
     };
   });
 
@@ -512,11 +501,9 @@ function describePatterns(
     pattern: sleepDifference
       ? {
           title: longerIsBetter
-            ? "Your mood was higher after 7+ hours of sleep."
-            : "Your mood was higher after shorter nights.",
-          body: "Average mood after nights of 7 hours or more, then after shorter ones. This is what your entries show, not a diagnosis.",
-          high: sleepDifference.long.toFixed(1),
-          low: sleepDifference.short.toFixed(1),
+            ? "After 7 hours of sleep or more, you felt better."
+            : "After shorter nights, you felt better.",
+          body: `Based on ${sleepPairs.length} days: average mood ${sleepDifference.long.toFixed(1)} out of 5 after 7 hours or more, and ${sleepDifference.short.toFixed(1)} after less. This is what your entries show, not a diagnosis.`,
         }
       : undefined,
     ...(sleepPairs.length >= MIN_SLEEP_PAIRS ? sleepChart(sleepPairs) : {}),

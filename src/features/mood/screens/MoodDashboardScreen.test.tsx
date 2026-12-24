@@ -141,10 +141,10 @@ describe("MoodDashboardScreen — truthfulness with no data", () => {
   });
 
   it("does not fabricate an average score with no entries", () => {
-    // The pill renders `Avg ${averageScore}` as one interpolated string, so
+    // The pill renders `Average ${averageScore}` as one interpolated string, so
     // querying the bare score is a false pass — assert on the rendered text.
     const { queryByText } = render(<MoodDashboardScreen {...baseProps} />);
-    expect(queryByText("Avg 3.8/5")).toBeNull();
+    expect(queryByText("Average 3.8/5")).toBeNull();
   });
 
   it("renders an empty weekly chart rather than seven invented bars", () => {
@@ -171,18 +171,17 @@ describe("MoodDashboardScreen", () => {
     expect(getByTestId("mood-dashboard-screen")).toBeTruthy();
   });
 
-  it("displays the 'This week' headline as a header", () => {
-    const { getByText } = render(<MoodDashboardScreen {...baseProps} />);
-    const headline = getByText("This week");
-    expect(headline).toBeTruthy();
-    expect(headline.props.accessibilityRole).toBe("header");
+  it("says in its heading what the page is", () => {
+    const { getByRole, getByText } = render(<MoodDashboardScreen {...baseProps} />);
+    expect(getByRole("header", { name: "Your mood" })).toBeTruthy();
+    expect(getByText("This week")).toBeTruthy();
   });
 
   it("displays the calendar button with proper a11y", () => {
     const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
     const btn = getByTestId("calendar-button");
     expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("View calendar");
+    expect(btn.props.accessibilityLabel).toBe("Calendar");
   });
 
   it("calls onCalendarPress when calendar button is tapped", () => {
@@ -240,7 +239,7 @@ describe("MoodDashboardScreen", () => {
       <MoodDashboardScreen {...baseProps} averageScore="3.8/5" />,
     );
     expect(getByTestId("weekly-chart-card")).toBeTruthy();
-    expect(getByTestId("avg-score-text").props.children).toBe("Avg 3.8/5");
+    expect(getByTestId("avg-score-text").props.children).toBe("Average 3.8/5");
   });
 
   it("renders a BarChart with one bar per supplied day", () => {
@@ -285,11 +284,11 @@ describe("MoodDashboardScreen", () => {
     const { getByTestId } = render(<MoodDashboardScreen {...baseProps} />);
     const fab = getByTestId("log-mood-fab");
     expect(fab.props.accessibilityRole).toBe("button");
-    expect(fab.props.accessibilityLabel).toBe("Log a new mood entry");
+    expect(fab.props.accessibilityLabel).toBe("Check in");
     const flatStyle = Array.isArray(fab.props.style)
       ? Object.assign({}, ...(fab.props.style as object[]).filter(Boolean))
       : fab.props.style ?? {};
-    const min = (flatStyle as { minHeight?: number }).minHeight ?? 0;
+    const min = (flatStyle as { height?: number }).height ?? 0;
     expect(min).toBeGreaterThanOrEqual(44);
   });
 

@@ -3,6 +3,7 @@ import React from "react";
 import {
   Platform,
   StyleSheet,
+  Text,
   TouchableOpacity,
   View,
   type StyleProp,
@@ -24,6 +25,8 @@ export interface MoodPickerProps {
   size?: number;
   accessibilityLabel: string;
   testID?: string;
+  /** One below the other, each with its word. */
+  isList?: boolean;
   /** Faces are called `${faceTestID}-1` to `-5`. */
   faceTestID?: string;
   style?: StyleProp<ViewStyle>;
@@ -54,14 +57,15 @@ export function MoodPicker({
   value,
   onChange,
   size = 44,
+  isList = false,
   accessibilityLabel,
   testID,
   faceTestID = "mood-face",
   style,
 }: MoodPickerProps): React.ReactElement {
-  const { palette } = useTheme();
+  const { palette, typography } = useTheme();
   const { width, onLayout } = useMeasuredWidth((size + AROUND) * MOOD_LEVELS.length);
-  const fitting = Math.min(size, Math.floor(width / MOOD_LEVELS.length) - AROUND);
+  const fitting = isList ? size : Math.min(size, Math.floor(width / MOOD_LEVELS.length) - AROUND);
   const onKeyDown = Platform.OS === "web" ? { onKeyDown: moveWithArrows } : null;
 
   return (
@@ -70,7 +74,7 @@ export function MoodPicker({
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
       onLayout={onLayout}
-      style={[styles.row, style]}
+      style={[isList ? styles.list : styles.row, style]}
       {...onKeyDown}
     >
       {MOOD_LEVELS.map((level) => {
@@ -85,11 +89,16 @@ export function MoodPicker({
             {...a11yState({ checked: isChosen }, "radio")}
             hitSlop={{ bottom: 6, top: 6 }}
             style={[
-              styles.face,
+              isList ? [styles.option, { backgroundColor: palette.midnight[800] }] : styles.face,
               { borderColor: isChosen ? palette.aurora[300] : "transparent" },
             ]}
           >
             <MoodFace level={level} size={fitting} selected={isChosen} interactive />
+            {isList ? (
+              <Text style={[styles.word, { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }]}>
+                {MOOD_LABELS[level]}
+              </Text>
+            ) : null}
           </TouchableOpacity>
         );
       })}
@@ -99,5 +108,15 @@ export function MoodPicker({
 
 const styles = StyleSheet.create({
   face: { borderRadius: 999, borderWidth: 2, padding: 2 },
+  list: { gap: 8 },
+  option: {
+    alignItems: "center",
+    borderRadius: 999,
+    borderWidth: 2,
+    flexDirection: "row",
+    gap: 16,
+    padding: 6,
+  },
   row: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  word: { flexShrink: 1, fontSize: 18, lineHeight: 24 },
 });

@@ -45,7 +45,7 @@ it("does not light up yesterday's face as how you feel right now", async () => {
 
 it("says that the short check was not done yet, until it was", async () => {
   const { findByText } = await renderWithRepos(<DashboardStack />);
-  expect(await findByText("Not yet")).toBeTruthy();
+  expect(await findByText(/Not answered yet/)).toBeTruthy();
 });
 
 it("starts an empty journal with a prompt, then lists the entry", async () => {
