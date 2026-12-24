@@ -14,8 +14,7 @@ const makeProps = (overrides = {}) => ({
   onNotifications: jest.fn(),
   onPrivacy: jest.fn(),
   onLanguage: jest.fn(),
-  onHelp: jest.fn(),
-  onFeedback: jest.fn(),
+  onWriteToUs: jest.fn(),
   onInvite: jest.fn(),
   ...overrides,
 });
@@ -196,8 +195,7 @@ describe("ProfileDashboardScreen", () => {
   // 14. Settings rows — support
   it("renders all support section rows", () => {
     const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
-    expect(getByTestId("row-help")).toBeTruthy();
-    expect(getByTestId("row-feedback")).toBeTruthy();
+    expect(getByTestId("row-write-to-us")).toBeTruthy();
     expect(getByTestId("row-invite")).toBeTruthy();
   });
 

@@ -91,7 +91,10 @@ test("two people on one browser see only their own", async ({ app, context, page
   await expect(page).toHaveURL(/\/home$/);
   await writeEntry(page, "Ann's secret.");
   await page.goto("/profile/account");
+  // A page behind another one does not move, and the dialog has to slide in.
+  await page.bringToFront();
   await app.$("sign-out-button").click();
+  await page.getByRole("button", { exact: true, name: "Sign out" }).last().click();
   await expect(page).toHaveURL(/\/auth/);
 
   // Nobody is signed in: nothing personal opens, whatever the address.
@@ -132,7 +135,10 @@ test("tabs share a session without losing it, and sign out together", async ({
   expect(servers.count("POST /auth/refresh")).toBeGreaterThan(3);
   expect(servers.hasRevoked).toBe(false);
   await page.goto("/profile/account");
+  // A page behind another one does not move, and the dialog has to slide in.
+  await page.bringToFront();
   await app.$("sign-out-button").click();
+  await page.getByRole("button", { exact: true, name: "Sign out" }).last().click();
   await expect(new App(second).$("sign-in-notice")).toContainText("signed out in another tab");
 });
 
@@ -179,4 +185,56 @@ test("a refused sign-in offers a new confirmation link", async ({ app, page, ser
 test("the address in our emails opens the sign-in page", async ({ app, page }) => {
   await app.open("/login");
   await expect(app.$("sign-in-button").or(page.getByRole("button", { name: /^sign in$/i }))).toBeVisible();
+});
+
+test("signing out can take the diary off a shared computer", async ({ app, context, page, servers }) => {
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await writeEntry(page, "Only here.");
+  await page.goto("/profile/account");
+  await app.$("sign-out-button").click();
+  await page.getByRole("button", { name: "Erase and sign out" }).click();
+  await expect(page).toHaveURL(/\/auth/);
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.goto("/journal");
+  await expect(app.$("journal-empty")).toBeVisible();
+  await expect(page.getByText("Only here.")).toHaveCount(0);
+});
+
+test("a fault is reported without anything someone wrote", async ({ app, context, page, servers }) => {
+  servers.add("ann@example.com", "Ann");
+  const reports: string[] = [];
+  await context.route("https://errors.solace.test/**", (route) => {
+    reports.push(route.request().postData() ?? "");
+    return route.fulfill({ status: 204 });
+  });
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(app.$("notifications-button")).toBeVisible();
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new ErrorEvent("error", { error: new TypeError("Ann wrote: I hate my job") }),
+    );
+  });
+  await expect.poll(() => reports.length).toBe(1);
+  expect(JSON.parse(reports[0]!)).toMatchObject({ kind: "TypeError", operation: "uncaught" });
+  expect(reports[0]).not.toMatch(/Ann|job/);
+});
+
+test("a message from whoever runs Solace also reaches a saved copy", async ({ context, page }) => {
+  await context.route("**/status.json", (route) =>
+    route.fulfill({ json: { message: "Chat is off from 22:00 to 23:00." } }),
+  );
+  await page.goto("/auth/signin");
+  await expect(page.getByText("Chat is off from 22:00 to 23:00.")).toBeVisible();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // The host answers with an error page: the saved app opens, and still says so.
+  await page.waitForFunction(async () => (await caches.keys()).length > 0);
+  await context.route("**/auth/signin", (route) => route.fulfill({ body: "Down", status: 503 }));
+  await page.reload();
+  await expect(page.getByText("Chat is off from 22:00 to 23:00.")).toBeVisible();
 });

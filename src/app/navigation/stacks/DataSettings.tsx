@@ -25,6 +25,28 @@ async function handOver(json: string): Promise<void> {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Erases everything on this device and signs out. Rejects, with everything
+ * still there, when it cannot.
+ */
+export function useEraseDevice(): () => Promise<void> {
+  const { eraseData } = useRepositories();
+  const { signOut, user } = useAuth();
+  return async () => {
+    await eraseData();
+    const backend = getBackend();
+    if (user && backend.mode === "remote") {
+      try {
+        // Only which conversations there are; their text was never here.
+        await backend.conversations.clear(user.id);
+      } catch (error) {
+        logSilentFailure("conversations.clear", error);
+      }
+    }
+    signOut();
+  };
+}
+
 export function useDataSettings(): {
   exportData: () => void;
   askToErase: () => void;
@@ -32,7 +54,8 @@ export function useDataSettings(): {
   dialogs: React.ReactElement;
 } {
   const repositories = useRepositories();
-  const { signOut, user } = useAuth();
+  const { user } = useAuth();
+  const eraseDevice = useEraseDevice();
   const { palette } = useTheme();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [asking, setAsking] = React.useState(false);
@@ -51,25 +74,14 @@ export function useDataSettings(): {
   const erase = async (): Promise<void> => {
     setAsking(false);
     try {
-      await repositories.eraseData();
+      await eraseDevice();
     } catch (error) {
       reportWriteFailure({
         operation: "eraseData",
         error,
         message: "Nothing was deleted. Please try again.",
       });
-      return;
     }
-    const backend = getBackend();
-    if (user && backend.mode === "remote") {
-      try {
-        // Only which conversations there are; their text was never here.
-        await backend.conversations.clear(user.id);
-      } catch (error) {
-        logSilentFailure("conversations.clear", error);
-      }
-    }
-    void signOut();
   };
 
   return {

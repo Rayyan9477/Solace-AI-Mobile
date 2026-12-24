@@ -49,8 +49,7 @@ export interface ProfileDashboardScreenProps {
   onNotifications?: () => void;
   onPrivacy?: () => void;
   onLanguage?: () => void;
-  onHelp?: () => void;
-  onFeedback?: () => void;
+  onWriteToUs?: () => void;
   onInvite?: () => void;
   onSettings?: () => void;
   onThoughtRecords?: () => void;
@@ -81,8 +80,7 @@ export function ProfileDashboardScreen({
   onNotifications,
   onPrivacy,
   onLanguage,
-  onHelp,
-  onFeedback,
+  onWriteToUs,
   onInvite,
   onSettings,
   onThoughtRecords,
@@ -310,22 +308,13 @@ export function ProfileDashboardScreen({
             onPress={onCrisisSupport}
           />
           ) : null}
-          {onHelp ? (
+          {onWriteToUs ? (
           <SettingsRow
-            testID="row-help"
-            iconName="life-buoy"
-            iconHue="aurora"
-            label="Help center"
-            onPress={onHelp}
-          />
-          ) : null}
-          {onFeedback ? (
-          <SettingsRow
-            testID="row-feedback"
+            testID="row-write-to-us"
             iconName="message-square"
             iconHue="aurora"
-            label="Send feedback"
-            onPress={onFeedback}
+            label="Questions and feedback"
+            onPress={onWriteToUs}
           />
           ) : null}
           {onInvite ? (

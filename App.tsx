@@ -41,7 +41,10 @@ import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
 import { documentTitle } from "./src/app/navigation/documentTitle";
 import { palette } from "./src/shared/theme";
+import { startErrorReports } from "./src/shared/services/errorReports";
 import { logSilentFailure } from "./src/shared/utils/logSilentFailure";
+
+startErrorReports();
 
 // Keep the splash visible until fonts resolve so headlines never flash in the
 // system fallback face.

@@ -2,6 +2,7 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { useServiceStatus } from "../shared/platform/serviceStatus";
 import { useIsOnline } from "../shared/platform/useIsOnline";
 import { useTheme } from "../shared/theme/useTheme";
 import { useAuth } from "./AuthContext";
@@ -11,6 +12,7 @@ export function AppNotices(): React.ReactElement | null {
   const { isAuthenticated, mode } = useAuth();
   const { failed, retry } = useRepositories();
   const isOnline = useIsOnline();
+  const status = useServiceStatus();
 
   if (failed) {
     return (
@@ -21,7 +23,7 @@ export function AppNotices(): React.ReactElement | null {
       />
     );
   }
-  if (isOnline) return null;
+  if (isOnline) return status ? <Notice testID="status-notice" text={status} /> : null;
   return (
     <Notice
       testID="offline-notice"

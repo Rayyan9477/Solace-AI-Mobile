@@ -32,6 +32,8 @@ import type {
 import { ProfileDashboardScreen } from "../../../features/profile/screens/ProfileDashboardScreen";
 import { AccountSettingsScreen } from "../../../features/profile/screens/AccountSettingsScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
+import { useWriteToUs } from "../WriteToUs";
+import { useSignOut } from "./SignOut";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
 import { useLock } from "../../LockProvider";
@@ -74,6 +76,8 @@ function ProfileDashboardRoute({
   "ProfileDashboard"
 >): React.ReactElement {
   const profile = useAccountProfile();
+  const writeToUs = useWriteToUs();
+  const signOut = useSignOut();
   const root = navigation.getParent<NavigationProp<RootStackParamList>>();
   const data = useStoredData<ProfileAggregates>(
     async ({ mood, journal, mindful }) => {
@@ -98,6 +102,7 @@ function ProfileDashboardRoute({
   }
 
   return (
+    <>
     <ProfileDashboardScreen
       userName={profile.name}
       streakDays={data.streakDays}
@@ -108,12 +113,17 @@ function ProfileDashboardRoute({
         root?.navigate("MainFlow", { params: { initial: false, screen: "ThoughtRecords" }, screen: "ChatTab" })
       }
       onCrisisSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
+      onWriteToUs={writeToUs.ask ?? undefined}
+      onSignOut={signOut.ask}
     />
+    {writeToUs.dialog}
+    {signOut.dialog}
+    </>
   );
 }
 
 function AccountSettingsRoute({ navigation }: any): React.ReactElement {
-  const { signOut } = useAuth();
+  const signOut = useSignOut();
   const profile = useAccountProfile();
   const { preset } = useTheme();
   const lock = useLock();
@@ -154,7 +164,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
         onExportData={exportData}
         onDeleteData={askToErase}
         onDeleteAccount={user ? () => setDeleting(true) : undefined}
-        onSignOut={signOut}
+        onSignOut={signOut.ask}
       />
       <NameDialog
         visible={editing}
@@ -164,6 +174,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
       />
       <DeleteAccountDialog visible={deleting} onClose={() => setDeleting(false)} />
       {dialogs}
+      {signOut.dialog}
     </>
   );
 }

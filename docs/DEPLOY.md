@@ -20,7 +20,21 @@ Without either, the build stops. The addresses are part of the built files, so
 every environment needs its own build. They are public; never put a secret in an
 `EXPO_PUBLIC_` variable.
 
-The result is `dist/` (the site) and `dist-headers.json` (the headers it needs).
+Two more variables are optional. The build says so when they are missing:
+
+| Variable | What it does |
+|---|---|
+| `EXPO_PUBLIC_SOLACE_SUPPORT_EMAIL` | Shown under Profile as "Questions and feedback", and for reporting a reply |
+| `EXPO_PUBLIC_SOLACE_ERROR_REPORT_URL` | Gets a POST when something breaks, see below |
+
+The result is `dist/` (the site) and `dist-headers.json` (the headers it needs),
+and the same as settings for two hosts:
+
+- **Vercel:** `npx vercel deploy dist --prod`. It reads `dist/vercel.json`. Written
+  after its documentation and not tried on an account yet: check the four points
+  below after the first deployment.
+- **nginx:** put `dist/` and `dist-nginx.conf` on the server and include the
+  second in the site's `server` block; its first lines show how. Checked with nginx.
 
 ## What the host has to do
 
@@ -45,6 +59,37 @@ The result is `dist/` (the site) and `dist-headers.json` (the headers it needs).
 
 A new version is there on the next visit; the page always comes from the network
 when there is one. What people saved on their device is kept.
+
+**Going back** to the version before works the same way, and people get it on
+their next visit. Vercel: "Instant Rollback" on the project page. nginx: keep each
+version in its own folder and point the link `current` to the one before. Only a
+version that changed the database (`src/shared/data/migrations/`) must not be
+taken back; repair it forward.
+
+## Telling people something
+
+Change `status.json` on the host, next to `index.html`:
+
+```json
+{ "message": "Chat is off tonight from 22:00 to 23:00. Everything else works." }
+```
+
+It shows above every page within ten minutes, also where the app opened from its
+saved copy. Empty it to take it away. Phone apps do not read it.
+
+## When something breaks
+
+With `EXPO_PUBLIC_SOLACE_ERROR_REPORT_URL` set, the app sends up to ten reports
+per visit there, as JSON in a plain-text POST, without waiting for an answer:
+
+```json
+{ "app": "solace", "version": "2.1.0", "platform": "web", "operation": "mood.create",
+  "kind": "TypeError", "places": ["/_expo/static/js/web/index-0a1b.js:12:3456"] }
+```
+
+Error messages are left out because they can quote what someone wrote. Wrong
+passwords, lost connections and anything about a crisis are not reported. The
+receiver still sees an internet address, so the privacy policy has to name it.
 
 ## Before inviting anyone
 

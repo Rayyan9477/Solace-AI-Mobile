@@ -74,11 +74,11 @@
 - [x] Same sending, crisis check and failure handling as typing; microphone off when left, covered, locked or in a crisis
 
 ### Task 8: Running it
-- [ ] Downloaded data has no PIN or lock settings; signing out offers to erase this device
-- [ ] Errors can be reported without personal content, to an address set at build time; none set, none sent
-- [ ] Support address and feedback set at build time; version shown; a maintenance notice that also reaches saved copies
-- [ ] Ready-made settings for a web host (headers, addresses, going back to the last version)
-- [ ] The freeze through a crafted link: reproduce, then override `decode-uri-component` or guard
+- [x] Downloaded data has no PIN or lock settings; signing out offers to erase this device
+- [x] Errors can be reported without personal content, to an address set at build time; none set, none sent
+- [x] Support address and feedback set at build time; version shown; a maintenance notice that also reaches saved copies
+- [x] Ready-made settings for a web host (headers, addresses, going back to the last version)
+- [x] The freeze through a crafted link: reproduced (22 seconds for 3,600 characters); such links are no longer read at all
 
 ### Task 9: Phone app ready for a first test build
 - [ ] Diary out of Android and iCloud backups; no unneeded permissions; privacy manifest; background sound

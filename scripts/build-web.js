@@ -7,7 +7,8 @@
  *                                into `dist-accounts/`, for the browser tests:
  *                                with accounts, against servers they imitate
  *
- * Writes `dist-headers.json` beside it: the headers the host has to send.
+ * Beside it: `dist-headers.json`, the headers the host has to send, and the same
+ * as settings for two hosts (`dist/vercel.json`, `dist-nginx.conf`).
  */
 const { execFileSync } = require("child_process");
 const crypto = require("crypto");
@@ -15,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { headersFor } = require("./web-headers");
+const { nginxSettings, vercelSettings } = require("./web-hosts");
 
 const ROOT = path.join(__dirname, "..");
 const isTest = process.argv.includes("--test-accounts");
@@ -25,9 +27,15 @@ const VARIABLES = [
   "EXPO_PUBLIC_SOLACE_ORCHESTRATOR_URL",
 ];
 
+/** The app works without these, and then does not offer what needs them. */
+const REPORTS = "EXPO_PUBLIC_SOLACE_ERROR_REPORT_URL";
+const SUPPORT = "EXPO_PUBLIC_SOLACE_SUPPORT_EMAIL";
+
 if (isTest) {
   process.env[VARIABLES[0]] = "https://users.solace.test";
   process.env[VARIABLES[1]] = "https://chat.solace.test";
+  process.env[REPORTS] = "https://errors.solace.test/report";
+  process.env[SUPPORT] = "help@solace.test";
 }
 
 function fail(message) {
@@ -46,18 +54,28 @@ function serverOrigins(isDemo) {
   if (missing.length > 0) {
     fail(`Set ${missing.join(" and ")}, or pass --demo to build the demo.`);
   }
-  return VARIABLES.map((name) => {
-    let url;
-    try {
-      url = new URL(process.env[name].trim());
-    } catch {
-      return fail(`${name} is not an address.`);
-    }
-    if (url.protocol !== "https:") {
-      return fail(`${name} has to start with https://. Passwords and conversations go there.`);
-    }
-    return url.origin;
-  });
+  return VARIABLES.map(originOf);
+}
+
+function originOf(name) {
+  let url;
+  try {
+    url = new URL(process.env[name].trim());
+  } catch {
+    return fail(`${name} is not an address.`);
+  }
+  if (url.protocol !== "https:") return fail(`${name} has to start with https://.`);
+  return url.origin;
+}
+
+/** Said, because nobody would notice that they are missing. */
+function checkOptional() {
+  const email = process.env[SUPPORT]?.trim();
+  if (email && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email)) fail(`${SUPPORT} is not an email address.`);
+  if (!email && !isDemo) console.warn(`${SUPPORT} is not set: nobody can write to you from the app.`);
+  if (process.env[REPORTS]?.trim()) return [originOf(REPORTS)];
+  if (!isDemo) console.warn(`${REPORTS} is not set: you will not hear of errors.`);
+  return [];
 }
 
 function filesIn(folder) {
@@ -89,6 +107,7 @@ function essentialFiles() {
 
 const isDemo = process.argv.includes("--demo");
 const origins = serverOrigins(isDemo);
+const headers = headersFor([...origins, ...checkOptional()]);
 
 execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT, "--clear"], {
   cwd: ROOT,
@@ -96,7 +115,7 @@ execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT,
     ...process.env,
     NODE_ENV: "production",
     // Said here, because otherwise Expo reads them from `.env.local`.
-    ...Object.fromEntries(VARIABLES.map((name) => [name, process.env[name] ?? ""])),
+    ...Object.fromEntries([...VARIABLES, REPORTS, SUPPORT].map((name) => [name, process.env[name] ?? ""])),
   },
   stdio: "inherit",
 });
@@ -115,8 +134,10 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   path.join(ROOT, `${OUT}-headers.json`),
-  `${JSON.stringify(headersFor(origins), null, 2)}\n`,
+  `${JSON.stringify(headers, null, 2)}\n`,
 );
+fs.writeFileSync(path.join(DIST, "vercel.json"), vercelSettings(headers));
+fs.writeFileSync(path.join(ROOT, `${OUT}-nginx.conf`), nginxSettings(headers));
 const megabytes = files.reduce((sum, file) => sum + fs.statSync(path.join(DIST, file)).size, 0) / 1e6;
 console.log(
   `\nBuilt ${isDemo ? "the demo" : `for ${[...new Set(origins)].join(" and ")}`}. ` +

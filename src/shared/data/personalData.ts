@@ -14,6 +14,9 @@ const EXPORTED_TABLES = [
   "settings",
 ] as const;
 
+/** The PIN is no use to anyone but someone who wants to guess it. */
+const PRIVATE_SETTINGS = /^lock(\.|$)/;
+
 const BOOKKEEPING_COLUMNS = ["sync_status", "remote_id"];
 
 async function tableNames(db: SQLiteDatabase): Promise<string[]> {
@@ -30,7 +33,9 @@ export async function exportPersonalData(db: SQLiteDatabase): Promise<string> {
   for (const table of EXPORTED_TABLES) {
     if (!existing.has(table)) continue;
     const rows = await db.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
-    data[table] = rows.map((row) =>
+    const shown =
+      table === "settings" ? rows.filter(({ key }) => !PRIVATE_SETTINGS.test(String(key))) : rows;
+    data[table] = shown.map((row) =>
       Object.fromEntries(
         Object.entries(row).filter(([column]) => !BOOKKEEPING_COLUMNS.includes(column)),
       ),

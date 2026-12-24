@@ -102,3 +102,5 @@ NUL
 .cursor\rules\codacy.mdc
 dist-headers.json
 dist-accounts-headers.json
+dist-nginx.conf
+dist-accounts-nginx.conf
