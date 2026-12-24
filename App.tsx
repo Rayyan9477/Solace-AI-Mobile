@@ -19,13 +19,9 @@ import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
 import { Fraunces_400Regular_Italic } from "@expo-google-fonts/fraunces/400Regular_Italic";
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
-import { Fraunces_700Bold } from "@expo-google-fonts/fraunces/700Bold";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
-import { FiraCode_400Regular } from "@expo-google-fonts/fira-code/400Regular";
-import { FiraCode_500Medium } from "@expo-google-fonts/fira-code/500Medium";
-import { FiraCode_700Bold } from "@expo-google-fonts/fira-code/700Bold";
 
 import RootNavigatorContainer from "./src/app/navigation/RootNavigator";
 import { AppNotices } from "./src/app/AppNotices";
@@ -87,13 +83,9 @@ function App(): React.ReactElement | null {
     Fraunces_400Regular_Italic,
     Fraunces_500Medium,
     Fraunces_600SemiBold,
-    Fraunces_700Bold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
-    FiraCode_400Regular,
-    FiraCode_500Medium,
-    FiraCode_700Bold,
   });
 
   // On a slow connection the fonts take longer than the app itself. Someone

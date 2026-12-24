@@ -30,7 +30,6 @@
     "test:web": "playwright test"
   },
   "dependencies": {
-    "@expo-google-fonts/fira-code": "^0.4.1",
     "@expo-google-fonts/fraunces": "^0.4.1",
     "@expo-google-fonts/inter": "^0.4.2",
     "@expo/metro-runtime": "~6.1.2",
