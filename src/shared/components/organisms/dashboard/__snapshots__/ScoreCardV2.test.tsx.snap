@@ -184,7 +184,7 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
                 }
                 gradientTransform={null}
                 gradientUnits={0}
-                name="scoreRing-120"
+                name="ScoreRing"
                 x1="0"
                 x2="1"
                 y1="0"
@@ -237,7 +237,7 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
               r={53}
               stroke={
                 {
-                  "brushRef": "scoreRing-120",
+                  "brushRef": "ScoreRing",
                   "type": 1,
                 }
               }
@@ -496,7 +496,7 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
                 }
                 gradientTransform={null}
                 gradientUnits={0}
-                name="scoreRing-200"
+                name="ScoreRing"
                 x1="0"
                 x2="1"
                 y1="0"
@@ -549,7 +549,7 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
               r={93}
               stroke={
                 {
-                  "brushRef": "scoreRing-200",
+                  "brushRef": "ScoreRing",
                   "type": 1,
                 }
               }

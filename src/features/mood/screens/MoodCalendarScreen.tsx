@@ -66,6 +66,8 @@ export interface MoodCalendarScreenProps {
   /** Left out for the current month. */
   onNextMonth?: () => void;
   onChangeView?: () => void;
+  /** With `YYYY-MM-DD`. Only days with a check-in can be opened. */
+  onDayPress?: (date: string) => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -275,6 +277,7 @@ export function MoodCalendarScreen({
   onPreviousMonth,
   onNextMonth,
   onChangeView,
+  onDayPress,
   testID = "mood-calendar-screen",
   style,
 }: MoodCalendarScreenProps): React.ReactElement {
@@ -393,6 +396,7 @@ export function MoodCalendarScreen({
               cellSize={cellSize}
               showDays
               accessibilityLabel={`${monthLabel} mood heatmap`}
+              onCellPress={onDayPress && (({ date }) => onDayPress(date))}
             />
           </GlassCard>
         </HeroCard>

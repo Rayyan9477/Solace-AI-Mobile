@@ -85,7 +85,7 @@ exports[`BreathingOrb renders a stable snapshot 1`] = `
             }
             gradientTransform={null}
             gradientUnits={0}
-            name="breath-cool-120"
+            name="BreathingOrb"
             rx="50%"
             ry="50%"
           />
@@ -95,7 +95,7 @@ exports[`BreathingOrb renders a stable snapshot 1`] = `
           cy={60}
           fill={
             {
-              "brushRef": "breath-cool-120",
+              "brushRef": "BreathingOrb",
               "type": 1,
             }
           }

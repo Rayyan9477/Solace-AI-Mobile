@@ -28,8 +28,8 @@ const baseProps: HomeDashboardScreenProps = {
   userName: "Rayyan",
   todayMood: null,
   onMoodChange,
-  solaceScore: 72,
-  solaceDelta: 5,
+  checkedOn: "Dec 3",
+  onCheck: jest.fn(),
   streakDays: 23,
   continueCard: null,
   articles: DEFAULT_ARTICLES,
@@ -133,27 +133,9 @@ it("8. chosen mood face has accessibilityState.checked true", () => {
 // ---------------------------------------------------------------------------
 // 9. Solace score tile shows "72/100"
 // ---------------------------------------------------------------------------
-it("9. solace score tile shows score value", () => {
-  const { getByTestId } = render(<HomeDashboardScreen {...baseProps} />);
-  const scoreEl = getByTestId("solace-score-value");
-  expect(scoreEl).toBeTruthy();
-  // The Text tree includes "72" plus child "/100" — check via testID children text
-  const scoreText = scoreEl.props.children;
-  // children[0] is "72", children[1] is the /100 nested Text
-  expect(String(scoreText[0])).toBe("72");
-});
-
 // ---------------------------------------------------------------------------
 // 10. Score delta "+5" shown when solaceDelta=5
 // ---------------------------------------------------------------------------
-it("10. shows delta label when solaceDelta provided", () => {
-  const { getByTestId } = render(
-    <HomeDashboardScreen {...baseProps} solaceDelta={5} />,
-  );
-  const deltaEl = getByTestId("solace-delta");
-  expect(deltaEl.props.children).toBe("+5 this week");
-});
-
 // ---------------------------------------------------------------------------
 // 11. Streak tile shows "23d"
 // ---------------------------------------------------------------------------
@@ -312,4 +294,13 @@ describe("radio semantics", () => {
       getByTestId("mood-face-4").props.accessibilityState?.selected,
     ).toBeUndefined();
   });
+});
+
+it("says when the short check was done, and opens it", () => {
+  const { getByTestId, rerender } = render(<HomeDashboardScreen {...baseProps} />);
+  expect(getByTestId("checked-on").props.children).toBe("Dec 3");
+  fireEvent.press(getByTestId("check-tile"));
+  expect(baseProps.onCheck).toHaveBeenCalled();
+  rerender(<HomeDashboardScreen {...baseProps} checkedOn={undefined} />);
+  expect(getByTestId("checked-on").props.children).toBe("Not yet");
 });

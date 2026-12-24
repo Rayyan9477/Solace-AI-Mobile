@@ -60,6 +60,8 @@ export interface MoodSelectorScreenProps {
   onInfluencesChange?: (ids: string[]) => void;
   note?: string;
   onNoteChange?: (text: string) => void;
+  /** When the check-in being changed was made. Without it, this is a new one. */
+  editingLabel?: string;
   /** Offered with the two lowest moods. */
   onCrisisSupport?: () => void;
   /** Defaults to onBack when omitted */
@@ -100,6 +102,7 @@ export function MoodSelectorScreen({
   onInfluencesChange,
   note = "",
   onNoteChange,
+  editingLabel,
   onCrisisSupport,
   onClose,
 }: MoodSelectorScreenProps): React.ReactElement {
@@ -183,7 +186,7 @@ export function MoodSelectorScreen({
       >
         {/* Headline */}
         <BracketLabel variant="aurora" style={styles.supertitle}>
-          Right now
+          {editingLabel ?? "Right now"}
         </BracketLabel>
 
         <Text
@@ -196,14 +199,14 @@ export function MoodSelectorScreen({
             },
           ]}
         >
-          {"How are you\n"}
+          {editingLabel ? "How were you\n" : "How are you\n"}
           <Text
             style={[
               styles.headlineItalic,
               { fontFamily: typography.fontFamily.displayItalic },
             ]}
           >
-            right now?
+            {editingLabel ? "then?" : "right now?"}
           </Text>
         </Text>
 
@@ -342,12 +345,12 @@ export function MoodSelectorScreen({
       >
         <Button
           testID="log-mood-button"
-          label="Log this mood"
+          label={editingLabel ? "Save" : "Log this mood"}
           variant="primary"
           size="lg"
           fullWidth
           onPress={onSetMood}
-          accessibilityLabel="Log this mood"
+          accessibilityLabel={editingLabel ? "Save" : "Log this mood"}
         />
       </View>
     </ScreenContainer>

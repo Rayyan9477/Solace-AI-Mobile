@@ -193,7 +193,7 @@ exports[`ContinueCard renders snapshot 1`] = `
                   }
                   gradientTransform={null}
                   gradientUnits={0}
-                  name="breath-cool-64"
+                  name="BreathingOrb"
                   rx="50%"
                   ry="50%"
                 />
@@ -203,7 +203,7 @@ exports[`ContinueCard renders snapshot 1`] = `
                 cy={32}
                 fill={
                   {
-                    "brushRef": "breath-cool-64",
+                    "brushRef": "BreathingOrb",
                     "type": 1,
                   }
                 }

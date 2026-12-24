@@ -105,7 +105,7 @@ exports[`renders and matches snapshot 1`] = `
               }
               gradientTransform={null}
               gradientUnits={0}
-              name="smoke-aurora-280"
+              name="SmokeBlob"
               rx="50%"
               ry="50%"
             />
@@ -115,7 +115,7 @@ exports[`renders and matches snapshot 1`] = `
             cy={140}
             fill={
               {
-                "brushRef": "smoke-aurora-280",
+                "brushRef": "SmokeBlob",
                 "type": 1,
               }
             }

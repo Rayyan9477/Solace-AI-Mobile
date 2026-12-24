@@ -242,7 +242,7 @@ describe("an open conversation", () => {
     put,
     conversation: createRemoteConversation({
       chat,
-      index: { clear: jest.fn(), put, get: jest.fn(), list: jest.fn() },
+      index: { remove: jest.fn(), clear: jest.fn(), put, get: jest.fn(), list: jest.fn() },
       userId: "user-1",
       conversation: { ...REF, createdAt: 1, lastActivityAt: 1, messageCount: 0 },
       history: [],

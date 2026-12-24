@@ -441,7 +441,7 @@ exports[`2. matches snapshot 1`] = `
                               }
                               gradientTransform={null}
                               gradientUnits={0}
-                              name="moodFace-grad-1"
+                              name="MoodFace"
                               x1="0"
                               x2="1"
                               y1="0"
@@ -453,7 +453,7 @@ exports[`2. matches snapshot 1`] = `
                             cy={50}
                             fill={
                               {
-                                "brushRef": "moodFace-grad-1",
+                                "brushRef": "MoodFace",
                                 "type": 1,
                               }
                             }
@@ -712,7 +712,7 @@ exports[`2. matches snapshot 1`] = `
                               }
                               gradientTransform={null}
                               gradientUnits={0}
-                              name="moodFace-grad-2"
+                              name="MoodFace"
                               x1="0"
                               x2="1"
                               y1="0"
@@ -724,7 +724,7 @@ exports[`2. matches snapshot 1`] = `
                             cy={50}
                             fill={
                               {
-                                "brushRef": "moodFace-grad-2",
+                                "brushRef": "MoodFace",
                                 "type": 1,
                               }
                             }
@@ -953,7 +953,7 @@ exports[`2. matches snapshot 1`] = `
                               }
                               gradientTransform={null}
                               gradientUnits={0}
-                              name="moodFace-grad-3"
+                              name="MoodFace"
                               x1="0"
                               x2="1"
                               y1="0"
@@ -965,7 +965,7 @@ exports[`2. matches snapshot 1`] = `
                             cy={50}
                             fill={
                               {
-                                "brushRef": "moodFace-grad-3",
+                                "brushRef": "MoodFace",
                                 "type": 1,
                               }
                             }
@@ -1193,7 +1193,7 @@ exports[`2. matches snapshot 1`] = `
                               }
                               gradientTransform={null}
                               gradientUnits={0}
-                              name="moodFace-grad-4"
+                              name="MoodFace"
                               x1="0"
                               x2="1"
                               y1="0"
@@ -1205,7 +1205,7 @@ exports[`2. matches snapshot 1`] = `
                             cy={50}
                             fill={
                               {
-                                "brushRef": "moodFace-grad-4",
+                                "brushRef": "MoodFace",
                                 "type": 1,
                               }
                             }
@@ -1426,7 +1426,7 @@ exports[`2. matches snapshot 1`] = `
                               }
                               gradientTransform={null}
                               gradientUnits={0}
-                              name="moodFace-grad-5"
+                              name="MoodFace"
                               x1="0"
                               x2="1"
                               y1="0"
@@ -1438,7 +1438,7 @@ exports[`2. matches snapshot 1`] = `
                             cy={50}
                             fill={
                               {
-                                "brushRef": "moodFace-grad-5",
+                                "brushRef": "MoodFace",
                                 "type": 1,
                               }
                             }
@@ -1561,33 +1561,101 @@ exports[`2. matches snapshot 1`] = `
               }
             >
               <View
-                accessibilityLabel="Solace score 72 out of 100, +5 this week"
-                accessibilityRole="text"
-                style={
-                  [
-                    {
-                      "borderWidth": 1,
-                      "overflow": "hidden",
-                      "position": "relative",
-                    },
-                    {
-                      "borderColor": "rgba(255,255,255,0.06)",
-                      "borderRadius": 20,
-                    },
-                    {
-                      "flex": 1,
-                      "padding": 16,
-                    },
-                  ]
+                accessibilityLabel="How you are doing, last checked Dec 3. Check again"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": undefined,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
                 }
-                testID="solace-tile"
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                onClick={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  {
+                    "flex": 1,
+                    "opacity": 1,
+                  }
+                }
+                testID="check-tile"
               >
                 <View
                   style={
                     [
                       {
-                        "backgroundColor": "transparent",
+                        "borderWidth": 1,
+                        "overflow": "hidden",
+                        "position": "relative",
                       },
+                      {
+                        "borderColor": "rgba(255,255,255,0.06)",
+                        "borderRadius": 20,
+                      },
+                      {
+                        "flex": 1,
+                        "padding": 16,
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                        },
+                        [
+                          {
+                            "bottom": 0,
+                            "left": 0,
+                            "position": "absolute",
+                            "right": 0,
+                            "top": 0,
+                          },
+                          {
+                            "borderRadius": 20,
+                          },
+                        ],
+                      ]
+                    }
+                  >
+                    <ViewManagerAdapter_ExpoBlurView
+                      blurReductionFactor={4}
+                      experimentalBlurMethod="none"
+                      intensity={20}
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                      tint="dark"
+                    />
+                  </View>
+                  <View
+                    style={
                       [
                         {
                           "bottom": 0,
@@ -1597,177 +1665,113 @@ exports[`2. matches snapshot 1`] = `
                           "top": 0,
                         },
                         {
+                          "backgroundColor": "rgba(22, 29, 61, 0.5)",
                           "borderRadius": 20,
                         },
-                      ],
-                    ]
-                  }
-                >
-                  <ViewManagerAdapter_ExpoBlurView
-                    blurReductionFactor={4}
-                    experimentalBlurMethod="none"
-                    intensity={20}
-                    style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
+                      ]
                     }
-                    tint="dark"
                   />
-                </View>
-                <View
-                  style={
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                        "borderRadius": 20,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  pointerEvents="none"
-                  style={
-                    [
-                      {
-                        "borderTopColor": "rgba(255,255,255,0.05)",
-                        "borderTopWidth": 1,
-                        "height": 1,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 20,
-                      },
-                    ]
-                  }
-                />
-                <View
-                  style={
-                    {
-                      "position": "relative",
-                      "zIndex": 1,
+                  <View
+                    pointerEvents="none"
+                    style={
+                      [
+                        {
+                          "borderTopColor": "rgba(255,255,255,0.05)",
+                          "borderTopWidth": 1,
+                          "height": 1,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        },
+                        {
+                          "borderRadius": 20,
+                        },
+                      ]
                     }
-                  }
-                >
+                  />
                   <View
                     style={
                       {
-                        "alignItems": "center",
-                        "flexDirection": "row",
-                        "justifyContent": "space-between",
+                        "position": "relative",
+                        "zIndex": 1,
                       }
                     }
                   >
+                    <View
+                      style={
+                        {
+                          "alignItems": "center",
+                          "flexDirection": "row",
+                          "justifyContent": "space-between",
+                        }
+                      }
+                    >
+                      <Text
+                        accessibilityLabel="Check-up"
+                        accessibilityRole="text"
+                        style={
+                          [
+                            {
+                              "fontSize": 11,
+                              "lineHeight": 12,
+                            },
+                            {
+                              "color": "#7C8AA6",
+                              "fontFamily": "FiraCode_500Medium",
+                              "letterSpacing": 1.5,
+                            },
+                            undefined,
+                          ]
+                        }
+                      >
+                        [ CHECK-UP ]
+                      </Text>
+                      <Text
+                        accessibilityElementsHidden={true}
+                        accessibilityRole="none"
+                        allowFontScaling={false}
+                        aria-hidden={true}
+                        importantForAccessibility="no-hide-descendants"
+                        selectable={false}
+                        style={
+                          [
+                            {
+                              "color": "#9BC4B0",
+                              "fontSize": 14,
+                            },
+                            undefined,
+                            {
+                              "fontFamily": "ionicons",
+                              "fontStyle": "normal",
+                              "fontWeight": "normal",
+                            },
+                            {},
+                          ]
+                        }
+                      >
+                        
+                      </Text>
+                    </View>
                     <Text
-                      accessibilityLabel="Solace"
-                      accessibilityRole="text"
+                      numberOfLines={1}
                       style={
                         [
                           {
-                            "fontSize": 11,
-                            "lineHeight": 12,
+                            "fontSize": 24,
+                            "lineHeight": 36,
                           },
                           {
-                            "color": "#7C8AA6",
-                            "fontFamily": "FiraCode_500Medium",
-                            "letterSpacing": 1.5,
+                            "color": "#F5F1EA",
+                            "fontFamily": "Fraunces_500Medium",
                           },
-                          undefined,
                         ]
                       }
+                      testID="checked-on"
                     >
-                      [ SOLACE ]
-                    </Text>
-                    <Text
-                      accessibilityElementsHidden={false}
-                      accessibilityLabel="Trending up"
-                      accessibilityRole="image"
-                      allowFontScaling={false}
-                      importantForAccessibility="yes"
-                      selectable={false}
-                      style={
-                        [
-                          {
-                            "color": "#9BC4B0",
-                            "fontSize": 14,
-                          },
-                          undefined,
-                          {
-                            "fontFamily": "ionicons",
-                            "fontStyle": "normal",
-                            "fontWeight": "normal",
-                          },
-                          {},
-                        ]
-                      }
-                    >
-                      
+                      Dec 3
                     </Text>
                   </View>
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontSize": 28,
-                          "lineHeight": 32,
-                          "marginTop": 6,
-                        },
-                        {
-                          "color": "#F5F1EA",
-                          "fontFamily": "Fraunces_500Medium",
-                        },
-                      ]
-                    }
-                    testID="solace-score-value"
-                  >
-                    72
-                    <Text
-                      style={
-                        [
-                          {
-                            "fontSize": 14,
-                          },
-                          {
-                            "color": "#8B95A8",
-                            "fontFamily": "FiraCode_400Regular",
-                          },
-                        ]
-                      }
-                    >
-                      /100
-                    </Text>
-                  </Text>
-                  <Text
-                    style={
-                      [
-                        {
-                          "fontFamily": "FiraCode_400Regular",
-                          "fontSize": 11,
-                          "marginTop": 6,
-                        },
-                        {
-                          "color": "#9BC4B0",
-                        },
-                      ]
-                    }
-                    testID="solace-delta"
-                  >
-                    +5 this week
-                  </Text>
                 </View>
               </View>
               <View

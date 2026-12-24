@@ -43,9 +43,9 @@ it("does not light up yesterday's face as how you feel right now", async () => {
   expect(face.props.accessibilityState.checked).toBe(false);
 });
 
-it("shows no score until there is one", async () => {
-  const { findByLabelText } = await renderWithRepos(<DashboardStack />);
-  expect(await findByLabelText("No Solace score yet")).toBeTruthy();
+it("says that the short check was not done yet, until it was", async () => {
+  const { findByText } = await renderWithRepos(<DashboardStack />);
+  expect(await findByText("Not yet")).toBeTruthy();
 });
 
 it("starts an empty journal with a prompt, then lists the entry", async () => {

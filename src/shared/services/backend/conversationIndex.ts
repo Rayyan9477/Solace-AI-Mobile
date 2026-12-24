@@ -24,6 +24,8 @@ export interface ConversationIndex {
   list(userId: string): Promise<IndexedConversation[]>;
   get(userId: string, sessionId: string): Promise<IndexedConversation | null>;
   put(userId: string, conversation: IndexedConversation): Promise<void>;
+  /** Forgets one on this device. The server has no way to delete it. */
+  remove(userId: string, sessionId: string): Promise<void>;
   /** Forgets every conversation of this user on this device. */
   clear(userId: string): Promise<void>;
 }
@@ -66,6 +68,15 @@ export function createConversationIndex(): ConversationIndex {
       });
       queue = write.catch(() => undefined);
       return write;
+    },
+
+    remove(userId, sessionId) {
+      const removing = queue.then(async () => {
+        const others = (await list(userId)).filter((c) => c.sessionId !== sessionId);
+        await AsyncStorage.setItem(keyFor(userId), JSON.stringify(others));
+      });
+      queue = removing.catch(() => undefined);
+      return removing;
     },
 
     clear(userId) {

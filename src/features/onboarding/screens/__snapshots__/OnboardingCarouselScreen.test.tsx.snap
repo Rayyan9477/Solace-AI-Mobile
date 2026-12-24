@@ -216,7 +216,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                     }
                     gradientTransform={null}
                     gradientUnits={0}
-                    name="smoke-aurora-280"
+                    name="SmokeBlob"
                     rx="50%"
                     ry="50%"
                   />
@@ -226,7 +226,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                   cy={140}
                   fill={
                     {
-                      "brushRef": "smoke-aurora-280",
+                      "brushRef": "SmokeBlob",
                       "type": 1,
                     }
                   }
@@ -483,7 +483,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                           }
                           gradientTransform={null}
                           gradientUnits={0}
-                          name="breath-cool-100"
+                          name="BreathingOrb"
                           rx="50%"
                           ry="50%"
                         />
@@ -493,7 +493,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                         cy={50}
                         fill={
                           {
-                            "brushRef": "breath-cool-100",
+                            "brushRef": "BreathingOrb",
                             "type": 1,
                           }
                         }

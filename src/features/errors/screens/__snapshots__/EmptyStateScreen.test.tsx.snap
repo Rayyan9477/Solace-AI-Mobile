@@ -190,7 +190,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="breath-cool-176"
+                        name="BreathingOrb"
                         rx="50%"
                         ry="50%"
                       />
@@ -200,7 +200,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                       cy={88}
                       fill={
                         {
-                          "brushRef": "breath-cool-176",
+                          "brushRef": "BreathingOrb",
                           "type": 1,
                         }
                       }

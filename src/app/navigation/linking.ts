@@ -75,6 +75,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
               MoodDashboard: "",
               MoodSelector: "log",
               MoodCalendar: "calendar",
+              MoodDay: "day/:date",
               MoodInsights: "insights",
             },
           },
@@ -129,6 +130,16 @@ export const linking: LinkingOptions<RootStackParamList> = {
         screens: {
           VerifyEmail: { exact: true, path: "verify-email" },
           ResetPassword: { exact: true, path: "reset-password" },
+        },
+      },
+
+      CheckModal: {
+        path: "check",
+        initialRouteName: "AssessmentIntro",
+        screens: {
+          AssessmentIntro: "",
+          AssessmentQuestion: "q/:currentStep",
+          AssessmentResults: "result",
         },
       },
 

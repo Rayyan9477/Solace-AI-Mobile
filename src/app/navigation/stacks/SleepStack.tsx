@@ -1,6 +1,5 @@
 /** Sleep: last night, logging a night, and averages over time. */
 import React from "react";
-import { Text } from "react-native";
 import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
@@ -36,10 +35,10 @@ import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
 import { addDays, dayFromKey, localDateKey } from "../../../shared/utils/dates";
-import { useTheme } from "../../../shared/theme/useTheme";
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { ConfirmDelete } from "../ConfirmDelete";
 import { useStoredData } from "../useStoredData";
 
 type Props<Route extends keyof SleepStackParamList> = NativeStackScreenProps<
@@ -98,7 +97,6 @@ function SleepLogEntryRoute({
   route,
 }: Props<"SleepLogEntry">): React.ReactElement {
   const { sleep } = useRepositories();
-  const { palette } = useTheme();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [guess] = React.useState(() => nightToLog());
   const today = localDateKey(Date.now());
@@ -232,18 +230,12 @@ function SleepLogEntryRoute({
           }}
         />
       </Modal>
-      <Modal
+      <ConfirmDelete
         visible={deleting}
-        isAlert
         title="Delete this night?"
-        onDismiss={() => setDeleting(false)}
-        actions={[
-          { label: "Keep it", onPress: () => setDeleting(false), variant: "secondary" },
-          { label: "Delete", onPress: () => void remove(), variant: "primary" },
-        ]}
-      >
-        <Text style={{ color: palette.warm[200] }}>It cannot be brought back.</Text>
-      </Modal>
+        onKeep={() => setDeleting(false)}
+        onDelete={() => void remove()}
+      />
       {failureToast}
     </>
   );
@@ -281,6 +273,12 @@ function SleepInsightsRoute({
       figures={figures}
       history={history(nights, range)}
       suggestions={suggestionsFor(nights, minutes)}
+      nights={nights.map((night) => ({
+        date: night.date,
+        hours: formatDuration(minutesSlept(night)),
+        label: nightLabel(night.date),
+      }))}
+      onNightPress={(date) => navigation.navigate("SleepLogEntry", { date })}
       onBack={() => navigation.goBack()}
       onRangeChange={setRange}
       onLogSleep={() => navigation.navigate("SleepLogEntry", {})}

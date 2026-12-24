@@ -26,6 +26,7 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 import { a11yState } from "@/shared/utils/a11y";
+import { useSvgId } from "./useSvgId";
 
 export type MoodLevel = 1 | 2 | 3 | 4 | 5;
 
@@ -189,7 +190,7 @@ export function MoodFace({
   const face = FACES[level];
 
   const label = accessibilityLabel ?? `${face.label} mood`;
-  const gradientId = `moodFace-grad-${level}`;
+  const gradientId = useSvgId("MoodFace");
 
   return (
     <View

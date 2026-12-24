@@ -29,7 +29,6 @@ import {
   GlassCard,
   HeroCard,
   IconTile,
-  ScoreRing,
   StatBar,
   type IconTileHue,
   type StatBarVariant,
@@ -59,7 +58,6 @@ export interface Recommendation {
 }
 
 export interface AssessmentResultsScreenProps {
-  score: number;
   category: Category;
   breakdown: BreakdownItem[];
   /** Either rich Recommendation[] or legacy string[] */
@@ -76,12 +74,6 @@ export interface AssessmentResultsScreenProps {
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
-
-const CATEGORY_LABELS: Record<Category, string> = {
-  healthy: "Excellent",
-  unstable: "Moderate",
-  critical: "Needs attention",
-};
 
 const CATEGORY_HEADLINES: Record<Category, string> = {
   healthy: "doing great",
@@ -105,11 +97,17 @@ const STAT_BAR_VARIANT_FOR_BAND: Readonly<Record<ScoreBand, StatBarVariant>> = {
   warn: "peach",
 };
 
+/** For screen readers. Nobody is given a mark out of 100 for how they feel. */
+const WORDS_FOR_BAND: Readonly<Record<ScoreBand, string>> = {
+  bad: "hard at the moment",
+  good: "going well",
+  warn: "up and down",
+};
+
 const FALLBACK_REC_ICONS = ["wind", "book-open", "message-circle"] as const;
 const FALLBACK_REC_HUES: IconTileHue[] = ["sage", "peach", "aurora"];
 
 export function AssessmentResultsScreen({
-  score,
   category,
   breakdown,
   recommendations,
@@ -139,7 +137,6 @@ export function AssessmentResultsScreen({
     [recommendations],
   );
 
-  const categoryLabel = CATEGORY_LABELS[category];
   const headlineSuffix = CATEGORY_HEADLINES[category];
 
   return (
@@ -194,28 +191,6 @@ export function AssessmentResultsScreen({
           {"."}
         </Text>
 
-        <View style={styles.scoreSection}>
-          <ScoreRing
-            testID="score-ring"
-            value={score}
-            size={200}
-            accessibilityLabel={`Score ${score} out of 100, ${categoryLabel}`}
-          >
-            <Text
-              testID="score-value"
-              style={[styles.scoreNumber, { color: palette.warm[50] }]}
-            >
-              {String(score)}
-            </Text>
-            <Text style={[styles.scoreUnit, { color: palette.warm[500] }]}>
-              out of 100
-            </Text>
-            <BracketLabel variant="sage" style={styles.scoreCategory}>
-              {categoryLabel}
-            </BracketLabel>
-          </ScoreRing>
-        </View>
-
         {onCrisisSupport ? (
           <Button
             testID="crisis-support-button"
@@ -245,17 +220,12 @@ export function AssessmentResultsScreen({
                 <Text style={[styles.breakdownLabel, { color: palette.warm[50] }]}>
                   {item.label}
                 </Text>
-                <Text
-                  style={[styles.breakdownValue, { color: palette.warm[400] }]}
-                >
-                  {String(item.score)}
-                </Text>
               </View>
               <StatBar
                 testID={`breakdown-bar-${slugify(item.label)}`}
                 percent={item.score}
                 variant={STAT_BAR_VARIANT_FOR_BAND[item.band]}
-                accessibilityLabel={`${item.label} ${item.score} out of 100`}
+                accessibilityLabel={`${item.label}: ${WORDS_FOR_BAND[item.band]}`}
               />
               {item.note ? (
                 <Text
@@ -299,12 +269,12 @@ export function AssessmentResultsScreen({
         ]}
       >
         <Button
-          label="Continue to Solace"
+          label="Continue"
           testID="continue-button"
           variant="primary"
           fullWidth
           onPress={onContinue}
-          accessibilityLabel="Continue to Solace"
+          accessibilityLabel="Continue"
         />
       </View>
     </ScreenContainer>
@@ -383,10 +353,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 6,
-  },
-  breakdownValue: {
-    fontFamily: "FiraCode_500Medium",
-    fontSize: 12,
   },
   cardTitle: {
     fontFamily: "Inter_500Medium",
@@ -468,24 +434,6 @@ const styles = StyleSheet.create({
   recsCard: {
     marginBottom: 16,
     padding: 20,
-  },
-  scoreCategory: {
-    marginTop: 8,
-  },
-  scoreNumber: {
-    fontFamily: "Fraunces_300Light",
-    fontSize: 64,
-    letterSpacing: -1,
-    lineHeight: 64,
-  },
-  scoreSection: {
-    alignItems: "center",
-    marginVertical: 16,
-  },
-  scoreUnit: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
-    marginTop: 2,
   },
   scroll: {
     paddingBottom: 120,

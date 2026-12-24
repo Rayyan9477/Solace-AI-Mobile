@@ -10,7 +10,7 @@
  * Maps to `prototypes/screens/24-chat-list.js`.
  */
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -29,7 +29,6 @@ import {
   GlassCard,
   SmokeBlob,
 } from "@/shared/components/primitives";
-import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { a11yState } from "@/shared/utils/a11y";
@@ -37,8 +36,6 @@ import { a11yState } from "@/shared/utils/a11y";
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
-
-export type ConversationFilter = "all" | "active" | "archived";
 
 export type ConversationHue = "sage" | "lavender" | "peach" | "aurora";
 
@@ -52,22 +49,20 @@ export interface Conversation {
   tag: string;
   /** Total message count */
   msgs: number;
-  /** Time-ago label, e.g. "3m", "2h", "1d", "1w" */
+  /** e.g. "now" or "2h ago" */
   time: string;
   /** Whether the conversation has unread messages */
   unread?: boolean;
-  /** Whether the conversation is archived (filtered by Archived pill) */
-  archived?: boolean;
+  /** Everything said, to be searched. Left out where it is not on the device. */
+  searchText?: string;
 }
 
 export interface ChatsListScreenProps {
   conversations: Conversation[];
-  selectedFilter?: ConversationFilter;
   /** The conversation open beside the list, if any. */
   selectedId?: string;
   onNewConversation: () => void;
   onConversationPress: (id: string) => void;
-  onFilterChange: (filter: ConversationFilter) => void;
   onThoughtRecords?: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
@@ -96,7 +91,7 @@ function ConversationRow({
   const tileBorder = `${hueColor}4D`;
   const accentBar = `${hueColor}A6`;
 
-  const a11yLabel = `${item.title}. ${item.tag} session, ${item.msgs} messages, ${item.time} ago${
+  const a11yLabel = `${item.title}. ${item.tag} session, ${item.msgs === 1 ? "1 message" : `${item.msgs} messages`}, ${item.time}${
     item.unread ? ", unread" : ""
   }.`;
 
@@ -172,7 +167,7 @@ function ConversationRow({
               <Text
                 style={[rowStyles.meta, { color: palette.warm[500] }]}
               >
-                {`${item.msgs} msgs`}
+                {item.msgs === 1 ? "1 message" : `${item.msgs} messages`}
               </Text>
               <Text
                 style={[
@@ -181,7 +176,7 @@ function ConversationRow({
                   { color: palette.warm[500] },
                 ]}
               >
-                {`${item.time} ago`}
+                {item.time}
               </Text>
             </View>
           </View>
@@ -197,11 +192,9 @@ function ConversationRow({
 
 export function ChatsListScreen({
   conversations,
-  selectedFilter = "all",
   selectedId,
   onNewConversation,
   onConversationPress,
-  onFilterChange,
   onThoughtRecords,
   testID = "chats-list-screen",
   style,
@@ -211,28 +204,11 @@ export function ChatsListScreen({
   /** Null while the search field is closed. */
   const [search, setSearch] = useState<string | null>(null);
 
-  const counts = useMemo(() => {
-    const total = conversations.length;
-    const archived = conversations.filter((c) => c.archived).length;
-    const active = total - archived;
-    return { all: total, active, archived };
-  }, [conversations]);
-
-  const filtered = useMemo(() => {
-    const words = search?.trim().toLowerCase() ?? "";
-    return conversations.filter(
-      (conversation) =>
-        (selectedFilter === "all" ||
-          Boolean(conversation.archived) === (selectedFilter === "archived")) &&
-        `${conversation.title} ${conversation.preview}`.toLowerCase().includes(words),
-    );
-  }, [conversations, search, selectedFilter]);
-
-  const pills = [
-    { id: "all", label: "All", count: counts.all },
-    { id: "active", label: "Active", count: counts.active },
-    { id: "archived", label: "Archived", count: counts.archived },
-  ];
+  const canSearch = conversations.some(({ searchText }) => searchText !== undefined);
+  const words = search?.trim().toLowerCase() ?? "";
+  const filtered = conversations.filter(({ searchText = "", title }) =>
+    `${title} ${searchText}`.toLowerCase().includes(words),
+  );
 
   return (
     <ScreenContainer
@@ -271,6 +247,7 @@ export function ChatsListScreen({
             </Text>
           </View>
 
+          {canSearch ? (
           <TouchableOpacity
             testID="search-button"
             onPress={() => setSearch(search === null ? "" : null)}
@@ -293,6 +270,7 @@ export function ChatsListScreen({
               color={palette.warm[100]}
             />
           </TouchableOpacity>
+          ) : null}
         </View>
 
         {search !== null ? (
@@ -315,16 +293,6 @@ export function ChatsListScreen({
             ]}
           />
         ) : null}
-
-        {/* Filter pills */}
-        <View style={styles.pillsRow}>
-          <FilterPills
-            testID="filter-pills"
-            pills={pills}
-            activeId={selectedFilter}
-            onChange={(id) => onFilterChange(id as ConversationFilter)}
-          />
-        </View>
 
         {onThoughtRecords ? (
           <TouchableOpacity
@@ -445,9 +413,6 @@ const styles = StyleSheet.create({
   list: {
     gap: 10,
     marginTop: 8,
-  },
-  pillsRow: {
-    marginBottom: 12,
   },
   scroll: {
     paddingBottom: 120,

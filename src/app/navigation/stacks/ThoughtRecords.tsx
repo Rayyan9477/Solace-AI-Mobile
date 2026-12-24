@@ -10,7 +10,6 @@ import {
 import { Button } from "../../../shared/components/atoms/buttons/Button";
 import { AppIcon } from "../../../shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
-import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { BracketLabel, GlassCard } from "../../../shared/components/primitives";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { ThoughtRecordContent } from "../../../shared/data/repositories/ThoughtRecordRepository";
@@ -20,6 +19,7 @@ import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { formatDay } from "../../../shared/utils/dates";
+import { ConfirmDelete } from "../ConfirmDelete";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
@@ -213,18 +213,12 @@ export function ThoughtRecordRoute({
         }}
         onDelete={record ? () => setDeleting(true) : undefined}
       />
-      <Modal
+      <ConfirmDelete
         visible={deleting}
-        isAlert
         title="Delete this record?"
-        onDismiss={() => setDeleting(false)}
-        actions={[
-          { label: "Keep it", onPress: () => setDeleting(false), variant: "secondary" },
-          { label: "Delete", onPress: () => void remove(), variant: "primary" },
-        ]}
-      >
-        <Text style={{ color: palette.warm[200] }}>It cannot be brought back.</Text>
-      </Modal>
+        onKeep={() => setDeleting(false)}
+        onDelete={() => void remove()}
+      />
       {dialog}
       {failureToast}
     </>

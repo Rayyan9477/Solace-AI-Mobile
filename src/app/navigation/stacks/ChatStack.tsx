@@ -51,6 +51,7 @@ import {
   type ActiveChatProps,
   type ChatsListProps,
 } from "./ChatSplit";
+import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { RemoteActiveChat, RemoteChatsList } from "./RemoteChat";
 import { sendMessage as mockSendMessage } from "../../../features/chat/services/mockChatService";
 import type {
@@ -75,7 +76,6 @@ function ChatsListScreenContainer({
 }: ChatsListProps): React.ReactElement {
   const { chat } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
-  const [filter, setFilter] = useState<"all" | "active" | "archived">("all");
   const enriched = useStoredData<readonly EnrichedConversation[]>(
     async ({ chat: chats }) => {
       const list = await chats.listConversations();
@@ -88,6 +88,8 @@ function ChatsListScreenContainer({
             conv,
             msgCount: messages.length,
             preview: messages[messages.length - 1]?.content ?? "",
+            startedAt: messages[0]?.createdAt ?? conv.updatedAt ?? Date.now(),
+            searchText: messages.map(({ content }) => content).join(" "),
           };
         }),
       );
@@ -123,13 +125,11 @@ function ChatsListScreenContainer({
     <>
       <ChatsListScreen
         conversations={screenConversations}
-        selectedFilter={filter}
         selectedId={openConversationId}
         onNewConversation={handleNewConversation}
         onConversationPress={(id) =>
           navigation.navigate("ActiveChat", { conversationId: id })
         }
-        onFilterChange={setFilter}
         onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
       {failureToast}
@@ -227,6 +227,22 @@ function ActiveChatScreenContainer({
     [chat, conversationId, isReady, onActivity, reportWriteFailure],
   );
 
+  const [isDeleting, setIsDeleting] = useState(false);
+  const remove = async (): Promise<void> => {
+    setIsDeleting(false);
+    try {
+      await chat.deleteConversation(conversationId);
+      onActivity?.();
+      navigation.navigate("ChatsList");
+    } catch (error) {
+      reportWriteFailure({
+        operation: "chat.deleteConversation",
+        error,
+        message: "We couldn't delete this conversation. Please try again.",
+      });
+    }
+  };
+
   const openCrisisSupport = (): void => {
     navigation
       .getParent<NavigationProp<RootStackParamList>>()
@@ -248,9 +264,16 @@ function ActiveChatScreenContainer({
         statusLabel="Demo · scripted replies"
         onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
         onCrisisSupport={openCrisisSupport}
+        onMorePress={() => setIsDeleting(true)}
+        moreLabel="Delete this conversation"
         // Classifier tripwire — open the root-mounted crisis modal.
         // Send is not blocked; modal is additive overlay.
         onCrisisDetected={openCrisisSupport}
+      />
+      <ConversationMenu
+        visible={isDeleting}
+        onClose={() => setIsDeleting(false)}
+        onDelete={() => void remove()}
       />
       {failureToast}
     </>
@@ -298,17 +321,20 @@ interface EnrichedConversation {
   conv: ChatConversation;
   msgCount: number;
   preview: string;
+  searchText: string;
+  startedAt: number;
 }
 
 function toScreenConversation(
   enriched: EnrichedConversation,
   index: number,
 ): ScreenConversation {
-  const { conv, msgCount, preview } = enriched;
+  const { conv, msgCount, preview, searchText, startedAt } = enriched;
   return {
     id: conv.id,
-    title: conv.title ?? "Conversation",
-    preview,
+    title: conv.title ?? conversationTitle(startedAt),
+    preview: preview || "No messages yet",
+    searchText,
     hue: HUE_BY_INDEX[index % HUE_BY_INDEX.length] ?? "sage",
     tag: conv.mode === "cbt"
       ? "CBT"

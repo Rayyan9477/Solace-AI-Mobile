@@ -54,6 +54,7 @@ export interface JournalEntryDetailScreenProps {
   entry: JournalEntry;
   onBack: () => void;
   onEdit: () => void;
+  onDelete?: () => void;
   testID?: string;
 }
 
@@ -65,6 +66,7 @@ export function JournalEntryDetailScreen({
   entry,
   onBack,
   onEdit,
+  onDelete,
   testID = "journal-entry-detail-screen",
 }: JournalEntryDetailScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -201,6 +203,16 @@ export function JournalEntryDetailScreen({
             {`${entry.wordCount} words`}
           </Text>
         </View>
+        {onDelete ? (
+          <TouchableOpacity
+            testID="delete-entry-button"
+            onPress={onDelete}
+            accessibilityRole="button"
+            style={styles.delete}
+          >
+            <Text style={[styles.deleteText, { color: palette.peach[300] }]}>Delete this entry</Text>
+          </TouchableOpacity>
+        ) : null}
       </ScrollView>
     </ScreenContainer>
   );
@@ -222,6 +234,8 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: "center",
   },
+  delete: { alignSelf: "center", justifyContent: "center", marginTop: 24, minHeight: 44 },
+  deleteText: { fontFamily: "Inter_500Medium", fontSize: 14 },
   gratitudeBullet: {
     fontFamily: "Inter_400Regular",
     fontSize: 13,

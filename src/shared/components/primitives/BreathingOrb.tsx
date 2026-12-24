@@ -39,6 +39,7 @@ import Svg, {
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
+import { useSvgId } from "./useSvgId";
 
 export type OrbTint = "cool" | "warm";
 
@@ -121,7 +122,7 @@ export function BreathingOrb({
         { color: palette.lavender[300], opacity: 0, offset: "100%" },
       ];
 
-  const gradientId = `breath-${tint}-${size}`;
+  const gradientId = useSvgId("BreathingOrb");
   const isAnnounced = !!accessibilityLabel;
 
   return (

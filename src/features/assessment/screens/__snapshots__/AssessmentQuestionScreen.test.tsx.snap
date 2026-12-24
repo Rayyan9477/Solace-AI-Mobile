@@ -179,7 +179,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                   }
                   gradientTransform={null}
                   gradientUnits={0}
-                  name="ringProgress-sage-36"
+                  name="RingProgress"
                   x1="0"
                   x2="1"
                   y1="0"
@@ -232,7 +232,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                 r={16}
                 stroke={
                   {
-                    "brushRef": "ringProgress-sage-36",
+                    "brushRef": "RingProgress",
                     "type": 1,
                   }
                 }

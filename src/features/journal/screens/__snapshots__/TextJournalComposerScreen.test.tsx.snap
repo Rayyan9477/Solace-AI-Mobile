@@ -388,7 +388,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="moodFace-grad-1"
+                        name="MoodFace"
                         x1="0"
                         x2="1"
                         y1="0"
@@ -400,7 +400,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       cy={50}
                       fill={
                         {
-                          "brushRef": "moodFace-grad-1",
+                          "brushRef": "MoodFace",
                           "type": 1,
                         }
                       }
@@ -659,7 +659,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="moodFace-grad-2"
+                        name="MoodFace"
                         x1="0"
                         x2="1"
                         y1="0"
@@ -671,7 +671,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       cy={50}
                       fill={
                         {
-                          "brushRef": "moodFace-grad-2",
+                          "brushRef": "MoodFace",
                           "type": 1,
                         }
                       }
@@ -900,7 +900,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="moodFace-grad-3"
+                        name="MoodFace"
                         x1="0"
                         x2="1"
                         y1="0"
@@ -912,7 +912,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       cy={50}
                       fill={
                         {
-                          "brushRef": "moodFace-grad-3",
+                          "brushRef": "MoodFace",
                           "type": 1,
                         }
                       }
@@ -1140,7 +1140,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="moodFace-grad-4"
+                        name="MoodFace"
                         x1="0"
                         x2="1"
                         y1="0"
@@ -1152,7 +1152,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       cy={50}
                       fill={
                         {
-                          "brushRef": "moodFace-grad-4",
+                          "brushRef": "MoodFace",
                           "type": 1,
                         }
                       }
@@ -1373,7 +1373,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="moodFace-grad-5"
+                        name="MoodFace"
                         x1="0"
                         x2="1"
                         y1="0"
@@ -1385,7 +1385,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       cy={50}
                       fill={
                         {
-                          "brushRef": "moodFace-grad-5",
+                          "brushRef": "MoodFace",
                           "type": 1,
                         }
                       }

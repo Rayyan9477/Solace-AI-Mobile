@@ -107,10 +107,9 @@ export interface HomeDashboardScreenProps {
   /** Today's check-in mood (1–5 or null) */
   todayMood: MoodLevel | null;
   onMoodChange: (_m: MoodLevel | null) => void;
-  /** Score from the check-in questionnaire (0-100); null until it is taken */
-  solaceScore: number | null;
-  /** Score delta from last week (e.g., +5) */
-  solaceDelta?: number;
+  /** When the five questions were answered last, e.g. "Dec 24". */
+  checkedOn?: string;
+  onCheck: () => void;
   /** Streak days */
   streakDays: number;
   /** Current Continue card (if any practice in-progress) */
@@ -174,8 +173,8 @@ export function HomeDashboardScreen({
   userName,
   todayMood,
   onMoodChange,
-  solaceScore,
-  solaceDelta,
+  checkedOn,
+  onCheck,
   streakDays,
   continueCard,
   articles,
@@ -194,11 +193,6 @@ export function HomeDashboardScreen({
 
   const resolvedGreeting = greeting ?? computeGreeting();
   const resolvedDateLabel = dateLabel ?? computeDateLabel();
-
-  const deltaLabel = useMemo(() => {
-    if (solaceDelta === undefined) return null;
-    return solaceDelta >= 0 ? `+${solaceDelta} this week` : `${solaceDelta} this week`;
-  }, [solaceDelta]);
 
   const practices = (
     <>
@@ -416,60 +410,35 @@ export function HomeDashboardScreen({
         {/* Stats row: Solace score + streak                                  */}
         {/* ---------------------------------------------------------------- */}
         <View style={styles.statsRow}>
-          {/* Solace tile */}
-          <GlassCard
-            testID="solace-tile"
-            style={styles.statsTile}
-            accessibilityRole="text"
+          {/* When the short check was done. Never a mark for how someone feels. */}
+          <TouchableOpacity
+            testID="check-tile"
+            style={styles.statsTouchable}
+            onPress={onCheck}
+            accessibilityRole="button"
             accessibilityLabel={
-              solaceScore === null
-                ? "No Solace score yet"
-                : `Solace score ${solaceScore} out of 100${deltaLabel ? `, ${deltaLabel}` : ""}`
+              checkedOn
+                ? `How you are doing, last checked ${checkedOn}. Check again`
+                : "How you are doing: five short questions"
             }
           >
-            <View style={styles.statsTileHeader}>
-              <BracketLabel variant="muted">Solace</BracketLabel>
-              <AppIcon
-                name="trending-up"
-                size={14}
-                color={palette.sage[300]}
-                accessibilityLabel="Trending up"
-              />
-            </View>
-
-            <Text
-              testID="solace-score-value"
-              style={[
-                styles.statsNumber,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.display,
-                },
-              ]}
-            >
-              {solaceScore === null ? "—" : String(solaceScore)}
+            <GlassCard style={styles.statsTile}>
+              <View style={styles.statsTileHeader}>
+                <BracketLabel variant="muted">Check-up</BracketLabel>
+                <AppIcon name="arrow-right" size={14} color={palette.sage[300]} />
+              </View>
               <Text
+                testID="checked-on"
+                numberOfLines={1}
                 style={[
-                  styles.statsUnit,
-                  {
-                    color: palette.warm[400],
-                    fontFamily: typography.fontFamily.mono,
-                  },
+                  styles.checkedOn,
+                  { color: palette.warm[50], fontFamily: typography.fontFamily.display },
                 ]}
               >
-                {solaceScore === null ? " not yet" : "/100"}
+                {checkedOn ?? "Not yet"}
               </Text>
-            </Text>
-
-            {deltaLabel ? (
-              <Text
-                testID="solace-delta"
-                style={[styles.statsDelta, { color: palette.sage[300] }]}
-              >
-                {deltaLabel}
-              </Text>
-            ) : null}
-          </GlassCard>
+            </GlassCard>
+          </TouchableOpacity>
 
           {/* Streak tile */}
           <GlassCard
@@ -557,6 +526,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44,
   },
+  checkedOn: { fontSize: 24, lineHeight: 36 },
   checkinCard: {
     marginTop: 20,
     padding: 20,
@@ -646,11 +616,6 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   sideColumn: { width: 320 },
-  statsDelta: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 11,
-    marginTop: 6,
-  },
   statsNumber: {
     fontSize: 28,
     lineHeight: 32,
@@ -670,6 +635,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
   },
+  statsTouchable: { flex: 1 },
   statsUnit: {
     fontSize: 14,
   },

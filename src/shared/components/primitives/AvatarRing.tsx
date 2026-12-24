@@ -32,6 +32,7 @@ import Svg, {
 } from "react-native-svg";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { useSvgId } from "./useSvgId";
 
 export type AvatarRingVariant = "sage-aurora-peach" | "lavender-aurora";
 
@@ -64,7 +65,7 @@ export function AvatarRing({
 
   // Gradient stops for each variant (60-degree linear, approximated as x1/y1→x2/y2)
   const stops = VARIANT_STOPS[variant](palette);
-  const gradientId = `avatarRing-${variant}-${size}`;
+  const gradientId = useSvgId("AvatarRing");
 
   // Inner content diameter (shrink by one ring-width on each side).
   const innerSize = size - ringWidth * 2;

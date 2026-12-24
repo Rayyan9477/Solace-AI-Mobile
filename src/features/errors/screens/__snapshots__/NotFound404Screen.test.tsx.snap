@@ -135,7 +135,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                   }
                   gradientTransform={null}
                   gradientUnits={0}
-                  name="breath-cool-288"
+                  name="BreathingOrb"
                   rx="50%"
                   ry="50%"
                 />
@@ -145,7 +145,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                 cy={144}
                 fill={
                   {
-                    "brushRef": "breath-cool-288",
+                    "brushRef": "BreathingOrb",
                     "type": 1,
                   }
                 }
@@ -382,7 +382,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="breath-cool-144"
+                        name="BreathingOrb"
                         rx="50%"
                         ry="50%"
                       />
@@ -392,7 +392,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                       cy={72}
                       fill={
                         {
-                          "brushRef": "breath-cool-144",
+                          "brushRef": "BreathingOrb",
                           "type": 1,
                         }
                       }

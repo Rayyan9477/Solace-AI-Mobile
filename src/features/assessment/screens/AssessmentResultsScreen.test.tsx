@@ -31,7 +31,6 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
   const onShare = jest.fn();
 
   const baseProps = {
-    score: 68,
     category: "unstable" as const,
     breakdown: [
       { label: "Mood", score: 72, band: "good" as const, note: "Feeling balanced" },
@@ -71,35 +70,14 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
     expect(getByText(/APRIL 9/)).toBeTruthy();
   });
 
-  it("renders the score number inside the ring", () => {
-    const { getByTestId } = render(<AssessmentResultsScreen {...baseProps} />);
-    expect(getByTestId("score-value").props.children).toBe("68");
-  });
-
-  it("renders the score ring with progressbar a11y", () => {
-    const { getByTestId } = render(<AssessmentResultsScreen {...baseProps} />);
-    const ring = getByTestId("score-ring");
-    expect(ring.props.accessibilityRole).toBe("progressbar");
-    expect(ring.props.accessibilityValue).toMatchObject({ min: 0, max: 100, now: 68 });
-  });
-
-  it("renders the category bracket label", () => {
-    const { getByText } = render(<AssessmentResultsScreen {...baseProps} />);
-    expect(getByText(/MODERATE/)).toBeTruthy();
-  });
-
-  it("changes category label for healthy", () => {
-    const { getByText } = render(
-      <AssessmentResultsScreen {...baseProps} category="healthy" score={85} />,
+  it("says it in words, and gives nobody a mark out of 100", () => {
+    const { getByText, queryByText, rerender } = render(
+      <AssessmentResultsScreen {...baseProps} category="critical" />,
     );
-    expect(getByText(/EXCELLENT/)).toBeTruthy();
-  });
-
-  it("changes category label for critical", () => {
-    const { getByText } = render(
-      <AssessmentResultsScreen {...baseProps} category="critical" score={28} />,
-    );
-    expect(getByText(/NEEDS ATTENTION/)).toBeTruthy();
+    expect(getByText(/in a tough spot/)).toBeTruthy();
+    expect(queryByText(/^(68|72|58|81|62)$|out of 100/)).toBeNull();
+    rerender(<AssessmentResultsScreen {...baseProps} category="healthy" />);
+    expect(getByText(/doing great/)).toBeTruthy();
   });
 
   it("renders all 4 breakdown items", () => {
@@ -246,7 +224,7 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
   it("CTA has accessibility role + label", () => {
     const { getByTestId } = render(<AssessmentResultsScreen {...baseProps} />);
     const cta = getByTestId("continue-button");
-    expect(cta.props.accessibilityLabel).toBe("Continue to Solace");
+    expect(cta.props.accessibilityLabel).toBe("Continue");
   });
 
   it("CTA meets 44pt minimum touch target", () => {

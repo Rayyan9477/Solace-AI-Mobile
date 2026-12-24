@@ -69,7 +69,7 @@ exports[`SmokeBlob renders a stable snapshot 1`] = `
           }
           gradientTransform={null}
           gradientUnits={0}
-          name="smoke-sage-200"
+          name="SmokeBlob"
           rx="50%"
           ry="50%"
         />
@@ -79,7 +79,7 @@ exports[`SmokeBlob renders a stable snapshot 1`] = `
         cy={100}
         fill={
           {
-            "brushRef": "smoke-sage-200",
+            "brushRef": "SmokeBlob",
             "type": 1,
           }
         }

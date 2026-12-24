@@ -32,6 +32,7 @@ import Svg, {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { a11yValue } from "@/shared/utils/a11y";
+import { useSvgId } from "./useSvgId";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -87,7 +88,7 @@ export function ScoreRing({
   }));
 
   // Three-stop gradient: sage[300] → aurora[300] → lavender[300]
-  const gradientId = `scoreRing-${size}`;
+  const gradientId = useSvgId("ScoreRing");
 
   return (
     <View

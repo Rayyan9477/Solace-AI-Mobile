@@ -38,6 +38,7 @@ import { OnboardingStack } from "./OnboardingStack";
 import { MainTabNavigator } from "./MainTabNavigator";
 
 // Feature Modal Stacks
+import { CheckStack } from "./stacks/CheckStack";
 import { SleepStack } from "./stacks/SleepStack";
 import { NotificationsStack } from "./stacks/NotificationsStack";
 import { MindfulStack } from "./stacks/MindfulStack";
@@ -47,6 +48,7 @@ import { CrisisStack } from "./stacks/CrisisStack";
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 type DialogName =
+  | "CheckModal"
   | "SleepModal"
   | "NotificationsModal"
   | "MindfulModal"
@@ -75,6 +77,7 @@ function inDialog(
 
 /** These show or save what belongs to someone, so someone has to be there. */
 const PERSONAL_DIALOGS = [
+  { name: "CheckModal", component: inDialog(CheckStack, "How you are doing") },
   { name: "SleepModal", component: inDialog(SleepStack, "Sleep") },
   { name: "NotificationsModal", component: inDialog(NotificationsStack, "Notifications") },
   { name: "MindfulModal", component: inDialog(MindfulStack, "Mindfulness") },

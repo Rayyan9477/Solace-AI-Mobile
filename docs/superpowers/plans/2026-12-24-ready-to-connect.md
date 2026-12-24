@@ -42,10 +42,10 @@
 
 ### Task 3: History, correcting and deleting
 **Files:** mood calendar and new day view, `SleepStack`, journal detail, chat list, repositories
-- [ ] Mood: tap a day to see its check-ins and notes, change or delete them
-- [ ] Sleep: list of nights; add a missed one, correct or delete one
-- [ ] Journal entry and conversation: delete, after a question
-- [ ] First-day check: dated, can be done again, or later if it was skipped
+- [x] Mood: tap a day to see its check-ins and notes, change or delete them
+- [x] Sleep: list of nights; add a missed one, correct or delete one
+- [x] Journal entry and conversation: delete, after a question
+- [x] First-day check: dated, can be done again, or later if it was skipped
 
 ### Task 4: Only true statements, and small faults
 - [ ] "Saved" and minutes come from what was recorded; pages opened with an unknown id say not found
@@ -97,7 +97,7 @@
 - [ ] Readable: disabled buttons, featured practice, thought-record steps, small labels; forced colours; the browser's larger text setting
 - [ ] Long words and long entries; the search field; home on wide screens
 - [ ] First visit on a slow connection: something useful with the crisis numbers at once, not a blank page for 14 seconds; files sent compressed
-- [ ] The first-day result is no verdict: no large "0 out of 100" (the scoring itself stays with the clinician)
+- [x] The first-day result is no verdict: no large "0 out of 100" (the scoring itself stays with the clinician)
 - [ ] "Sign out" asks first; "1 words"; the same streak everywhere; dates in one form; blocked notifications say "inbox only"
 
 ### Task 12: Clean up

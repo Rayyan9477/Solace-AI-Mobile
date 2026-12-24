@@ -36,6 +36,7 @@ import Svg, {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useSvgId } from "./useSvgId";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -90,8 +91,8 @@ export function LineChart({
   }));
 
   const [colorA, colorB] = GRADIENT_FOR_VARIANT[variant](palette);
-  const strokeGradId = `lineChart-stroke-${variant}`;
-  const fillGradId = `lineChart-fill-${variant}`;
+  const strokeGradId = useSvgId("LineChart-line");
+  const fillGradId = useSvgId("LineChart-fill");
 
   // Guard: need at least 2 points
   const points = data.length >= 2 ? data : [{ x: 0, y: 0 }, { x: 1, y: 0 }];

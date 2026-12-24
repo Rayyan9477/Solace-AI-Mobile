@@ -23,7 +23,6 @@ import {
 import {
   ChatsListScreen,
   type Conversation,
-  type ConversationFilter,
 } from "../../../features/chat/screens/ChatsListScreen";
 import { ServiceNotice } from "../../../shared/components/molecules/feedback/ServiceNotice";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
@@ -42,8 +41,10 @@ import type {
   ChatStackParamList,
   RootStackParamList,
 } from "../../../shared/types/navigation";
+import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import type { ActiveChatProps, ChatsListProps } from "./ChatSplit";
 
 const noop = (): void => undefined;
@@ -114,7 +115,6 @@ export function RemoteChatsList({
 }: ChatsListProps): React.ReactElement {
   const { backend, user } = useRemote();
   const userId = user?.id;
-  const [filter, setFilter] = React.useState<ConversationFilter>("all");
   const [conversations, setConversations] = React.useState<
     readonly IndexedConversation[] | null
   >(null);
@@ -172,13 +172,11 @@ export function RemoteChatsList({
     <>
       <ChatsListScreen
         conversations={conversations.map(toListItem)}
-        selectedFilter={filter}
         selectedId={openConversationId}
         onNewConversation={() => void startConversation()}
         onConversationPress={(id) =>
           navigation.navigate("ActiveChat", { conversationId: id })
         }
-        onFilterChange={setFilter}
         onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
       {failure ? (
@@ -194,13 +192,9 @@ export function RemoteChatsList({
 }
 
 function toListItem(conversation: IndexedConversation): Conversation {
-  const started = new Date(conversation.createdAt).toLocaleDateString(
-    undefined,
-    { day: "numeric", month: "short" },
-  );
   return {
     id: conversation.sessionId,
-    title: `Conversation from ${started}`,
+    title: conversationTitle(conversation.createdAt),
     // No message text is kept on the device, so there is nothing to preview.
     preview:
       conversation.messageCount > 0
@@ -242,6 +236,8 @@ export function RemoteActiveChat({
   const conversationId = route.params?.conversationId;
   const [attempt, setAttempt] = React.useState(0);
   const [state, setState] = React.useState<ChatState>({ status: "loading" });
+  const [isRemoving, setIsRemoving] = React.useState(false);
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
 
   React.useEffect(() => {
     let cancelled = false;
@@ -317,7 +313,23 @@ export function RemoteActiveChat({
   }
 
   const { remote } = state;
+  const remove = async (): Promise<void> => {
+    setIsRemoving(false);
+    if (!userId || !conversationId) return;
+    try {
+      await backend.conversations.remove(userId, conversationId);
+      onActivity?.();
+      navigation.navigate("ChatsList");
+    } catch (error) {
+      reportWriteFailure({
+        operation: "conversationIndex.remove",
+        error,
+        message: "That didn't work. Please try again.",
+      });
+    }
+  };
   return (
+    <>
     <ActiveChatScreen
       key={conversationId}
       conversationId={conversationId}
@@ -330,6 +342,8 @@ export function RemoteActiveChat({
       }
       onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
       onCrisisSupport={showCrisisSupport}
+      onMorePress={() => setIsRemoving(true)}
+      moreLabel="Take this conversation off your list"
       onCrisisDetected={showCrisisSupport}
       onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity), navigation)}
       onRetryMessage={toScreenSend(
@@ -338,6 +352,14 @@ export function RemoteActiveChat({
         false,
       )}
     />
+    <ConversationMenu
+      isOnServer
+      visible={isRemoving}
+      onClose={() => setIsRemoving(false)}
+      onDelete={() => void remove()}
+    />
+    {failureToast}
+    </>
   );
 }
 

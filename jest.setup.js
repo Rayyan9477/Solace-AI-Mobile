@@ -409,3 +409,9 @@ jest.mock("expo-crypto", () => {
     randomUUID: () => crypto.randomUUID(),
   };
 });
+
+// Names count up with every drawing, so a snapshot would change with whatever
+// was rendered before it.
+jest.mock("./src/shared/components/primitives/useSvgId", () => ({
+  useSvgId: (name) => name,
+}));

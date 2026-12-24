@@ -73,7 +73,7 @@ exports[`ScoreRing renders a stable snapshot 1`] = `
           }
           gradientTransform={null}
           gradientUnits={0}
-          name="scoreRing-200"
+          name="ScoreRing"
           x1="0"
           x2="1"
           y1="0"
@@ -126,7 +126,7 @@ exports[`ScoreRing renders a stable snapshot 1`] = `
         r={93}
         stroke={
           {
-            "brushRef": "scoreRing-200",
+            "brushRef": "ScoreRing",
             "type": 1,
           }
         }

@@ -78,7 +78,8 @@ export function HeatmapGrid({
   return (
     <View
       testID={testID}
-      accessibilityRole="image"
+      // An image hides what is inside from screen readers.
+      accessibilityRole={onCellPress ? undefined : "image"}
       accessibilityLabel={accessibilityLabel}
       style={[styles.grid, style]}
     >
@@ -144,10 +145,11 @@ export function HeatmapGrid({
               </View>
             );
 
-            if (onCellPress) {
+            if (onCellPress && cell.moodLevel !== null) {
               return (
                 <TouchableOpacity
                   key={`${rowIdx}-${colIdx}`}
+                  testID={`day-${cell.date}`}
                   accessibilityRole="button"
                   accessibilityLabel={cellLabel}
                   onPress={() => onCellPress(cell)}

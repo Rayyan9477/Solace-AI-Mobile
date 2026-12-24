@@ -18,7 +18,10 @@
  * rejected write now keeps the user where they are and says so.
  */
 import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import {
+  createNativeStackNavigator,
+  type NativeStackScreenProps,
+} from "@react-navigation/native-stack";
 import type { MoodStackParamList } from "../../../shared/types/navigation";
 
 import { palette } from "../../../shared/theme";
@@ -43,6 +46,9 @@ import {
   type SleepPair,
 } from "../../../features/mood/moodPatterns";
 import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
+import { MoodDayScreen } from "../../../features/mood/screens/MoodDayScreen";
+import { dayFromKey, formatDay } from "../../../shared/utils/dates";
+import { ConfirmDelete } from "../ConfirmDelete";
 import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -76,7 +82,11 @@ const MOOD_LABELS: Record<MoodLevel, string> = {
 // Mood selector — write path. Persists a new mood_entry on save.
 // ---------------------------------------------------------------------------
 
-function MoodSelectorRoute({ navigation }: any): React.ReactElement {
+function MoodSelectorRoute({
+  navigation,
+  route,
+}: NativeStackScreenProps<MoodStackParamList, "MoodSelector">): React.ReactElement {
+  const entryId = route.params?.entryId;
   const { mood } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [selectedIndex, setSelectedIndex] = React.useState(2);
@@ -85,7 +95,21 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
   );
   const [note, setNote] = React.useState("");
   const { check, openSupport } = useCrisisCheck(navigation);
-  const { dialog, leave } = useUnsavedGuard(navigation, note.trim().length > 0);
+  const stored = useStoredData(
+    async ({ mood: moods }) => ({ entry: entryId ? await moods.byId(entryId) : null }),
+    entryId,
+  );
+  const entry = stored?.entry;
+  // Once, so that coming back to this page does not undo what was changed.
+  const filledFrom = React.useRef<string>(undefined);
+  React.useEffect(() => {
+    if (!entry || filledFrom.current === entry.id) return;
+    filledFrom.current = entry.id;
+    setSelectedIndex(entry.level - 1);
+    setSelectedInfluences([...(entry.influences ?? [])]);
+    setNote(entry.note ?? "");
+  }, [entry]);
+  const { dialog, leave } = useUnsavedGuard(navigation, note.trim() !== (entry?.note ?? ""));
   /** Pressed twice is still one check-in. */
   const isSaving = React.useRef(false);
 
@@ -103,7 +127,13 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     check(note);
     void (async () => {
       try {
-        await mood.create({
+        if (entryId) {
+          await mood.update(entryId, {
+            influences: selectedInfluences,
+            level: moodLevel,
+            note: note.trim() || null,
+          });
+        } else await mood.create({
           level: moodLevel,
           note: note.trim().length > 0 ? note.trim() : undefined,
           influences: selectedInfluences.length > 0
@@ -127,6 +157,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     })();
   }, [
     check,
+    entryId,
     leave,
     mood,
     note,
@@ -135,9 +166,12 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     selectedInfluences,
   ]);
 
+  if (entryId && !stored) return <ScreenSkeleton testID="mood-selector-skeleton" />;
+
   return (
     <>
       <MoodSelectorScreen
+        editingLabel={entry ? formatDay(entry.createdAt) : undefined}
         selectedMoodIndex={selectedIndex}
         moodOptions={DEFAULT_MOOD_OPTIONS}
         onBack={() => navigation.goBack()}
@@ -242,8 +276,75 @@ function MoodCalendarRoute({ navigation }: any): React.ReactElement {
       onNextMonth={
         monthsBack > 0 ? () => setMonthsBack((months) => months - 1) : undefined
       }
+      onDayPress={(date) => navigation.navigate("MoodDay", { date })}
       onChangeView={() => navigation.navigate("MoodInsights")}
     />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// One day — its check-ins and notes, to change or delete.
+// ---------------------------------------------------------------------------
+
+function MoodDayRoute({
+  navigation,
+  route,
+}: NativeStackScreenProps<MoodStackParamList, "MoodDay">): React.ReactElement {
+  const { mood } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [deleting, setDeleting] = React.useState<string | null>(null);
+  const [deleted, setDeleted] = React.useState(0);
+  // The address can hold anything.
+  const asked = dayFromKey(route.params?.date ?? "");
+  const day = Number.isNaN(asked.getTime()) ? new Date() : asked;
+  const from = new Date(day.getFullYear(), day.getMonth(), day.getDate());
+  const to = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+  const entries = useStoredData(
+    ({ mood: moods }) => moods.list({ fromDate: from, toDate: to }),
+    `${from.getTime()}:${deleted}`,
+  );
+  if (!entries) return <ScreenSkeleton testID="mood-day-skeleton" />;
+
+  const remove = async (id: string): Promise<void> => {
+    setDeleting(null);
+    try {
+      await mood.delete(id);
+      setDeleted((count) => count + 1);
+    } catch (error) {
+      reportWriteFailure({
+        operation: "mood.delete",
+        error,
+        message: "We couldn't delete this check-in. Please try again.",
+      });
+    }
+  };
+
+  return (
+    <>
+      <MoodDayScreen
+        dayLabel={day.toLocaleDateString([], { day: "numeric", month: "long", weekday: "long" })}
+        checkIns={entries.map((entry) => ({
+          id: entry.id,
+          influences: entry.influences ?? [],
+          level: entry.level,
+          note: entry.note,
+          time: new Date(entry.createdAt).toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit",
+          }),
+        }))}
+        onBack={() => navigation.goBack()}
+        onChange={(entryId) => navigation.navigate("MoodSelector", { entryId })}
+        onDelete={setDeleting}
+      />
+      <ConfirmDelete
+        visible={deleting !== null}
+        title="Delete this check-in?"
+        onKeep={() => setDeleting(null)}
+        onDelete={() => void (deleting && remove(deleting))}
+      />
+      {failureToast}
+    </>
   );
 }
 
@@ -477,6 +578,7 @@ export function MoodStack(): React.ReactElement {
       <Stack.Screen name="MoodDashboard" component={MoodDashboardRoute} />
       <Stack.Screen name="MoodSelector" component={MoodSelectorRoute} />
       <Stack.Screen name="MoodCalendar" component={MoodCalendarRoute} />
+      <Stack.Screen name="MoodDay" component={MoodDayRoute} />
       <Stack.Screen name="MoodInsights" component={MoodInsightsRoute} />
     </Stack.Navigator>
   );

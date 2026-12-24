@@ -40,4 +40,12 @@ describe("conversation index", () => {
     ]);
     await expect(index.list("user-1")).resolves.toHaveLength(2);
   });
+
+  it("forgets just the one that is taken off the list", async () => {
+    const index = createConversationIndex();
+    await index.put("user-1", make(1));
+    await index.put("user-1", make(2));
+    await index.remove("user-1", "session-1");
+    expect((await index.list("user-1")).map(({ sessionId }) => sessionId)).toEqual(["session-2"]);
+  });
 });

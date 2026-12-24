@@ -172,7 +172,7 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
               }
               gradientTransform={null}
               gradientUnits={0}
-              name="avatarRing-sage-aurora-peach-36"
+              name="AvatarRing"
               x1="0.13"
               x2="0.87"
               y1="0"
@@ -193,7 +193,7 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
             r={17}
             stroke={
               {
-                "brushRef": "avatarRing-sage-aurora-peach-36",
+                "brushRef": "AvatarRing",
                 "type": 1,
               }
             }
@@ -432,7 +432,7 @@ exports[`ChatHeader renders a stable snapshot with avatarUri 1`] = `
           ]
         }
       >
-        
+        
       </Text>
     </View>
   </View>
@@ -611,7 +611,7 @@ exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
               }
               gradientTransform={null}
               gradientUnits={0}
-              name="avatarRing-sage-aurora-peach-36"
+              name="AvatarRing"
               x1="0.13"
               x2="0.87"
               y1="0"
@@ -632,7 +632,7 @@ exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
             r={17}
             stroke={
               {
-                "brushRef": "avatarRing-sage-aurora-peach-36",
+                "brushRef": "AvatarRing",
                 "type": 1,
               }
             }

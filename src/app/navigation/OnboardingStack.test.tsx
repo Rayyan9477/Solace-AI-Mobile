@@ -16,6 +16,7 @@ import { fireEvent, waitFor } from "@testing-library/react-native";
 
 import { OnboardingStack } from "./OnboardingStack";
 import { closeDatabase } from "@/shared/data/db";
+import type { Repositories } from "../providers/RepositoryProvider";
 import { renderWithRepos } from "@/test/renderWithRepos";
 
 /** Option ids to pick, in question order, for a "doing well" respondent. */
@@ -52,13 +53,18 @@ async function completeAssessment(
     fireEvent.press(view.getByTestId("continue-button"));
   }
 
-  await waitFor(() => expect(view.getByTestId("score-value")).toBeTruthy());
+  await waitFor(() => expect(view.getByTestId("breakdown-section")).toBeTruthy());
   return view;
 }
 
-/** Read the numeric score off the results ring. */
-function scoreOf(view: { getByTestId: (id: string) => any }): number {
-  return Number(view.getByTestId("score-value").props.children);
+/** The score is not shown to anyone, only kept. */
+async function scoreOf(view: { repos: Repositories }): Promise<number> {
+  let score: string | null = null;
+  await waitFor(async () => {
+    score = await view.repos.settings.getValue("solaceScore");
+    expect(score).not.toBeNull();
+  });
+  return Number(score);
 }
 
 describe("OnboardingStack — the assessment score reflects the answers", () => {
@@ -71,7 +77,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       HEALTHY_ANSWERS,
       "onboarding_healthy.db",
     );
-    const healthyScore = scoreOf(healthy);
+    const healthyScore = await scoreOf(healthy);
     healthy.unmount();
     await closeDatabase();
 
@@ -79,7 +85,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       STRUGGLING_ANSWERS,
       "onboarding_struggling.db",
     );
-    expect(scoreOf(struggling)).toBeLessThan(healthyScore);
+    expect(await scoreOf(struggling)).toBeLessThan(healthyScore);
   });
 
   it("does not return the base score of 50 regardless of input", async () => {
@@ -87,7 +93,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       HEALTHY_ANSWERS,
       "onboarding_not50.db",
     );
-    expect(scoreOf(view)).not.toBe(50);
+    expect(await scoreOf(view)).not.toBe(50);
   });
 
   it("returns 50 for a genuinely neutral respondent", async () => {
@@ -99,12 +105,12 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       ["anxiety", "neutral", "mixed", "sometimes", "weekly"],
       "onboarding_neutral.db",
     );
-    expect(scoreOf(view)).toBe(50);
+    expect(await scoreOf(view)).toBe(50);
   });
 
   it("spans the scale across answer profiles", async () => {
     const high = await completeAssessment(HEALTHY_ANSWERS, "onboarding_hi.db");
-    const highScore = scoreOf(high);
+    const highScore = await scoreOf(high);
     high.unmount();
     await closeDatabase();
 
@@ -113,7 +119,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       "onboarding_lo.db",
     );
     expect(highScore).toBe(80);
-    expect(scoreOf(low)).toBe(0);
+    expect(await scoreOf(low)).toBe(0);
   });
 
   it("describes a healthy respondent as healthy", async () => {
@@ -121,7 +127,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       HEALTHY_ANSWERS,
       "onboarding_category.db",
     );
-    expect(scoreOf(view)).toBeGreaterThanOrEqual(70);
+    expect(await scoreOf(view)).toBeGreaterThanOrEqual(70);
     // The base-50 result always recommended the "unstable" copy.
     expect(view.queryByText(/reaching out to a mental health professional/i))
       .toBeNull();
@@ -130,7 +136,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
   it("offers support for a low mood even when the total is not low", async () => {
     // Exercise and a day without much stress lift the total over the line.
     const low = await completeAssessment(["focus", "neutral", "low", "rare", "daily"], "low.db");
-    expect(scoreOf(low)).toBeGreaterThanOrEqual(40);
+    expect(await scoreOf(low)).toBeGreaterThanOrEqual(40);
     expect(low.getByText("Talk to someone now")).toBeTruthy();
     low.unmount();
     await closeDatabase();
@@ -143,12 +149,7 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       HEALTHY_ANSWERS,
       "onboarding_persist.db",
     );
-    const shown = scoreOf(view);
-    await waitFor(async () => {
-      expect(await view.repos.settings.getValue("solaceScore")).toBe(
-        String(shown),
-      );
-    });
+    expect(await scoreOf(view)).toBe(80);
   });
 
   it("keeps an answer selected when the user navigates back to it", async () => {

@@ -44,6 +44,7 @@ import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast
 import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { ConfirmDelete } from "../ConfirmDelete";
 import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -303,6 +304,9 @@ function JournalEntryDetailScreenAdapter({
   "JournalEntryDetail"
 >): React.ReactElement {
   const entryId = route.params?.entryId;
+  const { journal } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const [isDeleting, setIsDeleting] = useState(false);
   const found = useStoredData(
     async ({ journal }) => ({
       entry: entryId ? await journal.byId(entryId) : null,
@@ -322,16 +326,40 @@ function JournalEntryDetailScreenAdapter({
     );
   }
 
+  const remove = async (): Promise<void> => {
+    setIsDeleting(false);
+    try {
+      await journal.delete(entry.id);
+      navigation.navigate("JournalList");
+    } catch (error) {
+      reportWriteFailure({
+        operation: "journal.delete",
+        error,
+        message: "We couldn't delete this entry. Please try again.",
+      });
+    }
+  };
+
   return (
-    <JournalEntryDetailScreen
-      entry={toDetailEntry(entry)}
-      onBack={() => navigation.goBack()}
-      onEdit={() =>
-        navigation.navigate("EditJournalEntry", {
-          entryId: entry.id,
-        })
-      }
-    />
+    <>
+      <JournalEntryDetailScreen
+        entry={toDetailEntry(entry)}
+        onBack={() => navigation.goBack()}
+        onEdit={() =>
+          navigation.navigate("EditJournalEntry", {
+            entryId: entry.id,
+          })
+        }
+        onDelete={() => setIsDeleting(true)}
+      />
+      <ConfirmDelete
+        visible={isDeleting}
+        title="Delete this entry?"
+        onKeep={() => setIsDeleting(false)}
+        onDelete={() => void remove()}
+      />
+      {failureToast}
+    </>
   );
 }
 

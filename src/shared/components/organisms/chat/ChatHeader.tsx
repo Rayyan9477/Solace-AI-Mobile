@@ -41,6 +41,7 @@ export interface ChatHeaderProps {
   /** Defaults to "Start phone call". */
   phoneAccessibilityLabel?: string;
   onMorePress?: () => void;
+  moreAccessibilityLabel?: string;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -57,6 +58,7 @@ export function ChatHeader({
   onPhonePress,
   phoneAccessibilityLabel = "Start phone call",
   onMorePress,
+  moreAccessibilityLabel = "More options",
   testID,
   style,
 }: ChatHeaderProps): React.ReactElement {
@@ -153,10 +155,10 @@ export function ChatHeader({
             style={styles.iconButton}
             onPress={onMorePress}
             accessibilityRole="button"
-            accessibilityLabel="More options"
+            accessibilityLabel={moreAccessibilityLabel}
             hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
           >
-            <AppIcon name="more-vertical" size={22} color={palette.warm[100]} />
+            <AppIcon name="trash-2" size={22} color={palette.warm[100]} />
           </TouchableOpacity>
         )}
       </View>

@@ -30,6 +30,7 @@ import Svg, {
 } from "react-native-svg";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { useSvgId } from "./useSvgId";
 
 export type SmokeTint = "aurora" | "sage" | "peach" | "lavender";
 
@@ -54,7 +55,7 @@ export function SmokeBlob({
 }: SmokeBlobProps): React.ReactElement {
   const { palette } = useTheme();
   const tintHex = TINT_PALETTE[tint](palette);
-  const gradientId = `smoke-${tint}-${size}`;
+  const gradientId = useSvgId("SmokeBlob");
 
   return (
     <View

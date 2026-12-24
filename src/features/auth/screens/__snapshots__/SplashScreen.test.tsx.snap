@@ -307,7 +307,7 @@ exports[`SplashScreen matches snapshot 1`] = `
                       }
                       gradientTransform={null}
                       gradientUnits={0}
-                      name="breath-cool-100"
+                      name="BreathingOrb"
                       rx="50%"
                       ry="50%"
                     />
@@ -317,7 +317,7 @@ exports[`SplashScreen matches snapshot 1`] = `
                     cy={50}
                     fill={
                       {
-                        "brushRef": "breath-cool-100",
+                        "brushRef": "BreathingOrb",
                         "type": 1,
                       }
                     }

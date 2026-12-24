@@ -75,7 +75,7 @@ exports[`AvatarRing renders a stable snapshot (default variant) 1`] = `
           }
           gradientTransform={null}
           gradientUnits={0}
-          name="avatarRing-sage-aurora-peach-120"
+          name="AvatarRing"
           x1="0.13"
           x2="0.87"
           y1="0"
@@ -96,7 +96,7 @@ exports[`AvatarRing renders a stable snapshot (default variant) 1`] = `
         r={58}
         stroke={
           {
-            "brushRef": "avatarRing-sage-aurora-peach-120",
+            "brushRef": "AvatarRing",
             "type": 1,
           }
         }
@@ -204,7 +204,7 @@ exports[`AvatarRing renders a stable snapshot (lavender-aurora variant) 1`] = `
           }
           gradientTransform={null}
           gradientUnits={0}
-          name="avatarRing-lavender-aurora-120"
+          name="AvatarRing"
           x1="0.13"
           x2="0.87"
           y1="0"
@@ -225,7 +225,7 @@ exports[`AvatarRing renders a stable snapshot (lavender-aurora variant) 1`] = `
         r={58}
         stroke={
           {
-            "brushRef": "avatarRing-lavender-aurora-120",
+            "brushRef": "AvatarRing",
             "type": 1,
           }
         }

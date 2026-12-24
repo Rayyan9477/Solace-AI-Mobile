@@ -53,6 +53,9 @@ export interface SleepInsightsScreenProps {
   onBack: () => void;
   onRangeChange: (days: SleepRangeDays) => void;
   onLogSleep: () => void;
+  /** Newest first, each to be corrected or deleted. */
+  nights?: readonly { date: string; hours: string; label: string }[];
+  onNightPress?: (date: string) => void;
 }
 
 export function SleepInsightsScreen({
@@ -64,6 +67,8 @@ export function SleepInsightsScreen({
   onBack,
   onRangeChange,
   onLogSleep,
+  nights = [],
+  onNightPress,
 }: SleepInsightsScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const { fontFamily } = typography;
@@ -186,6 +191,24 @@ export function SleepInsightsScreen({
                   .reverse()}
               />
             </GlassCard>
+            {nights.map(({ date, hours, label }) => (
+              <TouchableOpacity
+                key={date}
+                testID={`night-${date}`}
+                onPress={() => onNightPress?.(date)}
+                accessibilityRole="button"
+                accessibilityLabel={`${label}, ${hours}. Change or delete`}
+                style={[styles.night, { borderColor: palette.midnight[700] }]}
+              >
+                <Text style={{ color: palette.warm[100], fontFamily: fontFamily.sans }}>{label}</Text>
+                <View style={styles.nightHours}>
+                  <Text style={{ color: palette.warm[50], fontFamily: fontFamily.sansMedium }}>
+                    {hours}
+                  </Text>
+                  <AppIcon name="chevron-right" size={16} color={palette.warm[400]} />
+                </View>
+              </TouchableOpacity>
+            ))}
           </>
         )}
 
@@ -227,6 +250,14 @@ const styles = StyleSheet.create({
   figure: { flexBasis: 140, flexGrow: 1, gap: 8, padding: 16 },
   figures: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginVertical: 12 },
   link: { justifyContent: "center", minHeight: 44 },
+  night: {
+    alignItems: "center",
+    borderBottomWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    minHeight: 48,
+  },
+  nightHours: { alignItems: "center", flexDirection: "row", gap: 8 },
   range: {
     borderRadius: 999,
     justifyContent: "center",

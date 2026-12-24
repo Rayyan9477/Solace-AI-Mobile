@@ -105,7 +105,7 @@ exports[`renders and matches snapshot 1`] = `
               }
               gradientTransform={null}
               gradientUnits={0}
-              name="smoke-aurora-320"
+              name="SmokeBlob"
               rx="50%"
               ry="50%"
             />
@@ -115,7 +115,7 @@ exports[`renders and matches snapshot 1`] = `
             cy={160}
             fill={
               {
-                "brushRef": "smoke-aurora-320",
+                "brushRef": "SmokeBlob",
                 "type": 1,
               }
             }
@@ -228,7 +228,7 @@ exports[`renders and matches snapshot 1`] = `
                   }
                   gradientTransform={null}
                   gradientUnits={0}
-                  name="breath-cool-280"
+                  name="BreathingOrb"
                   rx="50%"
                   ry="50%"
                 />
@@ -238,7 +238,7 @@ exports[`renders and matches snapshot 1`] = `
                 cy={140}
                 fill={
                   {
-                    "brushRef": "breath-cool-280",
+                    "brushRef": "BreathingOrb",
                     "type": 1,
                   }
                 }

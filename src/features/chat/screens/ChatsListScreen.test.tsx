@@ -30,49 +30,52 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     id: "work-stress",
     title: "Work stress & boundaries",
     preview: "Let us reframe that meeting…",
+    searchText: "Let us reframe that meeting…",
     hue: "sage",
     tag: "CBT",
     msgs: 12,
-    time: "3m",
+    time: "3m ago",
     unread: true,
   },
   {
     id: "morning-anxiety",
     title: "Morning anxiety routine",
     preview: "Try starting with 5 breaths before…",
+    searchText: "Try starting with 5 breaths before…",
     hue: "sage",
     tag: "Mindfulness",
     msgs: 8,
-    time: "2h",
+    time: "2h ago",
   },
   {
     id: "processing-breakup",
     title: "Processing the breakup",
     preview: "Grief takes time — that is okay.",
+    searchText: "Grief takes time — that is okay.",
     hue: "lavender",
     tag: "Support",
     msgs: 34,
-    time: "1d",
+    time: "1d ago",
   },
   {
     id: "sleep-routine",
     title: "Sleep routine check-in",
     preview: "Your bedtime has improved by 20 min",
+    searchText: "Your bedtime has improved by 20 min",
     hue: "lavender",
     tag: "Sleep",
     msgs: 6,
-    time: "3d",
-    archived: true,
+    time: "3d ago",
   },
   {
     id: "interview-prep",
     title: "Handling the interview",
     preview: "Congratulations on getting to stage 3!",
+    searchText: "Congratulations on getting to stage 3!",
     hue: "peach",
     tag: "Growth",
     msgs: 22,
-    time: "1w",
-    archived: true,
+    time: "1w ago",
   },
 ];
 
@@ -80,7 +83,6 @@ const baseProps: ChatsListScreenProps = {
   conversations: DEFAULT_CONVERSATIONS,
   onNewConversation: jest.fn(),
   onConversationPress: jest.fn(),
-  onFilterChange: jest.fn(),
 };
 
 describe("ChatsListScreen (v4.2 #24)", () => {
@@ -141,34 +143,11 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     expect(onNewConversation).toHaveBeenCalledTimes(1);
   });
 
-  it("renders the FilterPills row", () => {
-    const { getByTestId } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    expect(getByTestId("filter-pills")).toBeTruthy();
-  });
-
-  it("renders all 5 default conversations on filter=all", () => {
+  it("renders all 5 default conversations ", () => {
     const { getByTestId } = renderWithTheme(<ChatsListScreen {...baseProps} />);
     DEFAULT_CONVERSATIONS.forEach((c) => {
       expect(getByTestId(`conversation-row-${c.id}`)).toBeTruthy();
     });
-  });
-
-  it("filters to active conversations only on filter=active", () => {
-    const { queryByTestId } = renderWithTheme(
-      <ChatsListScreen {...baseProps} selectedFilter="active" />,
-    );
-    expect(queryByTestId("conversation-row-work-stress")).toBeTruthy();
-    expect(queryByTestId("conversation-row-sleep-routine")).toBeNull();
-    expect(queryByTestId("conversation-row-interview-prep")).toBeNull();
-  });
-
-  it("filters to archived only on filter=archived", () => {
-    const { queryByTestId } = renderWithTheme(
-      <ChatsListScreen {...baseProps} selectedFilter="archived" />,
-    );
-    expect(queryByTestId("conversation-row-sleep-routine")).toBeTruthy();
-    expect(queryByTestId("conversation-row-interview-prep")).toBeTruthy();
-    expect(queryByTestId("conversation-row-work-stress")).toBeNull();
   });
 
   it("invokes onConversationPress with id when a row is pressed", () => {
@@ -205,7 +184,7 @@ describe("ChatsListScreen (v4.2 #24)", () => {
 
   it("renders message count and time-ago in mono", () => {
     const { getByText } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    expect(getByText("12 msgs")).toBeTruthy();
+    expect(getByText("12 messages")).toBeTruthy();
     expect(getByText("3m ago")).toBeTruthy();
   });
 
@@ -213,31 +192,6 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     const { getByTestId } = renderWithTheme(<ChatsListScreen {...baseProps} />);
     const row = getByTestId("conversation-row-work-stress");
     expect(row.props.accessibilityRole).toBe("button");
-  });
-
-  it("invokes onFilterChange when a pill is pressed", () => {
-    const onFilterChange = jest.fn();
-    const { getAllByRole } = renderWithTheme(
-      <ChatsListScreen {...baseProps} onFilterChange={onFilterChange} />,
-    );
-    const tabs = getAllByRole("tab");
-    // Press the second pill ("Active")
-    fireEvent.press(tabs[1]);
-    expect(onFilterChange).toHaveBeenCalledWith("active");
-  });
-
-  it("renders empty-state text when no conversations match filter", () => {
-    const onlyActive: Conversation[] = [
-      { ...DEFAULT_CONVERSATIONS[0], archived: false, id: "k1" },
-    ];
-    const { getByTestId } = renderWithTheme(
-      <ChatsListScreen
-        {...baseProps}
-        conversations={onlyActive}
-        selectedFilter="archived"
-      />,
-    );
-    expect(getByTestId("empty-state-text")).toBeTruthy();
   });
 
   it("does not render legacy chat-item testIDs", () => {
@@ -273,5 +227,13 @@ describe("ChatsListScreen (v4.2 #24)", () => {
 
   it("exports a ConversationsListScreen alias pointing at the same component", () => {
     expect(ConversationsListScreen).toBe(ChatsListScreen);
+  });
+
+  it("offers no search where the words are not on the device", () => {
+    const conversations = DEFAULT_CONVERSATIONS.map(({ searchText: _, ...rest }) => rest);
+    const { queryByTestId } = renderWithTheme(
+      <ChatsListScreen {...baseProps} conversations={conversations} />,
+    );
+    expect(queryByTestId("search-button")).toBeNull();
   });
 });

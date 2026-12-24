@@ -45,6 +45,7 @@ import Svg, {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { a11yValue } from "@/shared/utils/a11y";
+import { useSvgId } from "./useSvgId";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -98,7 +99,7 @@ export function RingProgress({
   }));
 
   const [stopA, stopB] = GRADIENT_FOR_VARIANT[variant](palette);
-  const gradientId = `ringProgress-${variant}-${size}`;
+  const gradientId = useSvgId("RingProgress");
 
   return (
     <View

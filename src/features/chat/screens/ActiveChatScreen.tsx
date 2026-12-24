@@ -88,6 +88,8 @@ export interface ActiveChatScreenProps {
   onClose?: () => void;
   onPhonePress?: () => void;
   onMorePress?: () => void;
+  /** What `onMorePress` does, in words. */
+  moreLabel?: string;
   /** Status line under the title. Say truthfully what is answering. */
   statusLabel?: string;
   /** Shown above the conversation, e.g. when earlier messages are missing. */
@@ -299,6 +301,7 @@ export function ActiveChatScreen({
   onClose,
   onPhonePress,
   onMorePress,
+  moreLabel,
   statusLabel,
   notice,
   onCrisisSupport,
@@ -490,6 +493,7 @@ export function ActiveChatScreen({
         onPhonePress={onCrisisSupport ?? onPhonePress}
         phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
         onMorePress={onMorePress}
+        moreAccessibilityLabel={moreLabel}
       />
 
       <KeyboardAvoidingView

@@ -32,8 +32,9 @@ import type { MoodEntry } from "../../../shared/data/types";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
-import { localDateKey } from "../../../shared/utils/dates";
+import { formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { CHECKED_AT_KEY } from "../Assessment";
 import { practiceRoute } from "../practiceRoute";
 import { useUnreadCount } from "../../ReminderRunner";
 import { useAccountProfile } from "../useAccountProfile";
@@ -63,10 +64,10 @@ function HomeDashboardScreenContainer(): React.ReactElement {
   /** One after the other, or two quick taps would not know of each other. */
   const lastWrite = React.useRef<Promise<void>>(Promise.resolve());
   const data = useStoredData(async ({ mood: moods, settings }) => {
-    const [latest, streakDays, score, goals] = await Promise.all([
+    const [latest, streakDays, checkedAt, goals] = await Promise.all([
       moods.list({ limit: 1 }),
       moods.getStreak(),
-      settings.getValue("solaceScore"),
+      settings.getValue(CHECKED_AT_KEY),
       settings.getValue(GOALS_KEY),
     ]);
     const checkedInToday =
@@ -76,8 +77,7 @@ function HomeDashboardScreenContainer(): React.ReactElement {
       // Yesterday's face lit up under "right now" would answer for the user.
       todayMood: checkedInToday ? latest[0]!.level : null,
       streakDays,
-      // Zero is a score too, and not the same as never having answered.
-      solaceScore: parseScore(score),
+      checkedOn: Number(checkedAt) > 0 ? formatDay(Number(checkedAt)) : undefined,
     };
   }, saved);
   // What was read is newer than what was tapped.
@@ -130,7 +130,8 @@ function HomeDashboardScreenContainer(): React.ReactElement {
         userName={profile.name?.split(" ")[0]}
         todayMood={pendingMood ?? data.todayMood}
         onMoodChange={handleMoodChange}
-        solaceScore={data.solaceScore}
+        checkedOn={data.checkedOn}
+        onCheck={() => navigation.navigate("CheckModal", { screen: "AssessmentIntro" })}
         streakDays={data.streakDays}
         shortcuts={[
           {
@@ -201,7 +202,3 @@ export function DashboardStack(): React.ReactElement {
   );
 }
 
-function parseScore(stored: string | null | undefined): number | null {
-  const score = Number.parseInt(stored ?? "", 10);
-  return Number.isNaN(score) ? null : score;
-}

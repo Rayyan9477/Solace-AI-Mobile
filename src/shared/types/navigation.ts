@@ -85,10 +85,8 @@ export type OnboardingStackParamList = {
 
   /** Single-question route used by the assessment pager (S7) */
   AssessmentQuestion: {
-    /** Current step number, 1-based */
+    /** 1-based */
     currentStep: number;
-    /** Total steps for the assessment */
-    totalSteps: number;
   };
 
   /** Assessment results */
@@ -119,20 +117,29 @@ export type DashboardStackParamList = {
 // MoodDashboard → MoodSelector → MoodCalendar → MoodInsights
 // ============================================================================
 
+export type AssessmentParamList = Pick<
+  OnboardingStackParamList,
+  "AssessmentIntro" | "AssessmentQuestion" | "AssessmentResults"
+>;
+
 export type MoodStackParamList = {
   /** Mood dashboard / home */
   MoodDashboard: undefined;
 
   /** Mood selector (S6 reskin → DailyCheckIn) */
   MoodSelector: {
-    /** Whether this is editing an existing entry */
-    isEditing?: boolean;
-    /** Existing entry ID if editing */
+    /** The check-in to change. Without it, a new one. */
     entryId?: string;
   };
 
   /** Calendar view */
   MoodCalendar: undefined;
+
+  /** The check-ins of one day */
+  MoodDay: {
+    /** `YYYY-MM-DD` */
+    date: string;
+  };
 
   /** Mood insights (S8 reskin — replaces MoodAnalytics) */
   MoodInsights: undefined;
@@ -388,6 +395,9 @@ export type RootStackParamList = {
 
   /** Notifications modal flow */
   NotificationsModal: NavigatorScreenParams<NotificationsStackParamList>;
+
+  /** The short check, done again */
+  CheckModal: NavigatorScreenParams<AssessmentParamList>;
 
   /** Mindful sessions modal flow (S9) */
   MindfulModal: NavigatorScreenParams<MindfulStackParamList>;

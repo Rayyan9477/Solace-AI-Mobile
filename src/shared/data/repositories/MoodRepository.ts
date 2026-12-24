@@ -45,7 +45,10 @@ export interface MoodRepository {
   /** Insert a new entry. Generates an id and stamps sync metadata. */
   create(input: NewMoodEntry): Promise<MoodEntry>;
   /** Patch an existing entry. Only the fields supplied are updated. */
-  update(id: string, patch: Partial<NewMoodEntry>): Promise<MoodEntry>;
+  update(
+    id: string,
+    patch: Partial<Omit<NewMoodEntry, "note">> & { readonly note?: string | null },
+  ): Promise<MoodEntry>;
   /** Hard-delete an entry. No-op if the id does not exist. */
   delete(id: string): Promise<void>;
   /** Number of consecutive days (ending today) with at least one entry. */

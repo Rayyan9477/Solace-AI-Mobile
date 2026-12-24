@@ -22,6 +22,7 @@ const TITLES: Record<string, string> = {
   JournalList: "Journal",
   MindfulPlayer: "Practice",
   MindfulnessLibrary: "Mindfulness",
+  MoodDay: "Mood",
   MoodCalendar: "Mood calendar",
   MoodDashboard: "Mood",
   MoodInsights: "Mood insights",

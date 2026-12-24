@@ -274,7 +274,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                         }
                         gradientTransform={null}
                         gradientUnits={0}
-                        name="breath-cool-160"
+                        name="BreathingOrb"
                         rx="50%"
                         ry="50%"
                       />
@@ -284,7 +284,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
                       cy={80}
                       fill={
                         {
-                          "brushRef": "breath-cool-160",
+                          "brushRef": "BreathingOrb",
                           "type": 1,
                         }
                       }
