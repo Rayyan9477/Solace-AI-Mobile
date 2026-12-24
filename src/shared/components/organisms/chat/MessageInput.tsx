@@ -25,6 +25,8 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  type NativeSyntheticEvent,
+  type TextInputKeyPressEventData,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 
@@ -35,6 +37,7 @@ import type {
 import { formatDuration, canSendMessage } from "./MessageInput.types";
 import { palette } from "../../../theme";
 import { useMeasuredWidth } from "../../primitives/useChart";
+import { useIsWideWindow } from "../../../layout/layout";
 
 const PADDING_X = 12;
 /** On average, in the font of the field. */
@@ -44,6 +47,16 @@ export const linesOf = (text: string, perLine: number): number =>
   text
     .split("\n")
     .reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / Math.max(1, perLine))), 0);
+
+/** A browser with a mouse or trackpad, so with keys to press too: not a phone's. */
+const hasRealKeyboard = (): boolean =>
+  Platform.OS === "web" &&
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(hover: hover) and (pointer: fine)").matches === true;
+
+type KeyDown = NativeSyntheticEvent<
+  TextInputKeyPressEventData & { shiftKey?: boolean; isComposing?: boolean; keyCode?: number }
+>;
 
 /**
  * Color tokens from theme
@@ -208,6 +221,15 @@ export function MessageInput({
     onSend?.(value, attachments);
   };
 
+  const entersSends = useIsWideWindow() && hasRealKeyboard();
+  const handleKeyPress = (event: KeyDown): void => {
+    const { key, shiftKey, isComposing, keyCode } = event.nativeEvent;
+    // While a character is being composed, Enter belongs to the keyboard (229 in Safari).
+    if (key !== "Enter" || shiftKey || isComposing || keyCode === 229) return;
+    event.preventDefault();
+    handleSend();
+  };
+
   return (
     <View
       testID={testID}
@@ -265,6 +287,7 @@ export function MessageInput({
             style={[styles.input, inputStyle]}
             value={value}
             onChangeText={onChangeText}
+            onKeyPress={entersSends ? handleKeyPress : undefined}
             placeholder={placeholder}
             placeholderTextColor={colors.placeholder}
             editable={!disabled}
