@@ -44,8 +44,11 @@ self.addEventListener("activate", (event) => {
 async function openPage(request) {
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request, { signal: AbortSignal.timeout(PAGE_TIMEOUT_MS) });
-    if (response.ok) return response;
+    // Older Safari has no `timeout`, and must still get the newest page.
+    const signal = AbortSignal.timeout?.(PAGE_TIMEOUT_MS);
+    const response = await fetch(request, { signal });
+    // A redirect is for the browser to follow: the site may have moved.
+    if (response.ok || response.type === "opaqueredirect") return response;
     // The host answers with an error page: better the app than that.
     return (await cache.match(PAGE)) ?? response;
   } catch (error) {
