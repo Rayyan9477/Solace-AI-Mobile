@@ -61,7 +61,7 @@ export function ThoughtRecordsRoute({
       <ScrollView contentContainerStyle={styles.scroll}>
         <TouchableOpacity
           testID="back-button"
-          onPress={() => navigation.navigate("ChatsList")}
+          onPress={() => navigation.navigate("ChatsList", undefined, { pop: true })}
           accessibilityRole="button"
           accessibilityLabel="Go back"
           style={[styles.back, { backgroundColor: palette.midnight[800] }]}
@@ -158,7 +158,7 @@ export function ThoughtRecordRoute({
     () => check(draft[FIELD_BY_STEP[step]]),
   );
 
-  const finish = (): void => leave(() => navigation.navigate("ThoughtRecords"));
+  const finish = (): void => leave(() => navigation.navigate("ThoughtRecords", undefined, { pop: true }));
   const save = async (): Promise<void> => {
     if (isSaving.current) return;
     isSaving.current = true;
@@ -195,7 +195,7 @@ export function ThoughtRecordRoute({
       <MissingPage
         what="This record"
         back="All thought records"
-        onBack={() => navigation.navigate("ThoughtRecords")}
+        onBack={() => navigation.navigate("ThoughtRecords", undefined, { pop: true })}
         testID="record-missing"
       />
     );

@@ -79,6 +79,8 @@ describe("MindfulStack — a practice is saved", () => {
   });
 
   it("records what was practised when someone leaves early", async () => {
+    const now = Date.now();
+    const clock = jest.spyOn(Date, "now").mockReturnValue(now);
     const { findByTestId, repos } = await renderWithRepos(<MindfulStack />, {
       navigationState: {
         routes: [
@@ -88,8 +90,7 @@ describe("MindfulStack — a practice is saved", () => {
       },
     });
     const close = await findByTestId("close-button");
-    const now = Date.now();
-    jest.spyOn(Date, "now").mockReturnValue(now + 40_000);
+    clock.mockReturnValue(now + 40_000);
     fireEvent.press(close);
     await waitFor(async () => expect(await repos.mindful.count()).toBe(1));
     const [session] = await repos.mindful.list();

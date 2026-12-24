@@ -149,7 +149,7 @@ describe("addresses that belong to someone", () => {
         />
       </NavigationContainer>,
     );
-    return ref.getRootState().routeNames.includes(name);
+    return ref.getRootState()!.routeNames.includes(name);
   };
 
   it.each(["SleepModal", "NotificationsModal", "MindfulModal", "SearchModal", "ConsentModal"])(

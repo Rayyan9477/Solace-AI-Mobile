@@ -97,7 +97,7 @@ function ChatsListScreenContainer({
   const handleNewConversation = useCallback(async () => {
     try {
       const created = await chat.createConversation({ mode: "general" });
-      navigation.navigate("ActiveChat", { conversationId: created.id });
+      navigation.navigate("ActiveChat", { conversationId: created.id }, { pop: true });
     } catch (error) {
       // Roadmap B5: this is the "+" that did nothing. Not navigating is
       // correct — there is no conversation to navigate to — but the user has
@@ -125,7 +125,7 @@ function ChatsListScreenContainer({
         selectedId={openConversationId}
         onNewConversation={handleNewConversation}
         onConversationPress={(id) =>
-          navigation.navigate("ActiveChat", { conversationId: id })
+          navigation.navigate("ActiveChat", { conversationId: id }, { pop: true })
         }
         onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
@@ -243,7 +243,7 @@ function ActiveChatScreenContainer({
     try {
       await chat.deleteConversation(conversationId);
       onActivity?.();
-      navigation.navigate("ChatsList");
+      navigation.navigate("ChatsList", undefined, { pop: true });
     } catch (error) {
       reportWriteFailure({
         operation: "chat.deleteConversation",
@@ -270,7 +270,7 @@ function ActiveChatScreenContainer({
       <MissingPage
         what="This conversation"
         back="All conversations"
-        onBack={() => navigation.navigate("ChatsList")}
+        onBack={() => navigation.navigate("ChatsList", undefined, { pop: true })}
         testID="conversation-missing"
       />
     );
@@ -283,7 +283,7 @@ function ActiveChatScreenContainer({
         initialMessages={messages.map(toScreenMessage)}
         onSendMessage={handleSendMessage}
         statusLabel="Demo · scripted replies"
-        onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
+        onClose={besideList ? undefined : () => navigation.navigate("ChatsList", undefined, { pop: true })}
         onCrisisSupport={openCrisisSupport}
         voice={voice && { ...voice, replyNotice: "Demo · scripted replies" }}
         onMorePress={() => setIsDeleting(true)}

@@ -197,7 +197,7 @@ function TextJournalComposerScreenAdapter({
       <ScreenSkeleton testID="journal-composer-skeleton" />
     );
   }
-  if (isMissing) return <EntryMissing onBack={() => navigation.navigate("JournalList")} />;
+  if (isMissing) return <EntryMissing onBack={() => navigation.navigate("JournalList", undefined, { pop: true })} />;
 
   return (
     <>
@@ -326,7 +326,7 @@ function JournalEntryDetailScreenAdapter({
   const { entry } = found;
   if (!entry) {
     return (
-<EntryMissing onBack={() => navigation.navigate("JournalList")} />
+<EntryMissing onBack={() => navigation.navigate("JournalList", undefined, { pop: true })} />
     );
   }
 
@@ -334,7 +334,7 @@ function JournalEntryDetailScreenAdapter({
     setIsDeleting(false);
     try {
       await journal.delete(entry.id);
-      navigation.navigate("JournalList");
+      navigation.navigate("JournalList", undefined, { pop: true });
     } catch (error) {
       reportWriteFailure({
         operation: "journal.delete",

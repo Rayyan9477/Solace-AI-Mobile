@@ -108,12 +108,12 @@ export function MainTabNavigator(): React.ReactElement {
         // Back goes to the tab before, and not to Home from everywhere.
         backBehavior="history"
         initialRouteName="DashboardTab"
-        sceneContainerStyle={isWide ? { marginLeft: RAIL_WIDTH } : undefined}
         tabBar={(props) =>
           isWide ? <NavigationRail {...props} /> : <BottomTabBar {...props} />
         }
         screenOptions={{
           headerShown: false,
+          sceneStyle: isWide ? { marginLeft: RAIL_WIDTH } : undefined,
           tabBarActiveTintColor: palette.aurora[300],
           tabBarInactiveTintColor: palette.warm[400],
           tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },

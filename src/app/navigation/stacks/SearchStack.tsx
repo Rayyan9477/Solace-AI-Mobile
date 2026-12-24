@@ -56,11 +56,11 @@ function SearchResultsRoute({ navigation }: any): React.ReactElement {
       navigation.navigate("MainFlow", {
         screen: "JournalTab",
         params: { initial: false, screen: "JournalEntryDetail", params: { entryId: id } },
-      });
+      }, { pop: true });
       return;
     }
 
-    navigation.navigate("MindfulModal", practiceRoute(id));
+    navigation.navigate("MindfulModal", practiceRoute(id), { pop: true });
   };
 
   if (!entries) {

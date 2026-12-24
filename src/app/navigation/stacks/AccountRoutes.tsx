@@ -50,7 +50,7 @@ export function ChangePasswordRoute({
   const [submitting, setSubmitting] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState<string>();
   const [isDone, setIsDone] = React.useState(false);
-  const close = (): void => navigation.navigate("AccountSettings");
+  const close = (): void => navigation.navigate("AccountSettings", undefined, { pop: true });
 
   if (isDone) {
     return (
@@ -91,7 +91,7 @@ export function AgreementsRoute({ navigation }: Props<"Agreements">): React.Reac
       testID="agreements-screen"
       label="Agreements"
       headline="What you agreed to"
-      onBack={() => navigation.navigate("AccountSettings")}
+      onBack={() => navigation.navigate("AccountSettings", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
     >
       {LEGAL_DOCUMENTS.map((document) => (
@@ -190,7 +190,7 @@ export function AppLockRoute({ navigation }: Props<"AppLock">): React.ReactEleme
             ? "If you forget the PIN, sign in again with your password."
             : "If you forget the PIN in this demo, the only way back in is to erase everything."
         }
-        onBack={() => navigation.navigate("AccountSettings")}
+        onBack={() => navigation.navigate("AccountSettings", undefined, { pop: true })}
         onCrisisSupport={() => openCrisisSupport(navigation)}
       />
       {failureToast}

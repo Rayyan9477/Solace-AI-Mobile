@@ -164,7 +164,7 @@ export function RemoteChatsList({
         lastActivityAt: created.createdAt,
         messageCount: 0,
       });
-      navigation.navigate("ActiveChat", { conversationId: created.sessionId });
+      navigation.navigate("ActiveChat", { conversationId: created.sessionId }, { pop: true });
     } catch (error) {
       logSilentFailure("chat.createConversation", error);
       setFailure(describeFailure(error, "a new conversation didn't start"));
@@ -183,7 +183,7 @@ export function RemoteChatsList({
         selectedId={openConversationId}
         onNewConversation={() => void startConversation()}
         onConversationPress={(id) =>
-          navigation.navigate("ActiveChat", { conversationId: id })
+          navigation.navigate("ActiveChat", { conversationId: id }, { pop: true })
         }
         onThoughtRecords={() => navigation.navigate("ThoughtRecords")}
       />
@@ -329,7 +329,7 @@ export function RemoteActiveChat({
     try {
       await backend.conversations.remove(userId, conversationId);
       onActivity?.();
-      navigation.navigate("ChatsList");
+      navigation.navigate("ChatsList", undefined, { pop: true });
     } catch (error) {
       reportWriteFailure({
         operation: "conversationIndex.remove",
@@ -350,7 +350,7 @@ export function RemoteActiveChat({
           ? "Earlier messages in this conversation are no longer available."
           : undefined
       }
-      onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
+      onClose={besideList ? undefined : () => navigation.navigate("ChatsList", undefined, { pop: true })}
       onCrisisSupport={showCrisisSupport}
       voice={voice}
       onReportReply={writeToUs.report ?? undefined}

@@ -136,7 +136,7 @@ function MindfulnessLibraryRoute({
       onClose={() => closeFlow(navigation)}
       onSounds={() => navigation.navigate("Soundscapes")}
       onSearch={() =>
-        root?.navigate("SearchModal", { screen: "SearchResults" })
+        root?.navigate("SearchModal", { screen: "SearchResults" }, { pop: true })
       }
       onSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
       onCategoryChange={setCategory}
@@ -189,7 +189,7 @@ function MindfulPlayerRoute({
         what="This practice"
         text="The address may be mistyped, or the practice has been replaced."
         back="All practices"
-        onBack={() => navigation.navigate("MindfulnessLibrary")}
+        onBack={() => navigation.navigate("MindfulnessLibrary", undefined, { pop: true })}
         testID="practice-missing"
       />
     );
@@ -369,7 +369,7 @@ function SessionCompleteRoute({
             // With the overview underneath, so that saving has somewhere to go.
             params: { initial: false, params: {}, screen: "MoodSelector" },
             screen: "MoodTab",
-          })
+          }, { pop: true })
       }
     />
   );

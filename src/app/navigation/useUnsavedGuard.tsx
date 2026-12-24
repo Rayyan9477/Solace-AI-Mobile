@@ -2,7 +2,7 @@
 import React from "react";
 import { Text } from "react-native";
 import {
-  UNSTABLE_usePreventRemove as usePreventRemove,
+  usePreventRemove,
   type NavigationProp,
 } from "@react-navigation/native";
 

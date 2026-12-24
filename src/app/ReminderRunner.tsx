@@ -63,19 +63,19 @@ export function openReminder(
       navigation.navigate("MainFlow", {
         params: { initial: false, params: {}, screen: "MoodSelector" },
         screen: "MoodTab",
-      });
+      }, { pop: true });
       break;
     case "journal":
       navigation.navigate("MainFlow", {
         params: { initial: false, screen: "CreateJournalEntry" },
         screen: "JournalTab",
-      });
+      }, { pop: true });
       break;
     case "practice":
-      navigation.navigate("MindfulModal", { screen: "MindfulnessLibrary" });
+      navigation.navigate("MindfulModal", { screen: "MindfulnessLibrary" }, { pop: true });
       break;
     case "sleep":
-      navigation.navigate("MindfulModal", practiceRoute("wind-down"));
+      navigation.navigate("MindfulModal", practiceRoute("wind-down"), { pop: true });
       break;
   }
 }

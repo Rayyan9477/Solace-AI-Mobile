@@ -168,7 +168,7 @@ function CrisisSupportRoute({
           ? () => {
               closeFlow(navigation);
               // Back to the open conversation if there is one, else to the list.
-              root.navigate("MainFlow", { screen: "ChatTab" });
+              root.navigate("MainFlow", { screen: "ChatTab" }, { pop: true });
             }
           : undefined
       }

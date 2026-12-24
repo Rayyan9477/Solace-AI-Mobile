@@ -106,8 +106,8 @@ function QuoteSplashRoute({ navigation }: AuthScreenProps<"QuoteSplash">): React
 function WelcomeIntroRoute({ navigation }: AuthScreenProps<"WelcomeIntro">): React.ReactElement {
   return (
     <WelcomeScreen
-      onGetStarted={() => navigation.navigate("SignUp")}
-      onSignIn={() => navigation.navigate("SignIn")}
+      onGetStarted={() => navigation.navigate("SignUp", undefined, { pop: true })}
+      onSignIn={() => navigation.navigate("SignIn", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
     />
   );
@@ -139,7 +139,7 @@ function ForgotPasswordRoute({
     <ForgotPasswordScreen
       loading={submitting}
       message={message}
-      onBack={() => navigation.navigate("SignIn")}
+      onBack={() => navigation.navigate("SignIn", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
       onSubmit={async (email) => {
         setSubmitting(true);
@@ -208,7 +208,7 @@ function SignUpRoute({ navigation }: AuthScreenProps<"SignUp">): React.ReactElem
         email={waitingFor}
         navigation={navigation}
         onBack={() => setWaitingFor(undefined)}
-        onSignIn={() => navigation.navigate("SignIn")}
+        onSignIn={() => navigation.navigate("SignIn", undefined, { pop: true })}
       />
     );
   }
@@ -222,7 +222,7 @@ function SignUpRoute({ navigation }: AuthScreenProps<"SignUp">): React.ReactElem
         if (navigation.canGoBack()) navigation.goBack();
         else navigation.replace("WelcomeIntro");
       }}
-      onSignIn={() => navigation.navigate("SignIn")}
+      onSignIn={() => navigation.navigate("SignIn", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
       onSubmit={async (account) => {
         setErrorMessage(undefined);
@@ -301,7 +301,7 @@ function SignInRoute({
       }}
       onConfirmEmail={refused ? () => setWaitingFor(refused) : undefined}
       onForgotPassword={() => navigation.navigate("ForgotPassword")}
-      onSignUp={() => navigation.navigate("SignUp")}
+      onSignUp={() => navigation.navigate("SignUp", undefined, { pop: true })}
     />
   );
 }

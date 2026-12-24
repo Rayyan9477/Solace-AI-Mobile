@@ -94,7 +94,7 @@ export function SessionSummaryRoute({
   React.useEffect(() => {
     if (facts) return;
     if (conversationId) navigation.replace("ActiveChat", { conversationId });
-    else navigation.navigate("ChatsList");
+    else navigation.navigate("ChatsList", undefined, { pop: true });
   }, [conversationId, facts, navigation]);
 
   if (!facts || !practised) return <ScreenSkeleton testID="session-summary-skeleton" />;
@@ -191,7 +191,7 @@ export function SessionSummaryRoute({
           if (isNoteSaved || !lookAtNote()) navigation.goBack();
         }}
         onDone={() => {
-          if (isNoteSaved || !lookAtNote()) navigation.navigate("ChatsList");
+          if (isNoteSaved || !lookAtNote()) navigation.navigate("ChatsList", undefined, { pop: true });
         }}
       />
       {dialog}
