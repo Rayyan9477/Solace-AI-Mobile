@@ -417,24 +417,21 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                 testID="breathing-orb-step-0"
               >
                 <View
+                  collapsable={false}
                   style={
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "opacity": 1,
-                        "transform": [
-                          {
-                            "scale": 1,
-                          },
-                        ],
-                      },
-                    ]
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "opacity": 1,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    }
                   }
                 >
                   <RNSVGSvgView
@@ -827,21 +824,18 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
         testID="continue-button"
       >
         <View
+          collapsable={false}
           style={
-            [
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              },
-              {
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            }
           }
         >
           <Text

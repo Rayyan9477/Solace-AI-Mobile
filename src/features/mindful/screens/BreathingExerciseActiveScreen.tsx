@@ -11,8 +11,10 @@
  * animation. Maps to `prototypes/screens/10-breathing.js`.
  */
 
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
+  Animated,
+  Easing,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -21,16 +23,10 @@ import {
   type ViewStyle,
   useWindowDimensions,
 } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  cancelAnimation,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { nativeDriver } from "@/shared/motion";
 import { useIsShortWindow } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
@@ -80,6 +76,8 @@ export interface BreathingExerciseActiveScreenProps {
 /** How small the orb gets after breathing out. */
 const ORB_SMALL = 0.72;
 
+const BREATH = Easing.inOut(Easing.ease);
+
 const PHASE_LABEL: Record<BreathingPhase, string> = {
   inhale: "Breathe in",
   hold: "Hold",
@@ -118,25 +116,29 @@ export function BreathingExerciseActiveScreen({
   const shortSize = isTiny ? 112 : 176;
   const ringSize = isShort ? shortSize : height < 700 ? 216 : 288;
 
-  const orbScale = useSharedValue(ORB_SMALL);
+  const [orbScale] = useState(() => new Animated.Value(ORB_SMALL));
 
   // The orb breathes with the person: out to full on the way in, still while
-  // holding, small again on the way out.
+  // holding, small again on the way out. Each phase starts its own movement,
+  // so the orb cannot drift away from the words.
   useEffect(() => {
-    if (reducedMotion || isPaused) {
-      cancelAnimation(orbScale);
+    if (reducedMotion) {
+      orbScale.setValue(1);
+      return;
+    }
+    if (isPaused) {
+      orbScale.stopAnimation();
       return;
     }
     if (currentPhase === "hold") return;
-    orbScale.value = withTiming(currentPhase === "inhale" ? 1 : ORB_SMALL, {
+    Animated.timing(orbScale, {
+      toValue: currentPhase === "inhale" ? 1 : ORB_SMALL,
       duration: phaseSeconds * 1000,
-      easing: Easing.inOut(Easing.ease),
-    });
+      easing: BREATH,
+      isInteraction: false,
+      useNativeDriver: nativeDriver,
+    }).start();
   }, [currentCycle, currentPhase, isPaused, orbScale, phaseSeconds, reducedMotion]);
-
-  const orbAnimStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: orbScale.value }],
-  }));
 
   const phaseLabel = PHASE_LABEL[currentPhase];
   const secondsLabel = padTwo(secondsRemaining);
@@ -226,7 +228,7 @@ export function BreathingExerciseActiveScreen({
         {/* Concentric rings + inner orb */}
         <View testID="breathing-circle" aria-hidden style={styles.ringsWrap}>
           <ConcentricRings size={ringSize} rings={3} tint="sage">
-            <Animated.View style={[styles.innerOrb, isTiny && styles.tinyOrb, orbAnimStyle]}>
+            <Animated.View style={[styles.innerOrb, isTiny && styles.tinyOrb, { transform: [{ scale: orbScale }] }]}>
               <LinearGradient
                 colors={[palette.sage[300], palette.aurora[500], palette.midnight[800]]}
                 start={{ x: 0.3, y: 0.3 }}

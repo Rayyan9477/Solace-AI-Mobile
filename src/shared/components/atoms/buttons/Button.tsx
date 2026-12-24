@@ -13,8 +13,9 @@
  * - Full accessibility support
  */
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
+  Animated,
   Pressable,
   Text,
   ActivityIndicator,
@@ -23,11 +24,8 @@ import {
   type ViewStyle,
   type TextStyle,
 } from "react-native";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-} from "react-native-reanimated";
+import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { nativeDriver } from "@/shared/motion";
 import type {
   ButtonProps,
   ButtonVariant,
@@ -200,21 +198,29 @@ export function Button({
   }, [sizeSpec, colors, isDisabled, variant]);
 
   // Spring animation for press feedback
-  const scale = useSharedValue(1);
+  const reducedMotion = useReducedMotion();
+  const [scale] = useState(() => new Animated.Value(1));
+  const animatedStyle = { transform: [{ scale }] };
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+  const springTo = (toValue: number) => {
+    if (reducedMotion) {
+      scale.setValue(toValue);
+      return;
+    }
+    Animated.spring(scale, {
+      toValue,
+      damping: 15,
+      stiffness: 150,
+      mass: 4,
+      useNativeDriver: nativeDriver,
+    }).start();
+  };
 
   const handlePressIn = () => {
-    if (!isDisabled) {
-      scale.value = withSpring(0.95, { damping: 15, stiffness: 150 });
-    }
+    if (!isDisabled) springTo(0.95);
   };
 
-  const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 150 });
-  };
+  const handlePressOut = () => springTo(1);
 
   // Pressed background color handler (color change stays on Pressable, scale moves to Animated.View)
   const getPressedBackgroundStyle = (pressed: boolean): ViewStyle => {

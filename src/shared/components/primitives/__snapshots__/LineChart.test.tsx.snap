@@ -136,7 +136,7 @@ exports[`LineChart renders a stable snapshot 1`] = `
             "fill",
           ]
         }
-        r={0}
+        r={5}
       />
     </RNSVGGroup>
   </RNSVGSvgView>

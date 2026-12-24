@@ -174,19 +174,14 @@ exports[`MetricGrid renders snapshot 1`] = `
       }
     >
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "height": "100%",
-              "overflow": "hidden",
-            },
-            {
-              "borderRadius": 2,
-            },
-            {
-              "width": "78%",
-            },
-          ]
+          {
+            "borderRadius": 2,
+            "height": "100%",
+            "overflow": "hidden",
+            "width": "78%",
+          }
         }
       >
         <ViewManagerAdapter_ExpoLinearGradient
@@ -381,19 +376,14 @@ exports[`MetricGrid renders snapshot 1`] = `
       }
     >
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "height": "100%",
-              "overflow": "hidden",
-            },
-            {
-              "borderRadius": 2,
-            },
-            {
-              "width": "72%",
-            },
-          ]
+          {
+            "borderRadius": 2,
+            "height": "100%",
+            "overflow": "hidden",
+            "width": "72%",
+          }
         }
       >
         <ViewManagerAdapter_ExpoLinearGradient

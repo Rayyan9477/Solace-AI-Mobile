@@ -9,14 +9,10 @@
  */
 
 import React, { useEffect, useRef } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { Animated, StyleSheet, Text, View } from "react-native";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useGlide } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
@@ -46,15 +42,11 @@ export function SplashScreen({
   const reduced = useReducedMotion();
 
   // Fade-up entrance for the wordmark cluster
-  const translateY = useSharedValue(reduced ? 0 : 18);
-  const opacity = useSharedValue(reduced ? 1 : 0);
-
-  useEffect(() => {
-    if (!reduced) {
-      opacity.value = withTiming(1, { duration: 700 });
-      translateY.value = withTiming(0, { duration: 700 });
-    }
-  }, [reduced, opacity, translateY]);
+  const entrance = useGlide(1, {
+    from: reduced ? 1 : 0,
+    duration: reduced ? 0 : 700,
+    native: true,
+  });
 
   // Guard: onComplete called exactly once
   const called = useRef(false);
@@ -68,10 +60,12 @@ export function SplashScreen({
     return () => clearTimeout(id);
   }, [delay, onComplete]);
 
-  const wordmarkStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ translateY: translateY.value }],
-  }));
+  const wordmarkStyle = {
+    opacity: entrance,
+    transform: [
+      { translateY: entrance.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) },
+    ],
+  };
 
   return (
     <ScreenContainer

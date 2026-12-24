@@ -28,13 +28,7 @@
  */
 
 import React from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedProps,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { Easing, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Svg, {
   Circle,
   Defs,
@@ -44,10 +38,12 @@ import Svg, {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { animatedSvg, useGlide } from "@/shared/motion";
 import { a11yValue } from "@/shared/utils/a11y";
 import { useSvgId } from "./useSvgId";
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const AnimatedCircle = animatedSvg(Circle);
+const SWEEP = Easing.out(Easing.cubic);
 
 export type RingVariant = "sage" | "peach" | "aurora" | "lavender";
 
@@ -86,17 +82,15 @@ export function RingProgress({
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  const progress = useSharedValue(0);
-  React.useEffect(() => {
-    progress.value = withTiming(clamped / 100, {
-      duration: reduced ? 0 : 1200,
-      easing: Easing.out(Easing.cubic),
-    });
-  }, [clamped, reduced, progress]);
-
-  const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: circumference * (1 - progress.value),
-  }));
+  const progress = useGlide(clamped / 100, {
+    from: 0,
+    duration: reduced ? 0 : 1200,
+    easing: SWEEP,
+  });
+  const strokeDashoffset = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [circumference, 0],
+  });
 
   const [stopA, stopB] = GRADIENT_FOR_VARIANT[variant](palette);
   const gradientId = useSvgId("RingProgress");
@@ -135,7 +129,7 @@ export function RingProgress({
           fill="none"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          animatedProps={animatedProps}
+          strokeDashoffset={strokeDashoffset}
           // Rotate -90deg so the stroke begins at top, matching prototype
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />

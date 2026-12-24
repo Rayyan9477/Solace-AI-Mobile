@@ -19,22 +19,17 @@
 
 import React from "react";
 import {
+  Animated,
+  Easing,
   StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useLoop } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 
 export interface WaveformBarsProps {
@@ -57,56 +52,31 @@ const OSCILLATION_MAX = 1.0;
 const IDLE_RATIO = 0.3;
 const REDUCED_RATIO = 0.5;
 const PERIOD_MS = 700;
+const SWING = Easing.inOut(Easing.ease);
 
-/** Single animated bar — rendered as a separate component to own its own shared value. */
+/** Single animated bar — rendered as a separate component to own its own loop. */
 function Bar({
   barWidth,
   maxHeight,
   colors,
   phaseIndex,
-  shouldAnimate,
   testID,
 }: {
   barWidth: number;
   maxHeight: number;
   colors: [string, string, string];
   phaseIndex: number;
-  shouldAnimate: boolean;
   testID?: string;
 }) {
-  const heightRatio = useSharedValue(shouldAnimate ? OSCILLATION_MIN : REDUCED_RATIO);
-
-  React.useEffect(() => {
-    if (!shouldAnimate) {
-      heightRatio.value = withTiming(REDUCED_RATIO, { duration: 200 });
-      return;
-    }
-
-    const timeout = setTimeout(() => {
-      heightRatio.value = withRepeat(
-        withSequence(
-          withTiming(OSCILLATION_MAX, {
-            duration: PERIOD_MS / 2,
-            easing: Easing.inOut(Easing.ease),
-          }),
-          withTiming(OSCILLATION_MIN, {
-            duration: PERIOD_MS / 2,
-            easing: Easing.inOut(Easing.ease),
-          }),
-        ),
-        -1,
-        false,
-      );
-    }, phaseIndex * 25);
-
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [shouldAnimate, phaseIndex, heightRatio]);
-
-  const animStyle = useAnimatedStyle(() => ({
-    height: heightRatio.value * maxHeight,
-  }));
+  const heightRatio = useLoop(true, {
+    from: OSCILLATION_MIN,
+    to: OSCILLATION_MAX,
+    duration: PERIOD_MS / 2,
+    easing: SWING,
+    andBack: true,
+    delay: phaseIndex * 25,
+  });
+  const height = heightRatio.interpolate({ inputRange: [0, 1], outputRange: [0, maxHeight] });
 
   return (
     <Animated.View
@@ -118,7 +88,7 @@ function Bar({
           overflow: "hidden",
           alignSelf: "flex-end",
         },
-        animStyle,
+        { height },
       ]}
     >
       <LinearGradient
@@ -186,7 +156,6 @@ export function WaveformBars({
             maxHeight={height}
             colors={gradientColors}
             phaseIndex={i}
-            shouldAnimate
           />
         ) : (
           <View

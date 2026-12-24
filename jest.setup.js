@@ -1,6 +1,6 @@
 /**
  * Jest Setup for Solace AI Mobile Testing
- * Compatible with Expo SDK 54, React Native 0.81, Reanimated v4
+ * Compatible with Expo SDK 54, React Native 0.81
  */
 
 // Mock AsyncStorage — used by ThemeProvider persistence and AuthContext.
@@ -16,94 +16,8 @@ jest.mock("expo-sqlite", () => {
 });
 beforeEach(() => require("./src/test/expoSqliteMock").forgetAll());
 
-// Mock react-native-worklets (required by Reanimated v4)
-jest.mock("react-native-worklets", () => ({
-  createWorklet: jest.fn(),
-  runOnJS: jest.fn((fn) => fn),
-  runOnUI: jest.fn((fn) => fn),
-  useWorklet: jest.fn(),
-  makeShareable: jest.fn((value) => value),
-}));
-
-// Mock react-native-reanimated (v4 - complete standalone mock)
-jest.mock("react-native-reanimated", () => {
-  const React = require("react");
-  const { View, Text, Image, ScrollView, FlatList } = require("react-native");
-
-  return {
-    __esModule: true,
-    default: {
-      View,
-      Text,
-      Image,
-      ScrollView,
-      FlatList,
-      createAnimatedComponent: (component) => component,
-      addWhitelistedNativeProps: jest.fn(),
-      addWhitelistedUIProps: jest.fn(),
-      call: jest.fn(),
-      Value: jest.fn(),
-      event: jest.fn(),
-      Clock: jest.fn(),
-      SpringUtils: { makeDefaultConfig: jest.fn() },
-    },
-    useSharedValue: jest.fn((init) => ({ value: init })),
-    useAnimatedStyle: jest.fn((fn) => (typeof fn === "function" ? fn() : {})),
-    useDerivedValue: jest.fn((fn) => ({ value: typeof fn === "function" ? fn() : fn })),
-    useAnimatedProps: jest.fn((fn) => (typeof fn === "function" ? fn() : {})),
-    useAnimatedRef: jest.fn(() => ({ current: null })),
-    useAnimatedScrollHandler: jest.fn(() => jest.fn()),
-    useAnimatedGestureHandler: jest.fn(() => jest.fn()),
-    withTiming: jest.fn((toValue) => toValue),
-    withSpring: jest.fn((toValue) => toValue),
-    withDelay: jest.fn((_, animation) => animation),
-    withSequence: jest.fn((...animations) => animations[animations.length - 1]),
-    withRepeat: jest.fn((animation) => animation),
-    withDecay: jest.fn((config) => 0),
-    cancelAnimation: jest.fn(),
-    interpolate: jest.fn((value) => value),
-    Extrapolation: { CLAMP: "clamp", EXTEND: "extend", IDENTITY: "identity" },
-    Easing: {
-      linear: jest.fn((x) => x),
-      ease: jest.fn((x) => x),
-      quad: jest.fn((x) => x),
-      cubic: jest.fn((x) => x),
-      poly: jest.fn(() => jest.fn((x) => x)),
-      sin: jest.fn((x) => x),
-      circle: jest.fn((x) => x),
-      exp: jest.fn((x) => x),
-      elastic: jest.fn(() => jest.fn((x) => x)),
-      back: jest.fn(() => jest.fn((x) => x)),
-      bounce: jest.fn((x) => x),
-      bezier: jest.fn(() => jest.fn((x) => x)),
-      bezierFn: jest.fn(() => jest.fn((x) => x)),
-      steps: jest.fn(() => jest.fn((x) => x)),
-      in: jest.fn((easing) => easing),
-      out: jest.fn((easing) => easing),
-      inOut: jest.fn((easing) => easing),
-    },
-    FadeIn: { duration: jest.fn().mockReturnThis(), delay: jest.fn().mockReturnThis(), build: jest.fn() },
-    FadeOut: { duration: jest.fn().mockReturnThis(), delay: jest.fn().mockReturnThis(), build: jest.fn() },
-    FadeInDown: { duration: jest.fn().mockReturnThis(), delay: jest.fn().mockReturnThis(), build: jest.fn() },
-    FadeInUp: { duration: jest.fn().mockReturnThis(), delay: jest.fn().mockReturnThis(), build: jest.fn() },
-    SlideInRight: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    SlideOutLeft: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    SlideInLeft: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    SlideOutRight: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    Layout: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    LinearTransition: { duration: jest.fn().mockReturnThis(), build: jest.fn() },
-    runOnJS: jest.fn((fn) => fn),
-    runOnUI: jest.fn((fn) => fn),
-    createAnimatedComponent: jest.fn((component) => component),
-    useReducedMotion: jest.fn(() => false),
-    measure: jest.fn(() => ({ x: 0, y: 0, width: 0, height: 0, pageX: 0, pageY: 0 })),
-    scrollTo: jest.fn(),
-    setGestureState: jest.fn(),
-    enableLayoutAnimations: jest.fn(),
-    makeMutable: jest.fn((init) => ({ value: init })),
-    makeShareableShadowNodeWrapper: jest.fn(),
-  };
-});
+// Animations jump to their end, so a test sees the final values without waiting.
+require("react-native").Platform.constants.isDisableAnimations = true;
 
 // Mock NativeAnimatedHelper for RN 0.81+ (prevents "Native animated module is not available")
 jest.mock("react-native/src/private/animated/NativeAnimatedHelper", () => ({

@@ -1948,21 +1948,18 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
         testID="continue-button"
       >
         <View
+          collapsable={false}
           style={
-            [
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              },
-              {
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            }
           }
         >
           <Text

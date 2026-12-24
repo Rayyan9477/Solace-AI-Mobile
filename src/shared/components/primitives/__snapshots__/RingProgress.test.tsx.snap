@@ -118,6 +118,7 @@ exports[`RingProgress renders a stable snapshot 1`] = `
             "stroke",
             "strokeWidth",
             "strokeDasharray",
+            "strokeDashoffset",
             "strokeLinecap",
           ]
         }
@@ -134,6 +135,7 @@ exports[`RingProgress renders a stable snapshot 1`] = `
             471.23889803846896,
           ]
         }
+        strokeDashoffset={131.94689145077132}
         strokeLinecap={1}
         strokeWidth={10}
       />

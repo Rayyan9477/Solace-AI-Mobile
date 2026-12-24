@@ -156,6 +156,7 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
                   "stroke",
                   "strokeWidth",
                   "strokeDasharray",
+                  "strokeDashoffset",
                   "strokeLinecap",
                 ]
               }
@@ -172,6 +173,7 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
                   333.0088212805181,
                 ]
               }
+              strokeDashoffset={166.50441064025904}
               strokeLinecap={1}
               strokeWidth={14}
             />
@@ -393,6 +395,7 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
                   "stroke",
                   "strokeWidth",
                   "strokeDasharray",
+                  "strokeDashoffset",
                   "strokeLinecap",
                 ]
               }
@@ -409,6 +412,7 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
                   584.3362335677015,
                 ]
               }
+              strokeDashoffset={163.61414539895645}
               strokeLinecap={1}
               strokeWidth={14}
             />

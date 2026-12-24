@@ -15,16 +15,12 @@
  */
 
 import React from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { Animated, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useGlide } from "@/shared/motion";
 import { a11yValue } from "@/shared/utils/a11y";
 
 export type StatBarVariant = "sage" | "peach" | "aurora" | "lavender";
@@ -54,17 +50,10 @@ export function StatBar({
   const { palette } = useTheme();
   const reduced = useReducedMotion();
   const clamped = clampPercent(percent);
-  const width = useSharedValue(clamped);
-
-  React.useEffect(() => {
-    width.value = withTiming(clamped, {
-      duration: reduced ? 0 : 300,
-    });
-  }, [clamped, reduced, width]);
-
-  const animatedFillStyle = useAnimatedStyle(() => ({
-    width: `${width.value}%`,
-  }));
+  const width = useGlide(clamped, { duration: reduced ? 0 : 300 });
+  const animatedFillStyle = {
+    width: width.interpolate({ inputRange: [0, 100], outputRange: ["0%", "100%"] }),
+  };
 
   const gradient = GRADIENT_FOR_VARIANT[variant](palette);
 

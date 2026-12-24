@@ -14,21 +14,17 @@
 
 import React from "react";
 import {
+  Animated,
+  Easing,
   StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useLoop } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
 
@@ -63,26 +59,13 @@ export function SkeletonShimmer({
   const rightBound =
     typeof width === "number" ? width + SHIMMER_WIDTH : SHIMMER_WIDTH * 2;
 
-  const translateX = useSharedValue(-SHIMMER_WIDTH);
-
-  React.useEffect(() => {
-    if (reduced) {
-      translateX.value = 0;
-      return;
-    }
-    translateX.value = withRepeat(
-      withTiming(rightBound, {
-        duration: DURATION_MS,
-        easing: Easing.linear,
-      }),
-      -1,
-      false,
-    );
-  }, [reduced, rightBound, translateX]);
-
-  const shimmerStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
-  }));
+  const translateX = useLoop(!reduced, {
+    from: -SHIMMER_WIDTH,
+    to: rightBound,
+    duration: DURATION_MS,
+    easing: Easing.linear,
+    native: true,
+  });
 
   // Semi-transparent highlight colour derived purely from palette tokens.
   // warm[100] at ~8% opacity as the shimmer highlight.
@@ -110,7 +93,7 @@ export function SkeletonShimmer({
           style={[
             StyleSheet.absoluteFill,
             { width: SHIMMER_WIDTH, height: "100%" },
-            shimmerStyle,
+            { transform: [{ translateX }] },
           ]}
         >
           <LinearGradient

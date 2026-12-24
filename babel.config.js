@@ -13,11 +13,6 @@
  *   jest-expo in tests. Adding a second resolution mechanism would be
  *   redundant and could drift from `tsconfig.json`.
  *
- * - No explicit worklets/reanimated plugin. `babel-preset-expo@54` adds
- *   `react-native-worklets/plugin` automatically when `react-native-worklets`
- *   is installed (verified in `babel-preset-expo/build/index.js`). Listing it
- *   manually risks double-registration.
- *
  * `console.error` and `console.warn` are preserved on purpose: they are the
  * app's only production diagnostics today (AuthContext storage failures,
  * RepositoryProvider bootstrap failure, ProfileStack persistence warnings).

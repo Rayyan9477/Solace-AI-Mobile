@@ -37,20 +37,17 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
     }
   >
     <View
+      collapsable={false}
       style={
-        [
-          {
-            "alignItems": "center",
-            "flex": 1,
-            "justifyContent": "center",
-            "paddingBottom": 80,
-            "paddingTop": 40,
-            "width": "100%",
-          },
-          {
-            "opacity": 0,
-          },
-        ]
+        {
+          "alignItems": "center",
+          "flex": 1,
+          "justifyContent": "center",
+          "opacity": 1,
+          "paddingBottom": 80,
+          "paddingTop": 40,
+          "width": "100%",
+        }
       }
     >
       <View
@@ -149,16 +146,13 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
       testID="progress-bar-track"
     >
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "height": "100%",
-              "overflow": "hidden",
-            },
-            {
-              "width": "0%",
-            },
-          ]
+          {
+            "height": "100%",
+            "overflow": "hidden",
+            "width": "100%",
+          }
         }
       >
         <View

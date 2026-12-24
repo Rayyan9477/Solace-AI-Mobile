@@ -35,26 +35,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
       }
     >
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 8,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 40,
+            "left": 8,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -83,26 +78,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Mon
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 48,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 56,
+            "left": 48,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -131,26 +121,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Tue
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 88,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 32,
+            "left": 88,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -179,26 +164,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Wed
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 128,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 72,
+            "left": 128,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -229,26 +209,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Thu
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 168,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 48,
+            "left": 168,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -277,26 +252,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Fri
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 208,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 24,
+            "left": 208,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text
@@ -325,26 +295,21 @@ exports[`BarChart renders a stable snapshot 1`] = `
         Sat
       </Text>
       <View
+        collapsable={false}
         style={
-          [
-            {
-              "bottom": 20,
-              "position": "absolute",
-            },
-            {
-              "backgroundColor": "#9BC4B0",
-              "borderColor": "transparent",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
-              "borderWidth": 1,
-              "left": 248,
-              "opacity": 1,
-              "width": 24,
-            },
-            {
-              "height": 0,
-            },
-          ]
+          {
+            "backgroundColor": "#9BC4B0",
+            "borderColor": "transparent",
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "borderWidth": 1,
+            "bottom": 20,
+            "height": 64,
+            "left": 248,
+            "opacity": 1,
+            "position": "absolute",
+            "width": 24,
+          }
         }
       />
       <Text

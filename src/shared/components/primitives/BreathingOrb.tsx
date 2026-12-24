@@ -7,7 +7,7 @@
  * Breathing session, Loading, Empty, 404. Never use a spinner; use the orb.
  *
  * Built as a react-native-svg radial gradient (RN has no native radial
- * gradient on Views). Animation driven by Reanimated shared values; respects
+ * gradient on Views). Respects
  * `useReducedMotion()` — motion-sensitive users see a static orb.
  *
  * Two presets:
@@ -21,15 +21,7 @@
  */
 
 import React from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from "react-native-reanimated";
+import { Animated, Easing, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Svg, {
   Defs,
   Ellipse,
@@ -38,6 +30,7 @@ import Svg, {
 } from "react-native-svg";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useLoop } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useSvgId } from "./useSvgId";
 
@@ -64,6 +57,8 @@ export interface BreathingOrbProps {
   testID?: string;
 }
 
+const BREATH = Easing.inOut(Easing.ease);
+
 export function BreathingOrb({
   size = 160,
   tint = "cool",
@@ -76,38 +71,19 @@ export function BreathingOrb({
   const reduced = useReducedMotion();
   const shouldAnimate = pulsing && !reduced;
 
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-
-  React.useEffect(() => {
-    if (!shouldAnimate) {
-      scale.value = 1;
-      opacity.value = 1;
-      return;
-    }
-    // 6-second breath cycle (3s inhale → 3s exhale) matching prototype
-    scale.value = withRepeat(
-      withSequence(
-        withTiming(1.08, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
-      ),
-      -1,
-      false,
-    );
-    opacity.value = withRepeat(
-      withSequence(
-        withTiming(0.85, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
-      ),
-      -1,
-      false,
-    );
-  }, [shouldAnimate, scale, opacity]);
-
-  const animStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
+  // 6-second breath cycle (3s inhale → 3s exhale) matching prototype
+  const breath = useLoop(shouldAnimate, {
+    from: 0,
+    to: 1,
+    duration: 3000,
+    easing: BREATH,
+    andBack: true,
+    native: true,
+  });
+  const animStyle = {
+    transform: [{ scale: breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] }) }],
+    opacity: breath.interpolate({ inputRange: [0, 1], outputRange: [1, 0.85] }),
+  };
 
   const stops = tint === "warm"
     ? [

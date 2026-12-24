@@ -67,24 +67,21 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
         testID="not-found-ambient-orb"
       >
         <View
+          collapsable={false}
           style={
-            [
-              {
-                "bottom": 0,
-                "left": 0,
-                "position": "absolute",
-                "right": 0,
-                "top": 0,
-              },
-              {
-                "opacity": 1,
-                "transform": [
-                  {
-                    "scale": 1,
-                  },
-                ],
-              },
-            ]
+            {
+              "bottom": 0,
+              "left": 0,
+              "opacity": 1,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
+            }
           }
         >
           <RNSVGSvgView
@@ -314,24 +311,21 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
               testID="not-found-compass"
             >
               <View
+                collapsable={false}
                 style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "opacity": 1,
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "opacity": 1,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  }
                 }
               >
                 <RNSVGSvgView
@@ -549,21 +543,18 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
           testID="not-found-home-button"
         >
           <View
+            collapsable={false}
             style={
-              [
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "center",
-                },
-                {
-                  "transform": [
-                    {
-                      "scale": 1,
-                    },
-                  ],
-                },
-              ]
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              }
             }
           >
             <View
