@@ -183,6 +183,13 @@ describe("ProfileDashboardScreen", () => {
     );
   });
 
+  it("shows a few minutes of practice as minutes, not as 0.0 hours", () => {
+    const { getByTestId } = render(
+      <ProfileDashboardScreen {...makeProps()} mindfulHours={3 / 60} />,
+    );
+    expect(getByTestId("stat-mindful").props.accessibilityLabel).toBe("Mindful: 3min");
+  });
+
   // 13. Settings rows — account
   it("renders all account section rows", () => {
     const { getByTestId } = render(<ProfileDashboardScreen {...makeProps()} />);
