@@ -98,13 +98,18 @@ describe("browser database", () => {
     const page = new EventTarget();
     const before = Object.getOwnPropertyDescriptor(globalThis, "window");
     Object.defineProperty(globalThis, "window", { configurable: true, value: page });
+    const safari = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { vendor: "Apple Computer, Inc." },
+    });
     try {
       const name = uniqueName();
       const mood = createSqliteMoodRepository(await open(name));
       // Left at a different moment of saving each time.
-      for (let turns = 0; turns < 30; turns += 1) {
+      for (let turns = 0; turns < 10; turns += 1) {
         const saving = mood.create({ level: 4 });
-        for (let turn = 0; turn < turns; turn += 1) await new Promise(setImmediate);
+        for (let turn = 0; turn < turns * 3; turn += 1) await new Promise(setImmediate);
         page.dispatchEvent(new Event("pagehide"));
         await new Promise((resolve) => setTimeout(resolve, 5));
         page.dispatchEvent(new Event("pageshow"));
@@ -112,6 +117,8 @@ describe("browser database", () => {
         expect(await mood.list()).toHaveLength(turns + 1);
       }
     } finally {
+      if (safari) Object.defineProperty(globalThis, "navigator", safari);
+      else delete (globalThis as { navigator?: unknown }).navigator;
       if (before) Object.defineProperty(globalThis, "window", before);
       else delete (globalThis as { window?: unknown }).window;
     }

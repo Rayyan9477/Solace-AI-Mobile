@@ -86,22 +86,22 @@
 - [x] Export as a file; report an AI reply; both phone bundles are built in CI
 
 ### Task 10: Tests that would notice
-- [ ] Browser, with accounts: chat (reply, failure, retry, reload), confirm email, reset and change password, delete account, expired session, agreeing in the middle of a chat, back online
-- [ ] Safari and Firefox engines, phone emulation, two time zones
-- [ ] Update from each older database; a year of entries; fingerprint; phone reminders; export and erase; build guards
-- [ ] `servers.ts` is checked against the backend's own interface description
+- [x] Browser, with accounts: chat (reply, failure, retry, reload), confirm email, reset and change password, delete account, expired session, agreeing in the middle of a chat, back online
+- [x] Safari and Firefox engines, phone emulation, two time zones
+- [x] Update from each older database; a year of entries; fingerprint; phone reminders; export and erase; build guards
+- [x] `servers.ts` is checked against the backend's own interface description
 
 ### Task 11: Real use (layout, load, accessibility, wording)
-- [ ] Small and sideways phones (320x568, 844x390): tour text, breathing, mood faces at home and in the check-in, calendar, practice complete, crisis page (988 first), sticky footers, side rail
-- [ ] Saving says so, also to screen readers; chat replies are announced; focus goes somewhere sensible; one logical order of headings; arrow keys on the mood faces
-- [ ] Readable: disabled buttons, featured practice, thought-record steps, small labels; forced colours; the browser's larger text setting
-- [ ] Long words and long entries; the search field; home on wide screens
-- [ ] First visit on a slow connection: something useful with the crisis numbers at once, not a blank page for 14 seconds; files sent compressed
+- [x] Small and sideways phones (320x568, 844x390): tour text, breathing, mood faces at home and in the check-in, calendar, practice complete, crisis page (988 first), sticky footers, side rail
+- [x] Saving says so, also to screen readers; chat replies are announced; focus goes somewhere sensible; one logical order of headings; arrow keys on the mood faces
+- [x] Readable: disabled buttons, featured practice, thought-record steps, small labels; forced colours; the browser's larger text setting
+- [x] Long words and long entries; the search field; home on wide screens
+- [x] First visit on a slow connection: something useful with the crisis numbers at once, not a blank page for 14 seconds; files sent compressed
 - [x] The first-day result is no verdict: no large "0 out of 100" (the scoring itself stays with the clinician)
-- [ ] "Sign out" asks first; "1 words"; the same streak everywhere; dates in one form; blocked notifications say "inbox only"
+- [x] "Sign out" asks first; "1 words"; the same streak everywhere; dates in one form; blocked notifications say "inbox only"
 
 ### Task 12: Clean up
-- [ ] The 126 files nothing uses, and the 991 tests that only cover them; stale documents; local settings files
+- [x] The 128 files nothing uses, and the tests that only cover them; stale documents; local settings files. Kept: the page for paid plans, which is still to be connected
 
 ### Task 13: Final check
 - [ ] Everything at three widths, all builds, a run against the real backend, a fresh independent review, README and DEPLOY

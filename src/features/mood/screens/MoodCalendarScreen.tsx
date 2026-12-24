@@ -34,7 +34,7 @@ import {
 import { useMeasuredWidth } from "@/shared/components/primitives/useChart";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yState } from "@/shared/utils/a11y";
+import { SUBHEADING, a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -81,7 +81,8 @@ const MONTH_NAMES = [
   "July", "August", "September", "October", "November", "December",
 ] as const;
 
-const SMALLEST_CELL = 36;
+const SMALLEST_CELL = 26;
+const USUAL_CELL = 36;
 const LARGEST_CELL = 84;
 /** Around and between seven squares: the card's edge, then two on either side. */
 const GRID_MARGINS = 20 + 28;
@@ -189,7 +190,7 @@ function MiniHeader({ monthLabel, onBack, onChangeView }: MiniHeaderProps): Reac
 
       <Text
         testID="month-title"
-        accessibilityRole="header"
+        {...SUBHEADING}
         style={[
           styles.miniTitle,
           { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold },
@@ -290,7 +291,7 @@ export function MoodCalendarScreen({
 
   const twoColumns = useHasTwoColumns();
   const { width: gridWidth, onLayout } = useMeasuredWidth(
-    7 * SMALLEST_CELL + GRID_MARGINS,
+    7 * USUAL_CELL + GRID_MARGINS,
   );
   const cellSize = Math.min(
     LARGEST_CELL,

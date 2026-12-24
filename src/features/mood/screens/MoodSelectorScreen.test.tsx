@@ -8,7 +8,7 @@
  */
 
 import React from "react";
-import { render, fireEvent } from "@testing-library/react-native";
+import { render, fireEvent, within } from "@testing-library/react-native";
 import { MoodSelectorScreen } from "./MoodSelectorScreen";
 
 // ---------------------------------------------------------------------------
@@ -25,17 +25,9 @@ interface BreathingOrbMockProps {
   style?: object;
 }
 
-interface MoodFaceMockProps {
-  level?: number;
-  size?: number;
-  selected?: boolean;
-  interactive?: boolean;
-  accessibilityLabel?: string;
-}
-
 jest.mock("@/shared/components/primitives", () => {
   const React = require("react");
-  const { View, Text } = require("react-native");
+  const { View } = require("react-native");
 
   const BreathingOrbMock = (props: BreathingOrbMockProps) =>
     React.createElement(View, {
@@ -44,36 +36,9 @@ jest.mock("@/shared/components/primitives", () => {
       style: props.style,
     });
 
-  const MoodFaceMock = (props: MoodFaceMockProps) =>
-    React.createElement(
-      View,
-      {
-        accessible: true,
-        accessibilityLabel: props.accessibilityLabel ?? `Mood level ${props.level ?? 3}`,
-        accessibilityRole: props.interactive ? "button" : "image",
-        accessibilityState: props.interactive ? { selected: props.selected ?? false } : undefined,
-      },
-      React.createElement(Text, null, String(props.level ?? 3)),
-    );
-
-  const BracketLabelMock = ({ children, style }: { children: string; style?: object }) =>
-    React.createElement(Text, { style }, `[ ${children.toUpperCase()} ]`);
-
-  const MOOD_LEVELS = [1, 2, 3, 4, 5];
-  const MOOD_LABELS: Record<number, string> = {
-    1: "Struggling",
-    2: "Down",
-    3: "Neutral",
-    4: "Content",
-    5: "Overjoyed",
-  };
-
   return {
+    ...jest.requireActual("@/shared/components/primitives"),
     BreathingOrb: BreathingOrbMock,
-    MoodFace: MoodFaceMock,
-    BracketLabel: BracketLabelMock,
-    MOOD_LEVELS,
-    MOOD_LABELS,
   };
 });
 
@@ -133,15 +98,11 @@ describe("MoodSelectorScreen", () => {
 
   // 4. MoodFace big preview matches selected level
   it("big MoodFace hero area renders and contains the correct mood level", () => {
-    const { getByTestId, getAllByText } = render(
-      <MoodSelectorScreen {...defaultProps} />,
-    );
-    // The hero-mood-face wrapper is present
-    expect(getByTestId("hero-mood-face")).toBeTruthy();
-    // selectedMoodIndex=3 → level 4; MoodFace mock renders level as text
-    // Multiple "4" elements expected (hero + radio strip) — at least 1 must exist
-    const levelNodes = getAllByText("4");
-    expect(levelNodes.length).toBeGreaterThanOrEqual(1);
+    const { getByTestId } = render(<MoodSelectorScreen {...defaultProps} />);
+    // selectedMoodIndex=3 → level 4
+    expect(
+      within(getByTestId("hero-mood-face")).getByLabelText(/^Current mood: /).props.accessibilityLabel,
+    ).toBe("Current mood: Happy");
   });
 
   // 5. 5 mood radio circles render

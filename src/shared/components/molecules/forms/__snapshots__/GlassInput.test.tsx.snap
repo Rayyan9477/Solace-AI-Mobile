@@ -37,6 +37,7 @@ exports[`GlassInput matches snapshot 1`] = `
             "flex": 1,
             "fontFamily": "Inter_400Regular",
             "fontSize": 16,
+            "minWidth": 0,
             "paddingVertical": 14,
           },
           null,

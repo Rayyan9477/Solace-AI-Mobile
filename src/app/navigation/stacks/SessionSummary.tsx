@@ -10,7 +10,7 @@ import {
 import type { SessionFacts } from "../../../features/chat/session";
 import type { MoodLevel } from "../../../shared/components/primitives";
 import type { MindfulSessionType } from "../../../shared/data/types";
-import { keepStorage } from "../../../shared/platform/keepStorage";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import type { ChatStackParamList, RootStackParamList } from "../../../shared/types/navigation";
 import { formatDay } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
@@ -104,7 +104,7 @@ export function SessionSummaryRoute({
         const entry = id
           ? await moods.update(id, { level })
           : await moods.create({ level });
-        keepStorage();
+        confirmSaved();
         return entry.id;
       } catch (error) {
         setMood(before);
@@ -124,7 +124,7 @@ export function SessionSummaryRoute({
     check(note);
     try {
       await journal.create({ body: note.trim(), title: "After a conversation" });
-      keepStorage();
+      confirmSaved();
       setIsNoteSaved(true);
     } catch (error) {
       reportWriteFailure({

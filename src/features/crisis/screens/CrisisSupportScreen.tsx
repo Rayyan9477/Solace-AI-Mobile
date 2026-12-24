@@ -31,6 +31,7 @@ import {
   IconTile,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { useIsShortWindow } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -125,6 +126,8 @@ export function CrisisSupportScreen({
   style,
 }: CrisisSupportScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  // Sideways on a phone the numbers come before the words.
+  const isShort = useIsShortWindow();
 
   /**
    * Announce the crisis message the moment the surface opens.
@@ -199,8 +202,8 @@ export function CrisisSupportScreen({
         </View>
 
         {/* Center stack */}
-        <View style={styles.heroBlock}>
-          <BracketLabel variant="peach">You are not alone</BracketLabel>
+        <View style={[styles.heroBlock, isShort && styles.shortHero]}>
+          {isShort ? null : <BracketLabel variant="peach">You are not alone</BracketLabel>}
 
           {/*
             The alert region deliberately starts BELOW the kicker: a live region
@@ -224,7 +227,7 @@ export function CrisisSupportScreen({
                 },
               ]}
             >
-              {`${HEADLINE_LEAD}\n`}
+              {`${HEADLINE_LEAD}${isShort ? " " : "\n"}`}
               <Text
                 style={[
                   styles.headlineItalic,
@@ -238,17 +241,17 @@ export function CrisisSupportScreen({
               </Text>
             </Text>
 
-            <Text
+            {isShort ? null : <Text
               testID="crisis-subtitle"
               style={[styles.subtitle, { color: palette.warm[400] }]}
             >
               {SUBTITLE}
-            </Text>
+            </Text>}
           </View>
         </View>
 
         {/* Resource cards */}
-        <View style={styles.resources}>
+        <View style={[styles.resources, isShort && styles.shortResources]}>
           <TouchableOpacity
             testID="call-emergency-button"
             onPress={onCallEmergency}
@@ -872,6 +875,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingTop: 16,
   },
+  shortHero: { marginTop: -56, paddingHorizontal: 52 },
+  shortResources: { marginTop: 16 },
   startChatButton: {
     alignItems: "center",
     borderRadius: 14,

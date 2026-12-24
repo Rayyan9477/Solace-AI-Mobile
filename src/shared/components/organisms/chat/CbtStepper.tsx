@@ -88,7 +88,7 @@ function StepCircle({
     <AppIcon
       name="check"
       size={14}
-      color={palette.warm[50]}
+      color={palette.midnight[950]}
       accessibilityLabel={`Step ${index + 1} completed`}
     />
   ) : (
@@ -96,7 +96,7 @@ function StepCircle({
       style={[
         styles.stepNumber,
         {
-          color: isCurrent ? palette.warm[50] : palette.midnight[600],
+          color: isCurrent ? palette.warm[50] : palette.warm[400],
         },
       ]}
     >

@@ -63,7 +63,7 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -137,7 +137,7 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -211,7 +211,7 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -285,7 +285,7 @@ exports[`CbtStepper renders a stable snapshot at last step 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -497,7 +497,7 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -590,7 +590,7 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -668,7 +668,7 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#202A55",
+              "color": "#8B95A8",
             },
           ]
         }
@@ -738,7 +738,7 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#202A55",
+              "color": "#8B95A8",
             },
           ]
         }
@@ -808,7 +808,7 @@ exports[`CbtStepper renders a stable snapshot at step 0 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#202A55",
+              "color": "#8B95A8",
             },
           ]
         }
@@ -883,7 +883,7 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -957,7 +957,7 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
         style={
           [
             {
-              "color": "#F5F1EA",
+              "color": "#040818",
               "fontSize": 14,
             },
             undefined,
@@ -1164,7 +1164,7 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#202A55",
+              "color": "#8B95A8",
             },
           ]
         }
@@ -1234,7 +1234,7 @@ exports[`CbtStepper renders a stable snapshot at step 2 (middle) 1`] = `
               "textAlign": "center",
             },
             {
-              "color": "#202A55",
+              "color": "#8B95A8",
             },
           ]
         }

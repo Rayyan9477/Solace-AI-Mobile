@@ -241,13 +241,17 @@ function createPageGuard(): {
   let shown: Promise<void> = Promise.resolve();
   let show: (() => void) | null = null;
 
+  // Other browsers end a page properly, and let what it was saving finish.
+  const freezesPages =
+    typeof navigator !== "undefined" && /^Apple/.test(navigator.vendor ?? "");
+
   const leave = (): void => {
     if (!show) {
       shown = new Promise((resolve) => {
         show = resolve;
       });
     }
-    for (const transaction of open) {
+    for (const transaction of freezesPages ? open : []) {
       try {
         // Not `commit()`, even when nothing is missing any more: measured in
         // WebKit, that one still blocks others now and then.

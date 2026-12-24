@@ -166,7 +166,7 @@ export function MindfulnessLibraryScreen({
             <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
           </TouchableOpacity>
           <View style={styles.headerText}>
-            <BracketLabel variant="muted">Mindfulness</BracketLabel>
+            <BracketLabel variant="muted">Mindful</BracketLabel>
             <Text
               accessibilityRole="header"
               style={[
@@ -244,14 +244,14 @@ export function MindfulnessLibraryScreen({
                 styles.featuredChip,
                 {
                   backgroundColor: `${palette.warm[50]}${palette.alpha[20]}`,
-                  borderColor: `${palette.warm[50]}${palette.alpha[20]}`,
+                  borderColor: `${palette.midnight[950]}${palette.alpha[20]}`,
                 },
               ]}
             >
               <Text
                 style={[
                   styles.featuredChipText,
-                  { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
+                  { color: palette.midnight[950], fontFamily: typography.fontFamily.sansMedium },
                 ]}
               >
                 {featured.category}
@@ -263,7 +263,7 @@ export function MindfulnessLibraryScreen({
             <Text
               style={[
                 styles.featuredTitle,
-                { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
+                { color: palette.midnight[950], fontFamily: typography.fontFamily.displayRegular },
               ]}
             >
               {featured.title}
@@ -272,7 +272,7 @@ export function MindfulnessLibraryScreen({
               style={[
                 styles.featuredItalic,
                 {
-                  color: palette.warm[50],
+                  color: palette.midnight[950],
                   fontFamily: typography.fontFamily.displayItalic,
                 },
               ]}

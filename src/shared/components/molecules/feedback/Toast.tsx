@@ -190,7 +190,7 @@ export function Toast({
       {/* Message */}
       <Text
         style={[styles.message, { color: colors.text }]}
-        numberOfLines={2}
+        numberOfLines={4}
       >
         {message}
       </Text>

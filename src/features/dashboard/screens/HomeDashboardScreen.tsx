@@ -26,16 +26,14 @@ import {
 import {
   BracketLabel,
   GlassCard,
-  MOOD_LABELS,
-  MoodFace,
+  MoodPicker,
   IconTile,
-  MOOD_LEVELS,
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yState } from "@/shared/utils/a11y";
+import { SUBHEADING } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -202,7 +200,7 @@ export function HomeDashboardScreen({
         <View style={styles.practiceHeader}>
           <Text
             testID="practice-heading"
-            accessibilityRole="header"
+            {...SUBHEADING}
             style={[
               styles.practiceTitle,
               {
@@ -235,11 +233,12 @@ export function HomeDashboardScreen({
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.practiceScroll}
+          contentContainerStyle={twoColumns ? styles.practiceRow : styles.practiceScroll}
           testID="practice-scroll"
         >
-          {articles.map((article) => (
+          {(twoColumns ? articles.slice(0, 3) : articles).map((article) => (
             <ArticleCardV2
+              style={twoColumns && styles.practiceCard}
               key={article.id}
               testID={`article-card-${article.id}`}
               title={article.title}
@@ -344,37 +343,13 @@ export function HomeDashboardScreen({
             How are you right now?
           </Text>
 
-          <View
+          <MoodPicker
             testID="mood-selector"
-            accessibilityRole="radiogroup"
+            value={todayMood}
+            onChange={onMoodChange}
+            size={48}
             accessibilityLabel="Current mood"
-            style={styles.moodRow}
-          >
-            {MOOD_LEVELS.map((level) => {
-              const isSelected = todayMood === level;
-              return (
-                <TouchableOpacity
-                  key={level}
-                  testID={`mood-face-${level}`}
-                  onPress={() => onMoodChange(level)}
-                  accessibilityRole="radio"
-                  accessibilityLabel={MOOD_LABELS[level]}
-                  {...a11yState({ checked: isSelected }, "radio")}
-                  style={[
-                    styles.moodTouchable,
-                    { borderColor: isSelected ? palette.aurora[300] : palette.midnight[950] },
-                  ]}
-                >
-                  <MoodFace
-                    level={level}
-                    size={48}
-                    selected={isSelected}
-                    interactive
-                  />
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+          />
         </GlassCard>
 
         {shortcuts.length > 0 ? (
@@ -424,12 +399,11 @@ export function HomeDashboardScreen({
           >
             <GlassCard style={styles.statsTile}>
               <View style={styles.statsTileHeader}>
-                <BracketLabel variant="muted">Check-up</BracketLabel>
+                <BracketLabel variant="muted">Check</BracketLabel>
                 <AppIcon name="arrow-right" size={14} color={palette.sage[300]} />
               </View>
               <Text
                 testID="checked-on"
-                numberOfLines={1}
                 style={[
                   styles.checkedOn,
                   { color: palette.warm[50], fontFamily: typography.fontFamily.display },
@@ -526,7 +500,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44,
   },
-  checkedOn: { fontSize: 24, lineHeight: 36 },
+  checkedOn: { fontSize: 22, lineHeight: 28 },
   checkinCard: {
     marginTop: 20,
     padding: 20,
@@ -559,20 +533,6 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   mainColumn: { flex: 1, minWidth: 0 },
-  moodRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  moodTouchable: {
-    alignItems: "center",
-    borderRadius: 32,
-    borderWidth: 2,
-    justifyContent: "center",
-    minHeight: 44,
-    minWidth: 44,
-    padding: 2,
-  },
   notifDot: {
     borderRadius: 5,
     height: 8,
@@ -581,6 +541,8 @@ const styles = StyleSheet.create({
     top: 9,
     width: 8,
   },
+  // On a wide window three of them share the room, instead of being cut off.
+  practiceCard: { flex: 1, marginRight: 0, width: "auto" },
   practiceHeader: {
     alignItems: "center",
     flexDirection: "row",
@@ -588,6 +550,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     marginTop: 24,
   },
+  practiceRow: { flexDirection: "row", gap: 12, width: "100%" },
   practiceScroll: {
     paddingRight: 8,
   },

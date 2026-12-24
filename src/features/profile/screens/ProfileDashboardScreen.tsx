@@ -394,6 +394,7 @@ function StatTile({
       accessibilityRole="text"
       accessibilityLabel={`${label}: ${value}${unit}`}
     >
+      <View style={styles.statInner}>
       <AppIcon name={iconName} size={14} color={iconColor} />
       <Text style={[styles.statValue, { color: palette.warm[50] }]}>
         {value}
@@ -403,7 +404,8 @@ function StatTile({
           </Text>
         ) : null}
       </Text>
-      <BracketLabel variant="muted">{label}</BracketLabel>
+      <Text style={[styles.statLabel, { color: palette.warm[400] }]}>{label}</Text>
+      </View>
     </GlassCard>
   );
 }
@@ -454,6 +456,7 @@ const styles = StyleSheet.create({
     fontSize: 26,
     lineHeight: 30,
     marginTop: 16,
+    maxWidth: "100%",
     textAlign: "center",
   },
   premiumChip: {
@@ -494,13 +497,10 @@ const styles = StyleSheet.create({
   signOutTouch: {
     marginTop: 16,
   },
-  statTile: {
-    alignItems: "center",
-    flex: 1,
-    gap: 6,
-    paddingHorizontal: 4,
-    paddingVertical: 14,
-  },
+  // The card lays out its own content, so the centring is inside.
+  statInner: { alignItems: "center", gap: 6 },
+  statLabel: { fontFamily: "Inter_400Regular", fontSize: 12 },
+  statTile: { flex: 1, paddingHorizontal: 4, paddingVertical: 14 },
   statUnit: {
     fontFamily: "FiraCode_400Regular",
     fontSize: 11,

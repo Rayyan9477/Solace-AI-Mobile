@@ -12,6 +12,8 @@ import { useWindowDimensions } from "react-native";
 export const WIDE_WINDOW = 840;
 /** From here on a screen has room for two columns. */
 export const TWO_COLUMNS = 760;
+/** Below this a dialog has no use for a margin. */
+export const SHORT_WINDOW = 520;
 export const RAIL_WIDTH = 88;
 
 const WidthContext = React.createContext<number | null>(null);
@@ -35,6 +37,11 @@ export function useLayoutWidth(): number {
 /** Whether the window itself is wide enough for the desktop layout. */
 export function useIsWideWindow(): boolean {
   return useWindowDimensions().width >= WIDE_WINDOW;
+}
+
+/** A phone held sideways: every line of height counts. */
+export function useIsShortWindow(): boolean {
+  return useWindowDimensions().height < SHORT_WINDOW;
 }
 
 /** Whether the current screen has room for two columns. */

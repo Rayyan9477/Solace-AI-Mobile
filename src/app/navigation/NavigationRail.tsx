@@ -5,7 +5,7 @@ import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import type { NavigationProp } from "@react-navigation/native";
 
 import { AppIcon } from "../../shared/components/atoms/display/AppIcon";
-import { RAIL_WIDTH } from "../../shared/layout/layout";
+import { RAIL_WIDTH, useIsShortWindow } from "../../shared/layout/layout";
 import { useTheme } from "../../shared/theme/useTheme";
 import type { RootStackParamList } from "../../shared/types/navigation";
 
@@ -27,6 +27,8 @@ function RailItem({
   onPress,
 }: RailItemProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  // Sideways on a phone, all of it has to fit without its words.
+  const isShort = useIsShortWindow();
   const color = selected
     ? palette.midnight[950]
     : tone === "support"
@@ -39,14 +41,14 @@ function RailItem({
       accessibilityRole="link"
       accessibilityLabel={label}
       aria-current={selected ? "page" : undefined}
-      style={styles.item}
+      style={[styles.item, isShort && styles.shortItem]}
     >
       <View
         style={[styles.icon, selected && { backgroundColor: palette.aurora[300] }]}
       >
         <AppIcon name={iconName} size={22} color={color} />
       </View>
-      <Text
+      {isShort ? null : <Text
         style={[
           styles.label,
           {
@@ -56,7 +58,7 @@ function RailItem({
         ]}
       >
         {label}
-      </Text>
+      </Text>}
     </TouchableOpacity>
   );
 }
@@ -74,6 +76,7 @@ export function NavigationRail({
   navigation,
 }: BottomTabBarProps): React.ReactElement {
   const { palette } = useTheme();
+  const isShort = useIsShortWindow();
   const root = navigation.getParent<NavigationProp<RootStackParamList>>();
 
   return (
@@ -83,11 +86,12 @@ export function NavigationRail({
       testID="navigation-rail"
       style={[
         styles.rail,
+        isShort && styles.shortRail,
         { backgroundColor: palette.midnight[900], borderColor: palette.midnight[700] },
       ]}
     >
       <ScrollView
-        contentContainerStyle={styles.items}
+        contentContainerStyle={[styles.items, isShort && styles.shortItems]}
         showsVerticalScrollIndicator={false}
       >
         {state.routes.map((route, index) => {
@@ -113,7 +117,9 @@ export function NavigationRail({
             />
           );
         })}
-        <View style={[styles.divider, { backgroundColor: palette.midnight[700] }]} />
+        {isShort ? null : (
+          <View style={[styles.divider, { backgroundColor: palette.midnight[700] }]} />
+        )}
         <RailItem
           id="sleep"
           label="Sleep"
@@ -169,4 +175,7 @@ const styles = StyleSheet.create({
     top: 0,
     width: RAIL_WIDTH,
   },
+  shortItem: { gap: 0, minHeight: 41 },
+  shortItems: { gap: 0, paddingBottom: 0 },
+  shortRail: { paddingVertical: 2 },
 });

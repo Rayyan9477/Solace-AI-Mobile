@@ -39,7 +39,7 @@ import type {
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
-import { keepStorage } from "../../../shared/platform/keepStorage";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
@@ -170,7 +170,7 @@ function TextJournalComposerScreenAdapter({
             title: title.trim() || undefined,
           });
         }
-        keepStorage();
+        confirmSaved();
         leave();
       } catch (error) {
         isSaving.current = false;

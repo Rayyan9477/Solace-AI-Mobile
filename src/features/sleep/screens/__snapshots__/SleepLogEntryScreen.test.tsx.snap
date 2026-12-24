@@ -711,7 +711,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ LOG SLEEP ]
+            [ LOG SLEEP ]
           </Text>
           <View
             accessibilityHint="Dismisses the sleep log entry form"
@@ -924,7 +924,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 ]
               }
             >
-              [ BEDTIME ]
+              [ BEDTIME ]
             </Text>
             <Text
               style={
@@ -1010,7 +1010,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                 ]
               }
             >
-              [ WOKE UP ]
+              [ WOKE UP ]
             </Text>
             <Text
               style={
@@ -1069,7 +1069,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ QUALITY ]
+            [ QUALITY ]
           </Text>
           <Text
             accessibilityRole="text"
@@ -1523,7 +1523,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ HOW DO YOU FEEL? ]
+            [ HOW DO YOU FEEL? ]
           </Text>
           <View
             style={
@@ -2106,6 +2106,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
             {
               "minHeight": 44,
             },
+            false,
           ]
         }
         testID="save-button"
@@ -2129,7 +2130,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -2139,6 +2140,7 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
                   "textAlign": "center",
                 },
                 undefined,
+                false,
               ]
             }
           >

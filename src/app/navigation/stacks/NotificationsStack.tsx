@@ -42,6 +42,7 @@ import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { openReminder, useUnreadCount } from "../../ReminderRunner";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { closeFlow } from "../closeFlow";
 import { useStoredData } from "../useStoredData";
 
@@ -174,6 +175,7 @@ function RemindersRoute({ navigation }: Props<"Reminders">): React.ReactElement 
     setChanged(next);
     try {
       await settings.set({ key: REMINDERS_KEY, value: JSON.stringify(next) });
+      confirmSaved();
     } catch (error) {
       setChanged(reminders);
       reportWriteFailure({

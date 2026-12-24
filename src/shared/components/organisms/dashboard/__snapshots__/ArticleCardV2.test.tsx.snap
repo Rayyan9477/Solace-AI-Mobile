@@ -94,7 +94,7 @@ exports[`ArticleCardV2 renders snapshot 1`] = `
         ]
       }
     >
-      [ MINDFULNESS ]
+      [ MINDFULNESS ]
     </Text>
     <Text
       numberOfLines={2}

@@ -43,3 +43,12 @@ export function a11yValue(value: AccessibilityValue | undefined): object {
     "aria-valuetext": value?.text,
   };
 }
+
+/**
+ * The heading of a part of a page. The page's own heading has the first level,
+ * which is what `accessibilityRole="header"` alone gives in a browser.
+ */
+export const SUBHEADING = {
+  accessibilityRole: "header",
+  "aria-level": 2,
+} as { readonly accessibilityRole: "header" };

@@ -347,7 +347,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
             ]
           }
         >
-          [ STEP 3 OF 12 ]
+          [ STEP 3 OF 12 ]
         </Text>
         <Text
           accessibilityRole="header"
@@ -1265,7 +1265,6 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 44,
-              "opacity": 0.6,
               "paddingHorizontal": 16,
               "width": "100%",
             },
@@ -1274,6 +1273,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
               "backgroundColor": "#161D3D",
               "borderRadius": 28,
               "minHeight": 56,
+            },
+            {
+              "backgroundColor": "#161D3D",
             },
           ]
         }
@@ -1298,7 +1300,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -1309,6 +1311,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                 },
                 {
                   "color": "#040818",
+                },
+                {
+                  "color": "#C7BEA9",
                 },
               ]
             }

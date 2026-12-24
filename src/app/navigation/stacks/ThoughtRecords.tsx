@@ -15,7 +15,7 @@ import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { ThoughtRecordContent } from "../../../shared/data/repositories/ThoughtRecordRepository";
 import { useTheme } from "../../../shared/theme/useTheme";
 import type { ChatStackParamList } from "../../../shared/types/navigation";
-import { keepStorage } from "../../../shared/platform/keepStorage";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { formatDay } from "../../../shared/utils/dates";
@@ -160,7 +160,7 @@ export function ThoughtRecordRoute({
     isSaving.current = true;
     try {
       await thoughts.save(draft, recordId);
-      keepStorage();
+      confirmSaved();
       finish();
     } catch (error) {
       isSaving.current = false;

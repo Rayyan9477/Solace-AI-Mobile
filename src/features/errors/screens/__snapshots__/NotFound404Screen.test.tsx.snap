@@ -434,7 +434,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
               ]
             }
           >
-            [ THIS PAGE DOESN'T EXIST ]
+            [ THIS PAGE DOESN'T EXIST ]
           </Text>
         </View>
         <Text
@@ -543,6 +543,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                 "maxWidth": 320,
                 "width": "100%",
               },
+              false,
             ]
           }
           testID="not-found-home-button"
@@ -575,7 +576,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
               <Text />
             </View>
             <Text
-              numberOfLines={1}
+              numberOfLines={2}
               style={
                 [
                   {
@@ -587,6 +588,7 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                   {
                     "color": "#040818",
                   },
+                  false,
                 ]
               }
             >

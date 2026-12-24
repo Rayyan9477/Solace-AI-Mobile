@@ -17,6 +17,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from "react-native";
 
 import { Button } from "@/shared/components/atoms/buttons/Button";
@@ -29,12 +30,12 @@ import {
   BreathingOrb,
   MoodFace,
   MOOD_LABELS,
-  MOOD_LEVELS,
+  MoodPicker,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { useIsShortWindow } from "@/shared/layout/layout";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -107,6 +108,9 @@ export function MoodSelectorScreen({
   onClose,
 }: MoodSelectorScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const isShort = useIsShortWindow();
+  // On a small phone the faces to choose from come before a large one to look at.
+  const heroSize = useWindowDimensions().height < 700 ? 84 : 130;
   const reducedMotion = useReducedMotion();
 
   // Convert 0-based index to 1-based MoodLevel (clamp to valid range)
@@ -211,9 +215,10 @@ export function MoodSelectorScreen({
         </Text>
 
         {/* Hero face + orb halo */}
-        <View style={styles.heroArea}>
+        {isShort ? null : (
+        <View style={[styles.heroArea, { height: heroSize + 90 }]}>
           <BreathingOrb
-            size={200}
+            size={heroSize + 70}
             tint="cool"
             pulsing={!reducedMotion}
             style={styles.heroOrb}
@@ -221,11 +226,12 @@ export function MoodSelectorScreen({
           <View testID="hero-mood-face" style={styles.heroFace}>
             <MoodFace
               level={moodLevel}
-              size={130}
+              size={heroSize}
               accessibilityLabel={`Current mood: ${moodDisplayLabel}`}
             />
           </View>
         </View>
+        )}
 
         <Text
           testID="mood-display-label"
@@ -242,39 +248,15 @@ export function MoodSelectorScreen({
         </Text>
 
         {/* 5-level radio strip */}
-        <View
+        <MoodPicker
           testID="mood-intensity-radiogroup"
-          style={styles.radioStrip}
-          accessibilityRole="radiogroup"
+          faceTestID="mood-radio"
+          value={moodLevel}
+          onChange={(level) => onMoodChange(level - 1)}
+          size={56}
           accessibilityLabel="Mood intensity"
-        >
-          {MOOD_LEVELS.map((level) => {
-            const idx = level - 1; // 1-based → 0-based
-            const isSelected = level === moodLevel;
-            return (
-              <TouchableOpacity
-                key={level}
-                testID={`mood-radio-${level}`}
-                onPress={() => onMoodChange(idx)}
-                accessibilityRole="radio"
-                accessibilityLabel={MOOD_LABELS[level]}
-                {...a11yState({ checked: isSelected }, "radio")}
-                style={[
-                  styles.radioButton,
-                  { borderColor: isSelected ? palette.aurora[300] : "rgba(0,0,0,0)" },
-                ]}
-              >
-                <MoodFace
-                  level={level}
-                  size={56}
-                  selected={isSelected}
-                  interactive
-                  accessibilityLabel={MOOD_LABELS[level]}
-                />
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+          style={styles.radioStrip}
+        />
 
         {/* Influence chips */}
         <View style={styles.influencesSection}>
@@ -438,23 +420,7 @@ const styles = StyleSheet.create({
     right: 0,
     top: 80,
   },
-  radioButton: {
-    alignItems: "center",
-    borderColor: "rgba(0,0,0,0)",
-    borderRadius: 32,
-    borderWidth: 2,
-    justifyContent: "center",
-    minHeight: 44,
-    minWidth: 44,
-    padding: 2,
-  },
-  radioStrip: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 28,
-    paddingHorizontal: 24,
-  },
+  radioStrip: { marginBottom: 28, marginHorizontal: 24 },
   scroll: {
     paddingBottom: 8,
     paddingTop: 8,

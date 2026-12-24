@@ -266,9 +266,9 @@ test("a reply arrives, and the conversation is there after a reload", async ({
   await signedIn(context, page, servers);
   await startChat(page);
   await say(page, "Work was long today");
-  await expect(page.getByText("I hear you: Work was long today")).toBeVisible();
+  await expect(page.getByText("I hear you: Work was long today", { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByText("I hear you: Work was long today")).toBeVisible();
+  await expect(page.getByText("I hear you: Work was long today", { exact: true })).toBeVisible();
   await expect(app.$("message-list").getByText("Work was long today", { exact: true })).toBeVisible();
 });
 
@@ -283,7 +283,7 @@ test("a message that did not go through can be sent again", async ({
   await expect(app.$("send-failure")).toContainText("your message didn't send");
   servers.answerChat = () => undefined;
   await app.$("send-failure-retry").click();
-  await expect(page.getByText("I hear you: Are you there?")).toBeVisible();
+  await expect(page.getByText("I hear you: Are you there?", { exact: true })).toBeVisible();
   await expect(app.$("send-failure")).toBeHidden();
   expect(servers.conversations[0]!.messages).toHaveLength(2);
 });
@@ -297,7 +297,7 @@ test("when only the answer got lost, sending again does not send twice", async (
   servers.losesReply = true;
   await say(page, "Did you get this?");
   await app.$("send-failure-retry").click();
-  await expect(page.getByText("I hear you: Did you get this?")).toBeVisible();
+  await expect(page.getByText("I hear you: Did you get this?", { exact: true })).toBeVisible();
   expect(servers.count("POST /orchestrator/chat")).toBe(1);
 });
 
@@ -315,7 +315,7 @@ test("without a connection a message waits, and goes once it is back", async ({
   await context.setOffline(false);
   await expect(app.$("offline-notice")).toBeHidden();
   await app.$("send-failure-retry").click();
-  await expect(page.getByText("I hear you: Still with me?")).toBeVisible();
+  await expect(page.getByText("I hear you: Still with me?", { exact: true })).toBeVisible();
 });
 
 test("new agreements are asked for over the conversation, and nothing typed is lost", async ({
@@ -334,7 +334,7 @@ test("new agreements are asked for over the conversation, and nothing typed is l
   expect(servers.accounts.get("ann@example.com")!.consents.length).toBeGreaterThan(before);
   await expect(app.$("message-list").getByText("Can we talk about sleep?")).toBeVisible();
   await app.$("send-failure-retry").click();
-  await expect(page.getByText("I hear you: Can we talk about sleep?")).toBeVisible();
+  await expect(page.getByText("I hear you: Can we talk about sleep?", { exact: true })).toBeVisible();
 });
 
 test("the link in the email confirms the address, once", async ({ app, page, servers }) => {

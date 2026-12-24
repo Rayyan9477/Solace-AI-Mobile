@@ -70,7 +70,7 @@ exports[`2. matches snapshot 1`] = `
               ]
             }
           >
-            [ TUESDAY · APRIL 9 ]
+            [ TUESDAY · APRIL 9 ]
           </Text>
           <View
             accessibilityLabel="Notifications"
@@ -317,12 +317,16 @@ exports[`2. matches snapshot 1`] = `
                 <View
                   accessibilityLabel="Current mood"
                   accessibilityRole="radiogroup"
+                  onLayout={[Function]}
                   style={
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                    }
+                    [
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                      },
+                      undefined,
+                    ]
                   }
                   testID="mood-selector"
                 >
@@ -349,6 +353,12 @@ exports[`2. matches snapshot 1`] = `
                     accessible={true}
                     collapsable={false}
                     focusable={true}
+                    hitSlop={
+                      {
+                        "bottom": 6,
+                        "top": 6,
+                      }
+                    }
                     onClick={[Function]}
                     onResponderGrant={[Function]}
                     onResponderMove={[Function]}
@@ -358,13 +368,9 @@ exports[`2. matches snapshot 1`] = `
                     onStartShouldSetResponder={[Function]}
                     style={
                       {
-                        "alignItems": "center",
-                        "borderColor": "#040818",
-                        "borderRadius": 32,
+                        "borderColor": "transparent",
+                        "borderRadius": 999,
                         "borderWidth": 2,
-                        "justifyContent": "center",
-                        "minHeight": 44,
-                        "minWidth": 44,
                         "opacity": 1,
                         "padding": 2,
                       }
@@ -620,6 +626,12 @@ exports[`2. matches snapshot 1`] = `
                     accessible={true}
                     collapsable={false}
                     focusable={true}
+                    hitSlop={
+                      {
+                        "bottom": 6,
+                        "top": 6,
+                      }
+                    }
                     onClick={[Function]}
                     onResponderGrant={[Function]}
                     onResponderMove={[Function]}
@@ -629,13 +641,9 @@ exports[`2. matches snapshot 1`] = `
                     onStartShouldSetResponder={[Function]}
                     style={
                       {
-                        "alignItems": "center",
-                        "borderColor": "#040818",
-                        "borderRadius": 32,
+                        "borderColor": "transparent",
+                        "borderRadius": 999,
                         "borderWidth": 2,
-                        "justifyContent": "center",
-                        "minHeight": 44,
-                        "minWidth": 44,
                         "opacity": 1,
                         "padding": 2,
                       }
@@ -861,6 +869,12 @@ exports[`2. matches snapshot 1`] = `
                     accessible={true}
                     collapsable={false}
                     focusable={true}
+                    hitSlop={
+                      {
+                        "bottom": 6,
+                        "top": 6,
+                      }
+                    }
                     onClick={[Function]}
                     onResponderGrant={[Function]}
                     onResponderMove={[Function]}
@@ -870,13 +884,9 @@ exports[`2. matches snapshot 1`] = `
                     onStartShouldSetResponder={[Function]}
                     style={
                       {
-                        "alignItems": "center",
-                        "borderColor": "#040818",
-                        "borderRadius": 32,
+                        "borderColor": "transparent",
+                        "borderRadius": 999,
                         "borderWidth": 2,
-                        "justifyContent": "center",
-                        "minHeight": 44,
-                        "minWidth": 44,
                         "opacity": 1,
                         "padding": 2,
                       }
@@ -1101,6 +1111,12 @@ exports[`2. matches snapshot 1`] = `
                     accessible={true}
                     collapsable={false}
                     focusable={true}
+                    hitSlop={
+                      {
+                        "bottom": 6,
+                        "top": 6,
+                      }
+                    }
                     onClick={[Function]}
                     onResponderGrant={[Function]}
                     onResponderMove={[Function]}
@@ -1110,13 +1126,9 @@ exports[`2. matches snapshot 1`] = `
                     onStartShouldSetResponder={[Function]}
                     style={
                       {
-                        "alignItems": "center",
-                        "borderColor": "#040818",
-                        "borderRadius": 32,
+                        "borderColor": "transparent",
+                        "borderRadius": 999,
                         "borderWidth": 2,
-                        "justifyContent": "center",
-                        "minHeight": 44,
-                        "minWidth": 44,
                         "opacity": 1,
                         "padding": 2,
                       }
@@ -1334,6 +1346,12 @@ exports[`2. matches snapshot 1`] = `
                     accessible={true}
                     collapsable={false}
                     focusable={true}
+                    hitSlop={
+                      {
+                        "bottom": 6,
+                        "top": 6,
+                      }
+                    }
                     onClick={[Function]}
                     onResponderGrant={[Function]}
                     onResponderMove={[Function]}
@@ -1343,13 +1361,9 @@ exports[`2. matches snapshot 1`] = `
                     onStartShouldSetResponder={[Function]}
                     style={
                       {
-                        "alignItems": "center",
-                        "borderColor": "#040818",
-                        "borderRadius": 32,
+                        "borderColor": "transparent",
+                        "borderRadius": 999,
                         "borderWidth": 2,
-                        "justifyContent": "center",
-                        "minHeight": 44,
-                        "minWidth": 44,
                         "opacity": 1,
                         "padding": 2,
                       }
@@ -1708,7 +1722,7 @@ exports[`2. matches snapshot 1`] = `
                       }
                     >
                       <Text
-                        accessibilityLabel="Check-up"
+                        accessibilityLabel="Check"
                         accessibilityRole="text"
                         style={
                           [
@@ -1725,7 +1739,7 @@ exports[`2. matches snapshot 1`] = `
                           ]
                         }
                       >
-                        [ CHECK-UP ]
+                        [ CHECK ]
                       </Text>
                       <Text
                         accessibilityElementsHidden={true}
@@ -1754,12 +1768,11 @@ exports[`2. matches snapshot 1`] = `
                       </Text>
                     </View>
                     <Text
-                      numberOfLines={1}
                       style={
                         [
                           {
-                            "fontSize": 24,
-                            "lineHeight": 36,
+                            "fontSize": 22,
+                            "lineHeight": 28,
                           },
                           {
                             "color": "#F5F1EA",
@@ -1904,7 +1917,7 @@ exports[`2. matches snapshot 1`] = `
                         ]
                       }
                     >
-                      [ STREAK ]
+                      [ STREAK ]
                     </Text>
                     <Text
                       accessibilityElementsHidden={false}
@@ -1983,6 +1996,7 @@ exports[`2. matches snapshot 1`] = `
         >
           <Text
             accessibilityRole="header"
+            aria-level={2}
             style={
               [
                 {
@@ -2159,7 +2173,7 @@ exports[`2. matches snapshot 1`] = `
                     ]
                   }
                 >
-                  [ BREATHING ]
+                  [ BREATHING ]
                 </Text>
                 <Text
                   numberOfLines={2}
@@ -2346,7 +2360,7 @@ exports[`2. matches snapshot 1`] = `
                     ]
                   }
                 >
-                  [ MEDITATION ]
+                  [ MEDITATION ]
                 </Text>
                 <Text
                   numberOfLines={2}
@@ -2533,7 +2547,7 @@ exports[`2. matches snapshot 1`] = `
                     ]
                   }
                 >
-                  [ MEDITATION ]
+                  [ MEDITATION ]
                 </Text>
                 <Text
                   numberOfLines={2}

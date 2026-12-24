@@ -30,6 +30,8 @@ export interface BracketLabelProps {
    * are a visual affordance, not content). Defaults to true.
    */
   announceAsLabel?: boolean;
+  /** Where nothing larger says what the page is. */
+  isHeading?: boolean;
 }
 
 export function BracketLabel({
@@ -37,15 +39,17 @@ export function BracketLabel({
   variant = "muted",
   style,
   announceAsLabel = true,
+  isHeading = false,
 }: BracketLabelProps): React.ReactElement {
   const { palette, typography } = useTheme();
 
   const color = COLOR_FOR_VARIANT[variant](palette);
-  const text = `[ ${children.toUpperCase()} ]`;
+  // Spaces that do not break: no bracket ends up alone on a line.
+  const text = `[\u00a0${children.toUpperCase()}\u00a0]`;
 
   return (
     <Text
-      accessibilityRole="text"
+      accessibilityRole={isHeading ? "header" : "text"}
       accessibilityLabel={announceAsLabel ? children : undefined}
       style={[
         styles.base,

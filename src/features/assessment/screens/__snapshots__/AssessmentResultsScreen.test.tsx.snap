@@ -113,7 +113,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
             ]
           }
         >
-          [ TODAY ]
+          [ TODAY ]
         </Text>
         <Text
           accessibilityRole="text"
@@ -1228,6 +1228,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
             },
             {},
             undefined,
+            false,
           ]
         }
         testID="continue-button"
@@ -1251,7 +1252,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -1261,6 +1262,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                   "textAlign": "center",
                 },
                 undefined,
+                false,
               ]
             }
           >

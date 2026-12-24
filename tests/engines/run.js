@@ -86,8 +86,12 @@ class Browser {
     return value;
   }
 
-  go = (address) => this.call("POST", "/url", { url: SITE + address });
-  run = (script, ...args) => this.call("POST", "/execute/sync", { args, script });
+  go(address) {
+    return this.call("POST", "/url", { url: SITE + address });
+  }
+  run(script, ...args) {
+    return this.call("POST", "/execute/sync", { args, script });
+  }
 
   /** Pages underneath stay in the document, so only what shows counts. */
   find(selector) {
@@ -101,9 +105,13 @@ class Browser {
     );
   }
 
-  $ = (testId) => this.find(`[data-testid="${testId}"]`);
+  $(testId) {
+    return this.find(`[data-testid="${testId}"]`);
+  }
 
-  click = (testId) => this.press(`[data-testid="${testId}"]`);
+  click(testId) {
+    return this.press(`[data-testid="${testId}"]`);
+  }
 
   async press(selector) {
     // It may move until the page has arrived.
@@ -119,15 +127,19 @@ class Browser {
     await this.call("POST", `/element/${id}/value`, { text });
   }
 
-  sees = (text) =>
-    until(`does not say: ${text}`, () =>
+  sees(text) {
+    return until(`does not say: ${text}`, () =>
       this.run("return document.body.innerText.includes(arguments[0])", text),
     );
+  }
 
-  at = (address) =>
-    until(`not at ${address}`, () => this.run("return location.pathname === arguments[0]", address));
+  at(address) {
+    return until(`not at ${address}`, () => this.run("return location.pathname === arguments[0]", address));
+  }
 
-  close = () => this.call("DELETE", "");
+  close() {
+    return this.call("DELETE", "");
+  }
 }
 
 const STEPS = {
@@ -212,7 +224,7 @@ const STEPS = {
     await until("no saved copy", () =>
       page.call("POST", "/execute/async", {
         args: [],
-        script: "const done = arguments[0]; caches.keys().then((names) => done(names.length > 0), () => done(false))",
+        script: "const done = arguments[0]; navigator.serviceWorker.getRegistration().then((found) => done(Boolean(found?.active)), () => done(false))",
       }),
     );
     server.kill();

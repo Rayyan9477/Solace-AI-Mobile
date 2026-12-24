@@ -28,7 +28,8 @@
         flex: 1;
         height: 100%;
       }
-      noscript {
+      noscript,
+      #start {
         color: #f5efe4;
         display: block;
         font-family: sans-serif;
@@ -37,7 +38,12 @@
         max-width: 32rem;
         padding: 3rem 1.5rem;
       }
-      noscript a {
+      #start {
+        inset: 0;
+        position: absolute;
+      }
+      noscript a,
+      #start a {
         color: #f7a072;
       }
     </style>
@@ -51,6 +57,16 @@
         <a href="https://findahelpline.com">find a helpline in your country</a>.
       </p>
     </noscript>
+    <!-- There at once, also while the rest takes long to arrive. App.tsx takes it away. -->
+    <div id="start">
+      <p role="status">Solace is opening…</p>
+      <p>
+        If you need someone right now: <a href="tel:988">call 988</a>,
+        text HOME to 741741, or
+        <a href="https://findahelpline.com">find a helpline in your country</a>.
+        In danger, <a href="tel:911">call 911</a> or your local emergency number.
+      </p>
+    </div>
     <div id="root"></div>
   </body>
 </html>

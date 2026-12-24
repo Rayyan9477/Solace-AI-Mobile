@@ -122,7 +122,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
             ]
           }
         >
-          [ STEP 4 OF 4 ]
+          [ STEP 4 OF 4 ]
         </Text>
       </View>
       <View
@@ -231,7 +231,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               ]
             }
           >
-            [ THEME ]
+            [ THEME ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -470,7 +470,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   ]
                 }
               >
-                [ COSMIC NIGHT ]
+                [ COSMIC NIGHT ]
               </Text>
               <Text
                 numberOfLines={1}
@@ -663,7 +663,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   ]
                 }
               >
-                [ WARM EARTH ]
+                [ WARM EARTH ]
               </Text>
               <Text
                 numberOfLines={1}
@@ -856,7 +856,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   ]
                 }
               >
-                [ OCEAN CALM ]
+                [ OCEAN CALM ]
               </Text>
               <Text
                 numberOfLines={1}
@@ -1049,7 +1049,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   ]
                 }
               >
-                [ DEEP FOREST ]
+                [ DEEP FOREST ]
               </Text>
               <Text
                 numberOfLines={1}
@@ -1242,7 +1242,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                   ]
                 }
               >
-                [ SOFT ROSE ]
+                [ SOFT ROSE ]
               </Text>
               <Text
                 numberOfLines={1}
@@ -1345,6 +1345,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               "borderRadius": 28,
               "minHeight": 44,
             },
+            false,
           ]
         }
         testID="continue-button"
@@ -1368,7 +1369,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -1380,6 +1381,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 {
                   "color": "#040818",
                 },
+                false,
               ]
             }
           >

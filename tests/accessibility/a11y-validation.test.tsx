@@ -23,7 +23,7 @@ import { WelcomeScreen } from "../../src/features/auth/screens/WelcomeScreen";
 import { SignInScreen } from "../../src/features/auth/screens/SignInScreen";
 import { CrisisSupportScreen } from "../../src/features/crisis/screens/CrisisSupportScreen";
 import { Button } from "../../src/shared/components/atoms/buttons/Button";
-import { TextInput } from "../../src/shared/components/atoms/forms/TextInput";
+import { GlassInput } from "../../src/shared/components/molecules/forms/GlassInput";
 
 /**
  * Helper: Check if element meets minimum touch target size (44x44pt)
@@ -126,52 +126,24 @@ describe("Accessibility Validation Tests", () => {
     });
   });
 
-  describe("TextInput Component Accessibility", () => {
-    it("should have accessible label", () => {
-      const { getByTestId } = render(
-        <TextInput
-          testID="test-input"
-          label="Email Address"
-          placeholder="Enter your email"
+  describe("Text fields", () => {
+    const field = (errorText?: string) =>
+      render(
+        <GlassInput
+          testID="email"
           value=""
           onChangeText={() => {}}
+          accessibilityLabel="Email address"
+          errorText={errorText}
         />,
       );
 
-      const input = getByTestId("test-input");
-      expect(input.props.accessibilityLabel).toBeTruthy();
+    it("say what they are for", () => {
+      expect(field().getByLabelText("Email address")).toBeTruthy();
     });
 
-    it("should announce error messages to screen readers", () => {
-      const { getByTestId } = render(
-        <TextInput
-          testID="test-input"
-          label="Email"
-          value=""
-          onChangeText={() => {}}
-          error="Invalid email address"
-        />,
-      );
-
-      const input = getByTestId("test-input");
-      // Error should be announced via accessibility properties
-      expect(input.props.accessibilityLabel).toBeTruthy();
-    });
-
-    it("should have minimum touch target size", () => {
-      const { getByTestId } = render(
-        <TextInput
-          testID="test-input"
-          label="Name"
-          value=""
-          onChangeText={() => {}}
-        />,
-      );
-
-      // The touch target is the input container, not the raw TextInput
-      const inputContainer = getByTestId("test-input-container");
-      expect(inputContainer).toBeTruthy();
-      // TextInput container has minHeight: 48 which meets 44pt minimum
+    it("announce what is wrong", () => {
+      expect(within(field("That's no email address").getByRole("alert")).getByText(/no email/)).toBeTruthy();
     });
   });
 

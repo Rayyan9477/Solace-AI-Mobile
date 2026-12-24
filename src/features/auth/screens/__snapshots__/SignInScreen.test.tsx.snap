@@ -216,7 +216,7 @@ exports[`renders and matches snapshot 1`] = `
           ]
         }
       >
-        [ SIGN IN ]
+        [ SIGN IN ]
       </Text>
       <View
         style={
@@ -349,6 +349,7 @@ exports[`renders and matches snapshot 1`] = `
                         "flex": 1,
                         "fontFamily": "Inter_400Regular",
                         "fontSize": 16,
+                        "minWidth": 0,
                         "paddingVertical": 14,
                       },
                       null,
@@ -422,6 +423,7 @@ exports[`renders and matches snapshot 1`] = `
                         "flex": 1,
                         "fontFamily": "Inter_400Regular",
                         "fontSize": 16,
+                        "minWidth": 0,
                         "paddingVertical": 14,
                       },
                       null,
@@ -597,7 +599,6 @@ exports[`renders and matches snapshot 1`] = `
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 44,
-                  "opacity": 0.6,
                   "paddingHorizontal": 16,
                   "width": "100%",
                 },
@@ -607,6 +608,9 @@ exports[`renders and matches snapshot 1`] = `
                   "borderRadius": 28,
                   "marginBottom": 24,
                   "marginTop": 8,
+                },
+                {
+                  "backgroundColor": "#161D3D",
                 },
               ]
             }
@@ -631,7 +635,7 @@ exports[`renders and matches snapshot 1`] = `
               }
             >
               <Text
-                numberOfLines={1}
+                numberOfLines={2}
                 style={
                   [
                     {
@@ -642,6 +646,9 @@ exports[`renders and matches snapshot 1`] = `
                     },
                     {
                       "color": "#040818",
+                    },
+                    {
+                      "color": "#C7BEA9",
                     },
                   ]
                 }

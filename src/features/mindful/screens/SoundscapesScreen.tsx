@@ -259,6 +259,8 @@ export function SoundscapesScreen({
           {sounds.map((sound) => {
             const isActive = nowPlaying?.id === sound.id;
             const colors = gradientFor(sound.gradient);
+            // Dark on the light tiles, light on the one dark one.
+            const ink = sound.gradient === "forest" ? palette.warm[50] : palette.midnight[950];
             return (
               <TouchableOpacity
                 key={sound.id}
@@ -295,14 +297,14 @@ export function SoundscapesScreen({
                 <AppIcon
                   name={sound.iconName}
                   size={22}
-                  color={palette.warm[50]}
+                  color={ink}
                 />
 
                 <View style={styles.tileFooter}>
                   <Text
                     style={[
                       styles.tileTitle,
-                      { color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium },
+                      { color: ink, fontFamily: typography.fontFamily.sansMedium },
                     ]}
                   >
                     {sound.title}
@@ -310,7 +312,7 @@ export function SoundscapesScreen({
                   <Text
                     style={[
                       styles.tileDuration,
-                      { color: palette.warm[100], fontFamily: typography.fontFamily.mono },
+                      { color: ink, fontFamily: typography.fontFamily.mono },
                     ]}
                   >
                     {sound.duration}
@@ -324,7 +326,7 @@ export function SoundscapesScreen({
                     accessibilityElementsHidden aria-hidden
                     importantForAccessibility="no-hide-descendants"
                   >
-                    <AppIcon name="volume-2" size={14} color={palette.warm[50]} />
+                    <AppIcon name="volume-2" size={14} color={ink} />
                   </View>
                 ) : null}
               </TouchableOpacity>
@@ -442,11 +444,12 @@ const styles = StyleSheet.create({
   },
   tile: {
     borderRadius: 18,
+    flexBasis: "42%",
+    flexGrow: 1,
     height: 132,
     overflow: "hidden",
     padding: 14,
     position: "relative",
-    width: "48%",
   },
   tileDuration: {
     fontSize: 11,

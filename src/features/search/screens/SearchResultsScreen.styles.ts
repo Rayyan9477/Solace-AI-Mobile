@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
   },
   filterRow: {
     marginBottom: 16,
+    marginTop: 12,
   },
   iconButton: {
     alignItems: "center",
@@ -51,6 +52,7 @@ export const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: 13,
+    minWidth: 0,
     paddingVertical: 0,
   },
   searchRow: {

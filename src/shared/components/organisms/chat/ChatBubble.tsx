@@ -489,6 +489,8 @@ const styles = StyleSheet.create({
     // (top-left for AI, top-right for user) — that's the "tail" pointing toward
     // the avatar side. Legacy code had sharp BOTTOM corner — flipped here.
     borderRadius: 20,
+    // Gives way to long words and links, which then break.
+    flexShrink: 1,
     maxWidth: "85%",
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -504,8 +506,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     marginBottom: 8,
-    marginHorizontal: 8,
     marginTop: 8,
+    maxWidth: "100%",
+    paddingHorizontal: 8,
   },
   containerAI: {
     alignSelf: "flex-start",

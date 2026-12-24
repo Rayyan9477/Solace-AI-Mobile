@@ -85,3 +85,5 @@ export type { ScatterPlotProps, ScatterPoint, AxisTick } from "./ScatterPlot";
 
 export { HeatmapGrid } from "./HeatmapGrid";
 export type { HeatmapGridProps, HeatmapCell } from "./HeatmapGrid";
+
+export { MoodPicker, type MoodPickerProps } from "./MoodPicker";

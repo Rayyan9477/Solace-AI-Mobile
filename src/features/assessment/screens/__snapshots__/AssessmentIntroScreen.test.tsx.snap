@@ -119,7 +119,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
           ]
         }
       >
-        [ ASSESSMENT ]
+        [ ASSESSMENT ]
       </Text>
       <View
         style={
@@ -194,7 +194,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            [ 5 QUESTIONS · CONFIDENTIAL · OPTIONAL ]
+            [ 5 QUESTIONS · CONFIDENTIAL · OPTIONAL ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -500,6 +500,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
               "borderRadius": 28,
               "marginBottom": 4,
             },
+            false,
           ]
         }
         testID="begin-button"
@@ -523,7 +524,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -535,6 +536,7 @@ exports[`AssessmentIntroScreen renders and matches snapshot 1`] = `
                 {
                   "color": "#040818",
                 },
+                false,
               ]
             }
           >

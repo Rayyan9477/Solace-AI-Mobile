@@ -169,6 +169,8 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: "Inter_400Regular",
     fontSize: 16,
+    // Browsers give a field a width of its own, and push what follows out.
+    minWidth: 0,
     paddingVertical: 14,
   },
   prefixIcon: {

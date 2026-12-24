@@ -242,7 +242,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
               ]
             }
           >
-            [ START SOMEWHERE ]
+            [ START SOMEWHERE ]
           </Text>
         </View>
         <Text
@@ -958,6 +958,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                 "borderRadius": 28,
                 "marginTop": 4,
               },
+              false,
             ]
           }
           testID="empty-cta-button"
@@ -990,7 +991,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
               <Text />
             </View>
             <Text
-              numberOfLines={1}
+              numberOfLines={2}
               style={
                 [
                   {
@@ -1002,6 +1003,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                   {
                     "color": "#040818",
                   },
+                  false,
                 ]
               }
             >

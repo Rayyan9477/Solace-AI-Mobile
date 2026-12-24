@@ -290,7 +290,7 @@ exports[`renders and matches snapshot 1`] = `
             ]
           }
         >
-          [ SOLACE AI ]
+          [ SOLACE AI ]
         </Text>
         <Text
           accessibilityRole="header"
@@ -412,7 +412,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ YOUR DIARY STAYS ON THIS DEVICE ]
+              [ YOUR DIARY STAYS ON THIS DEVICE ]
             </Text>
           </View>
           <View
@@ -468,7 +468,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ NO ADS, NO TRACKERS ]
+              [ NO ADS, NO TRACKERS ]
             </Text>
           </View>
           <View
@@ -524,7 +524,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ CRISIS SUPPORT WITHOUT AN ACCOUNT ]
+              [ CRISIS SUPPORT WITHOUT AN ACCOUNT ]
             </Text>
           </View>
         </View>
@@ -588,6 +588,7 @@ exports[`renders and matches snapshot 1`] = `
                 "borderRadius": 28,
                 "marginBottom": 4,
               },
+              false,
             ]
           }
           testID="get-started-button"
@@ -611,7 +612,7 @@ exports[`renders and matches snapshot 1`] = `
             }
           >
             <Text
-              numberOfLines={1}
+              numberOfLines={2}
               style={
                 [
                   {
@@ -623,6 +624,7 @@ exports[`renders and matches snapshot 1`] = `
                   {
                     "color": "#040818",
                   },
+                  false,
                 ]
               }
             >

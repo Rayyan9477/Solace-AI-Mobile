@@ -150,6 +150,13 @@ test("the lock hides everything but help", async ({ app, page }) => {
   await app.$("crisis-support-link").click();
   await expect(app.$("call-988-button")).toBeVisible();
   await app.$("close-button").click();
+  // Its own address leads there without a stop at the PIN.
+  await page.goto("/crisis");
+  await expect(app.$("call-988-button")).toBeVisible();
+  await expect(app.$("lock-screen")).toBeHidden();
+  await app.$("close-button").click();
+  await expect(app.$("lock-screen")).toBeVisible();
+  await app.$("pin-input").click();
   await page.keyboard.type("2468");
   await page.keyboard.press("Enter");
   await expect(app.$("lock-screen")).toBeHidden();
@@ -163,6 +170,8 @@ test("a reminder comes at its time, once, and opens the right page", async ({ ap
   await app.openSignedIn("/notifications/reminders");
   await app.$("reminder-mood").click();
   await expect(app.$("reminder-mood-time")).toContainText("06:00 PM");
+  // The switch moves at once; the page is only left once it is saved.
+  await expect(page.getByTestId("announcements")).toHaveText("Saved");
   await page.goto("/home");
   await expect(app.$("notifications-button")).toBeVisible();
   await expect(app.$("notification-dot")).toBeHidden();

@@ -19,6 +19,7 @@ import {
   View,
   type StyleProp,
   type ViewStyle,
+  useWindowDimensions,
 } from "react-native";
 import Animated, {
   Easing,
@@ -30,6 +31,7 @@ import Animated, {
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useIsShortWindow } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
@@ -108,6 +110,10 @@ export function BreathingExerciseActiveScreen({
 }: BreathingExerciseActiveScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
+  const { height } = useWindowDimensions();
+  const isShort = useIsShortWindow();
+  // What is left between the title and the buttons.
+  const ringSize = isShort ? 176 : height < 700 ? 216 : 288;
 
   const orbScale = useSharedValue(ORB_SMALL);
 
@@ -179,7 +185,7 @@ export function BreathingExerciseActiveScreen({
         </TouchableOpacity>
 
         <View style={styles.headerCenter}>
-          <BracketLabel variant="default">{title}</BracketLabel>
+          <BracketLabel variant="default" isHeading>{title}</BracketLabel>
           <Text
             testID="cycle-counter"
             style={[styles.cycleText, { color: palette.warm[500], fontFamily: typography.fontFamily.mono }]}
@@ -209,14 +215,14 @@ export function BreathingExerciseActiveScreen({
       </View>
 
       {/* Center stack */}
-      <View style={styles.center}>
+      <View style={[styles.center, isShort && styles.sideways]}>
         {/* The one thing to hear while breathing with closed eyes. */}
         <Text testID="spoken-phase" accessibilityLiveRegion="assertive" style={styles.onlyHeard}>
           {phaseLabel}
         </Text>
         {/* Concentric rings + inner orb */}
         <View testID="breathing-circle" aria-hidden style={styles.ringsWrap}>
-          <ConcentricRings size={288} rings={3} tint="sage">
+          <ConcentricRings size={ringSize} rings={3} tint="sage">
             <Animated.View style={[styles.innerOrb, orbAnimStyle]}>
               <LinearGradient
                 colors={[palette.sage[300], palette.aurora[500], palette.midnight[800]]}
@@ -240,6 +246,7 @@ export function BreathingExerciseActiveScreen({
           </ConcentricRings>
         </View>
 
+        <View style={styles.counter}>
         {/* Counter */}
         <Text
           testID="seconds-counter"
@@ -276,6 +283,7 @@ export function BreathingExerciseActiveScreen({
               ]}
             />
           ))}
+        </View>
         </View>
       </View>
 
@@ -355,9 +363,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 24,
     justifyContent: "center",
-    paddingBottom: 32,
+    paddingBottom: 20,
     paddingTop: 8,
   },
+  counter: { alignItems: "center" },
   cycleText: {
     fontSize: 11,
     letterSpacing: 0.5,
@@ -434,6 +443,7 @@ const styles = StyleSheet.create({
     letterSpacing: -1.5,
     lineHeight: 64,
   },
+  sideways: { flexDirection: "row", gap: 40 },
   smokeBottomRight: {
     bottom: -80,
     right: -80,

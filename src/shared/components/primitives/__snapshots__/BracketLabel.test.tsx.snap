@@ -19,6 +19,6 @@ exports[`BracketLabel snapshot renders a stable tree with defaults 1`] = `
     ]
   }
 >
-  [ STABLE ]
+  [ STABLE ]
 </Text>
 `;

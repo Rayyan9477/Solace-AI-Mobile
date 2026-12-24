@@ -35,7 +35,7 @@ import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
 import { addDays, dayFromKey, localDateKey } from "../../../shared/utils/dates";
-import { keepStorage } from "../../../shared/platform/keepStorage";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { ConfirmDelete } from "../ConfirmDelete";
@@ -49,7 +49,6 @@ type Props<Route extends keyof SleepStackParamList> = NativeStackScreenProps<
 const Stack = createNativeStackNavigator<SleepStackParamList>();
 
 const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
-const DAY_MS = 86_400_000;
 const DEFAULT_BEDTIME: ClockTime = { hours: 23, minutes: 0 };
 /** In order, so that index + 1 is the stored 1–5 quality. */
 const QUALITIES: readonly QualityName[] = [
@@ -175,7 +174,7 @@ function SleepLogEntryRoute({
       }
       if (existing) await sleep.update(existing.id, entry);
       else await sleep.create(entry);
-      keepStorage();
+      confirmSaved();
       navigation.goBack();
     } catch (error) {
       setSaving(false);
@@ -248,7 +247,7 @@ function SleepInsightsRoute({
   const all = useStoredData(({ sleep }) => sleep.list({ limit: 90 }));
   if (!all) return <ScreenSkeleton testID="sleep-insights-skeleton" />;
 
-  const since = localDateKey(Date.now() - (range - 1) * DAY_MS);
+  const since = addDays(localDateKey(Date.now()), 1 - range);
   const nights = all.filter((night) => night.date >= since);
   const minutes = averageMinutes(nights);
   const bedtime = averageBedtime(nights);

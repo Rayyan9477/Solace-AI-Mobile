@@ -104,3 +104,6 @@ dist-headers.json
 dist-accounts-headers.json
 dist-nginx.conf
 dist-accounts-nginx.conf
+
+# Settings of one computer
+.claude/settings.local.json

@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 import { palette } from "@/shared/theme";
-import { LayoutWidth, useIsWideWindow } from "./layout";
+import { LayoutWidth, useIsShortWindow, useIsWideWindow } from "./layout";
 
 const DIALOG_WIDTH = 560;
 const DIALOG_HEIGHT = 860;
@@ -25,7 +25,8 @@ export function DialogFrame({
   onDismiss: () => void;
   children: React.ReactNode;
 }): React.ReactElement {
-  const isWide = useIsWideWindow();
+  const hasRoom = !useIsShortWindow();
+  const isWide = useIsWideWindow() && hasRoom;
   const { width, height } = useWindowDimensions();
 
   React.useEffect(() => {

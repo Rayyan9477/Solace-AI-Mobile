@@ -18,13 +18,12 @@ import {
   GlassCard,
   IconTile,
   MOOD_LABELS,
-  MOOD_LEVELS,
-  MoodFace,
+  MoodPicker,
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yState } from "@/shared/utils/a11y";
+import { SUBHEADING } from "@/shared/utils/a11y";
 
 export interface SummaryRow {
   readonly id: string;
@@ -139,7 +138,7 @@ export function SessionSummaryScreen({
 
         {practised.length > 0 ? (
           <Card testID="practised-card">
-            <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+            <Text {...SUBHEADING} style={[styles.cardTitle, heading]}>
               What you did in this time
             </Text>
             {practised.map((row) => (
@@ -149,34 +148,17 @@ export function SessionSummaryScreen({
         ) : null}
 
         <Card testID="mood-card">
-          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+          <Text {...SUBHEADING} style={[styles.cardTitle, heading]}>
             How do you feel now?
           </Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Mood" style={styles.faces}>
-            {MOOD_LEVELS.map((level) => (
-              <TouchableOpacity
-                key={level}
-                testID={`mood-face-${level}`}
-                onPress={() => onMoodChange(level)}
-                accessibilityRole="radio"
-                accessibilityLabel={MOOD_LABELS[level]}
-                {...a11yState({ checked: mood === level }, "radio")}
-                style={[
-                  styles.face,
-                  { borderColor: mood === level ? palette.aurora[300] : "transparent" },
-                ]}
-              >
-                <MoodFace level={level} size={44} selected={mood === level} interactive />
-              </TouchableOpacity>
-            ))}
-          </View>
+          <MoodPicker value={mood} onChange={onMoodChange} accessibilityLabel="Mood" />
           <Text accessibilityLiveRegion="polite" testID="mood-saved" style={[styles.small, text]}>
             {mood ? `${MOOD_LABELS[mood]}. Saved as a check-in.` : "Only if you want to."}
           </Text>
         </Card>
 
         <Card testID="note-card">
-          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+          <Text {...SUBHEADING} style={[styles.cardTitle, heading]}>
             Something you want to keep?
           </Text>
           {isNoteSaved ? (
@@ -205,7 +187,7 @@ export function SessionSummaryScreen({
         </Card>
 
         <Card testID="next-steps-card">
-          <Text accessibilityRole="header" style={[styles.cardTitle, heading]}>
+          <Text {...SUBHEADING} style={[styles.cardTitle, heading]}>
             If you like, next
           </Text>
           {nextSteps.map((row) => (
@@ -306,8 +288,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 56,
   },
-  face: { borderRadius: 28, borderWidth: 2, padding: 2 },
-  faces: { flexDirection: "row", justifyContent: "space-between" },
   headline: { fontSize: 30, lineHeight: 38, textAlign: "center" },
   hero: { alignItems: "center" },
   link: { alignItems: "center", justifyContent: "center", minHeight: 44 },

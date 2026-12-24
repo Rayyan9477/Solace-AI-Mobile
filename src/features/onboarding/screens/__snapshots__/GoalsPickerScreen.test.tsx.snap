@@ -122,7 +122,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             ]
           }
         >
-          [ STEP 2 OF 4 ]
+          [ STEP 2 OF 4 ]
         </Text>
       </View>
       <View
@@ -231,7 +231,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
               ]
             }
           >
-            [ GOALS ]
+            [ GOALS ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -1931,7 +1931,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 44,
-              "opacity": 0.6,
               "paddingHorizontal": 16,
               "width": "100%",
             },
@@ -1940,6 +1939,9 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
               "backgroundColor": "#161D3D",
               "borderRadius": 28,
               "marginTop": 4,
+            },
+            {
+              "backgroundColor": "#161D3D",
             },
           ]
         }
@@ -1964,7 +1966,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -1975,6 +1977,9 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                 },
                 {
                   "color": "#040818",
+                },
+                {
+                  "color": "#C7BEA9",
                 },
               ]
             }

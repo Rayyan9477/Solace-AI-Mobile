@@ -73,7 +73,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ NOW PLAYING ]
+            [ NOW PLAYING ]
           </Text>
           <View
             accessibilityLabel="Close player"
@@ -332,7 +332,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ MEDITATION · 10 MIN ]
+            [ MEDITATION · 10 MIN ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -375,7 +375,7 @@ exports[`MindfulPlayerScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ NARRATED BY · MAYA WONG ]
+            [ NARRATED BY · MAYA WONG ]
           </Text>
         </View>
         <View

@@ -41,6 +41,7 @@ import { ThemeProvider } from "./src/shared/theme/useTheme";
 import { linking } from "./src/app/navigation/linking";
 import { documentTitle } from "./src/app/navigation/documentTitle";
 import { palette } from "./src/shared/theme";
+import { startAtHeading } from "./src/shared/platform/newPage";
 import { forgetHandedOver } from "./src/shared/platform/handOverFile";
 import { startErrorReports } from "./src/shared/services/errorReports";
 import { logSilentFailure } from "./src/shared/utils/logSilentFailure";
@@ -112,6 +113,8 @@ function App(): React.ReactElement | null {
       SplashScreen.hideAsync().catch(() => {
         // Splash already hidden / not applicable — ignore.
       });
+      // What `public/index.html` shows until now.
+      if (Platform.OS === "web") document.getElementById("start")?.remove();
     }
   }, [fontsLoaded, fontError, hasWaited]);
 
@@ -129,6 +132,7 @@ function App(): React.ReactElement | null {
               <LockProvider>
               <NavigationContainer
                 linking={linking}
+                onStateChange={startAtHeading}
                 documentTitle={{ formatter: (_options, route) => documentTitle(route?.name) }}
               >
                 <RootNavigatorContainer />
@@ -159,9 +163,32 @@ if (Platform.OS === "web") {
   const focusRing = document.createElement("style");
   focusRing.textContent = `
     :focus-visible { outline: 2px solid ${palette.aurora[300]}; outline-offset: 2px; }
+    /* Focused for the reader's sake, not to be pressed. */
+    h1:focus, h2:focus, [role=heading]:focus { outline: none; }
+    /* High-contrast modes drop backgrounds, and with them most of a button. */
+    @media (forced-colors: active) {
+      button, [role=button], [role=radio], [role=tab] {
+        outline: 1px solid ButtonText; outline-offset: -1px;
+      }
+      [aria-checked=true], [aria-selected=true], [aria-pressed=true], [aria-current=page] {
+        outline: 3px solid Highlight;
+      }
+      :focus-visible { outline: 3px dashed Highlight; outline-offset: 2px; }
+    }
     html, body { background: ${palette.midnight[950]}; }
   `;
   document.head.append(focusRing);
+  // React Native for the web lets the space bar press buttons only.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== " " || event.defaultPrevented) return;
+    const choice = (event.target as Element).closest<HTMLElement>(
+      "[role=radio], [role=checkbox], [role=switch], [role=tab]",
+    );
+    if (!choice || choice.matches("input, button")) return;
+    // Otherwise the page scrolls.
+    event.preventDefault();
+    choice.click();
+  });
   const rootTag = document.getElementById("root");
   if (rootTag) {
     AppRegistry.runApplication("main", { rootTag });

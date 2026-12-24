@@ -378,7 +378,7 @@ exports[`SplashScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ SOLACE ]
+          [ SOLACE ]
         </Text>
       </View>
       <Text
@@ -426,7 +426,7 @@ exports[`SplashScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ MENTAL HEALTH COMPANION ]
+          [ MENTAL HEALTH COMPANION ]
         </Text>
       </View>
     </View>

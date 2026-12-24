@@ -577,7 +577,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               ]
             }
           >
-            [ WELCOME ]
+            [ WELCOME ]
           </Text>
           <Text
             accessibilityRole="header"
@@ -819,6 +819,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               "marginTop": 16,
               "minHeight": 56,
             },
+            false,
           ]
         }
         testID="continue-button"
@@ -842,7 +843,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -854,6 +855,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
                 {
                   "color": "#040818",
                 },
+                false,
               ]
             }
           >

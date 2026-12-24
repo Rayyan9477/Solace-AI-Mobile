@@ -16,12 +16,14 @@
 
 import React, { useMemo } from "react";
 import {
+  Platform,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
   type StyleProp,
+  type TextStyle,
   type ViewStyle,
 } from "react-native";
 
@@ -41,6 +43,9 @@ import { useTheme } from "@/shared/theme/useTheme";
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
+
+/** The border around the field already shows where the keyboard is. */
+const NO_OUTLINE = (Platform.OS === "web" ? { outlineStyle: "none" } : null) as TextStyle | null;
 
 export type SearchCategory = "all" | "journal" | "practices";
 
@@ -278,11 +283,12 @@ export function SearchResultsScreen({
               testID="search-input"
               value={query}
               onChangeText={(text) => onQueryChange?.(text)}
-              placeholder="Search everything…"
+              placeholder="Search"
               placeholderTextColor={palette.warm[500]}
               accessibilityLabel="Search everything"
               style={[
                 styles.searchInput,
+                NO_OUTLINE,
                 {
                   color: palette.warm[50],
                   fontFamily: typography.fontFamily.sans,
@@ -290,7 +296,7 @@ export function SearchResultsScreen({
               ]}
               returnKeyType="search"
             />
-            <TouchableOpacity
+            {query ? <TouchableOpacity
               testID="clear-button"
               onPress={() => onClear?.()}
               accessibilityRole="button"
@@ -302,7 +308,7 @@ export function SearchResultsScreen({
               ]}
             >
               <AppIcon name="x" size={12} color={palette.warm[400]} />
-            </TouchableOpacity>
+            </TouchableOpacity> : null}
           </View>
         </View>
 

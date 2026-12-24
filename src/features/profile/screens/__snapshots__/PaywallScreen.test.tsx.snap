@@ -323,7 +323,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ SOLACE PLUS ]
+          [ SOLACE PLUS ]
         </Text>
         <Text
           accessibilityRole="header"
@@ -769,7 +769,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
                   ]
                 }
               >
-                [ ANNUAL ]
+                [ ANNUAL ]
               </Text>
               <Text
                 style={
@@ -965,7 +965,7 @@ exports[`PaywallScreen matches snapshot 1`] = `
                   ]
                 }
               >
-                [ MONTHLY ]
+                [ MONTHLY ]
               </Text>
               <Text
                 style={

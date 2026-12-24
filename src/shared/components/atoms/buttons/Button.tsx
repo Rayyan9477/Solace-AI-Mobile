@@ -166,13 +166,6 @@ export function Button({
       baseStyle.width = "100%";
     }
 
-    // Disabled opacity — use 0.6 for slightly more visibility than the previous 0.5.
-    // Background color is already switched to disabledBackground via the ternary above,
-    // so opacity alone is a secondary cue; together they make disabled clearly distinct.
-    if (isDisabled) {
-      baseStyle.opacity = 0.6;
-    }
-
     // Crisis variant gets shadow
     if (variant === "crisis" && !isDisabled) {
       Object.assign(baseStyle, shadows.md, {
@@ -250,6 +243,8 @@ export function Button({
         buttonStyle,
         getPressedBackgroundStyle(pressed),
         style,
+        // Last: a colour of its own must not make it look usable.
+        isDisabled && { backgroundColor: colors.disabledBackground },
       ]}
     >
       <Animated.View style={[styles.animatedContent, animatedStyle]}>
@@ -265,8 +260,12 @@ export function Button({
               <View style={styles.iconLeft}>{leftIcon}</View>
             )}
             <Text
-              style={[computedLabelStyle, labelStyle]}
-              numberOfLines={1}
+              style={[
+                computedLabelStyle,
+                labelStyle,
+                isDisabled && { color: colors.disabledText },
+              ]}
+              numberOfLines={2}
             >
               {label}
             </Text>

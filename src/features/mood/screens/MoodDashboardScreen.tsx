@@ -34,6 +34,7 @@ import {
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
+import { SUBHEADING } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -267,7 +268,7 @@ export function MoodDashboardScreen({
                 ) : null}
                 <Text
                   testID="mood-hero-label"
-                  accessibilityRole="header"
+                  {...SUBHEADING}
                   style={[
                     styles.heroLabel,
                     { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
@@ -310,7 +311,7 @@ export function MoodDashboardScreen({
             <View testID="mood-hero-empty" style={styles.heroTextCol}>
               <BracketLabel variant="muted">No entries yet</BracketLabel>
               <Text
-                accessibilityRole="header"
+                {...SUBHEADING}
                 style={[
                   styles.heroLabel,
                   { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
@@ -392,7 +393,7 @@ export function MoodDashboardScreen({
           <View testID="insights-section">
             <View style={styles.insightsHeader}>
               <Text
-                accessibilityRole="header"
+                {...SUBHEADING}
                 style={[
                   styles.insightsTitle,
                   { color: palette.warm[50], fontFamily: typography.fontFamily.display },

@@ -246,7 +246,7 @@ exports[`ContinueCard renders snapshot 1`] = `
             ]
           }
         >
-          [ CONTINUE ]
+          [ CONTINUE ]
         </Text>
         <Text
           numberOfLines={2}

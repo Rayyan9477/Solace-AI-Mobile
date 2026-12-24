@@ -7,6 +7,7 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { View, StyleSheet } from "react-native";
+import { palette } from "@/shared/theme";
 import { Button } from "./Button";
 import type { ButtonVariant, ButtonSize } from "./Button.types";
 
@@ -226,22 +227,24 @@ describe("Button Component", () => {
   });
 
   describe("Disabled State", () => {
-    it("should apply disabled styling", () => {
-      const { getByTestId } = render(
+    it("looks unusable but stays readable, whatever colour it was given", () => {
+      const { getByTestId, getByText } = render(
         <Button
           label="Disabled"
           onPress={mockOnPress}
           disabled
+          style={{ backgroundColor: palette.sage[500] }}
+          labelStyle={{ color: palette.midnight[950] }}
           testID="disabled-btn"
         />
       );
       const button = getByTestId("disabled-btn");
-      const style = flattenStyle(button.props.style);
-      expect(style).toEqual(
-        expect.objectContaining({
-          opacity: 0.6,
-        })
-      );
+      expect(flattenStyle(button.props.style)).toMatchObject({
+        backgroundColor: palette.midnight[700],
+      });
+      expect(flattenStyle(getByText("Disabled").props.style)).toMatchObject({
+        color: palette.warm[200],
+      });
     });
   });
 

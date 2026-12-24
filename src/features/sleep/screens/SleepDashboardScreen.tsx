@@ -199,7 +199,7 @@ export function SleepDashboardScreen({
             <AppIcon name="arrow-left" size={18} color={palette.warm[100]} />
           </TouchableOpacity>
 
-          <BracketLabel variant="muted">Sleep</BracketLabel>
+          <BracketLabel variant="muted" isHeading>Sleep</BracketLabel>
 
           <TouchableOpacity
             testID="more-button"

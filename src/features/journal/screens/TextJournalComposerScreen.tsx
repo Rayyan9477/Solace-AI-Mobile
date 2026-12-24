@@ -30,15 +30,12 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import {
   AuroraHairline,
   BracketLabel,
-  MOOD_LABELS,
-  MoodFace,
-  MOOD_LEVELS,
+  MoodPicker,
   type MoodLevel,
 } from "@/shared/components/primitives";
 import { HashtagChip } from "@/shared/components/molecules/chips/HashtagChip";
 import { SuggestionCard } from "@/shared/components/molecules/cards/SuggestionCard";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
-import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -183,7 +180,7 @@ export function TextJournalComposerScreen({
           <AppIcon name="x" size={20} color={palette.warm[400]} />
         </TouchableOpacity>
 
-        <BracketLabel variant="muted">{isEditing ? "Edit entry" : "New Entry"}</BracketLabel>
+        <BracketLabel variant="muted" isHeading>{isEditing ? "Edit entry" : "New Entry"}</BracketLabel>
 
         <TouchableOpacity
           testID="header-save-button"
@@ -217,28 +214,12 @@ export function TextJournalComposerScreen({
           <BracketLabel variant="muted" style={styles.moodStripLabel}>
             How are you right now?
           </BracketLabel>
-          <View style={styles.moodRow}>
-            {MOOD_LEVELS.map((level) => {
-              const isSelected = moodLevel === level;
-              return (
-                <TouchableOpacity
-                  key={level}
-                  testID={`mood-level-${level}`}
-                  onPress={() => handleMoodPress(level)}
-                  accessibilityRole="radio"
-                  accessibilityLabel={MOOD_LABELS[level]}
-                  {...a11yState({ checked: isSelected }, "radio")}
-                  style={[
-                    styles.moodButton,
-                    isSelected && styles.moodButtonSelected,
-                    isSelected && { borderColor: palette.aurora[300] },
-                  ]}
-                >
-                  <MoodFace level={level} size={44} selected={isSelected} interactive />
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+          <MoodPicker
+            value={moodLevel ?? null}
+            onChange={handleMoodPress}
+            faceTestID="mood-level"
+            accessibilityLabel="Your mood"
+          />
         </View>
 
         {/* Date + weather row */}
@@ -492,24 +473,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     minHeight: 44,
     minWidth: 44,
-  },
-  moodButton: {
-    alignItems: "center",
-    borderColor: "transparent",
-    borderRadius: 26,
-    borderWidth: 2,
-    justifyContent: "center",
-    minHeight: 44,
-    minWidth: 44,
-    padding: 2,
-  },
-  moodButtonSelected: {
-    borderWidth: 2,
-  },
-  moodRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
   },
   moodStrip: {
     borderRadius: 16,

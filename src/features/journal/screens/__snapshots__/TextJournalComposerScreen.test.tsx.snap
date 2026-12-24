@@ -128,7 +128,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
       </View>
       <Text
         accessibilityLabel="New Entry"
-        accessibilityRole="text"
+        accessibilityRole="header"
         style={
           [
             {
@@ -144,7 +144,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
           ]
         }
       >
-        [ NEW ENTRY ]
+        [ NEW ENTRY ]
       </Text>
       <View
         accessibilityLabel="Save entry"
@@ -262,15 +262,21 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               ]
             }
           >
-            [ HOW ARE YOU RIGHT NOW? ]
+            [ HOW ARE YOU RIGHT NOW? ]
           </Text>
           <View
+            accessibilityLabel="Your mood"
+            accessibilityRole="radiogroup"
+            onLayout={[Function]}
             style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                },
+                undefined,
+              ]
             }
           >
             <View
@@ -296,6 +302,12 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
+              hitSlop={
+                {
+                  "bottom": 6,
+                  "top": 6,
+                }
+              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -305,13 +317,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "alignItems": "center",
                   "borderColor": "transparent",
-                  "borderRadius": 26,
+                  "borderRadius": 999,
                   "borderWidth": 2,
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
                   "opacity": 1,
                   "padding": 2,
                 }
@@ -567,6 +575,12 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
+              hitSlop={
+                {
+                  "bottom": 6,
+                  "top": 6,
+                }
+              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -576,13 +590,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "alignItems": "center",
                   "borderColor": "transparent",
-                  "borderRadius": 26,
+                  "borderRadius": 999,
                   "borderWidth": 2,
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
                   "opacity": 1,
                   "padding": 2,
                 }
@@ -808,6 +818,12 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
+              hitSlop={
+                {
+                  "bottom": 6,
+                  "top": 6,
+                }
+              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -817,13 +833,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "alignItems": "center",
                   "borderColor": "transparent",
-                  "borderRadius": 26,
+                  "borderRadius": 999,
                   "borderWidth": 2,
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
                   "opacity": 1,
                   "padding": 2,
                 }
@@ -1048,6 +1060,12 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
+              hitSlop={
+                {
+                  "bottom": 6,
+                  "top": 6,
+                }
+              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1057,13 +1075,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "alignItems": "center",
                   "borderColor": "transparent",
-                  "borderRadius": 26,
+                  "borderRadius": 999,
                   "borderWidth": 2,
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
                   "opacity": 1,
                   "padding": 2,
                 }
@@ -1281,6 +1295,12 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
+              hitSlop={
+                {
+                  "bottom": 6,
+                  "top": 6,
+                }
+              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1290,13 +1310,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "alignItems": "center",
                   "borderColor": "transparent",
-                  "borderRadius": 26,
+                  "borderRadius": 999,
                   "borderWidth": 2,
-                  "justifyContent": "center",
-                  "minHeight": 44,
-                  "minWidth": 44,
                   "opacity": 1,
                   "padding": 2,
                 }
@@ -1515,7 +1531,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
             ]
           }
         >
-          [ TODAY ]
+          [ TODAY ]
         </Text>
         <TextInput
           accessibilityLabel="Entry title"

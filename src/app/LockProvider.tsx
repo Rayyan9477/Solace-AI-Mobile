@@ -77,6 +77,12 @@ async function rememberIsOn(who: string, isOn: boolean): Promise<void> {
   }
 }
 
+/** With the diary erased there is nothing left to lock. */
+export const forgetLock = async (who = "device"): Promise<void> => {
+  await rememberIsOn(who, false);
+  await AsyncStorage.removeItem(forgottenKey(who)).catch(() => undefined);
+};
+
 interface TabMessage {
   readonly who: string;
   readonly type: "changed" | "lockNow";
@@ -128,6 +134,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   } | null>(null);
   const [isLocked, setIsLocked] = React.useState(false);
   const [isAway, setIsAway] = React.useState(false);
+  /** Crisis support, in front of the lock. */
+  const [isHelpOpen, setIsHelpOpen] = React.useState(isAtCrisisPage);
   /** What was remembered about this person's lock, once it has been read. */
   const [remembered, setRemembered] = React.useState<{ who: string; isOn: boolean } | null>(null);
   /** Counts up when another tab switched the lock on or off. */
@@ -282,6 +290,9 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   const showLock = isOn && isLocked;
   // Phones show the last picture of the app when switching between apps.
   const isCovered = showLock || isWaiting || (isOn && isAway && Platform.OS !== "web");
+  React.useEffect(() => {
+    if (isCovered) setIsHelpOpen(isAtCrisisPage());
+  }, [isCovered]);
 
   return (
     <LockContext.Provider value={value}>
@@ -296,6 +307,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       {isChecking ? <View pointerEvents="none" style={[styles.over, styles.blank]} /> : null}
       {isWaiting ? (
         <LockWait
+          isHelpOpen={isHelpOpen}
+          onHelp={setIsHelpOpen}
           failed={failed || cannotRead}
           onRetry={failed ? retry : () => setChanges((count) => count + 1)}
           onSignOut={mode === "remote" ? signOut : undefined}
@@ -303,6 +316,8 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       ) : null}
       {showLock && lock ? (
         <LockGate
+          isHelpOpen={isHelpOpen}
+          onHelp={setIsHelpOpen}
           canErase={mode !== "remote"}
           useBiometrics={lock.useBiometrics}
           onTry={async (pin) => {
@@ -324,42 +339,52 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   );
 }
 
+/** Whoever opens the address of the crisis page is not asked for a PIN first. */
+const isAtCrisisPage = (): boolean =>
+  Platform.OS === "web" && /^\/crisis\/?$/.test(globalThis.location?.pathname ?? "");
+
 /** There is a PIN, but it cannot be asked for until the diary is open. */
 function LockWait({
+  isHelpOpen,
+  onHelp,
   failed,
   onRetry,
   onSignOut,
 }: {
+  isHelpOpen: boolean;
+  onHelp: (isOpen: boolean) => void;
   failed: boolean;
   onRetry: () => void;
   onSignOut?: () => void;
 }): React.ReactElement {
-  const [isHelpOpen, setIsHelpOpen] = React.useState(false);
-  if (isHelpOpen) return <PublicCrisisSupport onClose={() => setIsHelpOpen(false)} />;
+  if (isHelpOpen) return <PublicCrisisSupport onClose={() => onHelp(false)} />;
   return (
     <LockWaitScreen
       failed={failed}
       onRetry={onRetry}
       onSignOut={onSignOut}
-      onCrisisSupport={() => setIsHelpOpen(true)}
+      onCrisisSupport={() => onHelp(true)}
     />
   );
 }
 
 function LockGate({
+  isHelpOpen,
+  onHelp,
   canErase,
   useBiometrics,
   onTry,
   onBiometrics,
   onForgotten,
 }: {
+  isHelpOpen: boolean;
+  onHelp: (isOpen: boolean) => void;
   canErase: boolean;
   useBiometrics: boolean;
   onTry: (pin: string) => Promise<PinResult>;
   onBiometrics: () => void;
   onForgotten: () => Promise<void>;
 }): React.ReactElement {
-  const [isHelpOpen, setIsHelpOpen] = React.useState(false);
   const [canUseBiometrics, setCanUseBiometrics] = React.useState(false);
   const succeed = React.useRef(onBiometrics);
   succeed.current = onBiometrics;
@@ -382,14 +407,14 @@ function LockGate({
     );
   }, [ask, useBiometrics]);
 
-  if (isHelpOpen) return <PublicCrisisSupport onClose={() => setIsHelpOpen(false)} />;
+  if (isHelpOpen) return <PublicCrisisSupport onClose={() => onHelp(false)} />;
   return (
     <LockScreen
       canErase={canErase}
       onTry={onTry}
       onBiometrics={canUseBiometrics ? () => void ask() : undefined}
       onForgotten={onForgotten}
-      onCrisisSupport={() => setIsHelpOpen(true)}
+      onCrisisSupport={() => onHelp(true)}
     />
   );
 }

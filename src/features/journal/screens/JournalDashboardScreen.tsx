@@ -30,6 +30,7 @@ import {
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useLayoutWidth } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
+import { SUBHEADING } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -277,7 +278,7 @@ export function JournalDashboardScreen({
           <View style={styles.recentHeader}>
             <Text
               testID="recent-heading"
-              accessibilityRole="header"
+              {...SUBHEADING}
               style={[styles.recentTitle, { color: palette.warm[50] }]}
             >
               {onViewAll ? "Recent" : "All entries"}

@@ -10,6 +10,7 @@ import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { localDateKey } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
+import { forgetLock } from "../../LockProvider";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
 /**
@@ -22,6 +23,7 @@ export function useEraseDevice(): () => Promise<void> {
   return async () => {
     await eraseData();
     forgetHandedOver();
+    await forgetLock(user?.id);
     const backend = getBackend();
     if (user && backend.mode === "remote") {
       try {

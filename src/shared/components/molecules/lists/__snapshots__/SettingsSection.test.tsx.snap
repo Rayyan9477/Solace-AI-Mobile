@@ -43,7 +43,7 @@ exports[`SettingsSection matches snapshot 1`] = `
         ]
       }
     >
-      [ ACCOUNT ]
+      [ ACCOUNT ]
     </Text>
   </View>
   <View
@@ -136,13 +136,14 @@ exports[`SettingsSection matches snapshot 1`] = `
     <View
       style={
         {
-          "flex": 1,
+          "flexGrow": 1,
+          "flexShrink": 0,
           "justifyContent": "center",
+          "maxWidth": "70%",
         }
       }
     >
       <Text
-        numberOfLines={1}
         style={
           [
             {
@@ -333,13 +334,14 @@ exports[`SettingsSection matches snapshot 1`] = `
     <View
       style={
         {
-          "flex": 1,
+          "flexGrow": 1,
+          "flexShrink": 0,
           "justifyContent": "center",
+          "maxWidth": "70%",
         }
       }
     >
       <Text
-        numberOfLines={1}
         style={
           [
             {

@@ -35,7 +35,7 @@ import type {
 } from "../../../features/mood/screens/MoodCalendarScreen";
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
-import { keepStorage } from "../../../shared/platform/keepStorage";
+import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import {
   findMoodPatterns,
@@ -47,7 +47,7 @@ import {
 } from "../../../features/mood/moodPatterns";
 import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
 import { MoodDayScreen } from "../../../features/mood/screens/MoodDayScreen";
-import { dayFromKey, formatDay } from "../../../shared/utils/dates";
+import { addDays, dayFromKey, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { ConfirmDelete } from "../ConfirmDelete";
 import { SupportButton } from "../SupportButton";
 import { useCrisisCheck } from "../useCrisisCheck";
@@ -140,7 +140,7 @@ function MoodSelectorRoute({
             ? selectedInfluences
             : undefined,
         });
-        keepStorage();
+        confirmSaved();
         leave();
       } catch (error) {
         isSaving.current = false;
@@ -391,24 +391,18 @@ const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 function buildWeeklyMoodEntries(
   entries: readonly MoodEntry[],
 ): WeeklyMoodEntry[] {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const buckets: { sum: number; count: number; date: Date }[] = [];
+  const today = localDateKey(Date.now());
+  const buckets: { sum: number; count: number; key: string; date: Date }[] = [];
   for (let offset = 6; offset >= 0; offset -= 1) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - offset);
-    buckets.push({ sum: 0, count: 0, date: d });
+    const key = addDays(today, -offset);
+    buckets.push({ sum: 0, count: 0, key, date: dayFromKey(key) });
   }
   for (const entry of entries) {
-    const created = new Date(entry.createdAt);
-    created.setHours(0, 0, 0, 0);
-    for (const bucket of buckets) {
-      if (created.getTime() === bucket.date.getTime()) {
-        bucket.sum += entry.level;
-        bucket.count += 1;
-        break;
-      }
-    }
+    const created = localDateKey(entry.createdAt);
+    const bucket = buckets.find(({ key }) => key === created);
+    if (!bucket) continue;
+    bucket.sum += entry.level;
+    bucket.count += 1;
   }
   return buckets.map((bucket, idx) => {
     // A day with nothing logged has no bar, rather than a "neutral" one.

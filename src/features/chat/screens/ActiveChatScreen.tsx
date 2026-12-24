@@ -33,6 +33,7 @@ import {
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
 import { describeSession, type SessionFacts } from "@/features/chat/session";
+import { announce } from "@/shared/platform/announce";
 import { joinWords } from "@/shared/speech/types";
 import { MAX_MESSAGE_LENGTH } from "@/shared/services/backend";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
@@ -431,6 +432,8 @@ export function ActiveChatScreen({
   };
 
   const [isTalking, setIsTalking] = useState(false);
+  const isTalkingRef = useRef(false);
+  isTalkingRef.current = isTalking;
 
   const reportServiceCrisis = (text: string, crisis: boolean): void => {
     if (crisis && !crisisShownRef.current) onCrisisDetected?.(text);
@@ -480,6 +483,8 @@ export function ActiveChatScreen({
         ),
         aiMsg,
       ]);
+      // While speaking it is read aloud already.
+      if (!isTalkingRef.current) announce(`Solace: ${reply}`);
       return reply;
     } catch (error) {
       // Only a positive counts here: an outage says nothing about the user.

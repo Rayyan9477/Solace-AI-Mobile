@@ -41,20 +41,6 @@ export type {
 } from "./MessageInput.types";
 export { formatDuration, canSendMessage } from "./MessageInput.types";
 
-// VoiceWaveform
-export { VoiceWaveform } from "./VoiceWaveform";
-export type {
-  VoiceWaveformProps,
-  WaveformStyle,
-  AnimationMode,
-} from "./VoiceWaveform.types";
-export {
-  generateRandomWaveform,
-  normalizeWaveform,
-  resampleWaveform,
-  formatWaveformDuration,
-} from "./VoiceWaveform.types";
-
 // Sprint 5: Chat organisms
 export { ChatHeader } from "./ChatHeader";
 export type { ChatHeaderProps } from "./ChatHeader";

@@ -82,7 +82,7 @@ export function SettingsRow({
       disabled={!onPress}
       activeOpacity={onPress ? 0.7 : 1}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={value ? `${label}, ${value}` : label}
       accessibilityHint={accessibilityHint}
       style={styles.row}
     >
@@ -97,7 +97,7 @@ export function SettingsRow({
 
       {/* Label column */}
       <View style={styles.labelColumn}>
-        <Text style={[styles.label, { color: labelColor }]} numberOfLines={1}>
+        <Text style={[styles.label, { color: labelColor }]}>
           {label}
         </Text>
         {description ? (
@@ -114,7 +114,7 @@ export function SettingsRow({
       {rightSlot ? (
         <View style={styles.rightSlot}>{rightSlot}</View>
       ) : value !== undefined ? (
-        <Text style={[styles.valueText, { color: palette.warm[400] }]}>
+        <Text numberOfLines={1} style={[styles.valueText, { color: palette.warm[400] }]}>
           {value}
         </Text>
       ) : badgeCount ? (
@@ -167,8 +167,10 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   labelColumn: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 0,
     justifyContent: "center",
+    maxWidth: "70%",
   },
   rightSlot: {
     marginLeft: 8,
@@ -180,6 +182,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   valueText: {
+    flexShrink: 1,
     fontFamily: "FiraCode_400Regular",
     fontSize: 14,
     marginLeft: 8,

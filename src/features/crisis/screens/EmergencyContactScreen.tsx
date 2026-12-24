@@ -145,7 +145,7 @@ export function EmergencyContactScreen({
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.title}>Who would you call</Text>
+          <Text accessibilityRole="header" style={styles.title}>Who would you call</Text>
           <Text style={styles.italicTitle}>on a hard day?</Text>
           {/*
             Truthfulness contract (Phase 1): this previously read "one trusted
@@ -254,7 +254,7 @@ export function EmergencyContactScreen({
           accessibilityLabel="Save emergency contact"
           {...a11yState({ disabled: !canSave || saving }, "button")}
         >
-          <Text style={styles.saveButtonText}>
+          <Text style={[styles.saveButtonText, !canSave && { color: palette.warm[200] }]}>
             {saving ? "Saving…" : "Save contact"}
           </Text>
         </TouchableOpacity>
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
   },
   saveButtonDisabled: {
-    opacity: 0.4,
+    backgroundColor: palette.midnight[700],
   },
   saveButtonText: {
     color: palette.midnight[950],

@@ -138,8 +138,25 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           
         </Text>
       </View>
-      <Text>
-        [ DAILY CHECK-IN ]
+      <Text
+        accessibilityLabel="Daily check-in"
+        accessibilityRole="text"
+        style={
+          [
+            {
+              "fontSize": 11,
+              "lineHeight": 12,
+            },
+            {
+              "color": "#7C8AA6",
+              "fontFamily": "FiraCode_500Medium",
+              "letterSpacing": 1.5,
+            },
+            undefined,
+          ]
+        }
+      >
+        [ DAILY CHECK-IN ]
       </Text>
       <View
         style={
@@ -162,15 +179,28 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
     >
       <View>
         <Text
+          accessibilityLabel="Right now"
+          accessibilityRole="text"
           style={
-            {
-              "marginBottom": 8,
-              "marginTop": 16,
-              "textAlign": "center",
-            }
+            [
+              {
+                "fontSize": 11,
+                "lineHeight": 12,
+              },
+              {
+                "color": "#8AA3FF",
+                "fontFamily": "FiraCode_500Medium",
+                "letterSpacing": 1.5,
+              },
+              {
+                "marginBottom": 8,
+                "marginTop": 16,
+                "textAlign": "center",
+              },
+            ]
           }
         >
-          [ RIGHT NOW ]
+          [ RIGHT NOW ]
         </Text>
         <Text
           accessibilityRole="header"
@@ -209,13 +239,18 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
         </Text>
         <View
           style={
-            {
-              "alignItems": "center",
-              "height": 220,
-              "justifyContent": "center",
-              "marginBottom": 8,
-              "marginTop": 8,
-            }
+            [
+              {
+                "alignItems": "center",
+                "height": 220,
+                "justifyContent": "center",
+                "marginBottom": 8,
+                "marginTop": 8,
+              },
+              {
+                "height": 174,
+              },
+            ]
           }
         >
           <View
@@ -244,11 +279,190 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             <View
               accessibilityLabel="Current mood: Happy"
               accessibilityRole="image"
-              accessible={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 42,
+                    "height": 84,
+                    "width": 84,
+                  },
+                ]
+              }
             >
-              <Text>
-                4
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={84}
+                bbWidth={84}
+                focusable={false}
+                height={84}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 84,
+                      "width": 84,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={84}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -6568784,
+                          1,
+                          -8738156,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGCircle
+                      cx={36}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGCircle
+                      cx={64}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGPath
+                      d="M35 60 Q50 70 65 60"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3.5}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
         </View>
@@ -275,14 +489,19 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
         <View
           accessibilityLabel="Mood intensity"
           accessibilityRole="radiogroup"
+          onLayout={[Function]}
           style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "justifyContent": "space-between",
-              "marginBottom": 28,
-              "paddingHorizontal": 24,
-            }
+            [
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "space-between",
+              },
+              {
+                "marginBottom": 28,
+                "marginHorizontal": 24,
+              },
+            ]
           }
           testID="mood-intensity-radiogroup"
         >
@@ -309,6 +528,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             accessible={true}
             collapsable={false}
             focusable={true}
+            hitSlop={
+              {
+                "bottom": 6,
+                "top": 6,
+              }
+            }
             onClick={[Function]}
             onResponderGrant={[Function]}
             onResponderMove={[Function]}
@@ -318,13 +543,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "borderColor": "rgba(0,0,0,0)",
-                "borderRadius": 32,
+                "borderColor": "transparent",
+                "borderRadius": 999,
                 "borderWidth": 2,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
                 "opacity": 1,
                 "padding": 2,
               }
@@ -332,18 +553,229 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="mood-radio-1"
           >
             <View
-              accessibilityLabel="Struggling"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "selected": false,
-                }
+              aria-hidden={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 28,
+                    "height": 56,
+                    "width": 56,
+                  },
+                ]
               }
-              accessible={true}
             >
-              <Text>
-                1
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={56}
+                bbWidth={56}
+                focusable={false}
+                height={56}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 56,
+                      "width": 56,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={56}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -9741400,
+                          1,
+                          -12959147,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3}
+                      x1={32}
+                      x2={40}
+                      y1={46}
+                      y2={46}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3}
+                      x1={60}
+                      x2={68}
+                      y1={46}
+                      y2={46}
+                    />
+                    <RNSVGPath
+                      d="M32 70 Q50 58 68 70"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3.5}
+                    />
+                    <RNSVGCircle
+                      cx={76}
+                      cy={62}
+                      fill={
+                        {
+                          "payload": 4289239776,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={2.5}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <View
@@ -369,6 +801,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             accessible={true}
             collapsable={false}
             focusable={true}
+            hitSlop={
+              {
+                "bottom": 6,
+                "top": 6,
+              }
+            }
             onClick={[Function]}
             onResponderGrant={[Function]}
             onResponderMove={[Function]}
@@ -378,13 +816,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "borderColor": "rgba(0,0,0,0)",
-                "borderRadius": 32,
+                "borderColor": "transparent",
+                "borderRadius": 999,
                 "borderWidth": 2,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
                 "opacity": 1,
                 "padding": 2,
               }
@@ -392,18 +826,199 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="mood-radio-2"
           >
             <View
-              accessibilityLabel="Down"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "selected": false,
-                }
+              aria-hidden={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 28,
+                    "height": 56,
+                    "width": 56,
+                  },
+                ]
               }
-              accessible={true}
             >
-              <Text>
-                2
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={56}
+                bbWidth={56}
+                focusable={false}
+                height={56}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 56,
+                      "width": 56,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={56}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -5727520,
+                          1,
+                          -7635768,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGPath
+                      d="M32 46 Q36 42 40 46"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3}
+                    />
+                    <RNSVGPath
+                      d="M60 46 Q64 42 68 46"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3}
+                    />
+                    <RNSVGPath
+                      d="M35 68 Q50 58 65 68"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3.5}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <View
@@ -429,6 +1044,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             accessible={true}
             collapsable={false}
             focusable={true}
+            hitSlop={
+              {
+                "bottom": 6,
+                "top": 6,
+              }
+            }
             onClick={[Function]}
             onResponderGrant={[Function]}
             onResponderMove={[Function]}
@@ -438,13 +1059,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "borderColor": "rgba(0,0,0,0)",
-                "borderRadius": 32,
+                "borderColor": "transparent",
+                "borderRadius": 999,
                 "borderWidth": 2,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
                 "opacity": 1,
                 "padding": 2,
               }
@@ -452,18 +1069,198 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="mood-radio-3"
           >
             <View
-              accessibilityLabel="Neutral"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "selected": false,
-                }
+              aria-hidden={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 28,
+                    "height": 56,
+                    "width": 56,
+                  },
+                ]
               }
-              accessible={true}
             >
-              <Text>
-                3
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={56}
+                bbWidth={56}
+                focusable={false}
+                height={56}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 56,
+                      "width": 56,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={56}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -3686743,
+                          1,
+                          -7629400,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGCircle
+                      cx={36}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGCircle
+                      cx={64}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGLine
+                      fill={
+                        {
+                          "payload": 4278190080,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3.5}
+                      x1={35}
+                      x2={65}
+                      y1={65}
+                      y2={65}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <View
@@ -489,6 +1286,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             accessible={true}
             collapsable={false}
             focusable={true}
+            hitSlop={
+              {
+                "bottom": 6,
+                "top": 6,
+              }
+            }
             onClick={[Function]}
             onResponderGrant={[Function]}
             onResponderMove={[Function]}
@@ -498,13 +1301,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
                 "borderColor": "#8AA3FF",
-                "borderRadius": 32,
+                "borderRadius": 999,
                 "borderWidth": 2,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
                 "opacity": 1,
                 "padding": 2,
               }
@@ -512,18 +1311,191 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="mood-radio-4"
           >
             <View
-              accessibilityLabel="Content"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "selected": true,
-                }
+              aria-hidden={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 28,
+                    "height": 56,
+                    "width": 56,
+                  },
+                ]
               }
-              accessible={true}
             >
-              <Text>
-                4
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={56}
+                bbWidth={56}
+                focusable={false}
+                height={56}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 56,
+                      "width": 56,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={56}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -6568784,
+                          1,
+                          -8738156,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGCircle
+                      cx={36}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGCircle
+                      cx={64}
+                      cy={44}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={3.5}
+                    />
+                    <RNSVGPath
+                      d="M35 60 Q50 70 65 60"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={3.5}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
           <View
@@ -549,6 +1521,12 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             accessible={true}
             collapsable={false}
             focusable={true}
+            hitSlop={
+              {
+                "bottom": 6,
+                "top": 6,
+              }
+            }
             onClick={[Function]}
             onResponderGrant={[Function]}
             onResponderMove={[Function]}
@@ -558,13 +1536,9 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "alignItems": "center",
-                "borderColor": "rgba(0,0,0,0)",
-                "borderRadius": 32,
+                "borderColor": "transparent",
+                "borderRadius": 999,
                 "borderWidth": 2,
-                "justifyContent": "center",
-                "minHeight": 44,
-                "minWidth": 44,
                 "opacity": 1,
                 "padding": 2,
               }
@@ -572,18 +1546,191 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             testID="mood-radio-5"
           >
             <View
-              accessibilityLabel="Overjoyed"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "selected": false,
-                }
+              aria-hidden={true}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "overflow": "hidden",
+                  },
+                  {
+                    "borderRadius": 28,
+                    "height": 56,
+                    "width": 56,
+                  },
+                ]
               }
-              accessible={true}
             >
-              <Text>
-                5
-              </Text>
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={56}
+                bbWidth={56}
+                focusable={false}
+                height={56}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 56,
+                      "width": 56,
+                    },
+                  ]
+                }
+                vbHeight={100}
+                vbWidth={100}
+                width={56}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGLinearGradient
+                      gradient={
+                        [
+                          0,
+                          -743554,
+                          1,
+                          -1537190,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="MoodFace"
+                      x1="0"
+                      x2="1"
+                      y1="0"
+                      y2="1"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGCircle
+                    cx={50}
+                    cy={50}
+                    fill={
+                      {
+                        "brushRef": "MoodFace",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    r={50}
+                  />
+                  <RNSVGCircle
+                    cx={50}
+                    cy={42}
+                    fill={null}
+                    propList={
+                      [
+                        "fill",
+                        "stroke",
+                        "strokeWidth",
+                      ]
+                    }
+                    r={48}
+                    stroke={
+                      {
+                        "payload": 956301311,
+                        "type": 0,
+                      }
+                    }
+                    strokeWidth={0.5}
+                  />
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    matrix={
+                      [
+                        0.9,
+                        0,
+                        0,
+                        0.9,
+                        5,
+                        5,
+                      ]
+                    }
+                  >
+                    <RNSVGCircle
+                      cx={35}
+                      cy={42}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={4}
+                    />
+                    <RNSVGCircle
+                      cx={65}
+                      cy={42}
+                      fill={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                      r={4}
+                    />
+                    <RNSVGPath
+                      d="M30 58 Q50 78 70 58"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                          "strokeLinecap",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4278454296,
+                          "type": 0,
+                        }
+                      }
+                      strokeLinecap={1}
+                      strokeWidth={4}
+                    />
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
             </View>
           </View>
         </View>
@@ -596,13 +1743,26 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           }
         >
           <Text
+            accessibilityLabel="Influences"
+            accessibilityRole="text"
             style={
-              {
-                "marginBottom": 10,
-              }
+              [
+                {
+                  "fontSize": 11,
+                  "lineHeight": 12,
+                },
+                {
+                  "color": "#7C8AA6",
+                  "fontFamily": "FiraCode_500Medium",
+                  "letterSpacing": 1.5,
+                },
+                {
+                  "marginBottom": 10,
+                },
+              ]
             }
           >
-            [ INFLUENCES ]
+            [ INFLUENCES ]
           </Text>
           <View
             accessibilityLabel="What's influencing you? Select all that apply."
@@ -1325,6 +2485,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                       "flex": 1,
                       "fontFamily": "Inter_400Regular",
                       "fontSize": 16,
+                      "minWidth": 0,
                       "paddingVertical": 14,
                     },
                     null,
@@ -1414,6 +2575,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
             },
             {},
             undefined,
+            false,
           ]
         }
         testID="log-mood-button"
@@ -1437,7 +2599,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           }
         >
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={
               [
                 {
@@ -1447,6 +2609,7 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
                   "textAlign": "center",
                 },
                 undefined,
+                false,
               ]
             }
           >
