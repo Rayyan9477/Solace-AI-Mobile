@@ -25,7 +25,8 @@ async function talk(databaseName: string, words: string) {
       routes: [{ name: "ChatsList" }, { name: "ActiveChat", params: { conversationId } }],
     },
   });
-  fireEvent.press(await view.findByLabelText("Finish this conversation"));
+  fireEvent.press(await view.findByLabelText("More"));
+  fireEvent.press(view.getByLabelText("Finish this conversation"));
   await view.findByTestId("session-summary-screen");
   return view;
 }

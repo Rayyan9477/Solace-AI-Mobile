@@ -97,7 +97,7 @@ it("creates a server conversation, remembers its ids, and sends to it", async ()
   });
   chat.sendMessage.mockResolvedValue({ text: "Server reply", crisis: false });
   const view = renderChat();
-  fireEvent.press(await view.findByLabelText(/new conversation/i));
+  fireEvent.press(await view.findByLabelText(/new chat/i));
   await send(view, "Hello");
   expect(await view.findByText("Server reply")).toBeTruthy();
   expect(chat.sendMessage).toHaveBeenCalledWith(
@@ -239,7 +239,7 @@ it("puts a message that never arrived back into the field on return", async () =
 it("starts no second conversation while one is being created", async () => {
   chat.createConversation.mockReturnValue(new Promise(() => undefined));
   const view = renderChat();
-  const button = await view.findByLabelText(/new conversation/i);
+  const button = await view.findByLabelText(/new chat/i);
   fireEvent.press(button);
   fireEvent.press(button);
   await waitFor(() => expect(chat.createConversation).toHaveBeenCalled());

@@ -31,49 +31,32 @@ describe("ChatHeader", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("renders a stable snapshot with avatarUri", () => {
+  it("renders a stable snapshot with everything", () => {
     const { toJSON } = renderWithTheme(
       <ChatHeader
         onBack={noop}
-        avatarUri="https://example.com/avatar.png"
-        title="Solace"
-        status="CBT mode · Online"
-        onPhonePress={noop}
-        onMorePress={noop}
+        status="Demo, scripted replies"
+        onHelp={noop}
+        onFinish={noop}
+        onDelete={noop}
         testID="header"
       />,
     );
     expect(toJSON()).toMatchSnapshot();
   });
 
-  describe("default props", () => {
-    it("shows default title 'Solace'", () => {
-      const { getByText } = renderWithTheme(
-        <ChatHeader onBack={noop} />,
-      );
+  describe("words", () => {
+    it("shows default title 'Solace' and what is answering", () => {
+      const { getByText } = renderWithTheme(<ChatHeader onBack={noop} />);
       expect(getByText("Solace")).toBeTruthy();
+      expect(getByText("AI companion")).toBeTruthy();
     });
 
-    it("shows default status text", () => {
+    it("shows custom title and status", () => {
       const { getByText } = renderWithTheme(
-        <ChatHeader onBack={noop} />,
+        <ChatHeader onBack={noop} title="Another" status="Offline" />,
       );
-      expect(getByText("CBT mode · Online")).toBeTruthy();
-    });
-  });
-
-  describe("custom props", () => {
-    it("shows custom title", () => {
-      const { getByText } = renderWithTheme(
-        <ChatHeader onBack={noop} title="AI Companion" />,
-      );
-      expect(getByText("AI Companion")).toBeTruthy();
-    });
-
-    it("shows custom status", () => {
-      const { getByText } = renderWithTheme(
-        <ChatHeader onBack={noop} status="Offline" />,
-      );
+      expect(getByText("Another")).toBeTruthy();
       expect(getByText("Offline")).toBeTruthy();
     });
   });
@@ -87,71 +70,46 @@ describe("ChatHeader", () => {
       expect(getByRole("header").props.children).toBe("Solace");
     });
 
-    it("back button has accessibilityRole=button and label", () => {
+    it.each(["Back", "Get help", "More"])("has a button called %s", (name) => {
       const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} />,
+        <ChatHeader onBack={noop} onHelp={noop} onDelete={noop} />,
       );
-      const btn = getByLabelText("Go back");
-      expect(btn.props.accessibilityRole).toBe("button");
-    });
-
-    it("phone button has accessibilityRole=button when provided", () => {
-      const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} onPhonePress={noop} />,
-      );
-      const btn = getByLabelText("Start phone call");
-      expect(btn.props.accessibilityRole).toBe("button");
-    });
-
-    it("more button has accessibilityRole=button when provided", () => {
-      const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} onMorePress={noop} />,
-      );
-      const btn = getByLabelText("More options");
-      expect(btn.props.accessibilityRole).toBe("button");
+      expect(getByLabelText(name).props.accessibilityRole).toBe("button");
     });
   });
 
   describe("interactions", () => {
-    it("calls onBack when back button is pressed", () => {
+    it("goes back and opens help", () => {
       const onBack = jest.fn();
-      const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={onBack} />,
-      );
-      fireEvent.press(getByLabelText("Go back"));
+      const onHelp = jest.fn();
+      const { getByLabelText } = renderWithTheme(<ChatHeader onBack={onBack} onHelp={onHelp} />);
+      fireEvent.press(getByLabelText("Back"));
+      fireEvent.press(getByLabelText("Get help"));
       expect(onBack).toHaveBeenCalledTimes(1);
+      expect(onHelp).toHaveBeenCalledTimes(1);
     });
 
-    it("calls onPhonePress when phone button is pressed", () => {
-      const onPhone = jest.fn();
-      const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} onPhonePress={onPhone} />,
+    it("keeps finishing and deleting behind More, and closes it after", () => {
+      const onFinish = jest.fn();
+      const onDelete = jest.fn();
+      const { getByLabelText, queryByLabelText } = renderWithTheme(
+        <ChatHeader onFinish={onFinish} onDelete={onDelete} />,
       );
-      fireEvent.press(getByLabelText("Start phone call"));
-      expect(onPhone).toHaveBeenCalledTimes(1);
+      expect(queryByLabelText("Delete this conversation")).toBeNull();
+      fireEvent.press(getByLabelText("More"));
+      fireEvent.press(getByLabelText("Finish this conversation"));
+      expect(queryByLabelText("Delete this conversation")).toBeNull();
+      fireEvent.press(getByLabelText("More"));
+      fireEvent.press(getByLabelText("Delete this conversation"));
+      expect(onFinish).toHaveBeenCalledTimes(1);
+      expect(onDelete).toHaveBeenCalledTimes(1);
     });
 
-    it("calls onMorePress when more button is pressed", () => {
-      const onMore = jest.fn();
-      const { getByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} onMorePress={onMore} />,
-      );
-      fireEvent.press(getByLabelText("More options"));
-      expect(onMore).toHaveBeenCalledTimes(1);
-    });
-
-    it("does not render phone button when onPhonePress is absent", () => {
-      const { queryByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} />,
-      );
-      expect(queryByLabelText("Start phone call")).toBeNull();
-    });
-
-    it("does not render more button when onMorePress is absent", () => {
-      const { queryByLabelText } = renderWithTheme(
-        <ChatHeader onBack={noop} />,
-      );
-      expect(queryByLabelText("More options")).toBeNull();
+    it("leaves out what there is nothing to do with", () => {
+      const { queryByLabelText } = renderWithTheme(<ChatHeader />);
+      expect(queryByLabelText("Back")).toBeNull();
+      expect(queryByLabelText("Get help")).toBeNull();
+      expect(queryByLabelText("More")).toBeNull();
     });
   });
 });

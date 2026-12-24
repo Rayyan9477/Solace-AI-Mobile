@@ -19,6 +19,7 @@ jest.mock("@/features/chat/services/mockChatService", () => ({
   sendMessage: jest.fn().mockResolvedValue({ text: "I hear you.", crisis: null, delayMs: 0 }),
 }));
 
+import { forgetDrafts } from "@/features/chat/drafts";
 import React from "react";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 
@@ -59,6 +60,7 @@ const initialMessages: ChatMessage[] = DEFAULT_INITIAL_MESSAGES;
 describe("ActiveChatScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    forgetDrafts();
     mockSendMessage.mockResolvedValue({
       text: "I hear you.",
       crisis: null,
@@ -250,7 +252,7 @@ describe("ActiveChatScreen", () => {
         initialMessages={initialMessages}
       />,
     );
-    fireEvent.press(getByTestId("active-chat-screen-header-phone"));
+    fireEvent.press(getByTestId("help-button"));
     expect(onPhonePress).toHaveBeenCalledTimes(1);
   });
 
@@ -265,6 +267,7 @@ describe("ActiveChatScreen", () => {
       />,
     );
     fireEvent.press(getByTestId("active-chat-screen-header-more"));
+    fireEvent.press(getByTestId("active-chat-screen-header-delete"));
     expect(onMorePress).toHaveBeenCalledTimes(1);
   });
 
@@ -352,11 +355,11 @@ describe("ActiveChatScreen", () => {
   });
 
   // 19 — header status text renders
-  it("renders CBT mode status in header", () => {
+  it("says in the header what is answering", () => {
     const { getByText } = renderWithTheme(
       <ActiveChatScreen {...baseProps} initialMessages={initialMessages} />,
     );
-    expect(getByText("CBT mode · Online")).toBeTruthy();
+    expect(getByText("AI companion")).toBeTruthy();
   });
 
   // 20 — message-list testID present
@@ -444,7 +447,9 @@ describe("ActiveChatScreen", () => {
     fireEvent.press(first.getByTestId("message-input-send-button"));
     await first.findByText("Call or text 988", {}, { timeout: 3000 });
     first.unmount();
-    fireEvent.press(screen().getByLabelText("Finish this conversation"));
+    const again = screen();
+    fireEvent.press(again.getByLabelText("More"));
+    fireEvent.press(again.getByLabelText("Finish this conversation"));
     expect(onFinish.mock.calls[0]![0]).toMatchObject({ hadCrisis: true });
   });
 
@@ -466,6 +471,7 @@ describe("ActiveChatScreen", () => {
     send(`I want to kill myself ${"a".repeat(4_000)}`);
     send("shorter now");
     await view.findByText("I hear you", {}, { timeout: 3000 });
+    fireEvent.press(view.getByLabelText("More"));
     fireEvent.press(view.getByLabelText("Finish this conversation"));
     expect(onFinish.mock.calls[0]![0]).toMatchObject({ hadCrisis: true });
   });

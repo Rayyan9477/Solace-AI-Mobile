@@ -282,10 +282,10 @@ function ActiveChatScreenContainer({
         conversationId={conversationId}
         initialMessages={messages.map(toScreenMessage)}
         onSendMessage={handleSendMessage}
-        statusLabel="Demo · scripted replies"
+        statusLabel="Demo, scripted replies"
         onClose={besideList ? undefined : () => navigation.navigate("ChatsList", undefined, { pop: true })}
         onCrisisSupport={openCrisisSupport}
-        voice={voice && { ...voice, replyNotice: "Demo · scripted replies" }}
+        voice={voice && { ...voice, replyNotice: "Demo, scripted replies" }}
         onMorePress={() => setIsDeleting(true)}
         moreLabel="Delete this conversation"
         onFinish={(facts) => finishSession(navigation, conversationId, facts)}
@@ -307,13 +307,6 @@ function ActiveChatScreenContainer({
 // Mappers
 // ---------------------------------------------------------------------------
 
-const HUE_BY_INDEX: ScreenConversation["hue"][] = [
-  "sage",
-  "lavender",
-  "peach",
-  "aurora",
-];
-
 interface EnrichedConversation {
   conv: ChatConversation;
   msgCount: number;
@@ -322,24 +315,13 @@ interface EnrichedConversation {
   startedAt: number;
 }
 
-function toScreenConversation(
-  enriched: EnrichedConversation,
-  index: number,
-): ScreenConversation {
+function toScreenConversation(enriched: EnrichedConversation): ScreenConversation {
   const { conv, msgCount, preview, searchText, startedAt } = enriched;
   return {
     id: conv.id,
     title: conv.title ?? conversationTitle(startedAt),
     preview: preview || "No messages yet",
     searchText,
-    hue: HUE_BY_INDEX[index % HUE_BY_INDEX.length] ?? "sage",
-    tag: conv.mode === "cbt"
-      ? "CBT"
-      : conv.mode === "mindfulness"
-        ? "Mindfulness"
-        : conv.mode === "sleep"
-          ? "Sleep"
-          : "Support",
     msgs: msgCount,
     time: formatTimeAgo(conv.lastMessageAt ?? conv.updatedAt),
   };

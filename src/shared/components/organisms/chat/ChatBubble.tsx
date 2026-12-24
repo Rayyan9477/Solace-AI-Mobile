@@ -24,6 +24,7 @@ import {
   StyleSheet,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
+import { LinearGradient } from "expo-linear-gradient";
 
 import type {
   ChatBubbleProps,
@@ -33,44 +34,27 @@ import type {
   MessageStatus,
 } from "./ChatBubble.types";
 import { formatTimestamp, getEmotionColor } from "./ChatBubble.types";
-import { palette } from "../../../theme";
+import { useTheme } from "../../../theme/useTheme";
+import { shape } from "../../../theme/shape";
 
-/**
- * Color tokens — cosmic editorial (prototype v4.2).
- *
- * Reskin notes (Sprint 2):
- * - User bubble swapped from sage (old "primary accent") to PEACH — the
- *   prototype's chat spec uses peach for warmth on the sender side. Legacy
- *   the legacy tan alias would resolve to sage and read cold.
- * - AI bubble uses midnight-700 (via legacy `gray[700]` alias). When the
- *   full chat screen ships in Sprint 5 it will be wrapped in <GlassCard/>.
- * - `palette.orange` didn't exist in the legacy palette (latent undefined
- *   bug). Swapped to `palette.peach[500]` — explicit cosmic value.
- */
-const colors = {
-  background: palette.midnight[950],
-  userBubble: palette.peach[300],    // NEW: peach, not tan/sage
-  aiBubble: palette.midnight[700],
-
-  userText: palette.midnight[950],
-  aiText: palette.warm[50],
-  textSecondary: palette.warm[400],
-  textMuted: palette.warm[500],
-
-  avatarBg: palette.sage[300],
-
-  statusSending: palette.warm[400],
-  statusSent: palette.sage[500],
-  statusError: palette.red[500],
-
-  emotionPositive: palette.sage[500],
-  emotionNegative: palette.peach[500],  // was palette.orange[500] — undefined bug fix
-  emotionNeutral: palette.warm[400],
-  emotionCrisis: palette.peach[500],    // crisis = warm peach, never alarming red
-
-  reactionBg: palette.midnight[600],
-  reactionSelected: palette.sage[300],
-};
+/** The colors of the theme in use. */
+function useColors() {
+  const { palette } = useTheme();
+  return {
+    userBubble: palette.peach[300],
+    aiBubble: palette.midnight[700],
+    userText: palette.midnight[950],
+    aiText: palette.warm[50],
+    textSecondary: palette.warm[400],
+    textMuted: palette.warm[400],
+    avatarBg: palette.sage[300],
+    orb: [palette.sage[300], palette.aurora[300], palette.lavender[300]] as const,
+    statusSent: palette.sage[500],
+    statusError: palette.red[500],
+    reactionBg: palette.midnight[600],
+    reactionSelected: palette.sage[300],
+  };
+}
 
 /**
  * Avatar Component
@@ -82,23 +66,16 @@ interface AvatarProps {
 }
 
 function Avatar({ uri, sender, testID }: AvatarProps) {
+  const colors = useColors();
   return (
     <View testID={testID} style={styles.avatar}>
       {uri ? (
         <Image source={{ uri }} style={styles.avatarImage} />
+      ) : sender === "ai" ? (
+        // A small orb, Solace's mark.
+        <LinearGradient colors={colors.orb} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.avatarImage} />
       ) : (
-        <View
-          style={[
-            styles.avatarPlaceholder,
-            sender === "ai" && styles.avatarAI,
-          ]}
-        >
-          <Icon
-            name={sender === "ai" ? "hardware-chip-outline" : "person-circle-outline"}
-            size={16}
-            color={sender === "ai" ? colors.userText : colors.avatarBg}
-          />
-        </View>
+        <Icon name="person-circle-outline" size={24} color={colors.avatarBg} />
       )}
     </View>
   );
@@ -113,6 +90,7 @@ interface StatusIndicatorProps {
 }
 
 function StatusIndicator({ status, testID }: StatusIndicatorProps) {
+  const colors = useColors();
   const color =
     status === "read" ? colors.statusSent :
     status === "error" ? colors.statusError :
@@ -151,7 +129,7 @@ function StatusIndicator({ status, testID }: StatusIndicatorProps) {
       testID={testID}
       style={[
         styles.statusIndicator,
-        status === "error" && styles.statusError,
+        { color: status === "error" ? colors.statusError : colors.textMuted },
       ]}
     >
       {fallbackText}
@@ -168,6 +146,7 @@ interface EmotionBadgeProps {
 }
 
 function EmotionBadge({ emotion, testID }: EmotionBadgeProps) {
+  const colors = useColors();
   const backgroundColor = emotion.color || getEmotionColor(emotion.sentiment);
   const emotionText = emotion.emotions.join(", ");
 
@@ -176,7 +155,7 @@ function EmotionBadge({ emotion, testID }: EmotionBadgeProps) {
       testID={testID}
       style={[styles.emotionBadge, { backgroundColor }]}
     >
-      <Text style={styles.emotionText}>
+      <Text style={[styles.emotionText, { color: colors.userText }]}>
         Emotion detected: {emotionText}
       </Text>
     </View>
@@ -193,12 +172,13 @@ interface ReactionButtonProps {
 }
 
 function ReactionButton({ reaction, onPress, testID }: ReactionButtonProps) {
+  const colors = useColors();
   return (
     <TouchableOpacity
       testID={testID}
       style={[
         styles.reactionButton,
-        reaction.isSelected && styles.reactionButtonSelected,
+        { backgroundColor: reaction.isSelected ? colors.reactionSelected : colors.reactionBg },
       ]}
       onPress={() => onPress(reaction.emoji)}
       accessibilityRole="button"
@@ -206,7 +186,7 @@ function ReactionButton({ reaction, onPress, testID }: ReactionButtonProps) {
     >
       <Text style={styles.reactionEmoji}>{reaction.emoji}</Text>
       {reaction.count > 0 && (
-        <Text style={styles.reactionCount}>{reaction.count}</Text>
+        <Text style={[styles.reactionCount, { color: colors.aiText }]}>{reaction.count}</Text>
       )}
     </TouchableOpacity>
   );
@@ -226,6 +206,7 @@ function AttachmentPreview({
   onPress,
   testID,
 }: AttachmentPreviewProps) {
+  const colors = useColors();
   return (
     <TouchableOpacity
       testID={testID}
@@ -241,7 +222,7 @@ function AttachmentPreview({
         />
       )}
       {attachment.title && (
-        <Text style={styles.attachmentTitle} numberOfLines={1}>
+        <Text style={[styles.attachmentTitle, { color: colors.textSecondary }]} numberOfLines={1}>
           {attachment.title}
         </Text>
       )}
@@ -293,6 +274,7 @@ export function ChatBubble({
   style,
 }: ChatBubbleProps): React.ReactElement {
   const isUser = sender === "user";
+  const colors = useColors();
 
   // Build accessibility label
   const defaultAccessibilityLabel = `${isUser ? "You" : senderName || "AI"}: ${message}`;
@@ -326,7 +308,7 @@ export function ChatBubble({
       <View style={styles.messageWrapper}>
         {/* Sender Name (AI only, non-sequential) */}
         {!isUser && senderName && !isSequential && (
-          <Text style={styles.senderName}>{senderName}</Text>
+          <Text style={[styles.senderName, { color: colors.textSecondary }]}>{senderName}</Text>
         )}
 
         {/* Bubble */}
@@ -335,6 +317,7 @@ export function ChatBubble({
           style={[
             styles.bubble,
             isUser ? styles.bubbleUser : styles.bubbleAI,
+            { backgroundColor: isUser ? colors.userBubble : colors.aiBubble },
           ]}
           onLongPress={onLongPress}
           activeOpacity={onLongPress ? 0.7 : 1}
@@ -359,7 +342,7 @@ export function ChatBubble({
           <Text
             style={[
               styles.messageText,
-              isUser ? styles.messageTextUser : styles.messageTextAI,
+              { color: isUser ? colors.userText : colors.aiText },
             ]}
           >
             {message}
@@ -378,7 +361,7 @@ export function ChatBubble({
             ]}
           >
             {showTimestamp && timestamp && (
-              <Text style={styles.timestamp}>
+              <Text style={[styles.timestamp, { color: colors.textMuted }]}>
                 {formatTimestamp(timestamp)}
               </Text>
             )}
@@ -451,7 +434,6 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   attachmentTitle: {
-    color: colors.textSecondary,
     fontSize: 13,
     marginTop: 4,
   },
@@ -459,36 +441,23 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   avatar: {
-    height: 36,
-    marginHorizontal: 8,
-    width: 36,
-  },
-  avatarAI: {
-    backgroundColor: colors.avatarBg,
+    height: 24,
+    marginHorizontal: 4,
+    marginTop: 10,
+    width: 24,
   },
   avatarImage: {
     borderRadius: 999,
-    height: 36,
-    width: 36,
-  },
-  avatarPlaceholder: {
-    alignItems: "center",
-    backgroundColor: colors.userBubble,
-    borderRadius: 999,
-    height: 36,
-    justifyContent: "center",
-    width: 36,
+    height: 24,
+    width: 24,
   },
   avatarSpacer: {
-    marginHorizontal: 8,
-    width: 36,
+    marginHorizontal: 4,
+    width: 24,
   },
-  avatarText: {},
   bubble: {
-    // Prototype spec: rounded-2xl body with ONE sharp corner near the speaker
-    // (top-left for AI, top-right for user) — that's the "tail" pointing toward
-    // the avatar side. Legacy code had sharp BOTTOM corner — flipped here.
-    borderRadius: 24,
+    // One sharp corner near the speaker: the "tail".
+    borderRadius: shape.field,
     // Gives way to long words and links, which then break.
     flexShrink: 1,
     maxWidth: "85%",
@@ -496,11 +465,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   bubbleAI: {
-    backgroundColor: colors.aiBubble,
     borderTopLeftRadius: 4,
   },
   bubbleUser: {
-    backgroundColor: colors.userBubble,
     borderTopRightRadius: 4,
   },
   container: {
@@ -535,19 +502,12 @@ const styles = StyleSheet.create({
     top: "100%",
   },
   emotionText: {
-    color: colors.userText,
     fontSize: 13,
     fontWeight: "500",
   },
   messageText: {
     fontSize: 16,
     lineHeight: 22,
-  },
-  messageTextAI: {
-    color: colors.aiText,
-  },
-  messageTextUser: {
-    color: colors.userText,
   },
   messageWrapper: {
     flexShrink: 1,
@@ -565,18 +525,13 @@ const styles = StyleSheet.create({
   },
   reactionButton: {
     alignItems: "center",
-    backgroundColor: colors.reactionBg,
     borderRadius: 12,
     flexDirection: "row",
     marginRight: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
-  reactionButtonSelected: {
-    backgroundColor: colors.reactionSelected,
-  },
   reactionCount: {
-    color: colors.aiText,
     fontSize: 13,
     marginLeft: 4,
   },
@@ -595,25 +550,16 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   senderName: {
-    color: colors.textSecondary,
     fontSize: 13,
     fontWeight: "500",
     marginBottom: 4,
     marginLeft: 4,
   },
-  statusError: {
-    color: colors.statusError,
-  },
   statusIndicator: {
-    color: colors.textMuted,
     fontSize: 13,
     marginLeft: 4,
   },
-  statusRead: {
-    color: colors.statusSent,
-  },
   timestamp: {
-    color: colors.textMuted,
     fontSize: 13,
   },
 });

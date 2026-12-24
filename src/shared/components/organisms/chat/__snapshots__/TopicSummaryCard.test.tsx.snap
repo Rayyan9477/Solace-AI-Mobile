@@ -5,12 +5,10 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
   style={
     [
       {
-        "borderWidth": 1,
         "overflow": "hidden",
-        "position": "relative",
       },
       {
-        "borderColor": "rgba(255,255,255,0.06)",
+        "backgroundColor": "#0E1430",
         "borderRadius": 20,
       },
       [
@@ -24,60 +22,6 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
   testID="card"
 >
   <View
-    intensity={20}
-    style={
-      [
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "borderRadius": 20,
-        },
-      ]
-    }
-    tint="dark"
-  />
-  <View
-    style={
-      [
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "backgroundColor": "rgba(22, 29, 61, 0.5)",
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
-  <View
-    pointerEvents="none"
-    style={
-      [
-        {
-          "borderTopColor": "rgba(255,255,255,0.05)",
-          "borderTopWidth": 1,
-          "height": 1,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
-  <View
     style={
       {
         "position": "relative",
@@ -86,18 +30,16 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
     }
   >
     <Text
-      accessibilityLabel="INSIGHT"
       accessibilityRole="text"
       style={
         [
           {
-            "fontSize": 11,
-            "lineHeight": 12,
+            "fontSize": 15,
+            "lineHeight": 21,
           },
           {
             "color": "#9BC4B0",
-            "fontFamily": "FiraCode_500Medium",
-            "letterSpacing": 1.5,
+            "fontFamily": "Inter_500Medium",
           },
           {
             "marginBottom": 8,
@@ -105,7 +47,7 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
         ]
       }
     >
-      [ INSIGHT ]
+      INSIGHT
     </Text>
     <Text
       style={
@@ -194,8 +136,8 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",
@@ -269,8 +211,8 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",
@@ -344,8 +286,8 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",
@@ -414,8 +356,8 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
             [
               {
                 "fontFamily": "Inter_600SemiBold",
-                "fontSize": 14,
-                "lineHeight": 18,
+                "fontSize": 15,
+                "lineHeight": 20,
               },
               {
                 "color": "#040818",
@@ -476,8 +418,8 @@ exports[`TopicSummaryCard renders a stable snapshot with all props 1`] = `
             [
               {
                 "fontFamily": "Inter_600SemiBold",
-                "fontSize": 14,
-                "lineHeight": 18,
+                "fontSize": 15,
+                "lineHeight": 20,
               },
               {
                 "color": "#EAE3D5",
@@ -498,12 +440,10 @@ exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
   style={
     [
       {
-        "borderWidth": 1,
         "overflow": "hidden",
-        "position": "relative",
       },
       {
-        "borderColor": "rgba(255,255,255,0.06)",
+        "backgroundColor": "#0E1430",
         "borderRadius": 20,
       },
       [
@@ -516,60 +456,6 @@ exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
   }
   testID="card"
 >
-  <View
-    intensity={20}
-    style={
-      [
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "borderRadius": 20,
-        },
-      ]
-    }
-    tint="dark"
-  />
-  <View
-    style={
-      [
-        {
-          "bottom": 0,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "backgroundColor": "rgba(22, 29, 61, 0.5)",
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
-  <View
-    pointerEvents="none"
-    style={
-      [
-        {
-          "borderTopColor": "rgba(255,255,255,0.05)",
-          "borderTopWidth": 1,
-          "height": 1,
-          "left": 0,
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
-        {
-          "borderRadius": 20,
-        },
-      ]
-    }
-  />
   <View
     style={
       {
@@ -665,8 +551,8 @@ exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",
@@ -740,8 +626,8 @@ exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",
@@ -815,8 +701,8 @@ exports[`TopicSummaryCard renders a stable snapshot with minimal props 1`] = `
               {
                 "flex": 1,
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
-                "lineHeight": 20,
+                "fontSize": 15,
+                "lineHeight": 21,
               },
               {
                 "color": "#EAE3D5",

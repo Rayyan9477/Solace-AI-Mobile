@@ -204,12 +204,7 @@ function toListItem(conversation: IndexedConversation): Conversation {
     id: conversation.sessionId,
     title: conversationTitle(conversation.createdAt),
     // No message text is kept on the device, so there is nothing to preview.
-    preview:
-      conversation.messageCount > 0
-        ? "Open to read this conversation"
-        : "No messages yet",
-    hue: "sage",
-    tag: "Support",
+    preview: "",
     msgs: conversation.messageCount,
     time: formatTimeAgo(conversation.lastActivityAt),
   };

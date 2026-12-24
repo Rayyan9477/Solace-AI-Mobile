@@ -137,7 +137,8 @@ it("deletes a conversation, after asking", async () => {
       routes: [{ name: "ChatsList" }, { name: "ActiveChat", params: { conversationId: id } }],
     },
   });
-  fireEvent.press(await view.findByLabelText("Delete this conversation"));
+  fireEvent.press(await view.findByLabelText("More"));
+  fireEvent.press(view.getByLabelText("Delete this conversation"));
   fireEvent.press(view.getByText("Delete"));
   await waitFor(async () => expect(await view.repos.chat.listConversations()).toHaveLength(0));
   expect(await view.findByTestId("empty-state-text")).toBeTruthy();

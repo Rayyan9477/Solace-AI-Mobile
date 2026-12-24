@@ -206,6 +206,9 @@ export const DEFAULT_INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
+/** After a pause this long the time is worth saying again. */
+const TIME_GAP_MS = 10 * 60_000;
+
 /** How close to the end, in points, still counts as reading the latest. */
 const NEAR_BOTTOM = 80;
 
@@ -217,7 +220,7 @@ function EmptyState(): React.ReactElement {
   const { palette } = useTheme();
   return (
     <View style={styles.emptyState}>
-      <Text style={[styles.emptyText, { color: palette.warm[400] }]}>
+      <Text style={[styles.emptyText, { color: palette.warm[200] }]}>
         Say something. Solace is listening.
       </Text>
     </View>
@@ -230,6 +233,10 @@ function EmptyState(): React.ReactElement {
 
 interface MessageRowProps {
   item: ChatMessage;
+  /** The one above is from the same side. */
+  isSequential: boolean;
+  /** Time is shown only now and then: before a pause, and on the last. */
+  showTime: boolean;
   onReactionToggle: (msgId: string, reactionId: string) => void;
   /** Left out while an answer is on its way. */
   onRetry?: (message: ChatMessage) => void;
@@ -238,6 +245,8 @@ interface MessageRowProps {
 
 function MessageRow({
   item,
+  isSequential,
+  showTime,
   onReactionToggle,
   onRetry,
   onReport,
@@ -252,7 +261,9 @@ function MessageRow({
         message={item.text}
         sender={item.role === "user" ? "user" : "ai"}
         timestamp={new Date(item.timestamp)}
-        showTimestamp
+        showTimestamp={showTime}
+        showAvatar={!isUser}
+        isSequential={isSequential}
         accessibilityLabel={`${isUser ? "You" : "Solace"}: ${item.text}${
           item.failed ? ". Not sent" : ""
         }`}
@@ -550,16 +561,18 @@ export function ActiveChatScreen({
     void deliver(message.text, message.id, onRetryMessage ?? onSendMessage);
 
   const renderItem = useCallback(
-    ({ item }: { item: ChatMessage }) => (
+    ({ item, index }: { item: ChatMessage; index: number }) => (
       <MessageRow
         item={item}
+        isSequential={messages[index - 1]?.role === item.role}
+        showTime={(messages[index + 1]?.timestamp ?? Infinity) - item.timestamp > TIME_GAP_MS}
         onReactionToggle={handleReactionToggle}
         // The notice below has the button for the latest one.
         onRetry={isTyping || item.id === failure?.messageId ? undefined : (message) => resend.current(message)}
         onReport={onReportReply}
       />
     ),
-    [failure?.messageId, handleReactionToggle, isTyping, onReportReply],
+    [failure?.messageId, handleReactionToggle, isTyping, messages, onReportReply],
   );
 
   const session = describeSession(messages, crisisSeenAt(conversationId));
@@ -604,13 +617,12 @@ export function ActiveChatScreen({
       <ChatHeader
         testID={`${testID}-header`}
         title="Solace"
-        status={statusLabel ?? "CBT mode · Online"}
+        status={statusLabel}
         onBack={onClose}
-        onPhonePress={onCrisisSupport ?? onPhonePress}
-        phoneAccessibilityLabel={onCrisisSupport ? "Crisis support" : undefined}
+        onHelp={onCrisisSupport ?? onPhonePress}
         onFinish={session && onFinish ? () => onFinish(session) : undefined}
-        onMorePress={onMorePress}
-        moreAccessibilityLabel={moreLabel}
+        onDelete={onMorePress}
+        deleteLabel={moreLabel}
       />
 
       <KeyboardAvoidingView
@@ -620,7 +632,7 @@ export function ActiveChatScreen({
         {notice ? (
           <Text
             testID="chat-notice"
-            style={[styles.notice, { color: palette.warm[400] }]}
+            style={[styles.notice, { color: palette.warm[200] }]}
           >
             {notice}
           </Text>
@@ -739,7 +751,8 @@ export function ActiveChatScreen({
 const styles = StyleSheet.create({
   actionWrapper: {
     marginBottom: 4,
-    marginHorizontal: 16,
+    marginLeft: 40,
+    marginRight: 16,
     marginTop: 2,
   },
   container: {
@@ -790,10 +803,11 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
     marginBottom: 4,
-    marginHorizontal: 16,
+    marginLeft: 40,
+    marginRight: 16,
     marginTop: 4,
   },
-  report: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 44, minHeight: 44, minWidth: 44 },
+  report: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 40, minHeight: 44, minWidth: 44 },
   reportText: { fontFamily: "Inter_400Regular", fontSize: 13 },
   resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
   resendText: { fontFamily: "Inter_500Medium", fontSize: 14 },

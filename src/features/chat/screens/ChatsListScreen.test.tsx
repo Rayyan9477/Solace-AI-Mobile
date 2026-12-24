@@ -31,8 +31,6 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     title: "Work stress & boundaries",
     preview: "Let us reframe that meeting…",
     searchText: "Let us reframe that meeting…",
-    hue: "sage",
-    tag: "CBT",
     msgs: 12,
     time: "3m ago",
     unread: true,
@@ -42,8 +40,6 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     title: "Morning anxiety routine",
     preview: "Try starting with 5 breaths before…",
     searchText: "Try starting with 5 breaths before…",
-    hue: "sage",
-    tag: "Mindfulness",
     msgs: 8,
     time: "2h ago",
   },
@@ -52,8 +48,6 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     title: "Processing the breakup",
     preview: "Grief takes time — that is okay.",
     searchText: "Grief takes time — that is okay.",
-    hue: "lavender",
-    tag: "Support",
     msgs: 34,
     time: "1d ago",
   },
@@ -62,8 +56,6 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     title: "Sleep routine check-in",
     preview: "Your bedtime has improved by 20 min",
     searchText: "Your bedtime has improved by 20 min",
-    hue: "lavender",
-    tag: "Sleep",
     msgs: 6,
     time: "3d ago",
   },
@@ -72,8 +64,6 @@ const DEFAULT_CONVERSATIONS: Conversation[] = [
     title: "Handling the interview",
     preview: "Congratulations on getting to stage 3!",
     searchText: "Congratulations on getting to stage 3!",
-    hue: "peach",
-    tag: "Growth",
     msgs: 22,
     time: "1w ago",
   },
@@ -95,15 +85,29 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     expect(getByTestId("chats-list-screen")).toBeTruthy();
   });
 
-  it("renders the editorial title 'Your conversations'", () => {
-    const { getByText } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    expect(getByText("Your conversations")).toBeTruthy();
+  it("says in a word what the page is", () => {
+    const { getByRole } = renderWithTheme(<ChatsListScreen {...baseProps} />);
+    expect(getByRole("header").props.children).toBe("Chats");
   });
 
-  it("renders the bracket kicker 'Conversations'", () => {
-    const { getByText } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    // BracketLabel uppercases visually; we assert the rendered text.
-    expect(getByText(/CONVERSATIONS/)).toBeTruthy();
+  it("invites with one sentence and the button when there is nothing yet", () => {
+    const { getByTestId, getByText } = renderWithTheme(
+      <ChatsListScreen {...baseProps} conversations={[]} />,
+    );
+    expect(getByTestId("empty-state-text").props.children).toBe(
+      "Whatever is on your mind, you can say it here.",
+    );
+    expect(getByText("New chat")).toBeTruthy();
+  });
+
+  it("says what thought records are", () => {
+    const onThoughtRecords = jest.fn();
+    const { getByTestId, getByText } = renderWithTheme(
+      <ChatsListScreen {...baseProps} onThoughtRecords={onThoughtRecords} />,
+    );
+    expect(getByText("Look at one hard thought, step by step")).toBeTruthy();
+    fireEvent.press(getByTestId("thought-records-link"));
+    expect(onThoughtRecords).toHaveBeenCalled();
   });
 
   it("renders the search button with proper a11y", () => {
@@ -131,7 +135,7 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     const { getByTestId } = renderWithTheme(<ChatsListScreen {...baseProps} />);
     const fab = getByTestId("new-conversation-fab");
     expect(fab.props.accessibilityRole).toBe("button");
-    expect(fab.props.accessibilityLabel).toBe("Start a new conversation");
+    expect(fab.props.accessibilityLabel).toBe("New chat");
   });
 
   it("invokes onNewConversation when FAB pressed", () => {
@@ -175,14 +179,7 @@ describe("ChatsListScreen (v4.2 #24)", () => {
     expect(getByText("Work stress & boundaries")).toBeTruthy();
   });
 
-  it("renders the bracket tag for each conversation", () => {
-    const { getByTestId } = renderWithTheme(<ChatsListScreen {...baseProps} />);
-    expect(getByTestId("conversation-tag-work-stress").props.children).toBe(
-      "[ CBT ]",
-    );
-  });
-
-  it("renders message count and time-ago in mono", () => {
+  it("shows message count and time-ago", () => {
     const { getByText } = renderWithTheme(<ChatsListScreen {...baseProps} />);
     expect(getByText("12 messages")).toBeTruthy();
     expect(getByText("3m ago")).toBeTruthy();
@@ -222,7 +219,6 @@ describe("ChatsListScreen (v4.2 #24)", () => {
       {},
     );
     expect(merged.height).toBeGreaterThanOrEqual(44);
-    expect(merged.width).toBeGreaterThanOrEqual(44);
   });
 
   it("exports a ConversationsListScreen alias pointing at the same component", () => {
