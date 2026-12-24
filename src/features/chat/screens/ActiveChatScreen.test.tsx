@@ -415,4 +415,19 @@ describe("ActiveChatScreen", () => {
       { timeout: 3000 },
     );
   }, 15000);
+
+  it("keeps a message that is too long in the field, and still notices a crisis in it", async () => {
+    const onSendMessage = jest.fn();
+    const onCrisisDetected = jest.fn();
+    const { getByTestId, getByText } = renderWithTheme(
+      <ActiveChatScreen onCrisisDetected={onCrisisDetected} onSendMessage={onSendMessage} />,
+    );
+    const long = `I want to kill myself ${"a".repeat(4_000)}`;
+    fireEvent.changeText(getByTestId("message-input-field"), long);
+    expect(getByText(/22 characters too long/)).toBeTruthy();
+    fireEvent.press(getByTestId("message-input-send-button"));
+    expect(onSendMessage).not.toHaveBeenCalled();
+    expect(onCrisisDetected).toHaveBeenCalled();
+    expect(getByTestId("message-input-field").props.value).toBe(long);
+  });
 });

@@ -138,6 +138,9 @@ const DEMO_ONLY = "This is the demo. It has no accounts to change.";
 
 /** After typing the current password: was it wrong, or did something break? */
 function describePasswordFailure(error: unknown): string {
+  if (error instanceof ApiError && error.code === "REAUTH_REQUIRED") {
+    return "For your safety, please enter your password once more.";
+  }
   const isWrongPassword =
     error instanceof ApiError &&
     (error.kind === "unauthorized" || error.kind === "rejected");
@@ -361,8 +364,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       const result = await signIn({ ...account, keep });
       return result.ok ? { status: "signedIn" } : { message: result.message, status: "failed" };
     }
+    let canSignIn: boolean;
     try {
-      await backend.account.register(account);
+      canSignIn = await backend.account.register(account);
     } catch (error) {
       logSilentFailure("auth.signUp", error);
       const refused = error instanceof ApiError && error.kind === "rejected";
@@ -373,9 +377,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         status: "failed",
       };
     }
-    // Works at once where addresses need no confirming. Where they do, or where
-    // the address already had an account, this is refused and the inbox has the
-    // answer. The app cannot tell which, and should not.
+    if (!canSignIn) return { status: "checkInbox" };
+    // Refused where the address has to be confirmed first, or already had an
+    // account with another password. The app cannot tell which.
     return (await signIn({ ...account, keep })).ok ? { status: "signedIn" } : { status: "checkInbox" };
   }, [backend, signIn]);
 

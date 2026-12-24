@@ -65,12 +65,13 @@ describe("signing up", () => {
   const NEW = { displayName: "Sam", email: EMAIL, password: "Synthetic1pass" };
 
   it.each([
-    ["created, today", 201, { user_id: "user-1" }],
-    ["accepted, planned", 202, { status: "accepted" }],
-    ["address in use, today", 409, { detail: "Email already registered" }],
-  ])("gives the same answer when %s", async (_name, status, json) => {
+    ["created, today", 201, { user_id: "user-1" }, true],
+    // Signing in now would send a second link and kill the first.
+    ["accepted, planned", 202, { status: "accepted" }, false],
+    ["address in use, today", 409, { detail: "Email already registered" }, true],
+  ])("knows whether signing in can work when %s", async (_name, status, json, canSignIn) => {
     const { account, calls } = await setup({ [REGISTER]: () => ({ json, status }) });
-    await expect(account.register(NEW)).resolves.toBeUndefined();
+    await expect(account.register(NEW)).resolves.toBe(canSignIn);
     expect(calls[0]?.body).toEqual({
       display_name: "Sam",
       email: EMAIL,
@@ -156,6 +157,34 @@ describe("changing the password", () => {
     });
   });
 
+  it("sends it again when not every device was signed out", async () => {
+    let tries = 0;
+    const { account, count } = await setup({
+      [PASSWORD]: () =>
+        (tries += 1) === 1
+          ? { json: refusal("IDENTITY_BACKEND_UNAVAILABLE"), status: 503 }
+          : { status: 204 },
+    });
+    await expect(account.changePassword("Synthetic1pass", "Another2pass")).resolves.toBe(true);
+    expect(count(PASSWORD)).toBe(2);
+  });
+
+  it.each([
+    ["it was changed", true],
+    ["it was not", false],
+  ])("finds out by signing in when the answers do not say: %s", async (_name, isChanged) => {
+    const { account } = await setup({
+      [LOGIN]: ({ body }) =>
+        (body?.password === "Another2pass") === isChanged || body?.password === "Synthetic1pass"
+          ? { json: { access_token: "a", expires_in: 900, refresh_token: "r" } }
+          : { json: refusal("INVALID_CREDENTIALS"), status: 401 },
+      [PASSWORD]: () => ({ json: refusal("IDENTITY_BACKEND_UNAVAILABLE"), status: 503 }),
+    });
+    const change = account.changePassword("Synthetic1pass", "Another2pass");
+    if (isChanged) await expect(change).resolves.toBe(true);
+    else await expect(change).rejects.toMatchObject({ status: 503 });
+  });
+
   it("says so when it changed but signing in again did not work", async () => {
     let logins = 0;
     const { account, auth } = await setup({
@@ -182,6 +211,18 @@ describe("deleting the account", () => {
     });
     await account.deleteAccount("Synthetic1pass");
     expect(proof).toBe("proof-1");
+  });
+
+  it("planned: a proof that ran out does not end the session", async () => {
+    const { account, auth, expired } = await setup({
+      [DELETE]: () => ({ json: refusal("REAUTH_REQUIRED"), status: 401 }),
+      [REAUTH]: () => ({ json: { expires_in: 300, reauth_token: "proof-1" } }),
+    });
+    await expect(account.deleteAccount("Synthetic1pass")).rejects.toMatchObject({
+      code: "REAUTH_REQUIRED",
+    });
+    expect(expired).not.toHaveBeenCalled();
+    expect(auth.currentUser()).not.toBeNull();
   });
 
   it("planned: a wrong password deletes nothing, and does not end the session", async () => {

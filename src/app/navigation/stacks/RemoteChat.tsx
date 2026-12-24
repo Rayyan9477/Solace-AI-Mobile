@@ -30,6 +30,7 @@ import { ScreenSkeleton } from "../ScreenSkeleton";
 import {
   ApiError,
   createRemoteConversation,
+  describeWait,
   getBackend,
   type BackendUser,
   type IndexedConversation,
@@ -98,7 +99,7 @@ function describeFailure(error: unknown, action: string): string {
     case "timeout":
       return `Solace is taking too long to answer, so ${action}. Please try again.`;
     case "rate_limited":
-      return `That's a lot of messages at once, so ${action}. Please wait a minute and try again.`;
+      return `That's a lot of messages at once, so ${action}. Please wait ${describeWait(error as ApiError, "a minute")} and try again.`;
     default:
       return `Something went wrong on our side, so ${action}. Please try again.`;
   }

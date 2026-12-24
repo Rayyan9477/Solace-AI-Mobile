@@ -175,3 +175,8 @@ test("a refused sign-in offers a new confirmation link", async ({ app, page, ser
   await page.getByRole("button", { name: /send.*again|resend|new link/i }).click();
   await expect.poll(() => servers.count("POST /auth/resend-verification")).toBe(1);
 });
+
+test("the address in our emails opens the sign-in page", async ({ app, page }) => {
+  await app.open("/login");
+  await expect(app.$("sign-in-button").or(page.getByRole("button", { name: /^sign in$/i }))).toBeVisible();
+});

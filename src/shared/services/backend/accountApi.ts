@@ -42,8 +42,11 @@ export interface AccountApi {
    * Asks for an account. Success does not mean one was created: the backend
    * will answer the same way when the address is already in use, so that
    * nobody can find out who has an account.
+   *
+   * @returns whether signing in can work now. If not, the inbox has the next
+   *   step, and trying anyway would make the link in it useless.
    */
-  register(account: NewAccount): Promise<void>;
+  register(account: NewAccount): Promise<boolean>;
   resendVerification(email: string): Promise<void>;
   /** @param userId - part of the emailed link in some backend versions */
   verifyEmail(token: string, userId?: string): Promise<void>;
@@ -97,11 +100,19 @@ export function createAccountApi({
   return {
     async register({ displayName, email, password }) {
       try {
-        await post("/auth/register", { display_name: displayName, email, password });
+        const created = await post("/auth/register", {
+          display_name: displayName,
+          email,
+          password,
+        });
+        // Only the version that opens accounts at once says whose it is.
+        return typeof (created as { user_id?: unknown } | undefined)?.user_id === "string";
       } catch (error) {
         // Today an address in use gets a 409. Treated like any other answer,
         // so the app does not give away what the backend is about to hide.
         if (!isStatus(error, 409)) throw error;
+        // It may be their own, with this very password.
+        return true;
       }
     },
 
@@ -132,10 +143,28 @@ export function createAccountApi({
     async changePassword(current, next) {
       const user = auth.currentUser();
       if (!user) throw new ApiError("unauthorized", 401);
-      await auth.request(`${api}/users/me/password`, {
-        body: { current_password: current, new_password: next },
-        method: "POST",
-      });
+      const change = (): Promise<unknown> =>
+        auth.request(`${api}/users/me/password`, {
+          body: { current_password: current, new_password: next },
+          method: "POST",
+        });
+      try {
+        await change().catch((error: unknown) => {
+          // Changed, but not every device is signed out: asking again does that.
+          if (isStatus(error, 503)) return change();
+          throw error;
+        });
+      } catch (error) {
+        const isUnclear =
+          isStatus(error, 503) ||
+          (error instanceof ApiError && (error.kind === "network" || error.kind === "timeout"));
+        // Then only signing in tells whether it was changed.
+        const isChanged =
+          isUnclear &&
+          (await auth.signIn(user.email, next).then(() => true, () => false));
+        if (isChanged) return true;
+        throw error;
+      }
       // The server ends every session, this one included.
       try {
         await auth.signIn(user.email, next);

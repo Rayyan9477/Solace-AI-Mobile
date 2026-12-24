@@ -19,6 +19,7 @@ import {
   type ChatReply,
   type RemoteMessage,
 } from "./chatApi";
+import { ApiError } from "./http";
 import type {
   ConversationIndex,
   IndexedConversation,
@@ -71,6 +72,8 @@ export function createRemoteConversation({
 
   /** How long the conversation was when a message failed. */
   const failedAt = new Map<string, number>();
+  /** Messages the server has, whose answer was given time to come. */
+  const waitedFor = new Set<string>();
 
   const sendNow = async (text: string): Promise<ChatReply> => {
     if (!failedAt.has(text)) failedAt.set(text, messageCount);
@@ -96,11 +99,21 @@ export function createRemoteConversation({
             latest[at + 1]?.role === "assistant",
         );
         const answered = latest[asked + 1];
+        const last = latest[latest.length - 1];
+        const hasArrived = latest.length > from && last?.role === "user" && last.text === text;
+        if (hasArrived && !waitedFor.has(text)) {
+          // Once: an answer that failed for good will not come by waiting.
+          waitedFor.add(text);
+          // It arrived, and is being answered. Sent again it would be there twice.
+          throw new ApiError("timeout");
+        }
         // At the limit the count stops growing and proves nothing.
         if (from >= HISTORY_LIMIT || asked < 0 || !answered) return sendNow(text);
         failedAt.delete(text);
         await recordTurn(latest.length);
-        return { text: answered.text, crisis: answered.crisis };
+        // The next version's history does not say which replies were for a crisis.
+        const crisis = answered.crisis || /\b988\b/.test(answered.text);
+        return { text: answered.text, crisis };
       }),
   };
 }

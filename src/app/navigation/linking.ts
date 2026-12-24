@@ -201,7 +201,9 @@ export const linking: LinkingOptions<RootStackParamList> = {
     } catch {
       return undefined;
     }
-    return getStateFromPath(path, options);
+    // The address in the email to someone who already has an account.
+    const known = path.replace(/^\/?login(?=$|[/?#])/, "/auth/signin");
+    return getStateFromPath(known, options);
   },
 
   async getInitialURL(): Promise<string | null> {

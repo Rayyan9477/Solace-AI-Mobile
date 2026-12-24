@@ -26,12 +26,15 @@ export class ApiError extends Error {
   readonly crisis: boolean;
   /** The server's own name for the problem, e.g. `CONSENT_REQUIRED`. */
   readonly code?: string;
+  /** How long the server asks to wait, if it says. */
+  readonly retryAfterSeconds?: number;
 
   constructor(
     kind: ApiErrorKind,
     status?: number,
     crisis = false,
     code?: string,
+    retryAfterSeconds?: number,
   ) {
     super(status === undefined ? kind : `${kind} (${status})`);
     this.name = "ApiError";
@@ -39,6 +42,7 @@ export class ApiError extends Error {
     this.status = status;
     this.crisis = crisis;
     this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -100,6 +104,7 @@ export async function requestJson(
         response.status,
         crisis,
         code,
+        retryAfter(response),
       );
     }
     if (response.status === 204) return undefined;
@@ -115,6 +120,21 @@ export async function requestJson(
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Browsers hide the header unless the server allows it to be read. */
+function retryAfter(response: Response): number | undefined {
+  const seconds = Number(response.headers?.get("Retry-After") ?? NaN);
+  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : undefined;
+}
+
+/** "a few seconds", "about a minute" or "about 5 minutes". */
+export function describeWait(error: ApiError, usual: string): string {
+  const { retryAfterSeconds: seconds } = error;
+  if (seconds === undefined) return usual;
+  if (seconds <= 20) return "a few seconds";
+  const minutes = Math.ceil(seconds / 60);
+  return minutes === 1 ? "about a minute" : `about ${minutes} minutes`;
 }
 
 /** Never throws: an unreadable body must not hide the status. */

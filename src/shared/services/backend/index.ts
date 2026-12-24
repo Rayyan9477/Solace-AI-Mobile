@@ -16,9 +16,10 @@ import { createTokenStorage } from "./tokenStorage";
 
 import type { FetchLike } from "./http";
 
-export { ApiError, type ApiErrorKind } from "./http";
+export { ApiError, describeWait, type ApiErrorKind } from "./http";
 export { CONSENT_VERSION, type AccountApi, type NewAccount } from "./accountApi";
 export type { AuthSession, BackendUser } from "./authSession";
+export { MAX_MESSAGE_LENGTH } from "./chatApi";
 export type { ChatApi, ChatReply, RemoteMessage } from "./chatApi";
 export type {
   ConversationIndex,

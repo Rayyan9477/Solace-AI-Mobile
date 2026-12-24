@@ -310,6 +310,40 @@ describe("an open conversation", () => {
     expect(count(CHAT)).toBe(2);
   });
 
+  it("waits once for an answer that is on its way, then sends again", async () => {
+    let attempts = 0;
+    const { chat, count } = setup({
+      [CHAT]: () => ((attempts += 1) === 1 ? { json: {}, status: 504 } : { json: reply() }),
+      [HISTORY]: () => ({ json: history(entry("1", "user", "Hello")) }),
+    });
+    const { conversation } = open(chat);
+    await expect(conversation.send("Hello")).rejects.toBeTruthy();
+    await expect(conversation.retry("Hello")).rejects.toMatchObject({ kind: "timeout" });
+    expect(count(CHAT)).toBe(1);
+    await expect(conversation.retry("Hello")).resolves.toBeTruthy();
+    expect(count(CHAT)).toBe(2);
+  });
+
+  it("opens an empty conversation the server does not know yet", async () => {
+    const { chat } = setup({ [HISTORY]: () => ({ json: {}, status: 404 }) });
+    await expect(chat.loadHistory(REF)).resolves.toEqual([]);
+  });
+
+  it("opens crisis support for a reply found in the history without a mark", async () => {
+    const { chat } = setup({
+      [CHAT]: () => ({ json: {}, status: 504 }),
+      [HISTORY]: () => ({
+        json: history(
+          { ...entry("1", "user", "Hello"), metadata: undefined },
+          { ...entry("2", "assistant", "Please call or text 988 now."), metadata: undefined },
+        ),
+      }),
+    });
+    const { conversation } = open(chat);
+    await expect(conversation.send("Hello")).rejects.toBeTruthy();
+    await expect(conversation.retry("Hello")).resolves.toMatchObject({ crisis: true });
+  });
+
   it("resends when the server never got the message", async () => {
     let attempts = 0;
     const { chat, count } = setup({

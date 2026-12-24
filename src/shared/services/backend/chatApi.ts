@@ -47,10 +47,14 @@ export interface ChatApi {
 }
 
 /**
- * Above the backend's own 20 s turn budget, so the client does not abandon a
- * turn the server is about to finish.
+ * Above the slowest turn, so the client does not abandon one the server is
+ * about to finish: today it can wait a minute for its model. The next version
+ * stops at 20 seconds.
  */
-export const CHAT_TIMEOUT_MS = 30_000;
+export const CHAT_TIMEOUT_MS = 70_000;
+
+/** The longest message the next version takes. Today it is 10,000. */
+export const MAX_MESSAGE_LENGTH = 4_000;
 
 /** The most history the server returns in one call. */
 export const HISTORY_LIMIT = 200;
@@ -110,11 +114,14 @@ export function createChatApi(
 
     async loadHistory(ref) {
       const query = `thread_id=${encodeURIComponent(ref.threadId)}&limit=${HISTORY_LIMIT}`;
-      const body = asRecord(
-        await auth.request(
-          `${api}/sessions/${encodeURIComponent(ref.sessionId)}/history?${query}`,
-        ),
-      );
+      const answer = await auth
+        .request(`${api}/sessions/${encodeURIComponent(ref.sessionId)}/history?${query}`)
+        .catch((error: unknown) => {
+          // Before the first message there may be nothing on the server yet.
+          if (error instanceof ApiError && error.status === 404) return { messages: [] };
+          throw error;
+        });
+      const body = asRecord(answer);
       if (!Array.isArray(body.messages)) throw new ApiError("invalid_response");
       return body.messages.flatMap((entry: unknown): RemoteMessage[] => {
         const message = asRecord(entry);

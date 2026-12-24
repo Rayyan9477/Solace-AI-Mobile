@@ -79,7 +79,12 @@ export interface AuthSessionDeps {
 }
 
 /** These 401s are about the password just typed, not about the session. */
-const PASSWORD_REFUSALS = new Set(["INVALID_CREDENTIALS", "INVALID_PASSWORD"]);
+const PASSWORD_REFUSALS = new Set([
+  "INVALID_CREDENTIALS",
+  "INVALID_PASSWORD",
+  // The session is fine. The password was asked for too long ago.
+  "REAUTH_REQUIRED",
+]);
 
 const isPasswordRefusal = (error: ApiError): boolean =>
   error.code !== undefined && PASSWORD_REFUSALS.has(error.code);

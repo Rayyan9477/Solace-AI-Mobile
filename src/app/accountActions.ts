@@ -2,7 +2,7 @@
  * Account steps that work without being signed in: email links and forgotten
  * passwords. Each says what happened in words, never a code.
  */
-import { ApiError, getBackend, type RemoteBackend } from "../shared/services/backend";
+import { ApiError, describeWait, getBackend, type RemoteBackend } from "../shared/services/backend";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
 
 export type ActionResult =
@@ -26,7 +26,7 @@ export function describeServiceFailure(error: unknown): string {
     case "timeout":
       return "We can't reach Solace right now. Check your connection and try again.";
     case "rate_limited":
-      return "Too many attempts. Please wait a few minutes and try again.";
+      return `Too many attempts. Please wait ${describeWait(error as ApiError, "a few minutes")} and try again.`;
     default:
       return "Something went wrong on our side. Please try again in a little while.";
   }

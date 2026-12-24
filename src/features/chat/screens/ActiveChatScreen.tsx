@@ -31,6 +31,7 @@ import {
 } from "@/shared/components/organisms/chat";
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
+import { MAX_MESSAGE_LENGTH } from "@/shared/services/backend";
 import { detectCrisisSignals } from "@/features/chat/services/crisisClassifier";
 
 // ---------------------------------------------------------------------------
@@ -363,6 +364,8 @@ export function ActiveChatScreen({
     [],
   );
 
+  const excess = inputValue.trim().length - MAX_MESSAGE_LENGTH;
+
   const handleSend = async (): Promise<void> => {
     const trimmed = inputValue.trim();
     if (!trimmed) return;
@@ -377,6 +380,8 @@ export function ActiveChatScreen({
         onCrisisDetected(trimmed);
       }
     }
+    // It stays in the field, with a word on why.
+    if (excess > 0) return;
 
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -577,6 +582,15 @@ export function ActiveChatScreen({
           />
         ) : null}
 
+        {excess > 0 ? (
+          <Text
+            testID="message-too-long"
+            accessibilityRole="alert"
+            style={[styles.tooLong, { color: palette.peach[300] }]}
+          >
+            {`This is ${excess} ${excess === 1 ? "character" : "characters"} too long to send at once. You could send it in parts.`}
+          </Text>
+        ) : null}
         <MessageInput
           testID="message-input"
           value={inputValue}
@@ -654,6 +668,13 @@ const styles = StyleSheet.create({
   },
   resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
   resendText: { fontFamily: "Inter_500Medium", fontSize: 13 },
+  tooLong: {
+    fontFamily: "Inter_400Regular",
+    fontSize: 13,
+    lineHeight: 18,
+    paddingHorizontal: 20,
+    paddingVertical: 6,
+  },
 });
 
 export default ActiveChatScreen;

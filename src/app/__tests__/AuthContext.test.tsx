@@ -39,7 +39,7 @@ function remote(overrides: Record<string, unknown> = {}) {
     deleteAccount: jest.fn().mockResolvedValue(undefined),
     hasRequiredConsents: jest.fn().mockResolvedValue(true),
     recordConsents: jest.fn().mockResolvedValue(undefined),
-    register: jest.fn().mockResolvedValue(undefined),
+    register: jest.fn().mockResolvedValue(true),
     updateDisplayName: jest.fn(),
   };
   const conversations = { clear: jest.fn().mockResolvedValue(undefined) };
@@ -203,6 +203,16 @@ describe("creating an account", () => {
       expect(await result.current.signUp(NEW)).toEqual({ status: "checkInbox" }),
     );
     expect(result.current.isAuthenticated).toBe(false);
+  });
+
+  it("leaves the link in the first email alone, where addresses must be confirmed", async () => {
+    const { account, auth } = remote();
+    account.register.mockResolvedValue(false);
+    const result = await mount();
+    await act(async () =>
+      expect(await result.current.signUp(NEW)).toEqual({ status: "checkInbox" }),
+    );
+    expect(auth.signIn).not.toHaveBeenCalled();
   });
 
   it("does not send anyone to an inbox when nothing was created", async () => {

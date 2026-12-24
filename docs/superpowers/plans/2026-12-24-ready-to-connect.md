@@ -58,12 +58,12 @@
 
 ### Task 5: Connection
 **Files:** `AuthContext`, `authSession`, `chatApi`, `ActiveChatScreen`, `linking`
-- [ ] After sign-up: "check your inbox", and sign in only if the server returned an account (201)
-- [ ] The message box stops at the server's limit and says so
-- [ ] Wait longer than the slowest server turn; a retry never sends a message twice
-- [ ] `REAUTH_REQUIRED` asks for the password again and does not end the session
-- [ ] `/login` opens sign-in; a new conversation without messages opens empty; crisis support also opens for a reply that was recovered by a retry
-- [ ] `Retry-After` is respected; a password that was changed although the answer failed says so
+- [x] After sign-up: "check your inbox", and sign in only if the server returned an account (201)
+- [x] The message box stops at the server's limit and says so
+- [x] Wait longer than the slowest server turn; a retry never sends a message twice
+- [x] `REAUTH_REQUIRED` asks for the password again and does not end the session
+- [x] `/login` opens sign-in; a new conversation without messages opens empty; crisis support also opens for a reply that was recovered by a retry
+- [x] `Retry-After` is respected; a password that was changed although the answer failed says so
 
 ### Task 6: Finish a conversation
 - [ ] "Finish" shows when, how long, what was practised; mood now, a note to the journal, a next step. After a crisis: support first, no praise
