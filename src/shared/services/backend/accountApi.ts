@@ -148,15 +148,19 @@ export function createAccountApi({
           body: { current_password: current, new_password: next },
           method: "POST",
         });
+      let isHalfDone = false;
       try {
         await change().catch((error: unknown) => {
           // Changed, but not every device is signed out: asking again does that.
-          if (isStatus(error, 503)) return change();
-          throw error;
+          if (!isStatus(error, 503)) throw error;
+          isHalfDone = true;
+          return change();
         });
       } catch (error) {
+        // After a 503 the second answer may refuse the old password only
+        // because the first try had already changed it.
         const isUnclear =
-          isStatus(error, 503) ||
+          isHalfDone ||
           (error instanceof ApiError && (error.kind === "network" || error.kind === "timeout"));
         // Then only signing in tells whether it was changed.
         const isChanged =

@@ -164,9 +164,9 @@ export function createAuthSession({
   };
 
   /**
-   * An answer that gets lost leaves a token that is used up. The server takes
-   * the same one again for 30 seconds, so the second try is made at once and
-   * not whenever something is needed next.
+   * An answer that gets lost leaves a token that is used up. The planned server
+   * takes the same one again for 30 seconds, so the second try is made at once
+   * and not whenever something is needed next. Today's server signs out instead.
    */
   const askForTokens = async (refreshToken: string): Promise<unknown> => {
     const ask = (): Promise<unknown> =>

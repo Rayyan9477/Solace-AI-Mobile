@@ -169,6 +169,18 @@ describe("changing the password", () => {
     expect(count(PASSWORD)).toBe(2);
   });
 
+  it("planned: knows it changed when the second try no longer knows the old one", async () => {
+    let tries = 0;
+    const { account, auth } = await setup({
+      [PASSWORD]: () =>
+        (tries += 1) === 1
+          ? { json: refusal("IDENTITY_BACKEND_UNAVAILABLE"), status: 503 }
+          : { json: refusal("INVALID_PASSWORD"), status: 400 },
+    });
+    await expect(account.changePassword("Synthetic1pass", "Another2pass")).resolves.toBe(true);
+    expect(auth.currentUser()?.id).toBe("user-1");
+  });
+
   it.each([
     ["it was changed", true],
     ["it was not", false],
