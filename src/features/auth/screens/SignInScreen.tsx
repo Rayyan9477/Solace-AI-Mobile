@@ -29,6 +29,7 @@ import {
   SmokeBlob,
 } from "@/shared/components/primitives";
 import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
+import { KeepSignedIn } from "../components/KeepSignedIn";
 import { validateSignIn } from "./signInValidation";
 
 /**
@@ -41,7 +42,9 @@ const DISABLED_CTA_HINT =
 
 export interface SignInScreenProps {
   onBack: () => void;
-  onSignIn: (email: string, password: string) => void;
+  onSignIn: (email: string, password: string, keep?: boolean) => void;
+  /** Asks whether to stay signed in. Left out where that is not a question. */
+  keepSignedIn?: { initially: boolean };
   onForgotPassword: () => void;
   onSignUp: () => void;
   loading?: boolean;
@@ -56,6 +59,7 @@ export interface SignInScreenProps {
 export function SignInScreen({
   onBack,
   onSignIn,
+  keepSignedIn,
   onForgotPassword,
   onSignUp,
   loading = false,
@@ -69,6 +73,7 @@ export function SignInScreen({
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [keep, setKeep] = useState(keepSignedIn?.initially);
 
   // A field is "touched" once the user has typed into it. Errors are withheld
   // until then: an untouched empty form is invalid, but scolding someone who
@@ -104,7 +109,8 @@ export function SignInScreen({
       setPasswordTouched(true);
       return;
     }
-    onSignIn(email.trim(), password);
+    if (keep === undefined) onSignIn(email.trim(), password);
+    else onSignIn(email.trim(), password, keep);
   };
 
   return (
@@ -237,6 +243,8 @@ export function SignInScreen({
               </Text>
             </TouchableOpacity>
           </View>
+
+          {keep !== undefined ? <KeepSignedIn isOn={keep} onChange={setKeep} /> : null}
 
           {/* Error message */}
           {errorMessage ? (

@@ -22,7 +22,9 @@
 2. **Reminders** are set and kept on the device: mood check-in, journal, practice, wind-down; each on or off, with a time. All start off. The phone app uses the system's own notifications, also when closed. A browser can only do so while Solace is open, and the page says that. Whatever was missed is waiting in the inbox.
 3. **App lock** is a PIN, plus fingerprint or face on phones. It keeps someone who picks up the device out of the app. It is not encryption, and the page says that. Forgotten PIN: sign in again; in the demo, erase.
 4. **Name:** "Solace" everywhere people see it. The store identifier `com.freudai.mobile` stays until the owner chooses one, because it cannot change after release.
-5. **Plans screen** stays hidden: the pilot is free. "Priority crisis support" is taken off its list now, so it can never ship.
+5. **Staying signed in on the web** is asked at sign-in, and off by default, because people share computers. Without it the session ends with the tab. With it the session is kept in the browser's storage, which any script on the page could read; the site loads no script but its own.
+6. **Signed out, nothing personal opens**, whatever the address. Only the demo has a diary without an account.
+7. **Plans screen** stays hidden: the pilot is free. "Priority crisis support" is taken off its list now, so it can never ship.
 
 ## Not in this plan, and why
 | Item | Waiting for |
@@ -30,6 +32,9 @@
 | Voice session | Owner: browser speech recognition sends audio to Google or Apple. Needs a decision, or transcription in the backend |
 | Session summary | Backend: nothing produces one |
 | Password reset, email links, consent types, erasing conversations | Backend |
+| Reading saved consents: always fails, because the table's `version` is a number and the answer needs text. Until then the app asks again at every sign-in on a new device | Backend |
+| A few seconds in which a refresh token may be used again. Reloading the page while new tokens are on their way loses them, and the server then ends every session | Backend |
+| The words that open crisis support (`crisisClassifier.ts`) | Clinician |
 | Legal texts, practice texts | Lawyer; clinician |
 | Prices, store identifier | Owner |
 
@@ -102,6 +107,6 @@
 - [x] Mood and sleep insights and the calendar fill the width at 1440 with readable axes and a text alternative; commit
 
 ### Task 9: Final check
-- [ ] Accounts, chat and crisis against the real backend again
-- [ ] Independent review of the whole branch; fix what it finds
-- [ ] README and both checklists match what exists; commit
+- [x] Accounts, chat and crisis against the real backend again. Found there: reading saved consents always fails (the table's `version` is a number, the answer needs text), so the app asks again at each sign-in
+- [x] Independent review of the whole branch: 20 findings, all confirmed and fixed. The browser tests now also run against a build with accounts
+- [x] README and both checklists match what exists; commit

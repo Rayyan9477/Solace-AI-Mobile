@@ -3,6 +3,7 @@ import React from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Text } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import {
   act,
@@ -29,14 +30,23 @@ const chat = {
 };
 
 const Root = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+/** As in the app, where the tabs are between a conversation and the dialogs. */
+const Tabs = () => (
+  <Tab.Navigator screenOptions={{ headerShown: false }}>
+    <Tab.Screen name="ChatTab" component={ChatStack} />
+  </Tab.Navigator>
+);
+const Consent = () => <Text testID="consent-open">agreements</Text>;
 const Crisis = () => <Text testID="crisis-open">crisis</Text>;
 
 function renderChat() {
   return render(
     <NavigationContainer>
       <Root.Navigator>
-        <Root.Screen name="Main" component={ChatStack} />
+        <Root.Screen name="Main" component={Tabs} />
         <Root.Screen name="CrisisModal" component={Crisis} />
+        <Root.Screen name="ConsentModal" component={Consent} />
       </Root.Navigator>
     </NavigationContainer>,
   );
@@ -156,6 +166,42 @@ it("opens crisis support when the server refuses a message but sees a crisis", a
   const view = await openSaved();
   await send(view, "something the device does not match");
   expect(await view.findByTestId("crisis-open")).toBeTruthy();
+});
+
+const refusal = (crisis: boolean) => new ApiError("forbidden", 403, crisis, "CONSENT_REQUIRED");
+
+it("asks for the agreements again when the server wants them", async () => {
+  chat.sendMessage.mockRejectedValue(refusal(false));
+  const view = await openSaved();
+  await send(view, "hello");
+  expect(await view.findByTestId("consent-open")).toBeTruthy();
+});
+
+it.each([
+  ["the device", "I want to die", false],
+  ["the server", "something the device does not match", true],
+])("never puts them over crisis support, noticed by %s", async (_who, text, crisis) => {
+  chat.sendMessage.mockRejectedValue(refusal(crisis));
+  const view = await openSaved();
+  await send(view, text);
+  expect(await view.findByTestId("crisis-open")).toBeTruthy();
+  await act(async () => undefined);
+  expect(view.queryByTestId("consent-open")).toBeNull();
+});
+
+it("can still send an earlier message after a later one went through", async () => {
+  chat.sendMessage
+    .mockRejectedValueOnce(new ApiError("network"))
+    .mockResolvedValueOnce({ text: "Reply two", crisis: false })
+    .mockResolvedValueOnce({ text: "Reply one", crisis: false });
+  const view = await openSaved();
+  await send(view, "one");
+  await view.findByText("Not sent");
+  await send(view, "two");
+  await view.findByText("Reply two");
+  await act(async () => fireEvent.press(view.getByLabelText("Send again: one")));
+  expect(await view.findByText("Reply one")).toBeTruthy();
+  expect(view.queryByText("Not sent")).toBeNull();
 });
 
 it("starts no second conversation while one is being created", async () => {

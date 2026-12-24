@@ -42,6 +42,8 @@ const consentKey = (userId: string): string => `@solace/consent/${userId}`;
 export interface SignInCredentials {
   readonly email: string;
   readonly password: string;
+  /** Stay signed in on this device; otherwise until the tab is closed. */
+  readonly keep?: boolean;
 }
 
 export type SignInResult =
@@ -65,6 +67,8 @@ interface AuthContextType {
   /** Has agreed to the current documents. Asked before onboarding. */
   hasConsented: boolean;
   isLoading: boolean;
+  /** Signed in, but the server is still being asked about the agreements. */
+  isCheckingConsent: boolean;
   mode: Backend["mode"];
   /** Who is signed in. Always null in demo mode, which knows no one. */
   user: BackendUser | null;
@@ -75,18 +79,19 @@ interface AuthContextType {
   signIn: (credentials: SignInCredentials) => Promise<SignInResult>;
   /** The name given while signing up, to greet someone with in the demo. */
   signUpName: string | null;
-  signUp: (account: NewAccount) => Promise<SignUpResult>;
+  signUp: (account: NewAccount & { keep?: boolean }) => Promise<SignUpResult>;
   acceptConsents: (choices: { crisisContact: boolean }) => Promise<ActionResult>;
   /** On success the device may still have been signed out; see `sessionNotice`. */
   changePassword: (current: string, next: string) => Promise<ActionResult>;
   updateDisplayName: (name: string) => Promise<ActionResult>;
   /**
    * Deletes the account on the server and signs out.
-   * @param eraseLocal - erases what is on this device, once the server agreed
+   * @param eraseLocal - erases what is on this device, once the server agreed,
+   *   and answers whether that worked
    */
   deleteAccount: (
     password: string,
-    eraseLocal: () => Promise<void>,
+    eraseLocal: () => Promise<boolean>,
   ) => Promise<ActionResult>;
   /** Something to say on the sign-in screen, about how the last session ended. */
   sessionNotice: string | null;
@@ -148,13 +153,20 @@ async function readOnboarded(userId: string): Promise<boolean> {
   }
 }
 
-/** What this device remembers, or else what the server says. */
-async function readConsented(
+async function remembersConsent(userId: string): Promise<boolean> {
+  try {
+    return (await AsyncStorage.getItem(consentKey(userId))) === CONSENT_VERSION;
+  } catch (error) {
+    logSilentFailure("auth.readConsent", error);
+    return false;
+  }
+}
+
+async function askForConsent(
   backend: Extract<Backend, { mode: "remote" }>,
   userId: string,
 ): Promise<boolean> {
   try {
-    if ((await AsyncStorage.getItem(consentKey(userId))) === CONSENT_VERSION) return true;
     if (!(await backend.account.hasRequiredConsents())) return false;
     await AsyncStorage.setItem(consentKey(userId), CONSENT_VERSION);
     return true;
@@ -164,6 +176,12 @@ async function readConsented(
     return false;
   }
 }
+
+/** After a wait: is this still the person who asked? */
+const isStillSignedIn = (
+  backend: Extract<Backend, { mode: "remote" }>,
+  asker: BackendUser | null,
+): boolean => backend.auth.currentUser()?.id === asker?.id;
 
 async function forgetOnThisDevice(userId: string): Promise<void> {
   try {
@@ -182,6 +200,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const [authState, setAuthState] = useState<AuthState>(DEFAULT_AUTH_STATE);
   const authStateRef = useRef<AuthState>(DEFAULT_AUTH_STATE);
   const [isLoading, setIsLoading] = useState(true);
+  const [isCheckingConsent, setIsCheckingConsent] = useState(false);
   const [user, setUser] = useState<BackendUser | null>(null);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [hasFreshPassword, setHasFreshPassword] = useState(false);
@@ -227,17 +246,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     }
 
     let cancelled = false;
-    const unsubscribe = backend.auth.onExpired(() => {
+    const unsubscribe = backend.auth.onEnded((reason) => {
       setUser(null);
       setAuthState(DEFAULT_AUTH_STATE);
-      setSessionExpired(true);
+      setSessionExpired(reason === "expired");
+      setSessionNotice(reason === "expired" ? null : "You signed out in another tab.");
     });
     void (async () => {
       const restored = await backend.auth.restore();
       const [onboarded, consented] = restored
         ? await Promise.all([
             readOnboarded(restored.id),
-            readConsented(backend, restored.id),
+            remembersConsent(restored.id),
           ])
         : [false, false];
       if (cancelled) return;
@@ -251,11 +271,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       }
       // Open the app before asking the server anything. Someone offline still
       // needs their own data and the crisis screen, not a spinner.
+      setIsCheckingConsent(restored !== null && !consented);
       setIsLoading(false);
       if (!restored) return;
+      if (!consented) {
+        const isAgreed = await askForConsent(backend, restored.id);
+        if (cancelled) return;
+        setIsCheckingConsent(false);
+        if (isAgreed && backend.auth.currentUser()?.id === restored.id) {
+          setAuthState((prevState) => ({ ...prevState, hasConsented: true }));
+        }
+      }
       try {
         const fresh = await backend.auth.refreshProfile();
-        if (!cancelled) setUser(fresh);
+        // Someone else may have signed in while the answer was on its way.
+        if (!cancelled) setUser((current) => (current?.id === fresh.id ? fresh : current));
       } catch (error) {
         // A rejected session has already gone through `onExpired`.
         logSilentFailure("auth.refreshProfile", error);
@@ -280,7 +310,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   }, []);
 
   const signIn = useCallback(async (
-    { email, password }: SignInCredentials,
+    { email, password, keep }: SignInCredentials,
   ): Promise<SignInResult> => {
     if (backend.mode === "misconfigured") {
       return {
@@ -293,10 +323,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       return { ok: true };
     }
     try {
-      const signedIn = await backend.auth.signIn(email, password);
+      const signedIn = await backend.auth.signIn(email, password, { keep });
       const [onboarded, consented] = await Promise.all([
         readOnboarded(signedIn.id),
-        readConsented(backend, signedIn.id),
+        remembersConsent(signedIn.id).then(
+          (remembered) => remembered || askForConsent(backend, signedIn.id),
+        ),
       ]);
       setHasFreshPassword(true);
       setUser(signedIn);
@@ -318,10 +350,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     }
   }, [backend, persistState]);
 
-  const signUp = useCallback(async (account: NewAccount): Promise<SignUpResult> => {
+  const signUp = useCallback(async (
+    { keep, ...account }: NewAccount & { keep?: boolean },
+  ): Promise<SignUpResult> => {
     if (backend.mode !== "remote") {
       setSignUpName(account.displayName);
-      const result = await signIn(account);
+      const result = await signIn({ ...account, keep });
       return result.ok ? { status: "signedIn" } : { message: result.message, status: "failed" };
     }
     try {
@@ -339,7 +373,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     // Works at once where addresses need no confirming. Where they do, or where
     // the address already had an account, this is refused and the inbox has the
     // answer. The app cannot tell which, and should not.
-    return (await signIn(account)).ok ? { status: "signedIn" } : { status: "checkInbox" };
+    return (await signIn({ ...account, keep })).ok ? { status: "signedIn" } : { status: "checkInbox" };
   }, [backend, signIn]);
 
   const acceptConsents = useCallback(async (
@@ -356,6 +390,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       logSilentFailure("auth.acceptConsents", error);
       return { message: describeServiceFailure(error), ok: false };
     }
+    if (!isStillSignedIn(backend, current)) return { ok: true };
     if (current) {
       AsyncStorage.setItem(consentKey(current.id), CONSENT_VERSION).catch((error: unknown) =>
         logSilentFailure("auth.saveConsent", error),
@@ -391,7 +426,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const updateDisplayName = useCallback(async (name: string): Promise<ActionResult> => {
     if (backend.mode !== "remote") return { message: DEMO_ONLY, ok: false };
     try {
-      setUser(await backend.account.updateDisplayName(name));
+      const renamed = await backend.account.updateDisplayName(name);
+      setUser((current) => (current?.id === renamed.id ? renamed : current));
       return { ok: true };
     } catch (error) {
       logSilentFailure("auth.updateDisplayName", error);
@@ -401,7 +437,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   const deleteAccount = useCallback(async (
     password: string,
-    eraseLocal: () => Promise<void>,
+    eraseLocal: () => Promise<boolean>,
   ): Promise<ActionResult> => {
     if (backend.mode !== "remote") return { message: DEMO_ONLY, ok: false };
     const current = backend.auth.currentUser();
@@ -411,7 +447,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       logSilentFailure("auth.deleteAccount", error);
       return { message: describePasswordFailure(error), ok: false };
     }
-    await eraseLocal();
+    const isErased = await eraseLocal();
     if (current) {
       await Promise.all([
         forgetOnThisDevice(current.id),
@@ -420,7 +456,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         ),
       ]);
     }
-    endSession("Your account is deleted. Thank you for trying Solace.");
+    endSession(
+      isErased
+        ? "Your account is deleted. Thank you for trying Solace."
+        : "Your account is deleted, but what was saved on this device could not be erased. Clearing this site's data, or removing the app, does that.",
+    );
     void backend.auth.signOut();
     return { ok: true };
   }, [backend, endSession]);
@@ -459,6 +499,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     completeOnboarding,
     deleteAccount,
     hasFreshPassword,
+    isCheckingConsent,
     isLoading,
     mode: backend.mode,
     sessionExpired,
@@ -469,7 +510,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     signUpName,
     updateDisplayName,
     user,
-  }), [acceptConsents, authState, backend.mode, changePassword, completeOnboarding, deleteAccount, hasFreshPassword, isLoading, sessionExpired, sessionNotice, signIn, signOut, signUp, signUpName, updateDisplayName, user]);
+  }), [acceptConsents, authState, backend.mode, changePassword, completeOnboarding, deleteAccount, hasFreshPassword, isCheckingConsent, isLoading, sessionExpired, sessionNotice, signIn, signOut, signUp, signUpName, updateDisplayName, user]);
 
   return (
     <AuthContext.Provider value={contextValue}>

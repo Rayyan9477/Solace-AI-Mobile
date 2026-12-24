@@ -125,6 +125,15 @@ describe("JournalStack — what is being written", () => {
     await waitFor(async () => expect(await view.repos.journal.list()).toHaveLength(1));
   });
 
+  it("is one entry, however often Save is pressed", async () => {
+    const view = await write("journal_twice.db");
+    fireEvent.changeText(view.getByTestId("body-input"), "once");
+    fireEvent.press(view.getByTestId("save-button"));
+    fireEvent.press(view.getByTestId("save-button"));
+    await waitFor(() => expect(view.queryByTestId("body-input")).toBeNull());
+    expect(await view.repos.journal.list()).toHaveLength(1);
+  });
+
   it("asks before throwing it away", async () => {
     const view = await write("journal_discard.db");
     fireEvent.changeText(view.getByTestId("body-input"), "half a thought");

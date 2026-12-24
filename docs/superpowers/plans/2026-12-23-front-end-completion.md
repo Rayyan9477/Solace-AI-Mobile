@@ -32,7 +32,7 @@
 ## 3. Everything reachable
 - [x] Home links to sleep, breathing, mindfulness, search, notifications
 - [x] Emergency contact from settings
-- [ ] Emergency contact from the crisis screen
+- [x] Emergency contact from the crisis screen
 - [x] CBT record from chat and profile
 - [ ] Session summary (needs the backend; no link to the mock-up)
 
@@ -41,12 +41,13 @@
 - [x] Breathing and meditation timers that record sessions
 - [x] Soundscapes that play
 - [x] CBT thought records saved and listed
-- [ ] Notifications inbox and reminders (hidden: nothing sends any yet)
-- [ ] Voice session (hidden: a mock-up)
+- [x] Notifications inbox and reminders
+- [ ] Voice session (hidden: a mock-up; waits for the owner's decision on where speech is recognised)
 - [x] Settings: name, appearance, export, delete
 - [x] Settings: change password, goals, agreements
-- [ ] Biometrics (hidden)
-- [ ] Error, offline and not-found screens in use; plans screen (without paid crisis support)
+- [x] App lock: PIN, and fingerprint or face on phones (not yet tried on a phone)
+- [x] Error, offline and not-found screens in use
+- [ ] Plans screen (hidden: the pilot is free; paid crisis support is off its list)
 
 ## 5. Accounts
 - [x] Sign up, verify email, forgot and change password, consent, delete account
@@ -56,7 +57,8 @@
 - [x] Onboarding answers saved; no second request for email and password
 
 ## 6. Ready to connect
-- [ ] Production web build, installable, offline shell
-- [ ] End-to-end suite at three widths; accessibility pass
+- [x] Production web build, installable, offline shell
+- [x] End-to-end suite at three widths; accessibility pass
 - [x] Accounts, chat and crisis run against the backend at `1a720d35` (2026-12-24)
+- [x] The same again after the pilot-readiness work: 37 of 37 checks
 - [ ] The same again once the backend's account changes land

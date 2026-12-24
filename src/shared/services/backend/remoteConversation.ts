@@ -69,8 +69,13 @@ export function createRemoteConversation({
     }
   };
 
+  /** How long the conversation was when a message failed. */
+  const failedAt = new Map<string, number>();
+
   const sendNow = async (text: string): Promise<ChatReply> => {
+    if (!failedAt.has(text)) failedAt.set(text, messageCount);
     const reply = await chat.sendMessage(conversation, text);
+    failedAt.delete(text);
     await recordTurn(messageCount + 2);
     return reply;
   };
@@ -81,15 +86,19 @@ export function createRemoteConversation({
     retry: (text) =>
       inOrder(async () => {
         const latest = await chat.loadHistory(conversation);
-        const [asked, answered] = latest.slice(-2);
-        const alreadyHandled =
-          latest.length > messageCount &&
-          // At the limit the count stops growing and proves nothing.
-          messageCount < HISTORY_LIMIT &&
-          asked?.role === "user" &&
-          asked.text === text &&
-          answered?.role === "assistant";
-        if (!alreadyHandled) return sendNow(text);
+        // Others may have been sent since, so not only the last one counts.
+        const from = failedAt.get(text) ?? messageCount;
+        const asked = latest.findIndex(
+          (message, at) =>
+            at >= from &&
+            message.role === "user" &&
+            message.text === text &&
+            latest[at + 1]?.role === "assistant",
+        );
+        const answered = latest[asked + 1];
+        // At the limit the count stops growing and proves nothing.
+        if (from >= HISTORY_LIMIT || asked < 0 || !answered) return sendNow(text);
+        failedAt.delete(text);
         await recordTurn(latest.length);
         return { text: answered.text, crisis: answered.crisis };
       }),

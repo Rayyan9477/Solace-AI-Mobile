@@ -20,6 +20,7 @@
  */
 
 import React from "react";
+import { Platform } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { NavigationProp } from "@react-navigation/native";
@@ -49,6 +50,10 @@ import {
 } from "./AccountRoutes";
 import { useDataSettings } from "./DataSettings";
 import { useRepositories } from "../../providers/RepositoryProvider";
+
+/** Browsers clear what sites save when room runs out, or after weeks away. */
+const BROWSER_DATA_NOTE =
+  "Your diary is saved in this browser and nowhere else. Some browsers clear it when a site is not opened for a while. Installing Solace helps, and so does exporting a copy now and then.";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
@@ -127,6 +132,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
     <>
       <AccountSettingsScreen
         userName={newName ?? profile.name}
+        dataNote={Platform.OS === "web" ? BROWSER_DATA_NOTE : undefined}
         userEmail={profile.email}
         themeLabel={preset.label}
         onBack={() => navigation.goBack()}

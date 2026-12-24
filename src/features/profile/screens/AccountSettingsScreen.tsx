@@ -59,6 +59,8 @@ export interface AccountSettingsScreenProps {
   onAppLock?: () => void;
   onEmergencyContact?: () => void;
   onExportData?: () => void;
+  /** What to know about how safe the data is where it is. */
+  dataNote?: string;
   onGoals?: () => void;
   onAgreements?: () => void;
   /** Erases what is on this device. */
@@ -98,6 +100,7 @@ export function AccountSettingsScreen({
   onAppLock,
   onEmergencyContact,
   onExportData,
+  dataNote,
   onGoals,
   onAgreements,
   onDeleteData,
@@ -435,6 +438,17 @@ export function AccountSettingsScreen({
           />
           ) : null}
         </SettingsSection>
+        {dataNote ? (
+          <Text
+            testID="data-note"
+            style={[
+              styles.dataNote,
+              { color: palette.warm[200], fontFamily: typography.fontFamily.sans },
+            ]}
+          >
+            {dataNote}
+          </Text>
+        ) : null}
 
         {/* Sign out card */}
         <TouchableOpacity
@@ -497,6 +511,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: "100%",
   },
+  dataNote: { fontSize: 13, lineHeight: 19, marginHorizontal: 8, marginTop: 12 },
   footer: {
     fontSize: 11,
     marginTop: 16,

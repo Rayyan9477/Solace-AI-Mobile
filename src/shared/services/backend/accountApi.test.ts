@@ -51,7 +51,7 @@ async function setup(overrides: Record<string, Handler> = {}) {
   await auth.signIn(EMAIL, "Synthetic1pass");
   server.calls.length = 0;
   const expired = jest.fn();
-  auth.onExpired(expired);
+  auth.onEnded(expired);
   return { account, auth, expired, ...server };
 }
 

@@ -5,7 +5,7 @@
 
 import React from "react";
 import { render } from "@testing-library/react-native";
-import { NavigationContainer } from "@react-navigation/native";
+import { createNavigationContainerRef, NavigationContainer } from "@react-navigation/native";
 import { RootNavigator } from "../RootNavigator";
 
 // Mock MainTabNavigator to avoid React.lazy dynamic import issues in tests
@@ -133,5 +133,33 @@ describe("RootNavigator", () => {
       const splashScreen = getByTestId("splash-screen");
       expect(splashScreen).toBeTruthy();
     });
+  });
+});
+
+describe("addresses that belong to someone", () => {
+  const open = (name: string, isAuthenticated: boolean) => {
+    const onStateChange = jest.fn();
+    const ref = createNavigationContainerRef<any>();
+    render(
+      <NavigationContainer ref={ref} onStateChange={onStateChange}>
+        <RootNavigator
+          hasConsented={isAuthenticated}
+          hasCompletedOnboarding={isAuthenticated}
+          isAuthenticated={isAuthenticated}
+        />
+      </NavigationContainer>,
+    );
+    return ref.getRootState().routeNames.includes(name);
+  };
+
+  it.each(["SleepModal", "NotificationsModal", "MindfulModal", "SearchModal", "ConsentModal"])(
+    "%s is only there for someone signed in",
+    (name) => {
+      expect(open(name, false)).toBe(false);
+      expect(open(name, true)).toBe(true);
+    },
+  );
+  it("crisis support is there for everyone", () => {
+    expect(open("CrisisModal", false)).toBe(true);
   });
 });

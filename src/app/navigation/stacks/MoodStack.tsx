@@ -32,6 +32,7 @@ import type {
 } from "../../../features/mood/screens/MoodCalendarScreen";
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import {
   findMoodPatterns,
@@ -80,6 +81,8 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     [],
   );
   const [note, setNote] = React.useState("");
+  /** Pressed twice is still one check-in. */
+  const isSaving = React.useRef(false);
 
   const handleSetMood = React.useCallback(() => {
     const moodLevel = (Math.min(
@@ -90,6 +93,8 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     // "Repositories not ready", which lands in the same catch and tells the
     // user the truth. The old guard returned early and then navigated back
     // anyway, which is how the web preview silently dropped every check-in.
+    if (isSaving.current) return;
+    isSaving.current = true;
     void (async () => {
       try {
         await mood.create({
@@ -99,8 +104,10 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
             ? selectedInfluences
             : undefined,
         });
+        keepStorage();
         navigation.goBack();
       } catch (error) {
+        isSaving.current = false;
         // Staying put IS the rollback — dismissing the composer was the only
         // signal the user had that the check-in had been recorded.
         reportWriteFailure({

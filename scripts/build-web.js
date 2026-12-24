@@ -3,6 +3,9 @@
  *
  *   npm run build:web            for the pilot; needs both server addresses
  *   npm run build:web -- --demo  the demo, which says so on its pages
+ *   npm run build:web -- --test-accounts
+ *                                into `dist-accounts/`, for the browser tests:
+ *                                with accounts, against servers they imitate
  *
  * Writes `dist-headers.json` beside it: the headers the host has to send.
  */
@@ -14,11 +17,18 @@ const path = require("path");
 const { headersFor } = require("./web-headers");
 
 const ROOT = path.join(__dirname, "..");
-const DIST = path.join(ROOT, "dist");
+const isTest = process.argv.includes("--test-accounts");
+const OUT = isTest ? "dist-accounts" : "dist";
+const DIST = path.join(ROOT, OUT);
 const VARIABLES = [
   "EXPO_PUBLIC_SOLACE_USER_SERVICE_URL",
   "EXPO_PUBLIC_SOLACE_ORCHESTRATOR_URL",
 ];
+
+if (isTest) {
+  process.env[VARIABLES[0]] = "https://users.solace.test";
+  process.env[VARIABLES[1]] = "https://chat.solace.test";
+}
 
 function fail(message) {
   console.error(`\nNot built. ${message}\n`);
@@ -80,9 +90,14 @@ function essentialFiles() {
 const isDemo = process.argv.includes("--demo");
 const origins = serverOrigins(isDemo);
 
-execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", "dist", "--clear"], {
+execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT, "--clear"], {
   cwd: ROOT,
-  env: { ...process.env, NODE_ENV: "production" },
+  env: {
+    ...process.env,
+    NODE_ENV: "production",
+    // Said here, because otherwise Expo reads them from `.env.local`.
+    ...Object.fromEntries(VARIABLES.map((name) => [name, process.env[name] ?? ""])),
+  },
   stdio: "inherit",
 });
 
@@ -99,7 +114,7 @@ fs.writeFileSync(
 );
 
 fs.writeFileSync(
-  path.join(ROOT, "dist-headers.json"),
+  path.join(ROOT, `${OUT}-headers.json`),
   `${JSON.stringify(headersFor(origins), null, 2)}\n`,
 );
 const megabytes = files.reduce((sum, file) => sum + fs.statSync(path.join(DIST, file)).size, 0) / 1e6;

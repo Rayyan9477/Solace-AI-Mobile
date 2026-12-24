@@ -34,6 +34,7 @@ import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkel
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
 import { localDateKey } from "../../../shared/utils/dates";
+import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
@@ -95,8 +96,11 @@ function SleepLogEntryRoute({
     entry: await stored.sleep.byDate(lastNight(DEFAULT_BEDTIME, DEFAULT_WAKE).date),
   }));
   const savedEntry = saved?.entry;
+  const filledFrom = React.useRef<string>(undefined);
   React.useEffect(() => {
-    if (!savedEntry) return;
+    // Once, so that coming back to this page does not undo what was changed.
+    if (!savedEntry || filledFrom.current === savedEntry.id) return;
+    filledFrom.current = savedEntry.id;
     setBedtime(clockTime(savedEntry.bedtime));
     setWokeUp(clockTime(savedEntry.wokeUp));
     setQuality(QUALITIES[(savedEntry.quality ?? 3) - 1] ?? "okay");
@@ -115,6 +119,7 @@ function SleepLogEntryRoute({
       const existing = await sleep.byDate(night.date);
       if (existing) await sleep.update(existing.id, entry);
       else await sleep.create(entry);
+      keepStorage();
       navigation.goBack();
     } catch (error) {
       setSaving(false);

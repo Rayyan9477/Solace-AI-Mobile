@@ -1,8 +1,9 @@
 /** Hides the app behind a PIN, after a start and after time away. */
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import React from "react";
 import { AppState, Platform, StyleSheet, View } from "react-native";
 
-import { LockScreen } from "../features/auth/screens/LockScreen";
+import { LockScreen, LockWaitScreen } from "../features/auth/screens/LockScreen";
 import { askBiometrics, hasBiometrics } from "../shared/lock/biometrics";
 import { CoveredProvider } from "../shared/lock/covered";
 import {
@@ -14,6 +15,7 @@ import {
   type Attempts,
   type SavedLock,
 } from "../shared/lock/pin";
+import { openTabChannel } from "../shared/platform/tabs";
 import { palette } from "../shared/theme";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
 import { useAuth } from "./AuthContext";
@@ -57,27 +59,64 @@ async function readJson<T>(settings: Settings, key: string): Promise<T | null> {
   return stored ? (JSON.parse(stored) as T) : null;
 }
 
+/**
+ * Whether there is a lock is also kept outside the database, to know it before
+ * the database is open, and if it never opens.
+ */
+const isOnKey = (who: string): string => `@solace/lock_on/${who}`;
+
+async function rememberIsOn(who: string, isOn: boolean): Promise<void> {
+  try {
+    if (isOn) await AsyncStorage.setItem(isOnKey(who), "1");
+    else await AsyncStorage.removeItem(isOnKey(who));
+  } catch (error) {
+    logSilentFailure("lock.remember", error);
+  }
+}
+
+interface TabMessage {
+  readonly who: string;
+  readonly type: "changed" | "lockNow";
+}
+
 const readAttempts = async (settings: Settings): Promise<Attempts> =>
   (await readJson<Attempts>(settings, ATTEMPTS_KEY)) ?? NO_ATTEMPTS;
 
 /** Counted before the answer is known, so that closing the page is no way out. */
-async function tryPin(settings: Settings, lock: SavedLock, pin: string): Promise<PinResult> {
-  const attempts = await readAttempts(settings);
+async function tryPin(
+  settings: Settings,
+  lock: SavedLock,
+  pin: string,
+  unsaved: { current: Attempts },
+): Promise<PinResult> {
+  // On a full device nothing can be written, and the right PIN still has to
+  // open the app. Then the count lasts as long as the page.
+  const count = async (attempts: Attempts): Promise<void> => {
+    unsaved.current = attempts;
+    try {
+      await settings.set({ key: ATTEMPTS_KEY, value: JSON.stringify(attempts) });
+    } catch (error) {
+      logSilentFailure("lock.attempts", error);
+    }
+  };
+  const stored = await readAttempts(settings);
+  const attempts = unsaved.current.count > stored.count ? unsaved.current : stored;
   const waitMs = waitLeft(attempts, Date.now());
   if (waitMs > 0) return { ok: false, waitMs };
   const ifWrong = afterWrongPin(attempts, Date.now());
-  await settings.set({ key: ATTEMPTS_KEY, value: JSON.stringify(ifWrong) });
+  await count(ifWrong);
   if (!(await isRightPin(pin, lock))) {
     return { ok: false, waitMs: waitLeft(ifWrong, Date.now()) };
   }
-  await settings.set({ key: ATTEMPTS_KEY, value: JSON.stringify(NO_ATTEMPTS) });
+  await count(NO_ATTEMPTS);
   return { ok: true };
 }
 
 export function LockProvider({ children }: { children: React.ReactNode }): React.ReactElement {
-  const { hasFreshPassword, isAuthenticated, mode, signOut } = useAuth();
+  const { hasFreshPassword, isAuthenticated, mode, signOut, user } = useAuth();
+  const who = user?.id ?? "device";
   const repositories = useRepositories();
-  const { eraseData, isReady, settings } = repositories;
+  const { eraseData, failed, isReady, retry, settings } = repositories;
 
   /** The lock of the database that is open now. */
   const [loaded, setLoaded] = React.useState<{
@@ -86,15 +125,43 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
   } | null>(null);
   const [isLocked, setIsLocked] = React.useState(false);
   const [isAway, setIsAway] = React.useState(false);
-  const hasForgotten = React.useRef(false);
+  /** What was remembered about this person's lock, once it has been read. */
+  const [remembered, setRemembered] = React.useState<{ who: string; isOn: boolean } | null>(null);
+  /** Counts up when another tab switched the lock on or off. */
+  const [changes, setChanges] = React.useState(0);
+  /** Whose PIN is to go once they have signed in with their password. */
+  const forgottenBy = React.useRef<string | null>(null);
+  const unsaved = React.useRef<Attempts>(NO_ATTEMPTS);
   /** Switched on since this database was asked for: no need to ask at once. */
   const isNew = React.useRef(false);
   const current = React.useRef(repositories);
   current.current = repositories;
+  /** Read into `isLocked` once for each time someone opens a database. */
+  const openedFor = React.useRef<Repositories | null>(null);
 
   React.useEffect(() => {
-    if (!isReady) {
+    if (!isAuthenticated) return undefined;
+    let cancelled = false;
+    AsyncStorage.getItem(isOnKey(who)).then(
+      (stored) => !cancelled && setRemembered({ isOn: stored === "1", who }),
+      (error: unknown) => {
+        logSilentFailure("lock.recall", error);
+        // Without any storage there can be no lock either.
+        if (!cancelled) setRemembered({ isOn: false, who });
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, who]);
+
+  React.useEffect(() => {
+    if (!isReady || !isAuthenticated) {
+      // Also forgets the lock of a diary that was erased.
       isNew.current = false;
+      openedFor.current = null;
+      unsaved.current = NO_ATTEMPTS;
+      setLoaded(null);
       return undefined;
     }
     let cancelled = false;
@@ -102,25 +169,46 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       let lock: SavedLock | null = null;
       try {
         lock = await readJson<SavedLock>(settings, LOCK_KEY);
-        if (lock && hasFreshPassword && hasForgotten.current) {
+        if (lock && hasFreshPassword && forgottenBy.current === who) {
           await settings.set({ key: LOCK_KEY, value: "" });
           await settings.set({ key: ATTEMPTS_KEY, value: "" });
           lock = null;
+          forgottenBy.current = null;
         }
-        hasForgotten.current = false;
       } catch (error) {
         logSilentFailure("lock.read", error);
       }
       if (cancelled) return;
-      // Whoever has just typed the account's password has proven enough.
-      setIsLocked(lock !== null && !hasFreshPassword && !isNew.current);
+      const isFirst = openedFor.current !== repositories;
+      openedFor.current = repositories;
+      setIsLocked((wasLocked) => {
+        if (!lock) return false;
+        // Whoever has just typed the account's password has proven enough.
+        return isFirst ? !hasFreshPassword && !isNew.current : wasLocked;
+      });
       setLoaded({ from: repositories, lock });
+      void rememberIsOn(who, lock !== null);
     })();
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per database
-  }, [repositories]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per database, and when told
+  }, [changes, isAuthenticated, repositories]);
+
+  const channel = React.useRef<ReturnType<typeof openTabChannel<TabMessage>>>(null);
+  React.useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const opened = openTabChannel<TabMessage>("solace.lock", (message) => {
+      if (message.who !== who) return;
+      if (message.type === "lockNow") setIsLocked(true);
+      else setChanges((count) => count + 1);
+    });
+    channel.current = opened;
+    return () => {
+      channel.current = null;
+      opened?.close();
+    };
+  }, [isAuthenticated, who]);
 
   const lock = loaded?.from === repositories ? loaded.lock : null;
   const isOn = isAuthenticated && lock !== null;
@@ -146,20 +234,25 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       // The storage may have finished opening while this was waiting for it.
       isNew.current = true;
       setLoaded({ from: current.current, lock: next });
+      await rememberIsOn(who, next !== null);
+      channel.current?.post({ type: "changed", who });
     },
-    [settings],
+    [settings, who],
   );
 
   const value = React.useMemo<LockContextValue>(
     () => ({
       isOn,
-      lockNow: () => setIsLocked(true),
+      lockNow: () => {
+        setIsLocked(true);
+        channel.current?.post({ type: "lockNow", who });
+      },
       setUseBiometrics: async (use) => {
         if (lock) await save({ ...lock, useBiometrics: use });
       },
       turnOff: async (pin) => {
         if (!lock) return { ok: true };
-        const result = await tryPin(settings, lock, pin);
+        const result = await tryPin(settings, lock, pin, unsaved);
         if (result.ok) await save(null);
         return result;
       },
@@ -169,13 +262,17 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       },
       useBiometrics: lock?.useBiometrics ?? false,
     }),
-    [isOn, lock, save, settings],
+    [isOn, lock, save, settings, who],
   );
 
-  const isChecking = isAuthenticated && isReady && loaded?.from !== repositories;
+  // Conversations come from the server, and could show before the diary opens.
+  const isUnknown = isAuthenticated && loaded?.from !== repositories;
+  const isRemembered = remembered?.who === who;
+  const isChecking = isUnknown && !isRemembered;
+  const isWaiting = isUnknown && isRemembered && remembered.isOn;
   const showLock = isOn && isLocked;
   // Phones show the last picture of the app when switching between apps.
-  const isCovered = showLock || (isOn && isAway && Platform.OS !== "web");
+  const isCovered = showLock || isWaiting || (isOn && isAway && Platform.OS !== "web");
 
   return (
     <LockContext.Provider value={value}>
@@ -184,22 +281,29 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
         {/* Stays mounted, so that nothing half-written is lost. */}
         <View style={isCovered ? styles.hidden : styles.fill}>{children}</View>
       </CoveredProvider>
-      {isCovered && !showLock ? <View style={[styles.fill, styles.blank]} /> : null}
+      {isCovered && !showLock && !isWaiting ? <View style={[styles.fill, styles.blank]} /> : null}
       {/* On top instead of hidden, for the moment it takes: hiding the page
           takes the focus away, and swallows what is being typed. */}
       {isChecking ? <View pointerEvents="none" style={[styles.over, styles.blank]} /> : null}
+      {isWaiting ? (
+        <LockWait
+          failed={failed}
+          onRetry={retry}
+          onSignOut={mode === "remote" ? signOut : undefined}
+        />
+      ) : null}
       {showLock && lock ? (
         <LockGate
           canErase={mode !== "remote"}
           useBiometrics={lock.useBiometrics}
           onTry={async (pin) => {
-            const result = await tryPin(settings, lock, pin);
+            const result = await tryPin(settings, lock, pin, unsaved);
             if (result.ok) setIsLocked(false);
             return result;
           }}
           onBiometrics={() => setIsLocked(false)}
           onForgotten={async () => {
-            if (mode === "remote") hasForgotten.current = true;
+            if (mode === "remote") forgottenBy.current = who;
             else await eraseData();
             signOut();
           }}
@@ -207,6 +311,28 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
       ) : null}
       </View>
     </LockContext.Provider>
+  );
+}
+
+/** There is a PIN, but it cannot be asked for until the diary is open. */
+function LockWait({
+  failed,
+  onRetry,
+  onSignOut,
+}: {
+  failed: boolean;
+  onRetry: () => void;
+  onSignOut?: () => void;
+}): React.ReactElement {
+  const [isHelpOpen, setIsHelpOpen] = React.useState(false);
+  if (isHelpOpen) return <PublicCrisisSupport onClose={() => setIsHelpOpen(false)} />;
+  return (
+    <LockWaitScreen
+      failed={failed}
+      onRetry={onRetry}
+      onSignOut={onSignOut}
+      onCrisisSupport={() => setIsHelpOpen(true)}
+    />
   );
 }
 

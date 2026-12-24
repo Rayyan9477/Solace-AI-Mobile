@@ -35,7 +35,8 @@ export const test = base.extend<{ app: App }>({
     page.on("console", (message) => {
       if (message.type() !== "error") return;
       // Being offline is reported as an error, and is tested on purpose.
-      if (/ERR_INTERNET_DISCONNECTED|ERR_FAILED/.test(message.text())) return;
+      // So are refusals by the server.
+      if (/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 40[13]/.test(message.text())) return;
       errors.push(message.text());
     });
     await use(new App(page));

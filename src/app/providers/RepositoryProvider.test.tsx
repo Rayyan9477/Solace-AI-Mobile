@@ -62,6 +62,18 @@ describe("RepositoryProvider", () => {
     });
   });
 
+  it("opens nothing when nobody is signed in", async () => {
+    let repos: Repositories | undefined;
+    render(
+      <RepositoryProvider databaseName={null}>
+        <Probe capture={(current) => (repos = current)} />
+      </RepositoryProvider>,
+    );
+    await act(async () => undefined);
+    expect(repos).toMatchObject({ failed: false, isReady: false });
+    await expect(repos!.settings.set({ key: "a", value: "b" })).rejects.toThrow();
+  });
+
   it("keeps what is saved while the storage is still opening", async () => {
     let repos: Repositories | undefined;
     const { getByText } = render(

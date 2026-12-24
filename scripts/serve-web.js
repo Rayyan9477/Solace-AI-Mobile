@@ -9,9 +9,10 @@ const http = require("http");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const DIST = path.join(ROOT, "dist");
+const OUT = process.env.DIST ?? "dist";
+const DIST = path.join(ROOT, OUT);
 const PORT = Number(process.env.PORT ?? 8090);
-const headers = JSON.parse(fs.readFileSync(path.join(ROOT, "dist-headers.json"), "utf8"));
+const headers = JSON.parse(fs.readFileSync(path.join(ROOT, `${OUT}-headers.json`), "utf8"));
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",

@@ -73,12 +73,17 @@ function inDialog(
   };
 }
 
-const DIALOGS = [
+/** These show or save what belongs to someone, so someone has to be there. */
+const PERSONAL_DIALOGS = [
   { name: "SleepModal", component: inDialog(SleepStack, "Sleep") },
   { name: "NotificationsModal", component: inDialog(NotificationsStack, "Notifications") },
   { name: "MindfulModal", component: inDialog(MindfulStack, "Mindfulness") },
   { name: "SearchModal", component: inDialog(SearchStack, "Search") },
   { name: "ConsentModal", component: inDialog(ConsentAgain, "Agreements") },
+] as const;
+
+/** Open to everyone. */
+const PUBLIC_DIALOGS = [
   { name: "AccountLinkModal", component: inDialog(AccountLinkStack, "Your account") },
   { name: "CrisisModal", component: inDialog(CrisisStack, "Crisis support") },
 ] as const;
@@ -126,6 +131,7 @@ export function RootNavigator({
   };
 
   const isWide = useIsWideWindow();
+  const isInApp = isAuthenticated && hasConsented && hasCompletedOnboarding;
 
   return (
     <Stack.Navigator
@@ -185,7 +191,7 @@ export function RootNavigator({
       <Stack.Screen name="NotFound" component={NotFoundRoute} />
 
       {/* Reachable from anywhere: dialogs on wide windows, screens on phones */}
-      {DIALOGS.map(({ name, component }) => (
+      {[...(isInApp ? PERSONAL_DIALOGS : []), ...PUBLIC_DIALOGS].map(({ name, component }) => (
         <Stack.Screen
           key={name}
           name={name}

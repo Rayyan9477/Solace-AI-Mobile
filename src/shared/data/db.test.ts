@@ -46,6 +46,16 @@ describe("db singleton", () => {
     expect(a).toBe(b);
   });
 
+  it("leaves the last one asked for open, however quickly accounts change", async () => {
+    const [, , last] = await Promise.all([
+      openDatabase("quick_a.db"),
+      openDatabase("quick_b.db"),
+      openDatabase("quick_a.db"),
+    ]);
+    expect(getDatabase()).toBe(last);
+    await expect(last!.getFirstAsync("SELECT 1 AS one")).resolves.toEqual({ one: 1 });
+  });
+
   it("getDatabase throws before openDatabase has resolved", () => {
     expect(() => getDatabase()).toThrow(/Database not opened/);
   });

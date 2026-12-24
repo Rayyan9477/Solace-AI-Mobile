@@ -5,6 +5,7 @@ import { Text, TouchableOpacity } from "react-native";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import { useTheme } from "@/shared/theme/useTheme";
+import { KeepSignedIn } from "../components/KeepSignedIn";
 import { AuthForm, FormMessage, PasswordChecklist } from "../components/AuthForm";
 import { isStrongEnough } from "../passwordRules";
 import { emailProblem } from "./signInValidation";
@@ -13,9 +14,12 @@ export interface SignUpDetails {
   displayName: string;
   email: string;
   password: string;
+  keep?: boolean;
 }
 
 export interface SignUpScreenProps {
+  /** Asks whether to stay signed in. Left out where that is not a question. */
+  keepSignedIn?: { initially: boolean };
   onSubmit: (details: SignUpDetails) => void;
   onSignIn: () => void;
   onBack: () => void;
@@ -26,6 +30,7 @@ export interface SignUpScreenProps {
 }
 
 export function SignUpScreen({
+  keepSignedIn,
   onSubmit,
   onSignIn,
   onBack,
@@ -38,6 +43,7 @@ export function SignUpScreen({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [keep, setKeep] = useState(keepSignedIn?.initially);
   /** Problems show once someone has tried, not while they are still typing. */
   const [tried, setTried] = useState(false);
 
@@ -53,7 +59,7 @@ export function SignUpScreen({
       setTried(true);
       return;
     }
-    onSubmit({ displayName: name.trim(), email: email.trim(), password });
+    onSubmit({ displayName: name.trim(), email: email.trim(), keep, password });
   };
 
   return (
@@ -103,6 +109,7 @@ export function SignUpScreen({
         onSubmitEditing={submit}
       />
       <PasswordChecklist password={password} />
+      {keep !== undefined ? <KeepSignedIn isOn={keep} onChange={setKeep} /> : null}
       {errorMessage ? <FormMessage isError>{errorMessage}</FormMessage> : null}
       <Button
         testID="sign-up-button"

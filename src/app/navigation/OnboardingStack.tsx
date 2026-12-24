@@ -23,7 +23,9 @@ import { calculateSolaceScore } from "../../features/assessment/utils/scoreCalcu
 import { useAuth } from "../AuthContext";
 import type { AssessmentAnswers } from "../../features/assessment/utils/scoreCalculator";
 import { useRepositories } from "../providers/RepositoryProvider";
-import type { NavigationProp } from "@react-navigation/native";
+import { useNavigation, type NavigationProp } from "@react-navigation/native";
+import { StyleSheet, View } from "react-native";
+import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
 import { NameScreen } from "../../features/onboarding/screens/NameScreen";
 import { ScreenSkeleton } from "../../shared/components/primitives/ScreenSkeleton";
 import { GOALS_KEY } from "../../shared/content/goals";
@@ -259,7 +261,6 @@ function NameRoute({ navigation }: OnboardingScreenProps<"Name">): React.ReactEl
           )
         }
         onSkip={advance}
-        onCrisisSupport={() => openCrisisSupport(navigation)}
       />
       {failureToast}
     </>
@@ -488,6 +489,7 @@ function OnboardingCarouselRoute(): React.ReactElement {
 /** OnboardingStack Navigator Component */
 export function OnboardingStack(): React.ReactElement {
   const { user } = useAuth();
+  const root = useNavigation<NavigationProp<RootStackParamList>>();
   return (
     <AssessmentProvider>
       <Stack.Navigator
@@ -524,6 +526,17 @@ export function OnboardingStack(): React.ReactElement {
           options={{ animation: "fade" }}
         />
       </Stack.Navigator>
+      {/* Below every step, so that none can be without it. */}
+      <View style={styles.help}>
+        <CrisisLink
+          testID="onboarding-crisis-link"
+          onPress={() => root.navigate("CrisisModal", { screen: "CrisisSupport" })}
+        />
+      </View>
     </AssessmentProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  help: { backgroundColor: colors.background.primary, paddingBottom: 8 },
+});

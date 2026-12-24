@@ -3,6 +3,9 @@ import React from "react";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { ConsentScreen } from "../../features/auth/screens/ConsentScreen";
+import { ScreenContainer } from "../../shared/components/atoms/layout";
+import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
+import { ScreenSkeleton } from "../../shared/components/primitives/ScreenSkeleton";
 import type { RootStackParamList } from "../../shared/types/navigation";
 import { useAuth } from "../AuthContext";
 import { closeFlow } from "./closeFlow";
@@ -34,14 +37,24 @@ function useConsentForm(onAccepted?: () => void): {
 export function ConsentGate({
   navigation,
 }: NativeStackScreenProps<RootStackParamList, "ConsentFlow">): React.ReactElement {
-  const { signOut } = useAuth();
+  const { isCheckingConsent, signOut } = useAuth();
   const { accept, ...form } = useConsentForm();
+  const openCrisisSupport = (): void =>
+    navigation.navigate("CrisisModal", { screen: "CrisisSupport" });
+  if (isCheckingConsent) {
+    return (
+      <ScreenContainer testID="checking-account">
+        <ScreenSkeleton testID="checking-account-skeleton" />
+        <CrisisLink onPress={openCrisisSupport} />
+      </ScreenContainer>
+    );
+  }
   return (
     <ConsentScreen
       {...form}
       onAccept={accept}
       onDecline={signOut}
-      onCrisisSupport={() => navigation.navigate("CrisisModal", { screen: "CrisisSupport" })}
+      onCrisisSupport={openCrisisSupport}
     />
   );
 }

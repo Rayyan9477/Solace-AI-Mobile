@@ -143,3 +143,44 @@ export function LockScreen({
     </AuthForm>
   );
 }
+
+export function LockWaitScreen({
+  failed,
+  onRetry,
+  onSignOut,
+  onCrisisSupport,
+}: {
+  failed: boolean;
+  onRetry: () => void;
+  onSignOut?: () => void;
+  onCrisisSupport: () => void;
+}): React.ReactElement {
+  return (
+    <AuthForm
+      testID="lock-wait-screen"
+      label="Locked"
+      headline={failed ? "Your PIN can't be checked" : "One moment"}
+      subtitle={
+        failed
+          ? "Solace is locked, and can't open its storage on this device to check your PIN."
+          : "Opening your diary."
+      }
+      onCrisisSupport={onCrisisSupport}
+    >
+      {failed ? (
+        <>
+          <Button testID="lock-retry-button" label="Try again" fullWidth onPress={onRetry} />
+          {onSignOut ? (
+            <Button
+              testID="lock-sign-out-button"
+              label="Sign out"
+              variant="secondary"
+              fullWidth
+              onPress={onSignOut}
+            />
+          ) : null}
+        </>
+      ) : null}
+    </AuthForm>
+  );
+}

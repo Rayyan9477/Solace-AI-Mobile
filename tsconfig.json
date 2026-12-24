@@ -24,6 +24,7 @@
   },
   "include": [
     "src/**/*",
+    "tests/**/*",
     "App.tsx"
   ],
   "exclude": [

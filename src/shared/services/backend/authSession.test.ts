@@ -168,7 +168,7 @@ describe("refreshing", () => {
       }),
     });
     const expired = jest.fn();
-    auth.onExpired(expired);
+    auth.onEnded(expired);
     await signIn(auth);
     clock.now += 900_000;
     await expect(auth.refreshProfile()).rejects.toMatchObject({
@@ -185,7 +185,7 @@ describe("refreshing", () => {
       },
     });
     const expired = jest.fn();
-    auth.onExpired(expired);
+    auth.onEnded(expired);
     await signIn(auth);
     clock.now += 900_000;
     await expect(auth.refreshProfile()).rejects.toMatchObject({
@@ -207,7 +207,7 @@ describe("refreshing", () => {
       },
     });
     const expired = jest.fn();
-    auth.onExpired(expired);
+    auth.onEnded(expired);
     await signIn(auth);
     clock.now += 900_000;
     const pending = auth.refreshProfile();
@@ -244,5 +244,80 @@ describe("signing out", () => {
     await expect(auth.refreshProfile()).rejects.toMatchObject({
       kind: "unauthorized",
     });
+  });
+});
+
+describe("someone else signs in on the same page", () => {
+  const OTHER = { ...PROFILE, display_name: "Other", user_id: "user-2" };
+
+  it("does not give them the answer to an earlier question", async () => {
+    let answer: () => void = () => undefined;
+    let isSlow = false;
+    const { auth, storage } = setup({
+      [LOGIN]: ({ body }) => ({ json: tokens(body?.email === "other@example.com" ? 9 : 1) }),
+      [ME]: async ({ token }) => {
+        if (token === "access-9") return { json: OTHER };
+        if (isSlow) await new Promise<void>((resolve) => (answer = resolve));
+        return { json: PROFILE };
+      },
+    });
+    await signIn(auth);
+    isSlow = true;
+    const late = auth.refreshProfile();
+    await Promise.resolve();
+    await auth.signOut();
+    await auth.signIn("other@example.com", "Synthetic1pass");
+    answer();
+    await expect(late).rejects.toMatchObject({ kind: "unauthorized" });
+    expect(auth.currentUser()?.id).toBe("user-2");
+    expect(JSON.parse(storage.value!)).toMatchObject({
+      refreshToken: "refresh-9",
+      user: { id: "user-2" },
+    });
+  });
+
+  it("does not hand them the earlier person's token refresh", async () => {
+    let answer: () => void = () => undefined;
+    const { auth, clock } = setup({
+      [LOGIN]: ({ body }) => ({ json: tokens(body?.email === "other@example.com" ? 9 : 1) }),
+      [ME]: ({ token }) => ({ json: token === "access-1" ? PROFILE : OTHER }),
+      [REFRESH]: async ({ body }) => {
+        if (body?.refresh_token === "refresh-1") {
+          await new Promise<void>((resolve) => (answer = resolve));
+        }
+        return { json: tokens(10) };
+      },
+    });
+    await signIn(auth);
+    clock.now += 900_000;
+    const late = auth.refreshProfile();
+    await Promise.resolve();
+    await auth.signOut();
+    await auth.signIn("other@example.com", "Synthetic1pass");
+    await expect(auth.renew()).resolves.toBeUndefined();
+    answer();
+    await expect(late).rejects.toMatchObject({ kind: "unauthorized" });
+    expect(auth.currentUser()?.id).toBe("user-2");
+  });
+});
+
+it("keeps the new tokens when the profile changes while they are fetched", async () => {
+  let answer: () => void = () => undefined;
+  const { auth, storage } = setup({
+    [REFRESH]: async () => {
+      await new Promise<void>((resolve) => (answer = resolve));
+      return { json: tokens(2) };
+    },
+    [ME]: () => ({ json: { ...PROFILE, display_name: storage.value ? "Renamed" : "First" } }),
+  });
+  await signIn(auth);
+  const renewing = auth.renew();
+  await auth.refreshProfile();
+  answer();
+  await renewing;
+  // The server ends every session when an old refresh token comes back.
+  expect(JSON.parse(storage.value!)).toMatchObject({
+    refreshToken: "refresh-2",
+    user: { displayName: "Renamed" },
   });
 });

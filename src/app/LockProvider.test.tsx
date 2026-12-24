@@ -35,7 +35,7 @@ afterEach(async () => {
   await closeDatabase();
 });
 
-const App = ({ name }: { name: string }): React.ReactElement => (
+const App = ({ name }: { name: string | null }): React.ReactElement => (
   <RepositoryProvider databaseName={name}>
     <LockProvider>
       <Inside />
@@ -143,6 +143,8 @@ it("demo: a forgotten PIN costs what is saved here, after asking", async () => {
 });
 
 it("with an account: signing in again opens it, erases nothing, and removes the lock", async () => {
+  const user = { displayName: "A", email: "a@example.com", id: "a" };
+  auth.mockReturnValue({ ...auth(), user });
   const view = await mountLocked("lock_signin.db", { mode: "remote" });
   await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
   await repos.mood.create({ level: 4 });
@@ -150,11 +152,15 @@ it("with an account: signing in again opens it, erases nothing, and removes the 
   await act(async () => fireEvent.press(view.getByTestId("forgot-pin-confirm")));
   expect(signOut).toHaveBeenCalledTimes(1);
 
-  // Signed out, then in again with the password. The database is opened anew.
-  auth.mockReturnValue({ ...auth(), isAuthenticated: false });
+  // Signed out, someone else is here for a while, then in again with the password.
+  auth.mockReturnValue({ ...auth(), isAuthenticated: false, user: null });
+  view.rerender(<App name={null} />);
+  const other = { ...user, id: "b" };
+  auth.mockReturnValue({ ...auth(), hasFreshPassword: true, isAuthenticated: true, user: other });
   view.rerender(<App name="other.db" />);
   await waitFor(() => expect(repos.isReady).toBe(true));
-  auth.mockReturnValue({ ...auth(), hasFreshPassword: true, isAuthenticated: true });
+  await act(async () => undefined);
+  auth.mockReturnValue({ ...auth(), user });
   view.rerender(<App name="lock_signin.db" />);
   await waitFor(() => expect(isHidden(view)).toBe(false));
   await waitFor(() => expect(lock.isOn).toBe(false));
@@ -176,4 +182,85 @@ it("needs the PIN to be switched off", async () => {
   expect(lock.isOn).toBe(true);
   await act(async () => expect(await lock.turnOff("2468")).toEqual({ ok: true }));
   expect(lock.isOn).toBe(false);
+});
+
+it("demo: is gone after erasing, without a reload", async () => {
+  const view = await mountLocked("lock_gone.db");
+  await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
+  fireEvent.press(view.getByTestId("forgot-pin-button"));
+  await act(async () => fireEvent.press(view.getByTestId("forgot-pin-confirm")));
+  auth.mockReturnValue({ ...auth(), isAuthenticated: false });
+  view.rerender(<App name="lock_gone.db" />);
+  auth.mockReturnValue({ ...auth(), isAuthenticated: true });
+  view.rerender(<App name="lock_gone.db" />);
+  await waitFor(() => expect(isHidden(view)).toBe(false));
+  await act(async () => undefined);
+  expect(lock.isOn).toBe(false);
+});
+
+it("opens with the right PIN on a full device, and still counts wrong ones", async () => {
+  const view = await mountLocked("lock_full.db");
+  await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
+  jest.spyOn(console, "warn").mockImplementation(() => undefined);
+  const set = jest.spyOn(repos.settings, "set").mockRejectedValue(new Error("full"));
+  for (let wrong = 0; wrong < 5; wrong += 1) await enter(view, "1111");
+  await enter(view, "2468");
+  expect(isHidden(view)).toBe(true);
+  expect(view.getByText(/try again in 30 seconds/)).toBeTruthy();
+  jest.spyOn(Date, "now").mockReturnValue(Date.now() + 31_000);
+  await enter(view, "2468");
+  expect(isHidden(view)).toBe(false);
+  set.mockRestore();
+});
+
+it("hides the app until the lock can be asked for, and offers help", async () => {
+  const view = await mountLocked("lock_slow.db");
+  await waitFor(() => expect(view.getByTestId("lock-screen")).toBeTruthy());
+  // As after a reload: the storage is still opening.
+  view.unmount();
+  const again = render(<App name={null} />);
+  await waitFor(() => expect(again.getByTestId("lock-wait-screen")).toBeTruthy());
+  expect(isHidden(again)).toBe(true);
+  fireEvent.press(again.getByTestId("crisis-support-link"));
+  expect(again.getByTestId("call-988-button")).toBeTruthy();
+});
+
+describe("with another tab open", () => {
+  const channels: { onmessage: ((event: object) => void) | null }[] = [];
+  const original = globalThis.BroadcastChannel;
+  beforeEach(() => {
+    channels.length = 0;
+    globalThis.BroadcastChannel = class {
+      onmessage: ((event: object) => void) | null = null;
+      constructor() {
+        channels.push(this);
+      }
+      close = () => undefined;
+      postMessage = (data: unknown) =>
+        channels.filter((other) => other !== this).forEach((other) => other.onmessage?.({ data }));
+    } as never;
+  });
+  afterEach(() => {
+    globalThis.BroadcastChannel = original;
+  });
+  const fromElsewhere = (type: string, who = "device") =>
+    act(async () => channels.at(-1)!.onmessage!({ data: { type, who } }));
+
+  it("locks here too when it is locked there, but not for someone else", async () => {
+    const view = await mount("lock_tabs.db");
+    await act(async () => lock.turnOn("2468"));
+    await fromElsewhere("lockNow", "someone-else");
+    expect(isHidden(view)).toBe(false);
+    await fromElsewhere("lockNow");
+    expect(isHidden(view)).toBe(true);
+  });
+
+  it("hears that the lock was switched on, without asking at once", async () => {
+    const view = await mount("lock_heard.db");
+    await repos.settings.set({ key: LOCK_KEY, value: JSON.stringify(await createLock("2468")) });
+    expect(lock.isOn).toBe(false);
+    await fromElsewhere("changed");
+    await waitFor(() => expect(lock.isOn).toBe(true));
+    expect(isHidden(view)).toBe(false);
+  });
 });

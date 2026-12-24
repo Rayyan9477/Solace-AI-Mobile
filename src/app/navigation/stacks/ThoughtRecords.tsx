@@ -16,6 +16,7 @@ import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkel
 import type { ThoughtRecordContent } from "../../../shared/data/repositories/ThoughtRecordRepository";
 import { useTheme } from "../../../shared/theme/useTheme";
 import type { ChatStackParamList } from "../../../shared/types/navigation";
+import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
@@ -128,16 +129,26 @@ export function ThoughtRecordRoute({
     recordId,
   );
   const record = loaded?.record;
+  // Once: it is read again on every return to this page, and what was typed
+  // since must not be replaced by what was saved before.
+  const filledFrom = React.useRef<string>(undefined);
   React.useEffect(() => {
-    if (record) setDraft(record);
+    if (!record || filledFrom.current === record.id) return;
+    filledFrom.current = record.id;
+    setDraft(record);
   }, [record]);
+  const isSaving = React.useRef(false);
 
   const finish = (): void => navigation.navigate("ThoughtRecords");
   const save = async (): Promise<void> => {
+    if (isSaving.current) return;
+    isSaving.current = true;
     try {
       await thoughts.save(draft, recordId);
+      keepStorage();
       finish();
     } catch (error) {
+      isSaving.current = false;
       reportWriteFailure({
         operation: "thoughts.save",
         error,

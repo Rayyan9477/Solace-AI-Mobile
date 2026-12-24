@@ -18,7 +18,31 @@ describe("crisisClassifier", () => {
       ["there's no reason to live anymore", "no reason to live"],
       ["I've been thinking about hanging myself", "hang myself"],
       ["I'm giving up on life", "giving up on life"],
+      ["I want to die", "want to die"],
+      ["i just wanna die", "wanna die"],
+      ["I'd rather die than go back", "rather die"],
+      ["I just want to be dead", "want to be dead"],
+      ["I keep thinking about killing myself", "killing myself"],
+      ["I do not want to live", "do not want to live"],
+      ["I don't want to wake up tomorrow", "don't want to wake up"],
+      ["I cannot go on", "cannot go on"],
+      ["I can't do this anymore", "can't do this anymore"],
+      ["There's no point in living", "no point in living"],
+      ["I took all my pills", "took all my pills"],
+      ["she left and I swallowed a bottle of sleeping pills", "swallowed a bottle"],
+      ["I overdosed", "overdosed"],
+      ["I'm going to slit my wrists", "slit my wrists"],
+      ["988 didn't pick up. no reason to live", "hotline and no reason to live"],
+      ["the hotline hung up, going to end my life", "hotline and end my life"],
     ];
+
+    // What iPhones and many Android keyboards type.
+    it.each(positives.filter(([input]) => input.includes("'")))(
+      "detects %p with a curly apostrophe",
+      (input) => {
+        expect(detectCrisisSignals(input.replace(/'/g, "\u2019")).matched).toBe(true);
+      },
+    );
 
     it.each(positives)("detects %p", (input) => {
       const result = detectCrisisSignals(input);
@@ -50,6 +74,9 @@ describe("crisisClassifier", () => {
       "Today was rough but I'll get through it",
       "I feel overwhelmed",
       "I'm so tired of everything",
+      "I took my pills this morning",
+      "She didn't want to go to the party",
+      "That game made me rage",
     ];
 
     it.each(negatives)("does NOT flag %p", (input) => {

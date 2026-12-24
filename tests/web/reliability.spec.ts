@@ -23,6 +23,52 @@ test("help is never more than two steps away", async ({ app, page }) => {
   }
 });
 
+test("help is on every page before the app itself", async ({ app, page }) => {
+  await app.openSignedIn("/auth/welcome", { hasCompletedOnboarding: false, isAuthenticated: false });
+  await expect(app.$("crisis-support-link")).toBeVisible();
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "@solace/auth_state",
+      JSON.stringify({ hasCompletedOnboarding: false, hasConsented: true, isAuthenticated: true }),
+    ),
+  );
+  for (const step of ["name", "assessment", "goals", "theme", "emergency-contact", "tour"]) {
+    await page.goto(`/onboarding/${step}`);
+    await expect(app.$("onboarding-crisis-link"), step).toBeInViewport();
+  }
+  await app.$("onboarding-crisis-link").click();
+  await expect(app.$("call-988-button")).toBeVisible();
+});
+
+test("a new version works on a device that is full", async ({ app, context, page }) => {
+  await app.openSignedIn("/home");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  const [worker] = context.serviceWorkers();
+  await worker!.evaluate(async () => {
+    // What the worker of the last version has: none of the new files, and no room.
+    for (const name of await caches.keys()) await caches.delete(name);
+    Cache.prototype.put = () => Promise.reject(new DOMException("full", "QuotaExceededError"));
+  });
+  await page.reload();
+  await expect(app.$("notifications-button")).toBeVisible();
+});
+
+test("the lock is for every tab", async ({ app, context, page }) => {
+  await app.openSignedIn("/profile/lock");
+  const second = await context.newPage();
+  await second.goto("/journal");
+  const journal = second.getByText(/Your story/).first();
+  await expect(journal).toBeVisible();
+  await app.$("pin-input").fill("2468");
+  await app.$("pin-again-input").fill("2468");
+  await app.$("lock-submit-button").click();
+  await app.$("lock-now-button").click();
+  for (const tab of [page, second]) {
+    await expect(tab.locator('[data-testid="lock-screen"]:visible')).toBeVisible();
+  }
+  await expect(journal).toBeHidden();
+});
+
 test("help needs no account, no storage and no connection", async ({ app, context, page }) => {
   await app.open("/auth/welcome");
   await page.evaluate(() => navigator.serviceWorker.ready);

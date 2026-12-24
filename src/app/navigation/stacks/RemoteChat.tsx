@@ -67,13 +67,24 @@ function openCrisisSupport(
 const needsConsent = (error: unknown): boolean =>
   error instanceof ApiError && error.code === "CONSENT_REQUIRED";
 
-/** Asks over the conversation, so that what was typed is still there after. */
+/**
+ * Asks over the conversation, so that what was typed is still there after.
+ * Never over crisis support, and not first thing when someone is in crisis:
+ * then the notice below the message stays, and trying again asks.
+ */
 function askAgainIfNeeded(
   error: unknown,
   navigation: Pick<NavigationProp<ChatStackParamList>, "getParent">,
+  isFirstTry = false,
 ): void {
   if (!needsConsent(error)) return;
-  navigation.getParent<NavigationProp<RootStackParamList>>()?.navigate("ConsentModal");
+  if (isFirstTry && error instanceof ApiError && error.crisis) return;
+  let root = navigation.getParent<NavigationProp<RootStackParamList>>();
+  // The tabs are in between, and know nothing of what is open above them.
+  for (let above = root?.getParent(); above; above = above.getParent()) root = above as typeof root;
+  const { routes = [] } = root?.getState() ?? {};
+  if (routes.some(({ name }) => name === "CrisisModal")) return;
+  root?.navigate("ConsentModal");
 }
 
 function describeFailure(error: unknown, action: string): string {
@@ -321,7 +332,11 @@ export function RemoteActiveChat({
       onCrisisSupport={showCrisisSupport}
       onCrisisDetected={showCrisisSupport}
       onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity), navigation)}
-      onRetryMessage={toScreenSend((text) => remote.retry(text).finally(onActivity), navigation)}
+      onRetryMessage={toScreenSend(
+        (text) => remote.retry(text).finally(onActivity),
+        navigation,
+        false,
+      )}
     />
   );
 }
@@ -329,6 +344,7 @@ export function RemoteActiveChat({
 function toScreenSend(
   send: RemoteConversation["send"],
   navigation: ActiveChatProps["navigation"],
+  isFirstTry = true,
 ): SendMessage {
   return async (text) => {
     try {
@@ -337,7 +353,7 @@ function toScreenSend(
     } catch (error) {
       // `ApiError` carries a kind and a status, never the message text.
       logSilentFailure("chat.sendMessage", error);
-      askAgainIfNeeded(error, navigation);
+      askAgainIfNeeded(error, navigation, isFirstTry);
       throw new SendMessageError(
         describeFailure(error, "your message didn't send"),
         error instanceof ApiError && error.crisis,

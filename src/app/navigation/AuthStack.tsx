@@ -8,6 +8,7 @@
  */
 
 import React from "react";
+import { Platform } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { NavigationProp } from "@react-navigation/native";
 import type {
@@ -15,6 +16,7 @@ import type {
   AuthStackParamList,
   RootStackParamList,
 } from "../../shared/types/navigation";
+import { isInstalled } from "../../shared/platform/isInstalled";
 import { colors } from "../../shared/theme";
 import { useAuth } from "../AuthContext";
 
@@ -81,6 +83,7 @@ function WelcomeIntroRoute({ navigation }: AuthScreenProps<"WelcomeIntro">): Rea
     <WelcomeScreen
       onGetStarted={() => navigation.navigate("SignUp")}
       onSignIn={() => navigation.navigate("SignIn")}
+      onCrisisSupport={() => openCrisisSupport(navigation)}
     />
   );
 }
@@ -92,6 +95,10 @@ function openCrisisSupport(
     .getParent<NavigationProp<RootStackParamList>>()
     ?.navigate("CrisisModal", { screen: "CrisisSupport" });
 }
+
+/** Phones always stay signed in. In a browser it is asked: people share computers. */
+const canChooseToKeep = (mode: string): { initially: boolean } | undefined =>
+  Platform.OS === "web" && mode === "remote" ? { initially: isInstalled() } : undefined;
 
 interface FormStatus {
   readonly text: string;
@@ -184,6 +191,7 @@ function SignUpRoute({ navigation }: AuthScreenProps<"SignUp">): React.ReactElem
     <SignUpScreen
       loading={submitting}
       errorMessage={errorMessage}
+      keepSignedIn={canChooseToKeep(mode)}
       notice={mode === "demo" ? DEMO_SIGN_UP_NOTICE : undefined}
       onBack={() => {
         if (navigation.canGoBack()) navigation.goBack();
@@ -240,7 +248,8 @@ function SignInRoute({
         if (navigation.canGoBack()) navigation.goBack();
         else navigation.replace("WelcomeIntro");
       }}
-      onSignIn={async (email, password) => {
+      keepSignedIn={canChooseToKeep(mode)}
+      onSignIn={async (email, password, keep) => {
         // The adapter owns the auth-state transition, so it re-checks the
         // credentials rather than trusting the screen. Before Phase 1 this
         // discarded both arguments and called signIn() unconditionally,
@@ -252,7 +261,7 @@ function SignInRoute({
         }
         setErrorMessage(undefined);
         setSubmitting(true);
-        const result = await signIn({ email, password });
+        const result = await signIn({ email, password, keep });
         // On success this route is unmounted by RootNavigator.
         if (result.ok) return;
         setSubmitting(false);

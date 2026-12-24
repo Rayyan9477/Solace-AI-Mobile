@@ -14,6 +14,7 @@ import {
   Platform,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 
@@ -206,11 +207,14 @@ function EmptyState(): React.ReactElement {
 interface MessageRowProps {
   item: ChatMessage;
   onReactionToggle: (msgId: string, reactionId: string) => void;
+  /** Left out while an answer is on its way. */
+  onRetry?: (message: ChatMessage) => void;
 }
 
 function MessageRow({
   item,
   onReactionToggle,
+  onRetry,
 }: MessageRowProps): React.ReactElement {
   const { palette } = useTheme();
   const isUser = item.role === "user";
@@ -235,6 +239,17 @@ function MessageRow({
         >
           Not sent
         </Text>
+      ) : null}
+      {item.failed && onRetry ? (
+        <TouchableOpacity
+          testID={`resend-${item.id}`}
+          onPress={() => onRetry(item)}
+          accessibilityRole="button"
+          accessibilityLabel={`Send again: ${item.text}`}
+          style={styles.resend}
+        >
+          <Text style={[styles.resendText, { color: palette.aurora[300] }]}>Send again</Text>
+        </TouchableOpacity>
       ) : null}
 
       {/* Embedded action card — only below AI messages */}
@@ -443,11 +458,20 @@ export function ActiveChatScreen({
     }
   };
 
+  const resend = useRef<(message: ChatMessage) => void>(noop);
+  resend.current = (message) =>
+    void deliver(message.text, message.id, onRetryMessage ?? onSendMessage);
+
   const renderItem = useCallback(
     ({ item }: { item: ChatMessage }) => (
-      <MessageRow item={item} onReactionToggle={handleReactionToggle} />
+      <MessageRow
+        item={item}
+        onReactionToggle={handleReactionToggle}
+        // The notice below has the button for the latest one.
+        onRetry={isTyping || item.id === failure?.messageId ? undefined : (message) => resend.current(message)}
+      />
     ),
-    [handleReactionToggle],
+    [failure?.messageId, handleReactionToggle, isTyping],
   );
 
   const keyExtractor = useCallback((item: ChatMessage): string => item.id, []);
@@ -624,6 +648,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 4,
   },
+  resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
+  resendText: { fontFamily: "Inter_500Medium", fontSize: 13 },
 });
 
 export default ActiveChatScreen;

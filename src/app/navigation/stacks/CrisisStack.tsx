@@ -206,6 +206,7 @@ function EmergencyContactRoute({
 }
 
 export function CrisisStack(): React.ReactElement {
+  const { isAuthenticated } = useAuth();
   return (
     <Stack.Navigator
       initialRouteName="CrisisSupport"
@@ -217,7 +218,9 @@ export function CrisisStack(): React.ReactElement {
     >
       <Stack.Screen name="CrisisSupport" component={CrisisSupportRoute} />
       <Stack.Screen name="CrisisSupportAlert" component={CrisisSupportAlertRoute} />
-      <Stack.Screen name="EmergencyContact" component={EmergencyContactRoute} />
+      {isAuthenticated ? (
+        <Stack.Screen name="EmergencyContact" component={EmergencyContactRoute} />
+      ) : null}
     </Stack.Navigator>
   );
 }

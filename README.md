@@ -1,8 +1,9 @@
-# Solace AI Mobile
+# Solace
 
-A React Native mental wellness application built with Expo, TypeScript, and React Navigation.
-
-The current repository is a UI-first implementation of a multi-flow mobile app that includes onboarding, assessment, mood tracking, journaling, chat UX, and profile/settings experiences.
+A companion for mental health: mood, journal, sleep, short practices and a
+conversation with an AI that knows when to point to people. It is a web app
+that works on phones, tablets and computers, can be installed and opens
+offline. The same code runs as a phone app.
 
 ![Expo](https://img.shields.io/badge/Expo-54.x-000020?logo=expo)
 ![React Native](https://img.shields.io/badge/React%20Native-0.81.5-61dafb?logo=react)
@@ -10,294 +11,105 @@ The current repository is a UI-first implementation of a multi-flow mobile app t
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-3178c6?logo=typescript)
 ![Jest](https://img.shields.io/badge/Tests-Jest%20%2B%20Playwright-99425b)
 
-## Project Snapshot
+## Try it
 
-- Runtime stack: Expo SDK 54, React Native 0.81.5, React 19.1, TypeScript strict mode.
-- Architecture style: Feature-first + shared design system tokens + typed navigation contracts.
-- Auth/session: Context-based auth state persisted in AsyncStorage.
-- Navigation: Root flow gating (auth, onboarding, main tabs) + modal feature stacks.
-- Test footprint: 202 Jest test files under `src/` and Playwright E2E under `tests/`.
-- Source footprint: 535 TypeScript/TSX files under `src/`.
-
-## What This Repo Currently Is
-
-This codebase is best understood as a high-fidelity frontend implementation with strong navigation/type contracts and extensive UI coverage.
-
-- Many screens are wired with route adapters and placeholder/sample data.
-- Core UX flows are implemented and test-covered.
-- Backend/domain integration depth varies by feature and is still evolving.
-
-## Tech Stack
-
-### Core Runtime
-
-- `expo` `^54.0.33`
-- `react-native` `0.81.5`
-- `react` `19.1.0`
-- `react-dom` `19.1.0`
-- `@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/bottom-tabs`
-
-### UX and Device Capabilities
-
-- `react-native-reanimated` `~4.1.1`
-- `react-native-worklets` `^0.7.2`
-- `react-native-safe-area-context`, `react-native-screens`, `react-native-gesture-handler`
-- Expo modules for camera, haptics, secure-store, sqlite, speech, updates, and more
-
-### Quality Tooling
-
-- Unit/integration: Jest + `jest-expo` + React Native Testing Library
-- E2E: Playwright (`tests/comprehensive-app-test.spec.js`)
-- Linting: ESLint (`universe/native`, `react-native`, `react-native-a11y`, Prettier plugin)
-- Git hooks: Husky (configured via `prepare` script)
-
-## Runtime Architecture (Verified)
-
-```mermaid
-flowchart TD
-    App["App.tsx"] --> Boundary["ErrorBoundary"]
-    Boundary --> Auth["AuthProvider\nAsyncStorage persisted"]
-    Auth --> Theme["ThemeProvider\nDesign tokens"]
-    Theme --> Nav["NavigationContainer\nDeep linking"]
-    Nav --> Root["RootNavigator"]
-    Root --> A["AuthFlow\nAuthStack"]
-    Root --> O["OnboardingFlow\nOnboardingStack"]
-    Root --> M["MainFlow\nMainTabNavigator"]
-    Root --> Modal["Modal Stacks\nSleep, Stress, Community, Notifications"]
-
-    classDef core fill:#0B132B,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px;
-    classDef flow fill:#1F2937,stroke:#F59E0B,color:#FFFFFF,stroke-width:2px;
-    classDef modal fill:#7C2D12,stroke:#FCD34D,color:#FFFFFF,stroke-width:2px;
-
-    class App,Boundary,Auth,Theme,Nav,Root core;
-    class A,O,M flow;
-    class Modal modal;
-```
-
-### Flow Gating
-
-Root routing is determined by two persisted flags:
-
-- `isAuthenticated`
-- `hasCompletedOnboarding`
-
-Routing outcome:
-
-- Not authenticated -> `AuthFlow`
-- Authenticated but onboarding incomplete -> `OnboardingFlow`
-- Authenticated and onboarding complete -> `MainFlow`
-
-## Navigation Topology
-
-### Main Tabs
-
-- Dashboard
-- Mood
-- Chat
-- Journal
-- Profile
-
-Each tab hosts a dedicated stack navigator. The root stack additionally exposes modal stacks:
-
-- Sleep
-- Stress
-- Community
-- Notifications
-
-### Deep Linking
-
-Configured in `src/app/navigation/linking.ts` with:
-
-- Scheme: `solace://`
-- Universal link prefixes:
-  - `https://solace-ai.app`
-  - `https://*.solace-ai.app`
-
-Example links:
-
-- `solace://auth/signin`
-- `solace://mood/log`
-- `solace://chat/abc123`
-- `solace://journal/new`
-- `solace://profile/notifications`
-
-### Navigation Decision Flow
-
-```mermaid
-flowchart LR
-   Start["App Launch"] --> Load["Read Auth State"]
-   Load --> CheckAuth{"isAuthenticated?"}
-   CheckAuth -->|No| AuthFlow["AuthFlow"]
-   CheckAuth -->|Yes| CheckOnboard{"hasCompletedOnboarding?"}
-   CheckOnboard -->|No| OnboardFlow["OnboardingFlow"]
-   CheckOnboard -->|Yes| MainFlow["MainFlow"]
-
-   classDef step fill:#0F172A,stroke:#22D3EE,color:#FFFFFF,stroke-width:2px;
-   classDef decision fill:#334155,stroke:#FBBF24,color:#FFFFFF,stroke-width:2px;
-   classDef success fill:#14532D,stroke:#4ADE80,color:#FFFFFF,stroke-width:2px;
-   classDef blocked fill:#7F1D1D,stroke:#F87171,color:#FFFFFF,stroke-width:2px;
-
-   class Start,Load step;
-   class CheckAuth,CheckOnboard decision;
-   class MainFlow success;
-   class AuthFlow,OnboardFlow blocked;
-```
-
-## Feature Domains in `src/features`
-
-- `auth`
-- `onboarding`
-- `assessment`
-- `dashboard`
-- `mood`
-- `chat`
-- `journal`
-- `profile`
-- `notifications`
-- `sleep`
-- `stress`
-- `community`
-- `mindful`
-- `resources`
-- `search`
-- `errors`
-
-## Repository Structure
-
-```text
-.
-├─ App.tsx
-├─ app.json
-├─ src/
-│  ├─ app/                 # auth context + navigation root/stacks/linking
-│  ├─ features/            # domain feature modules
-│  └─ shared/              # design tokens, hooks, reusable components, types
-├─ tests/                  # Playwright and test harness scripts
-├─ docs/                   # implementation notes, audits, security/performance docs
-├─ screenshots/            # visual regression/artifact captures
-└─ ui-designs/             # design references
-```
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 18 LTS or newer (recommended for Expo SDK 54)
-- npm
-- Android Studio (Android) and/or Xcode (iOS, macOS only)
-
-### Install
+Node.js 20 or newer.
 
 ```bash
 npm install --legacy-peer-deps
 ```
 
-### Run
-
 ```bash
-npm start
-npm run android
-npm run ios
 npm run web
 ```
 
-## Developer Commands
+Without further settings this is the **demo**: no accounts, scripted replies,
+everything stays in the browser, and the page says so. To use the real backend,
+copy `.env.example` to `.env.local` and set both addresses.
 
-### App and Build
+`npm run android` and `npm run ios` start the phone app; they need Android
+Studio or Xcode.
 
-```bash
-npm start
-npm run prebuild
-npm run android
-npm run ios
-npm run web
+## What is there
+
+| Part | What it does | Where its data lives |
+|---|---|---|
+| Accounts | Sign up, consent, email links, passwords, deletion | Backend |
+| Conversation | Chat with history, thought records | Backend; thought records on the device |
+| Mood | Check-in, calendar, patterns in the person's own entries | Device |
+| Journal | Entries, tags, search | Device |
+| Sleep | Nights, averages, charts | Device |
+| Practices | Breathing, guided practices, sounds | Device |
+| Reminders | At a chosen time, with an inbox | Device |
+| Crisis support | 988, text, chat, a trusted person. Works signed out, locked, offline and after a crash | Built in |
+| App lock | PIN, and fingerprint or face on phones | Device |
+
+Hidden until they are finished: voice sessions, session summaries, paid plans.
+What they wait for is in [the plan](docs/superpowers/plans/2026-12-24-pilot-readiness.md).
+
+## How it is built
+
+```text
+App.tsx               providers, crash page
+src/app/              sign-in state, app lock, reminders, navigation
+src/features/*/       screens; they take props and know nothing about storage
+src/shared/data/      database, migrations, one repository per kind of data
+src/shared/services/  backend client
+src/shared/           design tokens, components, content, helpers
+public/               page shell, service worker, icons
+scripts/              production build, local server, icons
+tests/web/            browser tests
 ```
 
-### Unit and Integration Testing
+- Routes in `src/app/navigation/stacks` load data and hand it to screens.
+- Everything on the device is SQLite: the system's on phones, sql.js kept in
+  IndexedDB in browsers. Every account has its own database.
+- `name.web.ts` replaces `name.ts` in browsers.
+
+Which screens someone sees is decided in `RootNavigator`: signed out, then
+consent, then setting up, then the app. Crisis support is outside of all that.
+
+## Rules worth keeping
+
+- Never show data the person did not create, or a control that does nothing.
+- Crisis support is reachable from every screen, and never paid.
+- What people write never goes into an address, a log or a notification.
+- React Native for the web ignores `accessibilityState` and
+  `accessibilityValue`: use `a11yState` and `a11yValue` from `src/shared/utils/a11y.ts`.
+- Colours, sizes and fonts come from `src/shared/theme`.
+
+## Checks
+
+```bash
+npm run lint
+```
+
+```bash
+npm run typecheck
+```
 
 ```bash
 npm test
-npm run test:watch
-npm run test:coverage
-npm run test:ci
 ```
 
-### End-to-End Testing (Playwright)
+The browser tests run against two builds, the demo at 390, 768 and 1440 pixels
+and one with accounts against imitated servers:
 
 ```bash
-npm run test:playwright
-npm run test:playwright:headed
-npm run test:playwright:debug
-npm run test:playwright:desktop
-npm run test:playwright:mobile
-npm run test:playwright:report
+npm run build:web -- --demo && npm run build:web -- --test-accounts && npm run test:web
 ```
 
-Notes:
+CI runs all four. Install the browser once with `npx playwright install chromium`.
 
-- Default Playwright project matrix is intentionally small (core projects only).
-- Set `PLAYWRIGHT_FULL_MATRIX=1` to include the extended cross-device/browser matrix.
-- `SOLACE_BASE_URL` can override the default test base URL (`http://localhost:8081`).
+## Putting it online
 
-### Documentation Tooling (Optional)
+See [docs/DEPLOY.md](docs/DEPLOY.md).
 
-Use these if you want local Mermaid exports and markdown quality checks.
+## More
 
-```bash
-npm install -D @mermaid-js/mermaid-cli markdownlint-cli prettier
-```
-
-```bash
-npx mmdc -i docs/diagrams/architecture.mmd -o docs/diagrams/architecture.svg
-npx markdownlint "**/*.md"
-```
-
-### Lint and Formatting
-
-```bash
-npm run lint
-npm run lint:fix
-```
-
-## Implementation Contracts Worth Preserving
-
-- Keep navigation params aligned with `src/shared/types/navigation.ts`.
-- Use route adapters when a screen expects callback/data props rather than raw navigation props.
-- Keep deep-link screen mappings in sync with mounted stack screens.
-- Preserve token-first styling (`src/shared/theme/*`) instead of hard-coded values.
-
-## Current Known Gaps
-
-- `theme-preview` scripts reference a `theme-preview/` workspace that is not present in this branch.
-- `parseDeepLink` in `src/app/navigation/linking.ts` is intentionally a TODO helper and currently returns `null`.
-- Some routed screens still use placeholder data while domain logic is integrated incrementally.
-
-## Documentation Index
-
-- Project guide: `PROJECT.md`
-- Architecture notes: `ARCHITECTURE.md`
-- Implementation plan: `docs/implementation.md`
-- Screen inventory: `SCREEN_INVENTORY.md`
-- Security audit: `docs/security/SECURITY_AUDIT.md`
-- Performance docs: `docs/performance/BUNDLE_ANALYSIS.md`
-- UI audit reports: `docs/UI-AUDIT-VISUAL-REPORT.md`, `docs/UI_UX_DEEP_AUDIT_FINDINGS.md`
-
-## Recommended Contribution Quality Gate
-
-Before opening a PR:
-
-```bash
-npm run lint
-npm run test:ci
-npm run test:playwright
-```
-
-Also verify:
-
-- no navigation contract drift,
-- no broken deep links for changed screens,
-- all new screens/components have tests,
-- accessibility labels and roles are present for interactive elements.
+- [Pilot readiness plan](docs/superpowers/plans/2026-12-24-pilot-readiness.md): what was done, decided and left open
+- [DESIGN.md](DESIGN.md) and `prototypes/`: the look
+- Older notes in `docs/` and [PROJECT.md](PROJECT.md) describe earlier versions
 
 ## Safety Notice
 

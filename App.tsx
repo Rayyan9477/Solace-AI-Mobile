@@ -52,14 +52,17 @@ SplashScreen.preventAutoHideAsync().catch(() => {
  * never shows one person another's journal.
  */
 function AccountRepositories({ children }: { children: React.ReactNode }): React.ReactElement {
-  const { user, sessionExpired } = useAuth();
+  const { mode, user, sessionExpired } = useAuth();
   const lastUserId = React.useRef<string | undefined>(undefined);
   if (user) lastUserId.current = user.id;
   // When a session merely expires, the same person is most likely still here,
   // and may be on the crisis screen looking at their emergency contact.
   const userId = user?.id ?? (sessionExpired ? lastUserId.current : undefined);
+  // The demo has one diary per device. With accounts, nobody signed in means no
+  // diary: one shared by all visitors would show each what the last one wrote.
+  const signedOut = mode === "demo" ? undefined : null;
   return (
-    <RepositoryProvider databaseName={userId ? `solace_${userId}.db` : undefined}>
+    <RepositoryProvider databaseName={userId ? `solace_${userId}.db` : signedOut}>
       {children}
     </RepositoryProvider>
   );

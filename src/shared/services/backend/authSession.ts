@@ -10,6 +10,9 @@
  *   A rejected refresh ends the session. A refresh that fails because the
  *   network is down does not: being offline is not being signed out.
  *
+ *   Answers can arrive after someone else has signed in. Whatever changes the
+ *   session first checks that it is still the one that asked.
+ *
  * @module shared/services/backend
  */
 
@@ -41,10 +44,17 @@ interface StoredSession extends Tokens {
   readonly user: BackendUser;
 }
 
+export type SessionEnd = "expired" | "signedOutElsewhere";
+
 export interface AuthSession {
   /** Load the saved session. Local only, so it is safe to call offline. */
   restore(): Promise<BackendUser | null>;
-  signIn(email: string, password: string): Promise<BackendUser>;
+  /** `keep`: stay signed in beyond this tab. Unchanged if left out. */
+  signIn(
+    email: string,
+    password: string,
+    options?: { keep?: boolean },
+  ): Promise<BackendUser>;
   /** Re-read `/users/me`, which also proves the session is still valid. */
   refreshProfile(): Promise<BackendUser>;
   /** Always signs out locally; telling the server is best effort. */
@@ -54,8 +64,11 @@ export interface AuthSession {
   /** Replaces the tokens now, for a change that the old ones do not show. */
   renew(): Promise<void>;
   currentUser(): BackendUser | null;
-  /** Called when the server ends the session (never for a user sign-out). */
-  onExpired(listener: () => void): () => void;
+  /**
+   * Called when the session ends other than by signing out here: the server
+   * ended it, or another tab signed out.
+   */
+  onEnded(listener: (reason: SessionEnd) => void): () => void;
 }
 
 export interface AuthSessionDeps {
@@ -81,9 +94,28 @@ export function createAuthSession({
   now = Date.now,
 }: AuthSessionDeps): AuthSession {
   const api = `${userServiceUrl}/api/v1`;
-  const listeners = new Set<() => void>();
+  const listeners = new Set<(reason: SessionEnd) => void>();
   let session: StoredSession | null = null;
-  let refreshing: Promise<StoredSession> | null = null;
+  let refreshing: { from: string; result: Promise<StoredSession> } | null = null;
+  const exclusively = <T>(work: () => Promise<T>): Promise<T> =>
+    storage.exclusively ? storage.exclusively(work) : work();
+
+  storage.onReplaced?.((value) => {
+    if (!session) return false;
+    let next: StoredSession | null = null;
+    try {
+      next = value === null ? null : parseStored(value);
+    } catch (error) {
+      logSilentFailure("authSession.replaced", error);
+    }
+    if (next?.user.id === session.user.id) {
+      session = next;
+      return true;
+    }
+    session = null;
+    listeners.forEach((listener) => listener("signedOutElsewhere"));
+    return false;
+  });
 
   const parseTokens = (body: unknown): Tokens => {
     const record = asRecord(body);
@@ -119,12 +151,22 @@ export function createAuthSession({
 
   const expire = async (): Promise<never> => {
     await forget();
-    listeners.forEach((listener) => listener());
+    listeners.forEach((listener) => listener("expired"));
     throw new ApiError("unauthorized", 401);
   };
 
+  /** Same person, and the server has given out no newer tokens since. */
+  const isStill = (from: StoredSession): boolean =>
+    session?.user.id === from.user.id && session.refreshToken === from.refreshToken;
+
   const refresh = (from: StoredSession): Promise<StoredSession> => {
-    refreshing ??= (async () => {
+    if (refreshing?.from === from.refreshToken) return refreshing.result;
+    const result = exclusively(async () => {
+      if (!isStill(from)) {
+        // Another tab was first, and has told this one.
+        if (session?.user.id === from.user.id) return session;
+        throw new ApiError("unauthorized", 401);
+      }
       try {
         const tokens = parseTokens(
           await requestJson(fetchImpl, `${api}/auth/refresh`, {
@@ -133,24 +175,25 @@ export function createAuthSession({
           }),
         );
         // Signed out while this was in flight: do not resurrect the session.
-        if (session !== from) throw new ApiError("unauthorized", 401);
-        const next = { ...tokens, user: from.user };
+        if (!session || !isStill(from)) throw new ApiError("unauthorized", 401);
+        const next = { ...tokens, user: session.user };
         await save(next);
         return next;
       } catch (error) {
         if (
-          session === from &&
+          isStill(from) &&
           error instanceof ApiError &&
           error.kind === "unauthorized"
         ) {
           return await expire();
         }
         throw error;
-      } finally {
-        refreshing = null;
       }
-    })();
-    return refreshing;
+    }).finally(() => {
+      if (refreshing?.from === from.refreshToken) refreshing = null;
+    });
+    refreshing = { from: from.refreshToken, result };
+    return result;
   };
 
   const request: AuthSession["request"] = async (url, init = {}) => {
@@ -216,7 +259,7 @@ export function createAuthSession({
       return session?.user ?? null;
     },
 
-    async signIn(email, password) {
+    async signIn(email, password, { keep } = {}) {
       const tokens = parseTokens(
         await requestJson(fetchImpl, `${api}/auth/login`, {
           method: "POST",
@@ -229,20 +272,30 @@ export function createAuthSession({
           accessToken: tokens.accessToken,
         }),
       );
+      if (keep !== undefined) storage.keep?.(keep);
       await save({ ...tokens, user });
       return user;
     },
 
     async refreshProfile() {
+      const asker = session?.user;
       const user = parseUser(await request(`${api}/users/me`));
-      if (session) await save({ ...session, user });
-      return user;
+      return exclusively(async () => {
+        if (!session || session.user.id !== asker?.id || user.id !== asker.id) {
+          throw new ApiError("unauthorized", 401);
+        }
+        const isSame =
+          user.email === session.user.email && user.displayName === session.user.displayName;
+        if (!isSame) await save({ ...session, user });
+        return user;
+      });
     },
 
     async signOut() {
       const ending = session;
-      await forget();
+      // Nothing of ours is stored then, and what is there may be another tab's.
       if (!ending) return;
+      await forget();
       try {
         await requestJson(fetchImpl, `${api}/auth/logout`, {
           method: "POST",
@@ -259,7 +312,7 @@ export function createAuthSession({
 
     currentUser: () => session?.user ?? null,
 
-    onExpired(listener) {
+    onEnded(listener) {
       listeners.add(listener);
       return () => {
         listeners.delete(listener);

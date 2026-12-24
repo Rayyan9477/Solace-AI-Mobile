@@ -73,13 +73,18 @@ async function sliceOf(response, range) {
   });
 }
 
-async function openFile(request) {
+async function openFile(event) {
+  const { request } = event;
   const cache = await caches.open(CACHE);
   const saved = await cache.match(request.url);
   const range = request.headers.get("range");
   if (saved) return range ? sliceOf(saved, range) : saved;
   const response = await fetch(request);
-  if (response.status === 200) await cache.put(request.url, response.clone());
+  if (response.status === 200) {
+    const copy = response.clone();
+    // On a full device it cannot be kept, but it can still be used.
+    event.waitUntil(cache.put(request.url, copy).catch(() => undefined));
+  }
   return response;
 }
 
@@ -90,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(openPage(request));
   } else if (url.pathname.startsWith("/_expo/static/") || url.pathname.startsWith("/assets/")) {
-    event.respondWith(openFile(request));
+    event.respondWith(openFile(event));
   }
 });
 

@@ -292,6 +292,7 @@ jest.mock("./src/app/AuthContext", () => ({
     isAuthenticated: false,
     hasCompletedOnboarding: false,
     isLoading: false,
+    isCheckingConsent: false,
     mode: "demo",
     user: null,
     sessionExpired: false,

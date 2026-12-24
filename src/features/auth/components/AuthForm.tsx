@@ -12,6 +12,7 @@ import {
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
+import { CrisisLink } from "@/shared/components/molecules/feedback/CrisisLink";
 import { BracketLabel, SmokeBlob } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
 import { passwordRules } from "../passwordRules";
@@ -22,8 +23,8 @@ export interface AuthFormProps {
   headline: string;
   subtitle?: string;
   onBack?: () => void;
-  /** Help must never depend on having an account. */
-  onCrisisSupport: () => void;
+  /** Help must never depend on having an account. Left out only where the page around has it. */
+  onCrisisSupport?: () => void;
   children: React.ReactNode;
   testID: string;
 }
@@ -93,22 +94,7 @@ export function AuthForm({
               </Text>
             ) : null}
             {children}
-            <TouchableOpacity
-              testID="crisis-support-link"
-              onPress={onCrisisSupport}
-              accessibilityRole="button"
-              accessibilityHint="Opens phone and text lines. No account needed"
-              style={styles.crisis}
-            >
-              <Text
-                style={{
-                  color: palette.peach[300],
-                  fontFamily: typography.fontFamily.sansMedium,
-                }}
-              >
-                Need help now? Crisis support
-              </Text>
-            </TouchableOpacity>
+            {onCrisisSupport ? <CrisisLink onPress={onCrisisSupport} /> : null}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -192,7 +178,6 @@ const styles = StyleSheet.create({
   },
   blob: { position: "absolute", right: -80, top: -80 },
   column: { alignSelf: "center", gap: 16, maxWidth: 440, width: "100%" },
-  crisis: { alignItems: "center", justifyContent: "center", minHeight: 44 },
   fill: { flex: 1 },
   header: {
     alignItems: "center",

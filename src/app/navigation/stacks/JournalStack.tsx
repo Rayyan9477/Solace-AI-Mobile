@@ -41,6 +41,7 @@ import type {
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, localDateKey } from "../../../shared/utils/dates";
@@ -103,6 +104,8 @@ function TextJournalComposerScreenAdapter({
   /** What is stored already, so that closing only asks when something is lost. */
   const stored = React.useRef("");
   const [isAsking, setIsAsking] = useState(false);
+  /** Pressed twice is still one entry. */
+  const isSaving = React.useRef(false);
   const [hydrated, setHydrated] = useState(!editingId);
 
   React.useEffect(() => {
@@ -147,6 +150,8 @@ function TextJournalComposerScreenAdapter({
       moodLevel: moodLevel ?? undefined,
       hashtags: hashtags.length > 0 ? hashtags : undefined,
     };
+    if (isSaving.current) return;
+    isSaving.current = true;
     void (async () => {
       try {
         if (editingId) {
@@ -154,8 +159,10 @@ function TextJournalComposerScreenAdapter({
         } else {
           await journal.create(entry);
         }
+        keepStorage();
         navigation.goBack();
       } catch (error) {
+        isSaving.current = false;
         // The draft only exists in this component's state. Closing the screen
         // — which the old `.finally(goBack)` did unconditionally — is what
         // actually lost the entry; the toast alone would not have saved it.

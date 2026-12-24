@@ -5,6 +5,7 @@ import { Platform, Share, Text } from "react-native";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { getBackend } from "../../../shared/services/backend";
 import { useTheme } from "../../../shared/theme/useTheme";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { localDateKey } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
@@ -51,16 +52,24 @@ export function useDataSettings(): {
     setAsking(false);
     try {
       await repositories.eraseData();
-      const backend = getBackend();
-      if (user && backend.mode === "remote") await backend.conversations.clear(user.id);
-      void signOut();
     } catch (error) {
       reportWriteFailure({
         operation: "eraseData",
         error,
         message: "Nothing was deleted. Please try again.",
       });
+      return;
     }
+    const backend = getBackend();
+    if (user && backend.mode === "remote") {
+      try {
+        // Only which conversations there are; their text was never here.
+        await backend.conversations.clear(user.id);
+      } catch (error) {
+        logSilentFailure("conversations.clear", error);
+      }
+    }
+    void signOut();
   };
 
   return {

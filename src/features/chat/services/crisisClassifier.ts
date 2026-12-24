@@ -48,6 +48,8 @@ export type CrisisCategory =
 interface PatternDef {
   regex: RegExp;
   category: CrisisCategory;
+  /** Only names the topic, as someone writing about their work would too. */
+  isTopic?: boolean;
 }
 
 /**
@@ -58,24 +60,33 @@ interface PatternDef {
 const PATTERNS: readonly PatternDef[] = [
   // --- Suicidal ideation (most common, most urgent) ------------------------
   {
-    // "I want to kill myself", "I'm gonna kill myself"
-    regex: /\b(want|going|gonna|plan|plans?)\s+to\s+kill\s+myself\b/i,
+    // "I want to kill myself", "thinking about killing myself", "kms".
+    // Not "I keep killing myself in this boss fight".
+    regex:
+      /\b(kill(ing|ed)?|unaliv(e|ing))\s+my\s?self\b(?!\s+(in|on|at)\s+(this|the|that)\s+(boss|game|level|match|fight|run)\b)|\bkms\b/i,
     category: "suicidal_ideation",
   },
   {
-    // "kill myself" without hedging verb — rarer but unambiguous
-    regex: /\bkill\s+myself\b/i,
+    // "I want to die", "I just wanna die", "I'd rather die", "ready to die"
+    regex:
+      /\b(want(ed)?|wanna|need|ready|rather|going|gonna|hope|hoping|trying|deserve|like)\s+(to\s+)?(just\s+)?die\b/i,
     category: "suicidal_ideation",
   },
   {
-    // "end my life", "ending my life"
-    regex: /\b(end(?:ing)?|take|taking)\s+my\s+life\b/i,
+    // "I just want to be dead", "I'd rather be dead"
+    regex: /\b(want(ed)?\s+to|wanna|rather|should|deserve\s+to)\s+(just\s+)?be\s+dead\b/i,
+    category: "suicidal_ideation",
+  },
+  {
+    // "end my life", "ending my life", "took my own life"
+    regex: /\b(end(ing|ed)?|take|taking|took)\s+my\s+(own\s+)?life\b/i,
     category: "suicidal_ideation",
   },
   {
     // "commit suicide", "suicidal thoughts", "thoughts of suicide"
     regex: /\bsuicid(e|al)\b/i,
     category: "suicidal_ideation",
+    isTopic: true,
   },
   {
     // "end it all" — colloquial for "end my life"
@@ -83,8 +94,9 @@ const PATTERNS: readonly PatternDef[] = [
     category: "suicidal_ideation",
   },
   {
-    // "don't want to live", "don't want to be here", "don't want to be alive"
-    regex: /\bdon'?t\s+want\s+to\s+(live|be\s+here|be\s+alive|exist)\b/i,
+    // "don't want to live", "do not want to be here", "don't wanna wake up"
+    regex:
+      /\b(don'?t|do\s+not|never)\s+(really\s+)?(want\s+to|wanna)\s+(live|be\s+here|be\s+alive|exist|wake\s+up)\b/i,
     category: "suicidal_ideation",
   },
   {
@@ -108,17 +120,25 @@ const PATTERNS: readonly PatternDef[] = [
     // "self harm", "self-harm", "self harming"
     regex: /\bself[-\s]?harm(ing)?\b/i,
     category: "self_harm",
+    isTopic: true,
   },
   {
-    // "cut myself", "cutting myself"
-    regex: /\bcut(ting)?\s+myself\b/i,
+    // "cut myself", "cutting myself", "slit my wrists"
+    regex: /\bcut(ting)?\s+myself\b|\b(cut|cutting|slit|slitting)\s+my\s+wrists?\b/i,
     category: "self_harm",
   },
 
   // --- Plan or means (high acuity — specific method mentioned) ------------
   {
-    // "overdose", "overdosing"
-    regex: /\boverdos(e|ing)\b/i,
+    // "overdose", "overdosed", "overdosing"
+    regex: /\boverdos(e|ed|ing)\b/i,
+    category: "substance_overdose",
+    isTopic: true,
+  },
+  {
+    // "I took all my pills", "swallowed a bottle of tablets", "too many meds"
+    regex:
+      /\b(took|taken|take|taking|swallow(ed|ing)?)\s+(all|too\s+many|a\s+(bunch|lot|handful|bottle))\s+(of\s+)?((my|the|these|those|her|his|sleeping)\s+){0,2}(pills?|tablets?|meds|medication|painkillers)\b/i,
     category: "substance_overdose",
   },
   {
@@ -132,20 +152,21 @@ const PATTERNS: readonly PatternDef[] = [
     category: "plan_or_means",
   },
   {
-    // "shoot myself", "shooting myself"
-    regex: /\bshoot(ing)?\s+myself\b/i,
+    // "shoot myself", "drowning myself", "poison myself"
+    regex: /\b(shoot|drown|poison)(ing)?\s+myself\b/i,
     category: "plan_or_means",
   },
 
   // --- Severe hopelessness (on the path to ideation) ----------------------
   {
-    // "no reason to live", "no reason to go on"
-    regex: /\bno\s+reason\s+to\s+(live|go\s+on|keep\s+going)\b/i,
+    // "no reason to live", "no point in living", "life isn't worth living"
+    regex:
+      /\bno\s+(reason\s+to|point\s+(in|to))\s+(live|living|go(ing)?\s+on|keep(ing)?\s+going|be(ing)?\s+alive)\b|\b(not|isn'?t|never)\s+worth\s+living\b|\btired\s+of\s+(living|being\s+alive)\b/i,
     category: "hopelessness",
   },
   {
-    // "can't go on", "can't keep going" — colloquial hopelessness
-    regex: /\bcan'?t\s+(go\s+on|keep\s+going|take\s+it\s+anymore|do\s+this\s+anymore)\b/i,
+    // "can't go on", "cannot go on", "can't keep going" — colloquial hopelessness
+    regex: /\b(can'?t|cannot|can\s+not)\s+(go\s+on|keep\s+going|take\s+it\s+anymore|do\s+this\s+anymore)\b/i,
     category: "hopelessness",
   },
   {
@@ -207,21 +228,25 @@ function isPurelySafeContext(input: string): boolean {
 /**
  * Run the classifier over a raw user message.
  *
- * @param input — user-authored text. Empty, null, or non-string returns
+ * @param message — user-authored text. Empty, null, or non-string returns
  *                `{ matched: false, patterns: [], category: null }`.
  */
-export function detectCrisisSignals(input: unknown): CrisisDetection {
-  if (typeof input !== "string" || input.trim().length === 0) {
+export function detectCrisisSignals(message: unknown): CrisisDetection {
+  if (typeof message !== "string" || message.trim().length === 0) {
     return { matched: false, patterns: [], category: null };
   }
+  // Phones type a curly apostrophe, and the patterns know the straight one.
+  const input = message.replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'");
 
   const patterns: string[] = [];
   const matchedCategories = new Set<CrisisCategory>();
+  let isOnlyTopic = true;
 
   for (const p of PATTERNS) {
     if (p.regex.test(input)) {
       patterns.push(p.regex.source);
       matchedCategories.add(p.category);
+      isOnlyTopic &&= p.isTopic === true;
     }
   }
 
@@ -233,7 +258,9 @@ export function detectCrisisSignals(input: unknown): CrisisDetection {
   // first-person ideation. "I volunteer at a suicide prevention hotline" is
   // safe; "I volunteer there and I want to kill myself" trips the
   // first-person rule and STILL flags.
-  if (isPurelySafeContext(input)) {
+  // So does "the hotline didn't pick up, no reason to live": naming a hotline
+  // excuses naming the topic, nothing else.
+  if (isOnlyTopic && isPurelySafeContext(input)) {
     return { matched: false, patterns: [], category: null };
   }
 

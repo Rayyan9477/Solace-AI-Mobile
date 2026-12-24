@@ -9,14 +9,12 @@ export interface NameScreenProps {
   initialName: string;
   onContinue: (name: string) => void;
   onSkip: () => void;
-  onCrisisSupport: () => void;
 }
 
 export function NameScreen({
   initialName,
   onContinue,
   onSkip,
-  onCrisisSupport,
 }: NameScreenProps): React.ReactElement {
   const [name, setName] = useState(initialName);
   const isEmpty = name.trim().length === 0;
@@ -29,7 +27,6 @@ export function NameScreen({
       label="Welcome"
       headline="What should we call you?"
       subtitle="A first name or a nickname. Only you will see it."
-      onCrisisSupport={onCrisisSupport}
     >
       <GlassInput
         testID="name"

@@ -1,3 +1,5 @@
+/* eslint-disable react-native-a11y/has-valid-accessibility-descriptors --
+   what is tested is the label that TextInput makes from `label`. */
 /**
  * Accessibility Validation Tests
  * @description Automated accessibility checks for critical user flows
@@ -257,6 +259,7 @@ describe("Accessibility Validation Tests", () => {
     it("SignInScreen: all interactive elements have accessibility labels", () => {
       const { getByTestId } = render(
         <SignInScreen
+          onBack={() => {}}
           onSignIn={() => {}}
           onForgotPassword={() => {}}
           onSignUp={() => {}}
@@ -281,7 +284,7 @@ describe("Accessibility Validation Tests", () => {
 
     it("WelcomeScreen: CTA button meets accessibility standards", () => {
       const { getByTestId } = render(
-        <WelcomeScreen onGetStarted={() => {}} />,
+        <WelcomeScreen onGetStarted={() => {}} onSignIn={() => {}} onCrisisSupport={() => {}} />,
       );
 
       const ctaButton = getByTestId("get-started-button");

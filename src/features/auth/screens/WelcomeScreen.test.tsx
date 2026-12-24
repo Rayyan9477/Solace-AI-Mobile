@@ -16,6 +16,7 @@ const mockOnSignIn = jest.fn();
 const defaultProps = {
   onGetStarted: mockOnGetStarted,
   onSignIn: mockOnSignIn,
+  onCrisisSupport: jest.fn(),
 };
 
 beforeEach(() => {
@@ -44,9 +45,9 @@ it("shows 'Welcome to Solace' headline", () => {
 it("renders all three trust-row chips", () => {
   const { getByText } = render(<WelcomeScreen {...defaultProps} />);
   // BracketLabel uppercases internally; rendered text includes brackets
-  expect(getByText(/AAA ACCESSIBLE/i)).toBeTruthy();
-  expect(getByText(/PRIVACY FIRST/i)).toBeTruthy();
-  expect(getByText(/THERAPEUTIC/i)).toBeTruthy();
+  expect(getByText(/YOUR DIARY STAYS ON THIS DEVICE/i)).toBeTruthy();
+  expect(getByText(/NO ADS, NO TRACKERS/i)).toBeTruthy();
+  expect(getByText(/CRISIS SUPPORT WITHOUT AN ACCOUNT/i)).toBeTruthy();
 });
 
 // 4 ── wordmark bracket ────────────────────────────────────────────────────────

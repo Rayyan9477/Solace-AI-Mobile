@@ -89,7 +89,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build the demo as it would be published
-        run: npm run build:web -- --demo
+        run: npm run build:web -- --demo && npm run build:web -- --test-accounts
 
       - name: Journeys, reliability and accessibility at three widths
         run: npm run test:web

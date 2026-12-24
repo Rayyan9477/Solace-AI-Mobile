@@ -7,8 +7,18 @@ import { openWebDatabase } from "./webDatabase";
 /** Metro turns the `.wasm` import into the URL it is served from. */
 const wasmUrl: string = require("sql.js/dist/sql-wasm-browser.wasm");
 
+/**
+ * sql.js remembers a failed download for as long as the page is open, and then
+ * no "Try again" could help. So it gets the file, and not its address.
+ */
+async function downloadEngine(): Promise<ArrayBuffer> {
+  const response = await fetch(wasmUrl);
+  if (!response.ok) throw new Error(`The database engine did not load (${response.status})`);
+  return response.arrayBuffer();
+}
+
 export async function openSqlite(name: string): Promise<SQLiteDatabase> {
-  const sql = await initSqlJs({ locateFile: () => wasmUrl });
+  const sql = await initSqlJs({ wasmBinary: await downloadEngine() });
   // Only the methods in `WebDatabase` are used by this app's data layer.
   return (await openWebDatabase(sql, name)) as unknown as SQLiteDatabase;
 }

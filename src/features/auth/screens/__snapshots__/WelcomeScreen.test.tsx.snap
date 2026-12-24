@@ -412,7 +412,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ AAA ACCESSIBLE ]
+              [ YOUR DIARY STAYS ON THIS DEVICE ]
             </Text>
           </View>
           <View
@@ -468,7 +468,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ PRIVACY FIRST ]
+              [ NO ADS, NO TRACKERS ]
             </Text>
           </View>
           <View
@@ -524,7 +524,7 @@ exports[`renders and matches snapshot 1`] = `
                 ]
               }
             >
-              [ THERAPEUTIC ]
+              [ CRISIS SUPPORT WITHOUT AN ACCOUNT ]
             </Text>
           </View>
         </View>
@@ -709,6 +709,57 @@ exports[`renders and matches snapshot 1`] = `
             >
               Sign In.
             </Text>
+          </Text>
+        </View>
+        <View
+          accessibilityHint="Opens phone and text lines. No account needed"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": 44,
+              "opacity": 1,
+            }
+          }
+          testID="crisis-support-link"
+        >
+          <Text
+            style={
+              {
+                "color": "#F4A77E",
+                "fontFamily": "Inter_500Medium",
+              }
+            }
+          >
+            Need help now? Crisis support
           </Text>
         </View>
       </View>

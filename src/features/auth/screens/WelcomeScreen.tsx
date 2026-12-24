@@ -24,24 +24,27 @@ import {
   BreathingOrb,
   SmokeBlob,
 } from "@/shared/components/primitives";
+import { CrisisLink } from "@/shared/components/molecules/feedback/CrisisLink";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
 
 export interface WelcomeScreenProps {
   onGetStarted: () => void;
   onSignIn: () => void;
+  onCrisisSupport: () => void;
   testID?: string;
 }
 
 const TRUST_CHIPS: readonly string[] = [
-  "AAA accessible",
-  "Privacy first",
-  "Therapeutic",
+  "Your diary stays on this device",
+  "No ads, no trackers",
+  "Crisis support without an account",
 ] as const;
 
 export function WelcomeScreen({
   onGetStarted,
   onSignIn,
+  onCrisisSupport,
   testID = "welcome-screen",
 }: WelcomeScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -164,6 +167,7 @@ export function WelcomeScreen({
             </Text>
           </Text>
         </TouchableOpacity>
+        <CrisisLink onPress={onCrisisSupport} />
       </ScrollView>
     </ScreenContainer>
   );

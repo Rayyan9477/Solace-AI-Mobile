@@ -225,8 +225,10 @@ export function DeleteAccountDialog({
     const result = await deleteAccount(password, async () => {
       try {
         await eraseData();
+        return true;
       } catch (error) {
         logSilentFailure("eraseData.afterDelete", error);
+        return false;
       }
     });
     setSubmitting(false);

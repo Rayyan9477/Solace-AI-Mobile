@@ -90,8 +90,8 @@ const RepositoryContext = createContext<Repositories>(NOOP_REPOSITORIES);
 /** Props accepted by {@link RepositoryProvider}. */
 export interface RepositoryProviderProps {
   readonly children: React.ReactNode;
-  /** Which database to use; changing it switches to that one. */
-  readonly databaseName?: string;
+  /** Which database to use; changing it switches to that one. Null: none. */
+  readonly databaseName?: string | null;
 }
 
 /**
@@ -107,6 +107,10 @@ export function RepositoryProvider(
 
   useEffect(() => {
     let cancelled = false;
+    if (databaseName === null) {
+      setRepos(NOOP_REPOSITORIES);
+      return undefined;
+    }
 
     // Drop the previous account's data at once, not when the next one is ready.
     let open: (repositories: Repositories) => void = () => undefined;

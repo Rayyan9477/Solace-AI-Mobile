@@ -1,0 +1,169 @@
+/** The build with accounts, against imitated servers. */
+import type { BrowserContext, Page } from "@playwright/test";
+
+import { App, expect, test as base } from "./app";
+import { Servers } from "./servers";
+
+const PASSWORD = "Synthetic1pass";
+
+const test = base.extend<{ servers: Servers }>({
+  servers: async ({ context }, use) => {
+    const servers = new Servers();
+    await servers.listen(context);
+    await use(servers);
+  },
+});
+
+async function signIn(page: Page, email: string, keep = false): Promise<void> {
+  const app = new App(page);
+  await page.goto("/auth/signin");
+  await app.$("email-input").fill(email);
+  await app.$("password-input").fill(PASSWORD);
+  if (keep) await app.$("keep-signed-in").click();
+  await app.$("sign-in-button").click();
+}
+
+/** As someone who went through onboarding on this device before. */
+async function skipOnboarding(context: BrowserContext, ...ids: string[]): Promise<void> {
+  await context.addInitScript((users) => {
+    for (const id of users) localStorage.setItem(`@solace/onboarding_complete/${id}`, "true");
+  }, ids);
+}
+
+async function writeEntry(page: Page, text: string): Promise<void> {
+  const app = new App(page);
+  await page.goto("/journal/new");
+  await page.locator("textarea:visible").fill(text);
+  await app.$("save-button").click();
+  await expect(page).toHaveURL(/\/journal$/);
+}
+
+test("signing up, agreeing, and coming back later without a connection", async ({
+  app, context, page, servers,
+}) => {
+  await page.goto("/auth/signup");
+  await app.$("name-input").fill("Ann");
+  await app.$("email-input").fill("ann@example.com");
+  await app.$("password-input").fill(PASSWORD);
+  await app.$("keep-signed-in").click();
+  await app.$("sign-up-button").click();
+  await expect(page).toHaveURL(/\/agree$/);
+  await skipOnboarding(context, "id-Ann");
+  for (const box of await page.getByRole("checkbox").all()) {
+    if (!(await box.isChecked())) await box.click();
+  }
+  await page.getByRole("button", { name: /agree|continue/i }).last().click();
+  await expect(page).toHaveURL(/\/onboarding/);
+  expect(servers.accounts.get("ann@example.com")!.consents.length).toBeGreaterThan(3);
+  await page.goto("/home");
+  await writeEntry(page, "Ann was here.");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect
+    .poll(() => page.evaluate(async () => (await caches.keys()).length))
+    .toBeGreaterThan(0);
+  await page.close();
+
+  await context.setOffline(true);
+  const later = await context.newPage();
+  await later.goto("/journal");
+  await expect(later.getByText("Ann was here.").first()).toBeVisible();
+});
+
+test("without being asked to stay, the session ends with the tab", async ({
+  app, context, page, servers,
+}) => {
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.reload();
+  await expect(app.$("notifications-button")).toBeVisible();
+  const other = await context.newPage();
+  await other.goto("/journal");
+  await expect(other).toHaveURL(/\/auth/);
+});
+
+test("two people on one browser see only their own", async ({ app, context, page, servers }) => {
+  servers.add("ann@example.com", "Ann");
+  servers.add("bob@example.com", "Bob");
+  await skipOnboarding(context, "id-Ann", "id-Bob");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await writeEntry(page, "Ann's secret.");
+  await page.goto("/profile/account");
+  await app.$("sign-out-button").click();
+  await expect(page).toHaveURL(/\/auth/);
+
+  // Nobody is signed in: nothing personal opens, whatever the address.
+  for (const path of ["/sleep/log", "/journal", "/search", "/crisis/contact"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/auth|\/crisis/);
+    await expect(app.$("save-button")).toBeHidden();
+    await expect(page.getByLabel("Contact name")).toBeHidden();
+  }
+
+  await signIn(page, "bob@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.goto("/journal");
+  await expect(page.getByText(/Your story/).first()).toBeVisible();
+  await expect(page.getByText("Ann's secret.")).toHaveCount(0);
+});
+
+test("tabs share a session without losing it, and sign out together", async ({
+  app, context, page, servers,
+}) => {
+  servers.tokenSeconds = 5;
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com", true);
+  await expect(page).toHaveURL(/\/home$/);
+  const second = await context.newPage();
+  await second.goto("/chat");
+  await second.waitForLoadState("networkidle");
+  for (let round = 0; round < 3; round += 1) {
+    await Promise.all([page.reload(), second.reload()]);
+    // Leaving while new tokens are on their way loses them: nothing helps that.
+    await Promise.all([page, second].map((tab) => tab.waitForLoadState("networkidle")));
+  }
+  for (const tab of [page, second]) {
+    await expect(new App(tab).$("rail-chat")).toBeVisible();
+    await tab.waitForLoadState("networkidle");
+  }
+  expect(servers.count("POST /auth/refresh")).toBeGreaterThan(3);
+  expect(servers.hasRevoked).toBe(false);
+  await page.goto("/profile/account");
+  await app.$("sign-out-button").click();
+  await expect(new App(second).$("sign-in-notice")).toContainText("signed out in another tab");
+});
+
+test("help is there while the server is slow to answer", async ({ context, page, servers }) => {
+  servers.add("ann@example.com", "Ann");
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com", true);
+  await expect(page).toHaveURL(/\/home$/);
+  await page.evaluate(() => localStorage.removeItem("@solace/consent/id-Ann"));
+  servers.consentAnswer = new Promise(() => undefined);
+  await page.reload();
+  const app = new App(page);
+  await expect(app.$("checking-account")).toBeVisible();
+  await app.$("crisis-support-link").click();
+  await expect(app.$("call-988-button")).toBeVisible();
+});
+
+test("a message in crisis brings up help and nothing else, also when it is refused", async ({
+  app, context, page, servers,
+}) => {
+  servers.add("ann@example.com", "Ann");
+  servers.answerChat = () => ({ json: { error: { code: "CONSENT_REQUIRED" } }, status: 403 });
+  await skipOnboarding(context, "id-Ann");
+  await signIn(page, "ann@example.com");
+  await expect(page).toHaveURL(/\/home$/);
+  await page.goto("/chat");
+  await page.getByRole("button", { name: /new conversation|start/i }).first().click();
+  await app.$("message-input-field").fill("I don’t want to live");
+  await app.$("message-input-send-button").click();
+  await expect(app.$("call-988-button")).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(app.$("call-988-button")).toBeVisible();
+  await expect(page).toHaveURL(/\/crisis$/);
+});

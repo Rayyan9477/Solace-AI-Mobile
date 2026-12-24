@@ -288,6 +288,28 @@ describe("an open conversation", () => {
     expect(count(CHAT)).toBe(1);
   });
 
+  it("finds the reply also when another message was sent in between", async () => {
+    let attempts = 0;
+    const { chat, count } = setup({
+      [CHAT]: () => ((attempts += 1) === 1 ? { status: 504, json: {} } : { json: reply() }),
+      [HISTORY]: () => ({
+        json: history(
+          entry("1", "user", "First"),
+          entry("2", "assistant", "Answer to the first"),
+          entry("3", "user", "Second"),
+          entry("4", "assistant", "Answer to the second"),
+        ),
+      }),
+    });
+    const { conversation } = open(chat);
+    await expect(conversation.send("First")).rejects.toBeTruthy();
+    await conversation.send("Second");
+    await expect(conversation.retry("First")).resolves.toMatchObject({
+      text: "Answer to the first",
+    });
+    expect(count(CHAT)).toBe(2);
+  });
+
   it("resends when the server never got the message", async () => {
     let attempts = 0;
     const { chat, count } = setup({

@@ -23,46 +23,36 @@ export const DEFAULT_DB_NAME = "solace.db";
 /** Cached singleton. `null` until {@link openDatabase} succeeds. */
 let cached: SQLiteDatabase | null = null;
 let cachedName: string | null = null;
-let inflight: Promise<SQLiteDatabase> | null = null;
-let inflightName: string | null = null;
+/** Opening and closing, one after the other. */
+let last: Promise<unknown> = Promise.resolve();
+
+function inOrder<T>(work: () => Promise<T>): Promise<T> {
+  const result = last.then(work);
+  last = result.catch(() => undefined);
+  return result;
+}
 
 /**
- * Open (or return the cached) SQLite database handle. Idempotent: concurrent
- * callers share the same in-flight promise.
+ * Open (or return the cached) SQLite database handle. Idempotent: whoever asks
+ * for the same one gets the same handle.
  *
  * Asking for a different name closes the current database first. Each account
  * has its own, so handing back a cached handle regardless of the name would
- * show one person another's journal.
+ * show one person another's journal. The last one asked for stays open, however
+ * quickly the requests follow each other.
  *
  * @param name - database filename
  */
-export async function openDatabase(
-  name: string = DEFAULT_DB_NAME,
-): Promise<SQLiteDatabase> {
-  if (inflight) {
-    if (inflightName === name) return inflight;
-    await inflight.catch(() => undefined);
-    return openDatabase(name);
-  }
-  if (cached) {
-    if (cachedName === name) return cached;
-    await closeDatabase();
-    return openDatabase(name);
-  }
-  const opening = (async () => {
+export function openDatabase(name: string = DEFAULT_DB_NAME): Promise<SQLiteDatabase> {
+  return inOrder(async () => {
+    if (cached && cachedName === name) return cached;
+    await closeNow();
     const db = await openSqlite(name);
     await runMigrations(db);
     cached = db;
     cachedName = name;
     return db;
-  })();
-  inflight = opening;
-  inflightName = name;
-  try {
-    return await opening;
-  } finally {
-    if (inflight === opening) inflight = null;
-  }
+  });
 }
 
 /**
@@ -83,11 +73,12 @@ export function getDatabase(): SQLiteDatabase {
  * Close and clear the cached handle. Primarily for tests; production code
  * leaves the connection open for the lifetime of the app.
  */
-export async function closeDatabase(): Promise<void> {
+export const closeDatabase = (): Promise<void> => inOrder(closeNow);
+
+async function closeNow(): Promise<void> {
   const db = cached;
   cached = null;
   cachedName = null;
-  inflight = null;
   if (db && typeof db.closeAsync === "function") {
     try {
       await db.closeAsync();
