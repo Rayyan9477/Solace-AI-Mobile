@@ -41,7 +41,7 @@ import {
   ConcentricRings,
   SmokeBlob,
 } from "@/shared/components/primitives";
-import { a11yState, a11yValue } from "@/shared/utils/a11y";
+import { a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -110,10 +110,13 @@ export function BreathingExerciseActiveScreen({
 }: BreathingExerciseActiveScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
   const isShort = useIsShortWindow();
   // What is left between the title and the buttons.
-  const ringSize = isShort ? 176 : height < 700 ? 216 : 288;
+  // Zoomed far in there is little of either: the circle must not cover the rest.
+  const isTiny = isShort && width < 480;
+  const shortSize = isTiny ? 112 : 176;
+  const ringSize = isShort ? shortSize : height < 700 ? 216 : 288;
 
   const orbScale = useSharedValue(ORB_SMALL);
 
@@ -223,7 +226,7 @@ export function BreathingExerciseActiveScreen({
         {/* Concentric rings + inner orb */}
         <View testID="breathing-circle" aria-hidden style={styles.ringsWrap}>
           <ConcentricRings size={ringSize} rings={3} tint="sage">
-            <Animated.View style={[styles.innerOrb, orbAnimStyle]}>
+            <Animated.View style={[styles.innerOrb, isTiny && styles.tinyOrb, orbAnimStyle]}>
               <LinearGradient
                 colors={[palette.sage[300], palette.aurora[500], palette.midnight[800]]}
                 start={{ x: 0.3, y: 0.3 }}
@@ -235,7 +238,8 @@ export function BreathingExerciseActiveScreen({
                 style={[
                   styles.phaseLabel,
                   {
-                    color: palette.warm[50],
+                    // Dark on the orb, which is light where the words sit.
+                    color: palette.midnight[950],
                     fontFamily: typography.fontFamily.displayItalic,
                   },
                 ]}
@@ -314,7 +318,6 @@ export function BreathingExerciseActiveScreen({
           onPress={onTogglePause}
           accessibilityRole="button"
           accessibilityLabel={isPaused ? "Resume breathing exercise" : "Pause breathing exercise"}
-          {...a11yState({ selected: !isPaused }, "button")}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <AppIcon
@@ -378,6 +381,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 24,
     paddingTop: 12,
+    zIndex: 1,
   },
   headerCenter: {
     alignItems: "center",
@@ -416,7 +420,8 @@ const styles = StyleSheet.create({
   },
   onlyHeard: { height: 1, opacity: 0, overflow: "hidden", position: "absolute", width: 1 },
   phaseLabel: {
-    fontSize: 22,
+    // Large text, which the orb's darker edge still carries.
+    fontSize: 24,
     fontStyle: "italic",
     textAlign: "center",
   },
@@ -456,6 +461,7 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   spacer: { width: 44 },
+  tinyOrb: { height: 96, width: 96 },
 });
 
 export default BreathingExerciseActiveScreen;
