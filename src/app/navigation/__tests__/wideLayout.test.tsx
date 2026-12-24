@@ -24,7 +24,7 @@ const setWindow = (width: number): void => {
 };
 
 const renderApp = () =>
-  renderWithRepos(<RootNavigator isAuthenticated hasCompletedOnboarding />);
+  renderWithRepos(<RootNavigator isAuthenticated hasConsented hasCompletedOnboarding />);
 
 afterEach(async () => {
   await closeDatabase();

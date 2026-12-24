@@ -180,7 +180,7 @@ describe("OnboardingStack — settings writes that fail", () => {
     await closeDatabase();
   });
 
-  it("advances to the notification primer once the theme write lands", async () => {
+  it("advances to the emergency contact once the theme write lands", async () => {
     const view = await renderWithRepos(<OnboardingStack />, {
       databaseName: "onboarding_theme_ok.db",
       navigationState: { index: 0, routes: [{ name: "ThemePicker" }] },
@@ -190,7 +190,7 @@ describe("OnboardingStack — settings writes that fail", () => {
     fireEvent.press(view.getByTestId("continue-button"));
 
     await waitFor(() =>
-      expect(view.getByTestId("notification-primer-screen")).toBeTruthy(),
+      expect(view.getByTestId("emergency-contact-screen")).toBeTruthy(),
     );
     expect(view.queryByTestId("write-failure-toast")).toBeNull();
   });
@@ -211,7 +211,7 @@ describe("OnboardingStack — settings writes that fail", () => {
     await waitFor(() =>
       expect(view.getByTestId("write-failure-toast")).toBeTruthy(),
     );
-    expect(view.queryByTestId("notification-primer-screen")).toBeNull();
+    expect(view.queryByTestId("emergency-contact-screen")).toBeNull();
   });
 
   it("offers a way out of onboarding rather than trapping the user", async () => {
@@ -233,7 +233,7 @@ describe("OnboardingStack — settings writes that fail", () => {
     fireEvent.press(view.getByTestId("write-failure-toast-action"));
 
     await waitFor(() =>
-      expect(view.getByTestId("notification-primer-screen")).toBeTruthy(),
+      expect(view.getByTestId("emergency-contact-screen")).toBeTruthy(),
     );
   });
 
@@ -259,6 +259,48 @@ describe("OnboardingStack — settings writes that fail", () => {
 
     await waitFor(() =>
       expect(view.getByTestId("write-failure-toast")).toBeTruthy(),
+    );
+  });
+});
+
+describe("OnboardingStack — what is asked is kept", () => {
+  afterEach(async () => {
+    await closeDatabase();
+  });
+
+  it("saves the name without the spaces around it", async () => {
+    const view = await renderWithRepos(<OnboardingStack />, {
+      databaseName: "onboarding_name.db",
+    });
+    await waitFor(() => expect(view.getByTestId("name-screen")).toBeTruthy());
+    fireEvent.changeText(view.getByTestId("name-input"), " Sam ");
+    fireEvent.press(view.getByTestId("continue-button"));
+    await waitFor(() => expect(view.getByTestId("begin-button")).toBeTruthy());
+    expect(await view.repos.settings.getValue("profile.name")).toBe("Sam");
+  });
+
+  it("saves the goals that were picked", async () => {
+    const view = await renderWithRepos(<OnboardingStack />, {
+      databaseName: "onboarding_goals.db",
+      navigationState: { index: 0, routes: [{ name: "GoalsPicker" }] },
+    });
+    await waitFor(() => expect(view.getByTestId("goal-tile-sleep")).toBeTruthy());
+    fireEvent.press(view.getByTestId("goal-tile-sleep"));
+    fireEvent.press(view.getByTestId("continue-button"));
+    await waitFor(async () =>
+      expect(await view.repos.settings.getValue("profile.goals")).toBe('["sleep"]'),
+    );
+  });
+
+  it("lets the emergency contact be skipped", async () => {
+    const view = await renderWithRepos(<OnboardingStack />, {
+      databaseName: "onboarding_contact.db",
+      navigationState: { index: 0, routes: [{ name: "ProfileEmergencyContact" }] },
+    });
+    await waitFor(() => expect(view.getByTestId("skip-button")).toBeTruthy());
+    fireEvent.press(view.getByTestId("skip-button"));
+    await waitFor(() =>
+      expect(view.getByTestId("onboarding-carousel-screen")).toBeTruthy(),
     );
   });
 });

@@ -36,7 +36,7 @@ describe("EmergencyContactScreen — truthful claims", () => {
     const { queryByText } = await renderWithRepos(<EmergencyContactScreen />, {
       databaseName: "emergency_encrypt.db",
     });
-    await waitFor(() => expect(queryByText(/Who can we call/)).toBeTruthy());
+    await waitFor(() => expect(queryByText(/Who would you call/)).toBeTruthy());
     expect(queryByText(/encrypted/i)).toBeNull();
   });
 
@@ -44,7 +44,7 @@ describe("EmergencyContactScreen — truthful claims", () => {
     const { queryByText } = await renderWithRepos(<EmergencyContactScreen />, {
       databaseName: "emergency_promise.db",
     });
-    await waitFor(() => expect(queryByText(/Who can we call/)).toBeTruthy());
+    await waitFor(() => expect(queryByText(/Who would you call/)).toBeTruthy());
     // "we can reach" / "we'll contact" imply the app reaches out on its own.
     expect(queryByText(/we can reach/i)).toBeNull();
     expect(queryByText(/detects you may be in distress/i)).toBeNull();

@@ -104,18 +104,18 @@ describe("GoalsPickerScreen", () => {
     expect(counter.props.children).toBe("3 selected");
   });
 
-  // 9. Selected tile has accessibilityState.selected=true
-  it("selected tile has accessibilityState.selected=true", () => {
+  // 9. Selected tile has accessibilityState.checked=true
+  it("selected tile has accessibilityState.checked=true", () => {
     const { getByTestId } = renderScreen({ selectedGoals: ["journal"] });
     const tile = getByTestId("goal-tile-journal");
-    expect(tile.props.accessibilityState?.selected).toBe(true);
+    expect(tile.props.accessibilityState?.checked).toBe(true);
   });
 
-  // 10. Unselected tile has accessibilityState.selected=false
-  it("unselected tile has accessibilityState.selected=false", () => {
+  // 10. Unselected tile has accessibilityState.checked=false
+  it("unselected tile has accessibilityState.checked=false", () => {
     const { getByTestId } = renderScreen({ selectedGoals: [] });
     const tile = getByTestId("goal-tile-focus");
-    expect(tile.props.accessibilityState?.selected).toBe(false);
+    expect(tile.props.accessibilityState?.checked).toBe(false);
   });
 
   // 11. Step label rendered when provided

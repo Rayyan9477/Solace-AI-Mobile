@@ -64,7 +64,22 @@ function openCrisisSupport(
     ?.navigate("CrisisModal", { screen: "CrisisSupport" });
 }
 
+const needsConsent = (error: unknown): boolean =>
+  error instanceof ApiError && error.code === "CONSENT_REQUIRED";
+
+/** Asks over the conversation, so that what was typed is still there after. */
+function askAgainIfNeeded(
+  error: unknown,
+  navigation: Pick<NavigationProp<ChatStackParamList>, "getParent">,
+): void {
+  if (!needsConsent(error)) return;
+  navigation.getParent<NavigationProp<RootStackParamList>>()?.navigate("ConsentModal");
+}
+
 function describeFailure(error: unknown, action: string): string {
+  if (needsConsent(error)) {
+    return `The agreements have changed, so ${action}. Please read them and try again.`;
+  }
   switch (error instanceof ApiError ? error.kind : undefined) {
     case "network":
       return `We can't reach Solace right now, so ${action}. Check your connection and try again.`;
@@ -134,6 +149,7 @@ export function RemoteChatsList({
     } catch (error) {
       logSilentFailure("chat.createConversation", error);
       setFailure(describeFailure(error, "a new conversation didn't start"));
+      askAgainIfNeeded(error, navigation);
     } finally {
       creatingRef.current = false;
     }
@@ -304,13 +320,16 @@ export function RemoteActiveChat({
       onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
       onCrisisSupport={showCrisisSupport}
       onCrisisDetected={showCrisisSupport}
-      onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity))}
-      onRetryMessage={toScreenSend((text) => remote.retry(text).finally(onActivity))}
+      onSendMessage={toScreenSend((text) => remote.send(text).finally(onActivity), navigation)}
+      onRetryMessage={toScreenSend((text) => remote.retry(text).finally(onActivity), navigation)}
     />
   );
 }
 
-function toScreenSend(send: RemoteConversation["send"]): SendMessage {
+function toScreenSend(
+  send: RemoteConversation["send"],
+  navigation: ActiveChatProps["navigation"],
+): SendMessage {
   return async (text) => {
     try {
       const { text: reply, crisis } = await send(text);
@@ -318,6 +337,7 @@ function toScreenSend(send: RemoteConversation["send"]): SendMessage {
     } catch (error) {
       // `ApiError` carries a kind and a status, never the message text.
       logSilentFailure("chat.sendMessage", error);
+      askAgainIfNeeded(error, navigation);
       throw new SendMessageError(
         describeFailure(error, "your message didn't send"),
         error instanceof ApiError && error.crisis,

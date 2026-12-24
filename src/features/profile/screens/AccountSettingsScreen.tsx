@@ -61,6 +61,11 @@ export interface AccountSettingsScreenProps {
   onFaceIdToggle?: (enabled: boolean) => void;
   onEmergencyContact?: () => void;
   onExportData?: () => void;
+  onGoals?: () => void;
+  onAgreements?: () => void;
+  /** Erases what is on this device. */
+  onDeleteData?: () => void;
+  /** Deletes the account itself. */
   onDeleteAccount?: () => void;
   onSignOut?: () => void;
 
@@ -103,6 +108,9 @@ export function AccountSettingsScreen({
   onFaceIdToggle,
   onEmergencyContact,
   onExportData,
+  onGoals,
+  onAgreements,
+  onDeleteData,
   onDeleteAccount,
   onSignOut,
 
@@ -323,6 +331,15 @@ export function AccountSettingsScreen({
         {/* Preferences section */}
         <View style={styles.sectionSpacer} />
         <SettingsSection title="Preferences" testID="preferences-section">
+          {onGoals ? (
+          <SettingsRow
+            testID="row-goals"
+            iconName="target"
+            iconHue="lavender"
+            label="Goals"
+            onPress={onGoals}
+          />
+          ) : null}
           {onNotifications ? (
           <SettingsRow
             testID="row-notifications"
@@ -418,11 +435,29 @@ export function AccountSettingsScreen({
             onPress={onExportData}
           />
           ) : null}
+          {onAgreements ? (
+          <SettingsRow
+            testID="row-agreements"
+            iconName="shield-check"
+            iconHue="sage"
+            label="Agreements"
+            onPress={onAgreements}
+          />
+          ) : null}
+          {onDeleteData ? (
+          <SettingsRow
+            testID="row-delete-data"
+            iconName="trash-2"
+            label="Delete my data"
+            destructive
+            onPress={onDeleteData}
+          />
+          ) : null}
           {onDeleteAccount ? (
           <SettingsRow
             testID="row-delete-account"
             iconName="trash-2"
-            label="Delete my data"
+            label="Delete my account"
             destructive
             onPress={onDeleteAccount}
           />

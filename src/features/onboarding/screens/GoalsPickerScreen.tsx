@@ -48,6 +48,8 @@ export interface GoalsPickerScreenProps {
   onContinue: () => void;
   onBack?: () => void;
   onSkip?: () => void;
+  /** Default "Continue". */
+  ctaLabel?: string;
   /** Step indicator e.g. "Step 2 of 4" */
   stepLabel?: string;
   testID?: string;
@@ -81,6 +83,7 @@ export function GoalsPickerScreen({
   onContinue,
   onBack,
   onSkip,
+  ctaLabel = "Continue",
   stepLabel,
   testID = "goals-picker-screen",
 }: GoalsPickerScreenProps): React.ReactElement {
@@ -206,7 +209,7 @@ export function GoalsPickerScreen({
                 onPress={() => handleTilePress(goal.id)}
                 accessibilityRole="checkbox"
                 accessibilityLabel={goal.label}
-                accessibilityState={{ selected: isSelected }}
+                accessibilityState={{ checked: isSelected }}
                 activeOpacity={0.8}
               >
                 <GlassCard
@@ -274,7 +277,7 @@ export function GoalsPickerScreen({
 
         <Button
           testID="continue-button"
-          label="Continue"
+          label={ctaLabel}
           variant="primary"
           fullWidth
           disabled={!isContinueEnabled}
@@ -394,7 +397,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   tileCard: {
-    aspectRatio: 1,
     flex: 1,
   },
   tileContent: {
@@ -403,16 +405,18 @@ const styles = StyleSheet.create({
     gap: 10,
     justifyContent: "center",
     paddingHorizontal: 8,
-    paddingVertical: 12,
+    paddingVertical: 24,
   },
   tileLabel: {
     fontFamily: "Inter_500Medium",
     fontSize: 13,
     textAlign: "center",
   },
+  // Two side by side on a phone, four where there is room.
   tileWrapper: {
-    aspectRatio: 1,
-    width: "47%",
+    flexBasis: 140,
+    flexGrow: 1,
+    minHeight: 116,
   },
 });
 

@@ -63,10 +63,10 @@ const colors = {
 /**
  * Size configurations
  */
-const sizeConfig: Record<ModalSize, { width: string; padding: number }> = {
-  sm: { width: "75%", padding: 16 },
-  md: { width: "85%", padding: 20 },
-  lg: { width: "95%", padding: 24 },
+const sizeConfig: Record<ModalSize, { width: string; maxWidth: number; padding: number }> = {
+  sm: { width: "75%", maxWidth: 360, padding: 16 },
+  md: { width: "85%", maxWidth: 480, padding: 20 },
+  lg: { width: "95%", maxWidth: 640, padding: 24 },
 };
 
 /**
@@ -118,6 +118,8 @@ export function Modal({
   // Compute container styles
   const containerStyle = useMemo((): ViewStyle => ({
     width: config.width as any,
+    // Lines stay readable on a wide screen.
+    maxWidth: config.maxWidth,
     padding: config.padding,
     backgroundColor: colors.background,
     borderRadius: 16,

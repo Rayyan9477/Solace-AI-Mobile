@@ -51,6 +51,8 @@ export interface AuthSession {
   signOut(): Promise<void>;
   /** Make an authenticated request, refreshing the token when needed. */
   request(url: string, init?: Omit<JsonRequest, "accessToken">): Promise<unknown>;
+  /** Replaces the tokens now, for a change that the old ones do not show. */
+  renew(): Promise<void>;
   currentUser(): BackendUser | null;
   /** Called when the server ends the session (never for a user sign-out). */
   onExpired(listener: () => void): () => void;
@@ -62,6 +64,12 @@ export interface AuthSessionDeps {
   readonly fetchImpl: FetchLike;
   readonly now?: () => number;
 }
+
+/** These 401s are about the password just typed, not about the session. */
+const PASSWORD_REFUSALS = new Set(["INVALID_CREDENTIALS", "INVALID_PASSWORD"]);
+
+const isPasswordRefusal = (error: ApiError): boolean =>
+  error.code !== undefined && PASSWORD_REFUSALS.has(error.code);
 
 /** Refresh slightly early so a token cannot expire in flight. */
 const EXPIRY_MARGIN_MS = 30_000;
@@ -157,7 +165,11 @@ export function createAuthSession({
         accessToken: active.accessToken,
       });
     } catch (error) {
-      if (!(error instanceof ApiError) || error.kind !== "unauthorized") {
+      if (
+        !(error instanceof ApiError) ||
+        error.kind !== "unauthorized" ||
+        isPasswordRefusal(error)
+      ) {
         throw error;
       }
     }
@@ -181,7 +193,8 @@ export function createAuthSession({
       if (
         session === retryWith &&
         error instanceof ApiError &&
-        error.kind === "unauthorized"
+        error.kind === "unauthorized" &&
+        !isPasswordRefusal(error)
       ) {
         return await expire();
       }
@@ -238,6 +251,10 @@ export function createAuthSession({
       } catch (error) {
         logSilentFailure("authSession.logout", error);
       }
+    },
+
+    async renew() {
+      if (session) await refresh(session);
     },
 
     currentUser: () => session?.user ?? null,

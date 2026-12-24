@@ -52,7 +52,7 @@ export interface Recommendation {
   iconName: string;
   label: string;
   /** Display string e.g., "4 min", "Now" */
-  duration: string;
+  duration?: string;
   /** IconTile hue. Defaults to "sage". */
   hue?: IconTileHue;
   onPress?: () => void;
@@ -65,7 +65,8 @@ export interface AssessmentResultsScreenProps {
   /** Either rich Recommendation[] or legacy string[] */
   recommendations: Recommendation[] | string[];
   onContinue: () => void;
-  onViewDetails: () => void;
+  /** Offered when the answers suggest someone is having a very hard time. */
+  onCrisisSupport?: () => void;
   /** Optional name used in the headline. */
   userName?: string;
   /** Optional date label (e.g., "April 9 · 4 min ago"). Defaults to "Today". */
@@ -105,7 +106,6 @@ const STAT_BAR_VARIANT_FOR_BAND: Readonly<Record<ScoreBand, StatBarVariant>> = {
 };
 
 const FALLBACK_REC_ICONS = ["wind", "book-open", "message-circle"] as const;
-const FALLBACK_REC_DURATIONS = ["4 min", "10 min", "Now"] as const;
 const FALLBACK_REC_HUES: IconTileHue[] = ["sage", "peach", "aurora"];
 
 export function AssessmentResultsScreen({
@@ -114,7 +114,7 @@ export function AssessmentResultsScreen({
   breakdown,
   recommendations,
   onContinue,
-  onViewDetails,
+  onCrisisSupport,
   userName,
   dateLabel = "Today",
   onShare,
@@ -131,8 +131,6 @@ export function AssessmentResultsScreen({
           return {
             iconName: FALLBACK_REC_ICONS[idx % FALLBACK_REC_ICONS.length] ?? "sparkles",
             label: r,
-            duration:
-              FALLBACK_REC_DURATIONS[idx % FALLBACK_REC_DURATIONS.length] ?? "Now",
             hue: FALLBACK_REC_HUES[idx % FALLBACK_REC_HUES.length] ?? "sage",
           };
         }
@@ -218,7 +216,20 @@ export function AssessmentResultsScreen({
           </ScoreRing>
         </View>
 
+        {onCrisisSupport ? (
+          <Button
+            testID="crisis-support-button"
+            label="Talk to someone now"
+            variant="secondary"
+            fullWidth
+            style={styles.crisisButton}
+            onPress={onCrisisSupport}
+          />
+        ) : null}
+
         <HeroCard style={styles.breakdownCard} testID="breakdown-section">
+          {/* Padding inside: the card clips to its corners. */}
+          <View style={styles.breakdownContent}>
           <Text
             accessibilityRole="header"
             style={[styles.cardTitle, { color: palette.warm[50] }]}
@@ -255,6 +266,7 @@ export function AssessmentResultsScreen({
               ) : null}
             </View>
           ))}
+          </View>
         </HeroCard>
 
         <GlassCard style={styles.recsCard} testID="recommendations-section">
@@ -265,26 +277,7 @@ export function AssessmentResultsScreen({
             What we suggest
           </Text>
           {normalizedRecs.map((rec) => (
-            <TouchableOpacity
-              key={rec.label}
-              testID={`rec-${slugify(rec.label)}`}
-              style={styles.recRow}
-              onPress={rec.onPress ?? noop}
-              accessibilityRole="button"
-              accessibilityLabel={`${rec.label}, ${rec.duration}`}
-            >
-              <IconTile size={36} hue={rec.hue ?? "sage"} iconName={rec.iconName} />
-              <Text
-                numberOfLines={2}
-                style={[styles.recLabel, { color: palette.warm[50] }]}
-              >
-                {rec.label}
-              </Text>
-              <Text style={[styles.recDuration, { color: palette.warm[500] }]}>
-                {rec.duration}
-              </Text>
-              <AppIcon name="arrow-right" size={14} color={palette.warm[500]} />
-            </TouchableOpacity>
+            <SuggestionRow key={rec.label} suggestion={rec} />
           ))}
         </GlassCard>
 
@@ -297,17 +290,6 @@ export function AssessmentResultsScreen({
           to a professional.
         </Text>
 
-        <TouchableOpacity
-          testID="view-details-button"
-          style={styles.detailsLinkButton}
-          onPress={onViewDetails}
-          accessibilityRole="button"
-          accessibilityLabel="View detailed breakdown"
-        >
-          <Text style={[styles.detailsLinkText, { color: palette.aurora[300] }]}>
-            View detailed breakdown
-          </Text>
-        </TouchableOpacity>
       </ScrollView>
 
       <View
@@ -329,8 +311,44 @@ export function AssessmentResultsScreen({
   );
 }
 
-function noop(): void {
-  /* placeholder click handler when consumer omits onPress */
+/** A button only where there is somewhere to go. */
+function SuggestionRow({
+  suggestion: { duration, hue = "sage", iconName, label, onPress },
+}: {
+  suggestion: Recommendation;
+}): React.ReactElement {
+  const { palette } = useTheme();
+  const testID = `rec-${slugify(label)}`;
+  const content = (
+    <>
+      <IconTile size={36} hue={hue} iconName={iconName} />
+      <Text style={[styles.recLabel, { color: palette.warm[50] }]}>{label}</Text>
+      {duration ? (
+        <Text style={[styles.recDuration, { color: palette.warm[500] }]}>{duration}</Text>
+      ) : null}
+      {onPress ? (
+        <AppIcon name="arrow-right" size={14} color={palette.warm[500]} />
+      ) : null}
+    </>
+  );
+  if (!onPress) {
+    return (
+      <View testID={testID} style={styles.recRow}>
+        {content}
+      </View>
+    );
+  }
+  return (
+    <TouchableOpacity
+      testID={testID}
+      style={styles.recRow}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={duration ? `${label}, ${duration}` : label}
+    >
+      {content}
+    </TouchableOpacity>
+  );
 }
 
 /** Stable, human-readable testID fragment for a user-supplied label. */
@@ -341,6 +359,9 @@ function slugify(label: string): string {
 const styles = StyleSheet.create({
   breakdownCard: {
     marginBottom: 16,
+  },
+  breakdownContent: {
+    padding: 20,
   },
   breakdownGap: {
     marginTop: 16,
@@ -375,18 +396,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  crisisButton: {
+    marginBottom: 16,
+  },
   dateLabel: {
     marginTop: 24,
     textAlign: "center",
-  },
-  detailsLinkButton: {
-    alignItems: "center",
-    minHeight: 44,
-    paddingVertical: 12,
-  },
-  detailsLinkText: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 13,
   },
   disclaimer: {
     fontFamily: "Inter_400Regular",
@@ -452,6 +467,7 @@ const styles = StyleSheet.create({
   },
   recsCard: {
     marginBottom: 16,
+    padding: 20,
   },
   scoreCategory: {
     marginTop: 8,

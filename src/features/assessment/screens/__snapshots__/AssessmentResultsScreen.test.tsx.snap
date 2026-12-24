@@ -437,592 +437,600 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               ]
             }
           >
-            <Text
-              accessibilityRole="header"
-              style={
-                [
-                  {
-                    "fontFamily": "Inter_500Medium",
-                    "fontSize": 14,
-                    "marginBottom": 16,
-                  },
-                  {
-                    "color": "#F5F1EA",
-                  },
-                ]
-              }
-            >
-              How it breaks down
-            </Text>
             <View
               style={
-                [
-                  {
-                    "width": "100%",
-                  },
-                  false,
-                ]
+                {
+                  "padding": 20,
+                }
               }
             >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "justifyContent": "space-between",
-                    "marginBottom": 6,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 13,
-                      },
-                      {
-                        "color": "#F5F1EA",
-                      },
-                    ]
-                  }
-                >
-                  Mood
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_500Medium",
-                        "fontSize": 12,
-                      },
-                      {
-                        "color": "#8B95A8",
-                      },
-                    ]
-                  }
-                >
-                  72
-                </Text>
-              </View>
-              <View
-                accessibilityLabel="Mood 72 out of 100"
-                accessibilityRole="progressbar"
-                accessibilityValue={
-                  {
-                    "max": 100,
-                    "min": 0,
-                    "now": 72,
-                  }
-                }
+              <Text
+                accessibilityRole="header"
                 style={
                   [
                     {
-                      "backgroundColor": "rgba(255,255,255,0.04)",
-                      "overflow": "hidden",
-                      "width": "100%",
+                      "fontFamily": "Inter_500Medium",
+                      "fontSize": 14,
+                      "marginBottom": 16,
                     },
                     {
-                      "borderRadius": 2,
-                      "height": 4,
+                      "color": "#F5F1EA",
                     },
-                    undefined,
                   ]
                 }
-                testID="breakdown-bar-mood"
+              >
+                How it breaks down
+              </Text>
+              <View
+                style={
+                  [
+                    {
+                      "width": "100%",
+                    },
+                    false,
+                  ]
+                }
               >
                 <View
                   style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "justifyContent": "space-between",
+                      "marginBottom": 6,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_500Medium",
+                          "fontSize": 13,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Mood
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "FiraCode_500Medium",
+                          "fontSize": 12,
+                        },
+                        {
+                          "color": "#8B95A8",
+                        },
+                      ]
+                    }
+                  >
+                    72
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Mood 72 out of 100"
+                  accessibilityRole="progressbar"
+                  accessibilityValue={
+                    {
+                      "max": 100,
+                      "min": 0,
+                      "now": 72,
+                    }
+                  }
+                  style={
                     [
                       {
-                        "height": "100%",
+                        "backgroundColor": "rgba(255,255,255,0.04)",
                         "overflow": "hidden",
+                        "width": "100%",
                       },
                       {
                         "borderRadius": 2,
+                        "height": 4,
                       },
-                      {
-                        "width": "72%",
-                      },
+                      undefined,
                     ]
                   }
+                  testID="breakdown-bar-mood"
                 >
-                  <ViewManagerAdapter_ExpoLinearGradient
-                    colors={
-                      [
-                        4288398512,
-                        4287276031,
-                      ]
-                    }
-                    endPoint={
-                      [
-                        1,
-                        0.5,
-                      ]
-                    }
-                    startPoint={
-                      [
-                        0,
-                        0.5,
-                      ]
-                    }
+                  <View
                     style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
+                      [
+                        {
+                          "height": "100%",
+                          "overflow": "hidden",
+                        },
+                        {
+                          "borderRadius": 2,
+                        },
+                        {
+                          "width": "72%",
+                        },
+                      ]
                     }
-                  />
+                  >
+                    <ViewManagerAdapter_ExpoLinearGradient
+                      colors={
+                        [
+                          4288398512,
+                          4287276031,
+                        ]
+                      }
+                      endPoint={
+                        [
+                          1,
+                          0.5,
+                        ]
+                      }
+                      startPoint={
+                        [
+                          0,
+                          0.5,
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                    />
+                  </View>
                 </View>
-              </View>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "marginTop": 6,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                Feeling balanced
-              </Text>
-            </View>
-            <View
-              style={
-                [
-                  {
-                    "width": "100%",
-                  },
-                  {
-                    "marginTop": 16,
-                  },
-                ]
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "justifyContent": "space-between",
-                    "marginBottom": 6,
-                  }
-                }
-              >
                 <Text
                   style={
                     [
                       {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 13,
+                        "fontFamily": "Inter_400Regular",
+                        "fontSize": 11,
+                        "marginTop": 6,
                       },
                       {
-                        "color": "#F5F1EA",
+                        "color": "#7C8AA6",
                       },
                     ]
                   }
                 >
-                  Stress
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_500Medium",
-                        "fontSize": 12,
-                      },
-                      {
-                        "color": "#8B95A8",
-                      },
-                    ]
-                  }
-                >
-                  58
+                  Feeling balanced
                 </Text>
               </View>
               <View
-                accessibilityLabel="Stress 58 out of 100"
-                accessibilityRole="progressbar"
-                accessibilityValue={
-                  {
-                    "max": 100,
-                    "min": 0,
-                    "now": 58,
-                  }
-                }
                 style={
                   [
                     {
-                      "backgroundColor": "rgba(255,255,255,0.04)",
-                      "overflow": "hidden",
                       "width": "100%",
                     },
                     {
-                      "borderRadius": 2,
-                      "height": 4,
+                      "marginTop": 16,
                     },
-                    undefined,
                   ]
                 }
-                testID="breakdown-bar-stress"
               >
                 <View
                   style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "justifyContent": "space-between",
+                      "marginBottom": 6,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_500Medium",
+                          "fontSize": 13,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Stress
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "FiraCode_500Medium",
+                          "fontSize": 12,
+                        },
+                        {
+                          "color": "#8B95A8",
+                        },
+                      ]
+                    }
+                  >
+                    58
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Stress 58 out of 100"
+                  accessibilityRole="progressbar"
+                  accessibilityValue={
+                    {
+                      "max": 100,
+                      "min": 0,
+                      "now": 58,
+                    }
+                  }
+                  style={
                     [
                       {
-                        "height": "100%",
+                        "backgroundColor": "rgba(255,255,255,0.04)",
                         "overflow": "hidden",
+                        "width": "100%",
                       },
                       {
                         "borderRadius": 2,
+                        "height": 4,
                       },
-                      {
-                        "width": "58%",
-                      },
+                      undefined,
                     ]
                   }
+                  testID="breakdown-bar-stress"
                 >
-                  <ViewManagerAdapter_ExpoLinearGradient
-                    colors={
-                      [
-                        4294223742,
-                        4293430106,
-                      ]
-                    }
-                    endPoint={
-                      [
-                        1,
-                        0.5,
-                      ]
-                    }
-                    startPoint={
-                      [
-                        0,
-                        0.5,
-                      ]
-                    }
+                  <View
                     style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
+                      [
+                        {
+                          "height": "100%",
+                          "overflow": "hidden",
+                        },
+                        {
+                          "borderRadius": 2,
+                        },
+                        {
+                          "width": "58%",
+                        },
+                      ]
                     }
-                  />
+                  >
+                    <ViewManagerAdapter_ExpoLinearGradient
+                      colors={
+                        [
+                          4294223742,
+                          4293430106,
+                        ]
+                      }
+                      endPoint={
+                        [
+                          1,
+                          0.5,
+                        ]
+                      }
+                      startPoint={
+                        [
+                          0,
+                          0.5,
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                    />
+                  </View>
                 </View>
-              </View>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "marginTop": 6,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                A bit elevated
-              </Text>
-            </View>
-            <View
-              style={
-                [
-                  {
-                    "width": "100%",
-                  },
-                  {
-                    "marginTop": 16,
-                  },
-                ]
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "justifyContent": "space-between",
-                    "marginBottom": 6,
-                  }
-                }
-              >
                 <Text
                   style={
                     [
                       {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 13,
+                        "fontFamily": "Inter_400Regular",
+                        "fontSize": 11,
+                        "marginTop": 6,
                       },
                       {
-                        "color": "#F5F1EA",
+                        "color": "#7C8AA6",
                       },
                     ]
                   }
                 >
-                  Sleep
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_500Medium",
-                        "fontSize": 12,
-                      },
-                      {
-                        "color": "#8B95A8",
-                      },
-                    ]
-                  }
-                >
-                  81
+                  A bit elevated
                 </Text>
               </View>
               <View
-                accessibilityLabel="Sleep 81 out of 100"
-                accessibilityRole="progressbar"
-                accessibilityValue={
-                  {
-                    "max": 100,
-                    "min": 0,
-                    "now": 81,
-                  }
-                }
                 style={
                   [
                     {
-                      "backgroundColor": "rgba(255,255,255,0.04)",
-                      "overflow": "hidden",
                       "width": "100%",
                     },
                     {
-                      "borderRadius": 2,
-                      "height": 4,
+                      "marginTop": 16,
                     },
-                    undefined,
                   ]
                 }
-                testID="breakdown-bar-sleep"
               >
                 <View
                   style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "justifyContent": "space-between",
+                      "marginBottom": 6,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_500Medium",
+                          "fontSize": 13,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Sleep
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "FiraCode_500Medium",
+                          "fontSize": 12,
+                        },
+                        {
+                          "color": "#8B95A8",
+                        },
+                      ]
+                    }
+                  >
+                    81
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Sleep 81 out of 100"
+                  accessibilityRole="progressbar"
+                  accessibilityValue={
+                    {
+                      "max": 100,
+                      "min": 0,
+                      "now": 81,
+                    }
+                  }
+                  style={
                     [
                       {
-                        "height": "100%",
+                        "backgroundColor": "rgba(255,255,255,0.04)",
                         "overflow": "hidden",
+                        "width": "100%",
                       },
                       {
                         "borderRadius": 2,
+                        "height": 4,
                       },
-                      {
-                        "width": "81%",
-                      },
+                      undefined,
                     ]
                   }
+                  testID="breakdown-bar-sleep"
                 >
-                  <ViewManagerAdapter_ExpoLinearGradient
-                    colors={
-                      [
-                        4288398512,
-                        4287276031,
-                      ]
-                    }
-                    endPoint={
-                      [
-                        1,
-                        0.5,
-                      ]
-                    }
-                    startPoint={
-                      [
-                        0,
-                        0.5,
-                      ]
-                    }
+                  <View
                     style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
+                      [
+                        {
+                          "height": "100%",
+                          "overflow": "hidden",
+                        },
+                        {
+                          "borderRadius": 2,
+                        },
+                        {
+                          "width": "81%",
+                        },
+                      ]
                     }
-                  />
+                  >
+                    <ViewManagerAdapter_ExpoLinearGradient
+                      colors={
+                        [
+                          4288398512,
+                          4287276031,
+                        ]
+                      }
+                      endPoint={
+                        [
+                          1,
+                          0.5,
+                        ]
+                      }
+                      startPoint={
+                        [
+                          0,
+                          0.5,
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                    />
+                  </View>
                 </View>
-              </View>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "marginTop": 6,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                Sleeping well
-              </Text>
-            </View>
-            <View
-              style={
-                [
-                  {
-                    "width": "100%",
-                  },
-                  {
-                    "marginTop": 16,
-                  },
-                ]
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexDirection": "row",
-                    "justifyContent": "space-between",
-                    "marginBottom": 6,
-                  }
-                }
-              >
                 <Text
                   style={
                     [
                       {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 13,
+                        "fontFamily": "Inter_400Regular",
+                        "fontSize": 11,
+                        "marginTop": 6,
                       },
                       {
-                        "color": "#F5F1EA",
+                        "color": "#7C8AA6",
                       },
                     ]
                   }
                 >
-                  Social
-                </Text>
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "FiraCode_500Medium",
-                        "fontSize": 12,
-                      },
-                      {
-                        "color": "#8B95A8",
-                      },
-                    ]
-                  }
-                >
-                  62
+                  Sleeping well
                 </Text>
               </View>
               <View
-                accessibilityLabel="Social 62 out of 100"
-                accessibilityRole="progressbar"
-                accessibilityValue={
-                  {
-                    "max": 100,
-                    "min": 0,
-                    "now": 62,
-                  }
-                }
                 style={
                   [
                     {
-                      "backgroundColor": "rgba(255,255,255,0.04)",
-                      "overflow": "hidden",
                       "width": "100%",
                     },
                     {
-                      "borderRadius": 2,
-                      "height": 4,
+                      "marginTop": 16,
                     },
-                    undefined,
                   ]
                 }
-                testID="breakdown-bar-social"
               >
                 <View
                   style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "justifyContent": "space-between",
+                      "marginBottom": 6,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "Inter_500Medium",
+                          "fontSize": 13,
+                        },
+                        {
+                          "color": "#F5F1EA",
+                        },
+                      ]
+                    }
+                  >
+                    Social
+                  </Text>
+                  <Text
+                    style={
+                      [
+                        {
+                          "fontFamily": "FiraCode_500Medium",
+                          "fontSize": 12,
+                        },
+                        {
+                          "color": "#8B95A8",
+                        },
+                      ]
+                    }
+                  >
+                    62
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Social 62 out of 100"
+                  accessibilityRole="progressbar"
+                  accessibilityValue={
+                    {
+                      "max": 100,
+                      "min": 0,
+                      "now": 62,
+                    }
+                  }
+                  style={
                     [
                       {
-                        "height": "100%",
+                        "backgroundColor": "rgba(255,255,255,0.04)",
                         "overflow": "hidden",
+                        "width": "100%",
                       },
                       {
                         "borderRadius": 2,
+                        "height": 4,
+                      },
+                      undefined,
+                    ]
+                  }
+                  testID="breakdown-bar-social"
+                >
+                  <View
+                    style={
+                      [
+                        {
+                          "height": "100%",
+                          "overflow": "hidden",
+                        },
+                        {
+                          "borderRadius": 2,
+                        },
+                        {
+                          "width": "62%",
+                        },
+                      ]
+                    }
+                  >
+                    <ViewManagerAdapter_ExpoLinearGradient
+                      colors={
+                        [
+                          4294223742,
+                          4293430106,
+                        ]
+                      }
+                      endPoint={
+                        [
+                          1,
+                          0.5,
+                        ]
+                      }
+                      startPoint={
+                        [
+                          0,
+                          0.5,
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                    />
+                  </View>
+                </View>
+                <Text
+                  style={
+                    [
+                      {
+                        "fontFamily": "Inter_400Regular",
+                        "fontSize": 11,
+                        "marginTop": 6,
                       },
                       {
-                        "width": "62%",
+                        "color": "#7C8AA6",
                       },
                     ]
                   }
                 >
-                  <ViewManagerAdapter_ExpoLinearGradient
-                    colors={
-                      [
-                        4294223742,
-                        4293430106,
-                      ]
-                    }
-                    endPoint={
-                      [
-                        1,
-                        0.5,
-                      ]
-                    }
-                    startPoint={
-                      [
-                        0,
-                        0.5,
-                      ]
-                    }
-                    style={
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      }
-                    }
-                  />
-                </View>
+                  Could connect more
+                </Text>
               </View>
-              <Text
-                style={
-                  [
-                    {
-                      "fontFamily": "Inter_400Regular",
-                      "fontSize": 11,
-                      "marginTop": 6,
-                    },
-                    {
-                      "color": "#7C8AA6",
-                    },
-                  ]
-                }
-              >
-                Could connect more
-              </Text>
             </View>
           </View>
         </View>
@@ -1040,6 +1048,7 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               },
               {
                 "marginBottom": 16,
+                "padding": 20,
               },
             ]
           }
@@ -1144,42 +1153,12 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               What we suggest
             </Text>
             <View
-              accessibilityLabel="Try the 4-7-8 breathing exercise, 4 min"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
                   "gap": 12,
                   "minHeight": 48,
-                  "opacity": 1,
                   "paddingVertical": 6,
                 }
               }
@@ -1228,7 +1207,6 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                 </Text>
               </View>
               <Text
-                numberOfLines={2}
                 style={
                   [
                     {
@@ -1260,68 +1238,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               >
                 4 min
               </Text>
-              <Text
-                accessibilityElementsHidden={true}
-                accessibilityRole="none"
-                allowFontScaling={false}
-                importantForAccessibility="no-hide-descendants"
-                selectable={false}
-                style={
-                  [
-                    {
-                      "color": "#7C8AA6",
-                      "fontSize": 14,
-                    },
-                    undefined,
-                    {
-                      "fontFamily": "ionicons",
-                      "fontStyle": "normal",
-                      "fontWeight": "normal",
-                    },
-                    {},
-                  ]
-                }
-              >
-                
-              </Text>
             </View>
             <View
-              accessibilityLabel="Journal about your stressors, 10 min"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
                   "gap": 12,
                   "minHeight": 48,
-                  "opacity": 1,
                   "paddingVertical": 6,
                 }
               }
@@ -1370,7 +1294,6 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                 </Text>
               </View>
               <Text
-                numberOfLines={2}
                 style={
                   [
                     {
@@ -1402,68 +1325,14 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               >
                 10 min
               </Text>
-              <Text
-                accessibilityElementsHidden={true}
-                accessibilityRole="none"
-                allowFontScaling={false}
-                importantForAccessibility="no-hide-descendants"
-                selectable={false}
-                style={
-                  [
-                    {
-                      "color": "#7C8AA6",
-                      "fontSize": 14,
-                    },
-                    undefined,
-                    {
-                      "fontFamily": "ionicons",
-                      "fontStyle": "normal",
-                      "fontWeight": "normal",
-                    },
-                    {},
-                  ]
-                }
-              >
-                
-              </Text>
             </View>
             <View
-              accessibilityLabel="Talk to Solace about work, Now"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
                   "gap": 12,
                   "minHeight": 48,
-                  "opacity": 1,
                   "paddingVertical": 6,
                 }
               }
@@ -1512,7 +1381,6 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
                 </Text>
               </View>
               <Text
-                numberOfLines={2}
                 style={
                   [
                     {
@@ -1544,30 +1412,6 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
               >
                 Now
               </Text>
-              <Text
-                accessibilityElementsHidden={true}
-                accessibilityRole="none"
-                allowFontScaling={false}
-                importantForAccessibility="no-hide-descendants"
-                selectable={false}
-                style={
-                  [
-                    {
-                      "color": "#7C8AA6",
-                      "fontSize": 14,
-                    },
-                    undefined,
-                    {
-                      "fontFamily": "ionicons",
-                      "fontStyle": "normal",
-                      "fontWeight": "normal",
-                    },
-                    {},
-                  ]
-                }
-              >
-                
-              </Text>
             </View>
           </View>
         </View>
@@ -1592,62 +1436,6 @@ exports[`AssessmentResultsScreen (prototype v4.2) matches snapshot 1`] = `
         >
           Not a medical diagnosis. If things feel overwhelming, please reach out to a professional.
         </Text>
-        <View
-          accessibilityLabel="View detailed breakdown"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "minHeight": 44,
-              "opacity": 1,
-              "paddingVertical": 12,
-            }
-          }
-          testID="view-details-button"
-        >
-          <Text
-            style={
-              [
-                {
-                  "fontFamily": "Inter_500Medium",
-                  "fontSize": 13,
-                },
-                {
-                  "color": "#8AA3FF",
-                },
-              ]
-            }
-          >
-            View detailed breakdown
-          </Text>
-        </View>
       </View>
     </RCTScrollView>
     <View

@@ -31,6 +31,13 @@ export const EMPTY_PASSWORD_MESSAGE = "Enter your password";
  */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** What is wrong with an email address, if anything. */
+export function emailProblem(email: string): string | undefined {
+  const trimmed = email.trim();
+  if (trimmed.length === 0) return EMPTY_EMAIL_MESSAGE;
+  return EMAIL_PATTERN.test(trimmed) ? undefined : INVALID_EMAIL_MESSAGE;
+}
+
 /** Outcome of validating the sign-in form. */
 export interface SignInValidationResult {
   /** Inline message for the email field; absent when the field is fine. */
@@ -55,14 +62,7 @@ export function validateSignIn(
   email: string,
   password: string,
 ): SignInValidationResult {
-  const trimmedEmail = email.trim();
-
-  let emailError: string | undefined;
-  if (trimmedEmail.length === 0) {
-    emailError = EMPTY_EMAIL_MESSAGE;
-  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-    emailError = INVALID_EMAIL_MESSAGE;
-  }
+  const emailError = emailProblem(email);
 
   const passwordError =
     password.trim().length === 0 ? EMPTY_PASSWORD_MESSAGE : undefined;

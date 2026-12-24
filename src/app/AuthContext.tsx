@@ -24,14 +24,20 @@ import {
   getBackend,
   type Backend,
   type BackendUser,
+  CONSENT_VERSION,
+  type NewAccount,
 } from "../shared/services/backend";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
+import { describeServiceFailure, type ActionResult } from "./accountActions";
 
 const AUTH_STORAGE_KEY = "@solace/auth_state";
 
 /** Per user, so a session that expires does not repeat onboarding. */
 const onboardingKey = (userId: string): string =>
   `@solace/onboarding_complete/${userId}`;
+
+/** Holds the version agreed to, so a new version asks again. */
+const consentKey = (userId: string): string => `@solace/consent/${userId}`;
 
 export interface SignInCredentials {
   readonly email: string;
@@ -40,11 +46,24 @@ export interface SignInCredentials {
 
 export type SignInResult =
   | { readonly ok: true }
-  | { readonly ok: false; readonly message: string };
+  | {
+      readonly ok: false;
+      readonly message: string;
+      /** Right password, but the address was never confirmed. */
+      readonly mustConfirmEmail?: boolean;
+    };
+
+export type SignUpResult =
+  | { readonly status: "signedIn" }
+  /** The address has to be confirmed, or already has an account. */
+  | { readonly status: "checkInbox" }
+  | { readonly status: "failed"; readonly message: string };
 
 interface AuthContextType {
   isAuthenticated: boolean;
   hasCompletedOnboarding: boolean;
+  /** Has agreed to the current documents. Asked before onboarding. */
+  hasConsented: boolean;
   isLoading: boolean;
   mode: Backend["mode"];
   /** Who is signed in. Always null in demo mode, which knows no one. */
@@ -52,6 +71,23 @@ interface AuthContextType {
   /** The server ended the last session; cleared by the next sign-in. */
   sessionExpired: boolean;
   signIn: (credentials: SignInCredentials) => Promise<SignInResult>;
+  /** The name given while signing up, to greet someone with in the demo. */
+  signUpName: string | null;
+  signUp: (account: NewAccount) => Promise<SignUpResult>;
+  acceptConsents: (choices: { crisisContact: boolean }) => Promise<ActionResult>;
+  /** On success the device may still have been signed out; see `sessionNotice`. */
+  changePassword: (current: string, next: string) => Promise<ActionResult>;
+  updateDisplayName: (name: string) => Promise<ActionResult>;
+  /**
+   * Deletes the account on the server and signs out.
+   * @param eraseLocal - erases what is on this device, once the server agreed
+   */
+  deleteAccount: (
+    password: string,
+    eraseLocal: () => Promise<void>,
+  ) => Promise<ActionResult>;
+  /** Something to say on the sign-in screen, about how the last session ended. */
+  sessionNotice: string | null;
   signOut: () => void;
   completeOnboarding: () => void;
 }
@@ -61,6 +97,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 interface AuthState {
   isAuthenticated: boolean;
   hasCompletedOnboarding: boolean;
+  hasConsented: boolean;
 }
 
 type AuthStateUpdate = AuthState | ((prev: AuthState) => AuthState);
@@ -68,11 +105,14 @@ type AuthStateUpdate = AuthState | ((prev: AuthState) => AuthState);
 const DEFAULT_AUTH_STATE: AuthState = {
   isAuthenticated: false,
   hasCompletedOnboarding: false,
+  hasConsented: false,
 };
 
 /** Say what happened and what to do next; never a code. */
 export function describeSignInFailure(error: unknown): string {
   switch (error instanceof ApiError ? error.kind : undefined) {
+    case "forbidden":
+      return "This account can't sign in right now. Please contact the person who invited you.";
     case "unauthorized":
       return "That email and password don't match. Please try again.";
     case "network":
@@ -85,12 +125,49 @@ export function describeSignInFailure(error: unknown): string {
   }
 }
 
+const DEMO_ONLY = "This is the demo. It has no accounts to change.";
+
+/** After typing the current password: was it wrong, or did something break? */
+function describePasswordFailure(error: unknown): string {
+  const isWrongPassword =
+    error instanceof ApiError &&
+    (error.kind === "unauthorized" || error.kind === "rejected");
+  return isWrongPassword
+    ? "That isn't your current password. Please try again."
+    : describeServiceFailure(error);
+}
+
 async function readOnboarded(userId: string): Promise<boolean> {
   try {
     return (await AsyncStorage.getItem(onboardingKey(userId))) === "true";
   } catch (error) {
     logSilentFailure("auth.readOnboarding", error);
     return false;
+  }
+}
+
+/** What this device remembers, or else what the server says. */
+async function readConsented(
+  backend: Extract<Backend, { mode: "remote" }>,
+  userId: string,
+): Promise<boolean> {
+  try {
+    if ((await AsyncStorage.getItem(consentKey(userId))) === CONSENT_VERSION) return true;
+    if (!(await backend.account.hasRequiredConsents())) return false;
+    await AsyncStorage.setItem(consentKey(userId), CONSENT_VERSION);
+    return true;
+  } catch (error) {
+    // Asking once too often is the safe side.
+    logSilentFailure("auth.readConsent", error);
+    return false;
+  }
+}
+
+async function forgetOnThisDevice(userId: string): Promise<void> {
+  try {
+    await AsyncStorage.multiRemove([consentKey(userId), onboardingKey(userId)]);
+  } catch (error) {
+    logSilentFailure("auth.forget", error);
   }
 }
 
@@ -105,6 +182,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<BackendUser | null>(null);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [sessionNotice, setSessionNotice] = useState<string | null>(null);
+  const [signUpName, setSignUpName] = useState<string | null>(null);
 
   useEffect(() => {
     authStateRef.current = authState;
@@ -123,7 +202,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
             typeof parsed.isAuthenticated === 'boolean' &&
             typeof parsed.hasCompletedOnboarding === 'boolean'
           ) {
-            setAuthState(parsed);
+            setAuthState({ ...parsed, hasConsented: parsed.hasConsented === true });
           } else {
             console.error("Invalid auth state in storage, using defaults");
           }
@@ -152,11 +231,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     });
     void (async () => {
       const restored = await backend.auth.restore();
-      const onboarded = restored ? await readOnboarded(restored.id) : false;
+      const [onboarded, consented] = restored
+        ? await Promise.all([
+            readOnboarded(restored.id),
+            readConsented(backend, restored.id),
+          ])
+        : [false, false];
       if (cancelled) return;
       if (restored) {
         setUser(restored);
-        setAuthState({ isAuthenticated: true, hasCompletedOnboarding: onboarded });
+        setAuthState({
+          hasCompletedOnboarding: onboarded,
+          hasConsented: consented,
+          isAuthenticated: true,
+        });
       }
       // Open the app before asking the server anything. Someone offline still
       // needs their own data and the crisis screen, not a spinner.
@@ -203,18 +291,139 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     }
     try {
       const signedIn = await backend.auth.signIn(email, password);
-      const onboarded = await readOnboarded(signedIn.id);
+      const [onboarded, consented] = await Promise.all([
+        readOnboarded(signedIn.id),
+        readConsented(backend, signedIn.id),
+      ]);
       setUser(signedIn);
       setSessionExpired(false);
-      setAuthState({ isAuthenticated: true, hasCompletedOnboarding: onboarded });
+      setSessionNotice(null);
+      setAuthState({
+        hasCompletedOnboarding: onboarded,
+        hasConsented: consented,
+        isAuthenticated: true,
+      });
       return { ok: true };
     } catch (error) {
       logSilentFailure("auth.signIn", error);
-      return { ok: false, message: describeSignInFailure(error) };
+      return {
+        message: describeSignInFailure(error),
+        mustConfirmEmail: error instanceof ApiError && error.code === "EMAIL_NOT_VERIFIED",
+        ok: false,
+      };
     }
   }, [backend, persistState]);
 
+  const signUp = useCallback(async (account: NewAccount): Promise<SignUpResult> => {
+    if (backend.mode !== "remote") {
+      setSignUpName(account.displayName);
+      const result = await signIn(account);
+      return result.ok ? { status: "signedIn" } : { message: result.message, status: "failed" };
+    }
+    try {
+      await backend.account.register(account);
+    } catch (error) {
+      logSilentFailure("auth.signUp", error);
+      const refused = error instanceof ApiError && error.kind === "rejected";
+      return {
+        message: refused
+          ? "That didn't go through. Please check the email address and try again."
+          : describeServiceFailure(error),
+        status: "failed",
+      };
+    }
+    // Works at once where addresses need no confirming. Where they do, or where
+    // the address already had an account, this is refused and the inbox has the
+    // answer. The app cannot tell which, and should not.
+    return (await signIn(account)).ok ? { status: "signedIn" } : { status: "checkInbox" };
+  }, [backend, signIn]);
+
+  const acceptConsents = useCallback(async (
+    choices: { crisisContact: boolean },
+  ): Promise<ActionResult> => {
+    if (backend.mode !== "remote") {
+      await persistState((prevState) => ({ ...prevState, hasConsented: true }));
+      return { ok: true };
+    }
+    const current = backend.auth.currentUser();
+    try {
+      await backend.account.recordConsents(choices);
+    } catch (error) {
+      logSilentFailure("auth.acceptConsents", error);
+      return { message: describeServiceFailure(error), ok: false };
+    }
+    if (current) {
+      AsyncStorage.setItem(consentKey(current.id), CONSENT_VERSION).catch((error: unknown) =>
+        logSilentFailure("auth.saveConsent", error),
+      );
+    }
+    setAuthState((prevState) => ({ ...prevState, hasConsented: true }));
+    return { ok: true };
+  }, [backend, persistState]);
+
+  const endSession = useCallback((notice: string) => {
+    setUser(null);
+    setSessionExpired(false);
+    setSessionNotice(notice);
+    setAuthState(DEFAULT_AUTH_STATE);
+  }, []);
+
+  const changePassword = useCallback(async (
+    current: string,
+    next: string,
+  ): Promise<ActionResult> => {
+    if (backend.mode !== "remote") return { message: DEMO_ONLY, ok: false };
+    try {
+      if (!(await backend.account.changePassword(current, next))) {
+        endSession("Your password is changed. Please sign in with the new one.");
+      }
+      return { ok: true };
+    } catch (error) {
+      logSilentFailure("auth.changePassword", error);
+      return { message: describePasswordFailure(error), ok: false };
+    }
+  }, [backend, endSession]);
+
+  const updateDisplayName = useCallback(async (name: string): Promise<ActionResult> => {
+    if (backend.mode !== "remote") return { message: DEMO_ONLY, ok: false };
+    try {
+      setUser(await backend.account.updateDisplayName(name));
+      return { ok: true };
+    } catch (error) {
+      logSilentFailure("auth.updateDisplayName", error);
+      return { message: describeServiceFailure(error), ok: false };
+    }
+  }, [backend]);
+
+  const deleteAccount = useCallback(async (
+    password: string,
+    eraseLocal: () => Promise<void>,
+  ): Promise<ActionResult> => {
+    if (backend.mode !== "remote") return { message: DEMO_ONLY, ok: false };
+    const current = backend.auth.currentUser();
+    try {
+      await backend.account.deleteAccount(password);
+    } catch (error) {
+      logSilentFailure("auth.deleteAccount", error);
+      return { message: describePasswordFailure(error), ok: false };
+    }
+    await eraseLocal();
+    if (current) {
+      await Promise.all([
+        forgetOnThisDevice(current.id),
+        backend.conversations.clear(current.id).catch((error: unknown) =>
+          logSilentFailure("conversations.clear", error),
+        ),
+      ]);
+    }
+    endSession("Your account is deleted. Thank you for trying Solace.");
+    void backend.auth.signOut();
+    return { ok: true };
+  }, [backend, endSession]);
+
   const signOut = useCallback(() => {
+    setSignUpName(null);
+    setSessionNotice(null);
     if (backend.mode !== "remote") {
       void persistState(DEFAULT_AUTH_STATE);
       return;
@@ -239,16 +448,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   }, [backend, persistState]);
 
   const contextValue = useMemo(() => ({
-    isAuthenticated: authState.isAuthenticated,
-    hasCompletedOnboarding: authState.hasCompletedOnboarding,
+    ...authState,
+    acceptConsents,
+    changePassword,
+    completeOnboarding,
+    deleteAccount,
     isLoading,
     mode: backend.mode,
-    user,
     sessionExpired,
+    sessionNotice,
     signIn,
     signOut,
-    completeOnboarding,
-  }), [authState.isAuthenticated, authState.hasCompletedOnboarding, isLoading, backend.mode, user, sessionExpired, signIn, signOut, completeOnboarding]);
+    signUp,
+    signUpName,
+    updateDisplayName,
+    user,
+  }), [acceptConsents, authState, backend.mode, changePassword, completeOnboarding, deleteAccount, isLoading, sessionExpired, sessionNotice, signIn, signOut, signUp, signUpName, updateDisplayName, user]);
 
   return (
     <AuthContext.Provider value={contextValue}>

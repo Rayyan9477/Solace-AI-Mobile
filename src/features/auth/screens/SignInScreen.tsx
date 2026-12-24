@@ -3,7 +3,7 @@
  *
  * midnight[950] bg with SmokeBlob wash. Back button header, Fraunces
  * italic headline, two GlassInputs, forgot-password link, sage CTA,
- * OR divider, 3-up SocialButton row, and sign-up footer link.
+ * and sign-up footer link.
  *
  * Maps to `prototypes/screens/02-signin.js`.
  */
@@ -29,7 +29,6 @@ import {
   SmokeBlob,
 } from "@/shared/components/primitives";
 import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
-import { SocialButton } from "@/shared/components/molecules/auth";
 import { validateSignIn } from "./signInValidation";
 
 /**
@@ -196,6 +195,7 @@ export function SignInScreen({
               iconName="mail"
               keyboardType="email-address"
               autoComplete="email"
+              onSubmitEditing={handleSignIn}
               errorText={emailError}
               // Folding the message into the label is what makes the error
               // reachable when a screen reader focuses the field itself —
@@ -215,7 +215,8 @@ export function SignInScreen({
               placeholder="Password"
               iconName="lock"
               secureTextEntry
-              autoComplete="password"
+              autoComplete="current-password"
+              onSubmitEditing={handleSignIn}
               errorText={passwordError}
               accessibilityLabel={
                 passwordError ? `Password, ${passwordError}` : "Password"
@@ -265,54 +266,6 @@ export function SignInScreen({
             }}
             labelStyle={{ color: palette.midnight[950] }}
           />
-
-          {/* OR divider */}
-          <View
-            style={styles.dividerRow}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <View
-              style={[styles.dividerLine, { backgroundColor: palette.warm[500] }]}
-            />
-            <Text style={[styles.dividerText, { color: palette.warm[500] }]}>
-              OR
-            </Text>
-            <View
-              style={[styles.dividerLine, { backgroundColor: palette.warm[500] }]}
-            />
-          </View>
-
-          {/* Social buttons row */}
-          <View
-            style={styles.socialRow}
-            accessibilityLabel="Sign in with social provider"
-          >
-            <SocialButton
-              testID="social-google"
-              provider="google"
-              onPress={() => {
-                /* social sign-in handled by parent */
-              }}
-              size={88}
-            />
-            <SocialButton
-              testID="social-apple"
-              provider="apple"
-              onPress={() => {
-                /* social sign-in handled by parent */
-              }}
-              size={88}
-            />
-            <SocialButton
-              testID="social-github"
-              provider="github"
-              onPress={() => {
-                /* social sign-in handled by parent */
-              }}
-              size={88}
-            />
-          </View>
 
           {/* Sign Up footer link */}
           <TouchableOpacity
@@ -370,23 +323,6 @@ const styles = StyleSheet.create({
   crisisText: {
     fontFamily: "Inter_600SemiBold",
     fontSize: 15,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    opacity: 0.3,
-  },
-  dividerRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
-    marginBottom: 20,
-    marginTop: 4,
-  },
-  dividerText: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 10,
-    letterSpacing: 1.6,
   },
   errorMessage: {
     fontFamily: "Inter_400Regular",
@@ -473,12 +409,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: -60,
     top: -20,
-  },
-  socialRow: {
-    flexDirection: "row",
-    gap: 12,
-    justifyContent: "center",
-    marginBottom: 24,
   },
   subtitle: {
     fontFamily: "Inter_400Regular",

@@ -3,8 +3,8 @@
  *
  * @description Errors carry a kind and a status, never a request or response
  *   body: bodies here hold passwords, tokens and chat text, and errors end up
- *   in logs. The one thing kept from a failed response is whether the server
- *   saw a crisis in the message it refused.
+ *   in logs. Two things are kept from a failed response: the server's error
+ *   code, and whether it saw a crisis in the message it refused.
  *
  * @module shared/services/backend
  */
@@ -24,20 +24,29 @@ export class ApiError extends Error {
   readonly status?: number;
   /** The server refused the message but recognised a crisis in it. */
   readonly crisis: boolean;
+  /** The server's own name for the problem, e.g. `CONSENT_REQUIRED`. */
+  readonly code?: string;
 
-  constructor(kind: ApiErrorKind, status?: number, crisis = false) {
+  constructor(
+    kind: ApiErrorKind,
+    status?: number,
+    crisis = false,
+    code?: string,
+  ) {
     super(status === undefined ? kind : `${kind} (${status})`);
     this.name = "ApiError";
     this.kind = kind;
     this.status = status;
     this.crisis = crisis;
+    this.code = code;
   }
 }
 
 export type FetchLike = typeof fetch;
 
 export interface JsonRequest {
-  readonly method?: "GET" | "POST";
+  readonly method?: "GET" | "POST" | "PUT" | "DELETE";
+  readonly headers?: Readonly<Record<string, string>>;
   readonly body?: unknown;
   readonly accessToken?: string;
   readonly timeoutMs?: number;
@@ -53,9 +62,18 @@ export const DEFAULT_TIMEOUT_MS = 15_000;
 export async function requestJson(
   fetchImpl: FetchLike,
   url: string,
-  { method = "GET", body, accessToken, timeoutMs = DEFAULT_TIMEOUT_MS }: JsonRequest = {},
+  {
+    method = "GET",
+    body,
+    accessToken,
+    headers: extraHeaders,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  }: JsonRequest = {},
 ): Promise<unknown> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...extraHeaders,
+  };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
@@ -76,10 +94,12 @@ export async function requestJson(
       signal: controller.signal,
     });
     if (!response.ok) {
+      const { crisis, code } = await readRefusal(response);
       throw new ApiError(
         kindForStatus(response.status),
         response.status,
-        await refusedInCrisis(response),
+        crisis,
+        code,
       );
     }
     if (response.status === 204) return undefined;
@@ -98,13 +118,27 @@ export async function requestJson(
 }
 
 /** Never throws: an unreadable body must not hide the status. */
-async function refusedInCrisis(response: Response): Promise<boolean> {
+async function readRefusal(
+  response: Response,
+): Promise<{ crisis: boolean; code?: string }> {
   try {
     const body: unknown = JSON.parse(await response.text());
-    return typeof body === "object" && body !== null && hasCrisisObject(body);
+    if (typeof body !== "object" || body === null) return { crisis: false };
+    return { code: errorCode(body), crisis: hasCrisisObject(body) };
   } catch {
-    return false;
+    return { crisis: false };
   }
+}
+
+/** Only a constant-looking code: anything else could be part of a message. */
+function errorCode(body: object): string | undefined {
+  const { error, detail } = body as { error?: unknown; detail?: unknown };
+  for (const part of [error, detail]) {
+    if (typeof part !== "object" || part === null) continue;
+    const { code } = part as { code?: unknown };
+    if (typeof code === "string" && /^[A-Z][A-Z_]{2,40}$/.test(code)) return code;
+  }
+  return undefined;
 }
 
 /** The server sends a `crisis` object only when it wants resources shown. */

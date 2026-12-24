@@ -24,8 +24,14 @@ import {
 describe("ScoreCard", () => {
   const mockOnPress = jest.fn();
 
+  // The gauge animates. On real timers it outlives the last test, and that
+  // fails the whole run where Jest has a single worker.
   beforeEach(() => {
+    jest.useFakeTimers();
     jest.clearAllMocks();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   describe("Rendering", () => {

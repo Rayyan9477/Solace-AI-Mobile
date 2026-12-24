@@ -1,12 +1,11 @@
 /**
  * Onboarding Screens — Sprint 7 (prototype v4.2) barrel.
- * ProfileSetupDetails · ProfileEmergencyContact (S9 move pending) ·
+ * Name ·
  * FingerprintSetup (FaceId Primer) · NotificationPrimer · GoalsPicker.
  * Supabase magic-link in S10 supersedes the deleted
  * password / OTP / verification screens.
  */
 
-export { ProfileSetupDetailsScreen } from "./ProfileSetupDetailsScreen";
 export { FingerprintSetupScreen } from "./FingerprintSetupScreen";
 export { NotificationPrimerScreen } from "./NotificationPrimerScreen";
 export { GoalsPickerScreen } from "./GoalsPickerScreen";

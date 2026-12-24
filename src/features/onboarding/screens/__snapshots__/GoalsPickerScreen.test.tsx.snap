@@ -302,10 +302,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -328,9 +328,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-anxiety"
@@ -349,7 +350,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -446,7 +446,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -496,10 +496,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -522,9 +522,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-sleep"
@@ -543,7 +544,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -640,7 +640,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -690,10 +690,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -716,9 +716,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-mood"
@@ -737,7 +738,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -834,7 +834,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -884,10 +884,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -910,9 +910,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-mindful"
@@ -931,7 +932,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -1028,7 +1028,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -1078,10 +1078,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -1104,9 +1104,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-journal"
@@ -1125,7 +1126,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -1222,7 +1222,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -1272,10 +1272,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -1298,9 +1298,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-stress"
@@ -1319,7 +1320,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -1416,7 +1416,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -1466,10 +1466,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -1492,9 +1492,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-focus"
@@ -1513,7 +1514,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -1610,7 +1610,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >
@@ -1660,10 +1660,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             accessibilityState={
               {
                 "busy": undefined,
-                "checked": undefined,
+                "checked": false,
                 "disabled": undefined,
                 "expanded": undefined,
-                "selected": false,
+                "selected": undefined,
               }
             }
             accessibilityValue={
@@ -1686,9 +1686,10 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
             onStartShouldSetResponder={[Function]}
             style={
               {
-                "aspectRatio": 1,
+                "flexBasis": 140,
+                "flexGrow": 1,
+                "minHeight": 116,
                 "opacity": 1,
-                "width": "47%",
               }
             }
             testID="goal-tile-growth"
@@ -1707,7 +1708,6 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                   },
                   [
                     {
-                      "aspectRatio": 1,
                       "flex": 1,
                     },
                     false,
@@ -1804,7 +1804,7 @@ exports[`GoalsPickerScreen renders and matches snapshot 1`] = `
                       "gap": 10,
                       "justifyContent": "center",
                       "paddingHorizontal": 8,
-                      "paddingVertical": 12,
+                      "paddingVertical": 24,
                     }
                   }
                 >

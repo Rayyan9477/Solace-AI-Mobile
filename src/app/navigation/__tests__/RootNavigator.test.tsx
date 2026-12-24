@@ -23,10 +23,14 @@ jest.mock("../MainTabNavigator", () => {
 /**
  * Test helper to render navigator with container
  */
-function renderNavigator(props: { isAuthenticated: boolean; hasCompletedOnboarding: boolean }) {
+function renderNavigator(props: {
+  isAuthenticated: boolean;
+  hasCompletedOnboarding: boolean;
+  hasConsented?: boolean;
+}) {
   return render(
     <NavigationContainer>
-      <RootNavigator {...props} />
+      <RootNavigator hasConsented {...props} />
     </NavigationContainer>
   );
 }
@@ -49,9 +53,22 @@ describe("RootNavigator", () => {
         hasCompletedOnboarding: false,
       });
 
-      // Assessment intro screen should be visible (initial screen of OnboardingFlow)
-      expect(getByTestId("profile-setup-details-screen")).toBeTruthy();
+      // The first step of onboarding
+      expect(getByTestId("name-screen")).toBeTruthy();
     });
+
+    it.each([true, false])(
+      "asks for agreement before anything else (onboarded: %s)",
+      (hasCompletedOnboarding) => {
+        const { getByTestId, queryByTestId } = renderNavigator({
+          hasCompletedOnboarding,
+          hasConsented: false,
+          isAuthenticated: true,
+        });
+        expect(getByTestId("consent-screen")).toBeTruthy();
+        expect(queryByTestId("name-screen")).toBeNull();
+      },
+    );
 
     it("should render MainFlow when user is authenticated and onboarded", () => {
       const { getByTestId } = renderNavigator({
@@ -73,7 +90,7 @@ describe("RootNavigator", () => {
         hasCompletedOnboarding: true,
       });
 
-      expect(queryByTestId("profile-setup-details-screen")).toBeNull();
+      expect(queryByTestId("name-screen")).toBeNull();
     });
 
     it("should not show auth screens to authenticated users", () => {
@@ -102,7 +119,7 @@ describe("RootNavigator", () => {
         hasCompletedOnboarding: false,
       });
 
-      expect(getByTestId("profile-setup-details-screen")).toBeTruthy();
+      expect(getByTestId("name-screen")).toBeTruthy();
     });
   });
 

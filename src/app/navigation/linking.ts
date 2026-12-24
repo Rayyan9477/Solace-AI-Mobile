@@ -39,6 +39,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
           QuoteSplash: "quote",
           WelcomeIntro: "welcome",
           SignIn: "signin",
+          SignUp: "signup",
           ForgotPassword: "forgot-password",
         },
       },
@@ -46,15 +47,13 @@ export const linking: LinkingOptions<RootStackParamList> = {
       OnboardingFlow: {
         path: "onboarding",
         screens: {
-          ProfileDetails: "profile",
+          Name: "name",
           ProfileEmergencyContact: "emergency-contact",
           AssessmentIntro: "assessment",
           AssessmentQuestion: "assessment/q/:currentStep",
           AssessmentResults: "assessment/results",
           GoalsPicker: "goals",
           ThemePicker: "theme",
-          NotificationPrimer: "notifications",
-          ProfileBiometricSetup: "biometric",
           OnboardingCarousel: "tour",
         },
       },
@@ -111,8 +110,22 @@ export const linking: LinkingOptions<RootStackParamList> = {
               AccountSettings: "account",
               ProfileNotificationSettings: "notifications",
               Appearance: "appearance",
+              ChangePassword: "password",
+              Agreements: "agreements",
+              Goals: "goals",
             },
           },
+        },
+      },
+
+      ConsentFlow: "agree",
+      ConsentModal: "agree-again",
+
+      // The paths are fixed by the backend's emails.
+      AccountLinkModal: {
+        screens: {
+          VerifyEmail: { exact: true, path: "verify-email" },
+          ResetPassword: { exact: true, path: "reset-password" },
         },
       },
 
@@ -178,18 +191,16 @@ const screenPaths: Record<string, string> = {
   QuoteSplash: "auth/quote",
   WelcomeIntro: "auth/welcome",
   SignIn: "auth/signin",
+  SignUp: "auth/signup",
   ForgotPassword: "auth/forgot-password",
 
   // Onboarding screens
-  ProfileDetails: "onboarding/profile",
   ProfileEmergencyContact: "onboarding/emergency-contact",
   AssessmentIntro: "onboarding/assessment",
   AssessmentQuestion: "onboarding/assessment/q/:currentStep",
   AssessmentResults: "onboarding/assessment/results",
   GoalsPicker: "onboarding/goals",
   ThemePicker: "onboarding/theme",
-  NotificationPrimer: "onboarding/notifications",
-  ProfileBiometricSetup: "onboarding/biometric",
   OnboardingCarousel: "onboarding/tour",
 
   // Dashboard

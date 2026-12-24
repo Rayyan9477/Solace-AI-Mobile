@@ -1,0 +1,228 @@
+/** Settings pages about the account: password, agreements, goals, deletion. */
+import React from "react";
+import { StyleSheet, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import type { NavigationProp } from "@react-navigation/native";
+
+import { AuthForm } from "../../../features/auth/components/AuthForm";
+import { LegalText } from "../../../features/auth/screens/ConsentScreen";
+import { NewPasswordScreen } from "../../../features/auth/screens/NewPasswordScreen";
+import {
+  GoalsPickerScreen,
+  type GoalId,
+} from "../../../features/onboarding/screens/GoalsPickerScreen";
+import { useTheme } from "../../../shared/theme/useTheme";
+import { Button } from "../../../shared/components/atoms/buttons/Button";
+import { GlassInput } from "../../../shared/components/molecules/forms/GlassInput";
+import { Modal } from "../../../shared/components/molecules/overlays/Modal";
+import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { GOALS_KEY, parseGoals } from "../../../shared/content/goals";
+import { LEGAL_DOCUMENTS, type LegalDocument } from "../../../shared/content/legal";
+import type {
+  ProfileStackParamList,
+  RootStackParamList,
+} from "../../../shared/types/navigation";
+import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
+import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { useAuth } from "../../AuthContext";
+import { useRepositories } from "../../providers/RepositoryProvider";
+import { useStoredData } from "../useStoredData";
+
+type Props<Route extends keyof ProfileStackParamList> = NativeStackScreenProps<
+  ProfileStackParamList,
+  Route
+>;
+
+const openCrisisSupport = (
+  navigation: Pick<NavigationProp<ProfileStackParamList>, "getParent">,
+): void =>
+  navigation
+    .getParent<NavigationProp<RootStackParamList>>()
+    ?.navigate("CrisisModal", { screen: "CrisisSupport" });
+
+export function ChangePasswordRoute({
+  navigation,
+}: Props<"ChangePassword">): React.ReactElement {
+  const { changePassword } = useAuth();
+  const [submitting, setSubmitting] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string>();
+  const [isDone, setIsDone] = React.useState(false);
+  const close = (): void => navigation.navigate("AccountSettings");
+
+  if (isDone) {
+    return (
+      <AuthForm
+        testID="password-changed-screen"
+        label="Password"
+        headline="Your password is changed"
+        subtitle="You're still signed in here, and signed out everywhere else."
+        onCrisisSupport={() => openCrisisSupport(navigation)}
+      >
+        <Button testID="done-button" label="Done" fullWidth onPress={close} />
+      </AuthForm>
+    );
+  }
+  return (
+    <NewPasswordScreen
+      askForCurrent
+      loading={submitting}
+      errorMessage={errorMessage}
+      onBack={close}
+      onCrisisSupport={() => openCrisisSupport(navigation)}
+      onSubmit={async (next, current) => {
+        setSubmitting(true);
+        setErrorMessage(undefined);
+        const result = await changePassword(current, next);
+        setSubmitting(false);
+        if (result.ok) setIsDone(true);
+        else setErrorMessage(result.message);
+      }}
+    />
+  );
+}
+
+export function AgreementsRoute({ navigation }: Props<"Agreements">): React.ReactElement {
+  const [reading, setReading] = React.useState<LegalDocument | null>(null);
+  return (
+    <AuthForm
+      testID="agreements-screen"
+      label="Agreements"
+      headline="What you agreed to"
+      onBack={() => navigation.navigate("AccountSettings")}
+      onCrisisSupport={() => openCrisisSupport(navigation)}
+    >
+      {LEGAL_DOCUMENTS.map((document) => (
+        <Button
+          key={document.id}
+          testID={`read-${document.id}`}
+          label={document.title}
+          variant="outline"
+          fullWidth
+          onPress={() => setReading(document)}
+        />
+      ))}
+      <Modal
+        visible={reading !== null}
+        title={reading?.title}
+        onDismiss={() => setReading(null)}
+      >
+        {reading ? <LegalText document={reading} /> : null}
+      </Modal>
+    </AuthForm>
+  );
+}
+
+export function GoalsRoute({ navigation }: Props<"Goals">): React.ReactElement {
+  const { settings } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const stored = useStoredData(async (repositories) =>
+    parseGoals(await repositories.settings.getValue(GOALS_KEY)),
+  );
+  const [changed, setChanged] = React.useState<GoalId[] | null>(null);
+  if (!stored) return <ScreenSkeleton testID="goals-skeleton" />;
+  const goals = changed ?? stored;
+
+  const save = async (): Promise<void> => {
+    try {
+      await settings.set({ key: GOALS_KEY, value: JSON.stringify(goals) });
+      navigation.goBack();
+    } catch (error) {
+      reportWriteFailure({
+        operation: "settings.set",
+        error,
+        message: "We couldn't save your goals. Please try again.",
+      });
+    }
+  };
+  return (
+    <>
+      <GoalsPickerScreen
+        selectedGoals={goals}
+        onGoalsChange={setChanged}
+        onBack={() => navigation.goBack()}
+        onContinue={() => void save()}
+        ctaLabel="Save"
+        stepLabel="Goals"
+      />
+      {failureToast}
+    </>
+  );
+}
+
+export function DeleteAccountDialog({
+  visible,
+  onClose,
+}: {
+  visible: boolean;
+  onClose: () => void;
+}): React.ReactElement {
+  const { deleteAccount } = useAuth();
+  const { palette, typography } = useTheme();
+  const { eraseData } = useRepositories();
+  const [password, setPassword] = React.useState("");
+  const [submitting, setSubmitting] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string>();
+  React.useEffect(() => {
+    if (visible) return;
+    setPassword("");
+    setErrorMessage(undefined);
+  }, [visible]);
+
+  const submit = async (): Promise<void> => {
+    if (submitting || !password) return;
+    setSubmitting(true);
+    setErrorMessage(undefined);
+    // `eraseData` belongs to this account's database, so it is taken now:
+    // a deleted account is signed out, and its database closed.
+    const result = await deleteAccount(password, async () => {
+      try {
+        await eraseData();
+      } catch (error) {
+        logSilentFailure("eraseData.afterDelete", error);
+      }
+    });
+    setSubmitting(false);
+    if (!result.ok) setErrorMessage(result.message);
+  };
+
+  return (
+    <Modal
+      visible={visible}
+      isAlert
+      title="Delete your account?"
+      onDismiss={submitting ? () => undefined : onClose}
+      actions={[
+        { disabled: submitting, label: "Keep it", onPress: onClose, variant: "secondary" },
+        {
+          disabled: submitting || !password,
+          label: submitting ? "Deleting…" : "Delete account",
+          onPress: () => void submit(),
+          variant: "primary",
+        },
+      ]}
+    >
+      <Text style={[styles.warning, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+        Your account is closed, your name and email address are removed, and
+        everything saved on this device is deleted. This cannot be undone.
+        Conversations already on our servers are not erased by this yet. To
+        have them removed, contact the person who invited you to the pilot.
+      </Text>
+      <GlassInput
+        testID="delete-password"
+        value={password}
+        onChangeText={setPassword}
+        placeholder="Your password"
+        iconName="lock"
+        secureTextEntry
+        autoComplete="current-password"
+        errorText={errorMessage}
+        accessibilityLabel="Your password, to confirm"
+        onSubmitEditing={() => void submit()}
+      />
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  warning: { fontSize: 14, lineHeight: 21, marginBottom: 16 },
+});

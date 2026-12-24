@@ -4,6 +4,7 @@
  * @module shared/services/backend
  */
 
+import { createAccountApi, type AccountApi } from "./accountApi";
 import { createAuthSession, type AuthSession } from "./authSession";
 import { createChatApi, type ChatApi } from "./chatApi";
 import { resolveBackendConfig } from "./config";
@@ -13,7 +14,10 @@ import {
 } from "./conversationIndex";
 import { createTokenStorage } from "./tokenStorage";
 
+import type { FetchLike } from "./http";
+
 export { ApiError, type ApiErrorKind } from "./http";
+export { CONSENT_VERSION, type AccountApi, type NewAccount } from "./accountApi";
 export type { AuthSession, BackendUser } from "./authSession";
 export type { ChatApi, ChatReply, RemoteMessage } from "./chatApi";
 export type {
@@ -28,6 +32,7 @@ export {
 export interface RemoteBackend {
   readonly mode: "remote";
   readonly auth: AuthSession;
+  readonly account: AccountApi;
   readonly chat: ChatApi;
   readonly conversations: ConversationIndex;
 }
@@ -53,15 +58,18 @@ function build(): Backend {
     }
     return config;
   }
+  const { userServiceUrl } = config;
+  // Wrapped: browsers reject `fetch` when it is called detached from window.
+  const fetchImpl: FetchLike = (input, init) => fetch(input, init);
   const auth = createAuthSession({
-    userServiceUrl: config.userServiceUrl,
+    userServiceUrl,
     storage: createTokenStorage(),
-    // Wrapped: browsers reject `fetch` when it is called detached from window.
-    fetchImpl: (input, init) => fetch(input, init),
+    fetchImpl,
   });
   return {
     mode: "remote",
     auth,
+    account: createAccountApi({ auth, fetchImpl, userServiceUrl }),
     chat: createChatApi(config.orchestratorUrl, auth),
     conversations: createConversationIndex(),
   };

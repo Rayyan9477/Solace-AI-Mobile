@@ -30,7 +30,16 @@ export interface GlassInputProps {
   /** Password mode; auto-shows eye/eye-off toggle */
   secureTextEntry?: boolean;
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
-  autoComplete?: "email" | "password" | "name" | "off";
+  autoComplete?:
+    | "email"
+    | "password"
+    | "current-password"
+    | "new-password"
+    | "name"
+    | "off";
+  maxLength?: number;
+  /** Enter, or the keyboard's return key. */
+  onSubmitEditing?: () => void;
   /** Shown below input in peach[300] when set */
   errorText?: string;
   accessibilityLabel: string;
@@ -45,12 +54,16 @@ export function GlassInput({
   secureTextEntry = false,
   keyboardType = "default",
   autoComplete,
+  maxLength,
+  onSubmitEditing,
   errorText,
   accessibilityLabel,
   testID,
 }: GlassInputProps): React.ReactElement {
   const { palette } = useTheme();
   const haptic = useHaptic();
+  // Never "Sam@Example.com" or a corrected password. Notes are written normally.
+  const isCredential = autoComplete === "email" || Boolean(autoComplete?.includes("password"));
   const [hidden, setHidden] = useState(secureTextEntry);
 
   const toggleHidden = () => {
@@ -84,6 +97,10 @@ export function GlassInput({
           secureTextEntry={secureTextEntry ? hidden : false}
           keyboardType={keyboardType}
           autoComplete={autoComplete}
+          autoCapitalize={isCredential ? "none" : autoComplete === "name" ? "words" : undefined}
+          autoCorrect={isCredential ? false : undefined}
+          maxLength={maxLength}
+          onSubmitEditing={onSubmitEditing}
           accessibilityLabel={accessibilityLabel}
           accessibilityState={{ selected: false }}
           style={[

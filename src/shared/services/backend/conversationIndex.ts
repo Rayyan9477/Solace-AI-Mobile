@@ -24,6 +24,8 @@ export interface ConversationIndex {
   list(userId: string): Promise<IndexedConversation[]>;
   get(userId: string, sessionId: string): Promise<IndexedConversation | null>;
   put(userId: string, conversation: IndexedConversation): Promise<void>;
+  /** Forgets every conversation of this user on this device. */
+  clear(userId: string): Promise<void>;
 }
 
 const keyFor = (userId: string): string =>
@@ -64,6 +66,12 @@ export function createConversationIndex(): ConversationIndex {
       });
       queue = write.catch(() => undefined);
       return write;
+    },
+
+    clear(userId) {
+      const clearing = queue.then(() => AsyncStorage.removeItem(keyFor(userId)));
+      queue = clearing.catch(() => undefined);
+      return clearing;
     },
   };
 }

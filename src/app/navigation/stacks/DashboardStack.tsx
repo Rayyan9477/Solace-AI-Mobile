@@ -26,11 +26,11 @@ import type {
 
 import {
   HomeDashboardScreen,
-  DEFAULT_ARTICLES,
 } from "../../../features/dashboard/screens/HomeDashboardScreen";
 import type { MoodLevel } from "../../../shared/components/primitives";
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
+import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
 import { localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { practiceRoute } from "../practiceRoute";
@@ -47,18 +47,21 @@ function HomeDashboardScreenContainer(): React.ReactElement {
   // The face just tapped, or null to show what the database has.
   const [pendingMood, setPendingMood] = useState<MoodLevel | null>(null);
   const data = useStoredData(async ({ mood: moods, settings }) => {
-    const [latest, streakDays, score] = await Promise.all([
+    const [latest, streakDays, score, goals] = await Promise.all([
       moods.list({ limit: 1 }),
       moods.getStreak(),
       settings.getValue("solaceScore"),
+      settings.getValue(GOALS_KEY),
     ]);
     const checkedInToday =
       latest[0] && localDateKey(latest[0].createdAt) === localDateKey(Date.now());
     return {
+      practices: practicesFor(parseGoals(goals)),
       // Yesterday's face lit up under "right now" would answer for the user.
       todayMood: checkedInToday ? latest[0]!.level : null,
       streakDays,
-      solaceScore: Number.parseInt(String(score ?? ""), 10) || null,
+      // Zero is a score too, and not the same as never having answered.
+      solaceScore: parseScore(score),
     };
   });
 
@@ -142,7 +145,7 @@ function HomeDashboardScreenContainer(): React.ReactElement {
               navigation.navigate("CrisisModal", { screen: "CrisisSupport" }),
           },
         ]}
-        articles={DEFAULT_ARTICLES}
+        articles={data.practices}
         onArticlePress={(id) =>
           navigation.navigate("MindfulModal", practiceRoute(id))
         }
@@ -168,4 +171,9 @@ export function DashboardStack(): React.ReactElement {
       />
     </Stack.Navigator>
   );
+}
+
+function parseScore(stored: string | null | undefined): number | null {
+  const score = Number.parseInt(stored ?? "", 10);
+  return Number.isNaN(score) ? null : score;
 }

@@ -34,12 +34,18 @@ import { NotificationSettingsScreen } from "../../../features/profile/screens/No
 import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
-import { TextInput } from "react-native";
+import { GlassInput } from "../../../shared/components/molecules/forms/GlassInput";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { PROFILE_KEYS, useAccountProfile } from "../useAccountProfile";
 import { useStoredData } from "../useStoredData";
 import { ThemePickerScreen } from "../../../features/onboarding/screens/ThemePickerScreen";
 import { useTheme } from "../../../shared/theme/useTheme";
+import {
+  AgreementsRoute,
+  ChangePasswordRoute,
+  DeleteAccountDialog,
+  GoalsRoute,
+} from "./AccountRoutes";
 import { useDataSettings } from "./DataSettings";
 import { useRepositories } from "../../providers/RepositoryProvider";
 
@@ -119,6 +125,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
   const { user } = useAuth();
   const [newName, setNewName] = React.useState<string>();
   const [editing, setEditing] = React.useState(false);
+  const [deleting, setDeleting] = React.useState(false);
 
   if (!profile) return <ScreenSkeleton testID="account-settings-skeleton" />;
 
@@ -129,8 +136,10 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
         userEmail={profile.email}
         themeLabel={preset.label}
         onBack={() => navigation.goBack()}
-        // A signed-in name comes from the server, which cannot change it yet.
-        onPersonalInfo={user ? undefined : () => setEditing(true)}
+        onPersonalInfo={() => setEditing(true)}
+        onChangePassword={user ? () => navigation.navigate("ChangePassword") : undefined}
+        onGoals={() => navigation.navigate("Goals")}
+        onAgreements={() => navigation.navigate("Agreements")}
         onAppearance={() => navigation.navigate("Appearance")}
         onEmergencyContact={() =>
           navigation
@@ -138,7 +147,8 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
             ?.navigate("CrisisModal", { screen: "EmergencyContact" })
         }
         onExportData={exportData}
-        onDeleteAccount={askToErase}
+        onDeleteData={askToErase}
+        onDeleteAccount={user ? () => setDeleting(true) : undefined}
         onSignOut={signOut}
       />
       <NameDialog
@@ -147,6 +157,7 @@ function AccountSettingsRoute({ navigation }: any): React.ReactElement {
         onClose={() => setEditing(false)}
         onSaved={setNewName}
       />
+      <DeleteAccountDialog visible={deleting} onClose={() => setDeleting(false)} />
       {dialogs}
     </>
   );
@@ -164,7 +175,8 @@ function NameDialog({
   onSaved: (name: string) => void;
 }): React.ReactElement {
   const { settings } = useRepositories();
-  const { palette } = useTheme();
+  const { user, updateDisplayName } = useAuth();
+  const [errorMessage, setErrorMessage] = React.useState<string>();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [draft, setDraft] = React.useState(name);
   React.useEffect(() => {
@@ -172,6 +184,14 @@ function NameDialog({
   }, [name, visible]);
 
   const save = async (): Promise<void> => {
+    if (draft.trim().length === 0) return;
+    setErrorMessage(undefined);
+    if (user) {
+      const result = await updateDisplayName(draft.trim());
+      if (result.ok) onClose();
+      else setErrorMessage(result.message);
+      return;
+    }
     try {
       await settings.set({ key: PROFILE_KEYS.name, value: draft.trim() });
       onSaved(draft.trim());
@@ -199,22 +219,17 @@ function NameDialog({
           },
         ]}
       >
-        <TextInput
-          testID="name-input"
-          autoFocus
+        <GlassInput
+          testID="name"
           value={draft}
           onChangeText={setDraft}
+          placeholder="Your name"
+          iconName="user"
+          autoComplete="name"
           maxLength={60}
+          errorText={errorMessage}
           accessibilityLabel="Your name"
           onSubmitEditing={() => void save()}
-          style={{
-            backgroundColor: palette.midnight[800],
-            borderRadius: 16,
-            color: palette.warm[50],
-            fontSize: 16,
-            minHeight: 48,
-            paddingHorizontal: 16,
-          }}
         />
       </Modal>
       {failureToast}
@@ -413,6 +428,9 @@ export function ProfileStack(): React.ReactElement {
     >
       <Stack.Screen name="ProfileDashboard" component={ProfileDashboardRoute} />
       <Stack.Screen name="AccountSettings" component={AccountSettingsRoute} />
+      <Stack.Screen name="ChangePassword" component={ChangePasswordRoute} />
+      <Stack.Screen name="Agreements" component={AgreementsRoute} />
+      <Stack.Screen name="Goals" component={GoalsRoute} />
       <Stack.Screen name="Appearance" component={AppearanceRoute} />
       <Stack.Screen
         name="ProfileNotificationSettings"

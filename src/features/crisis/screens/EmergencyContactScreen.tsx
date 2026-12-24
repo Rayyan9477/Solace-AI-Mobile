@@ -24,6 +24,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import { palette } from "../../../shared/theme";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
+import { Button } from "@/shared/components/atoms/buttons/Button";
 import { useRepositories } from "../../../app/providers/RepositoryProvider";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 
@@ -50,7 +51,16 @@ const RELATIONSHIP_PRESETS = [
   "Other",
 ] as const;
 
-export function EmergencyContactScreen(): React.ReactElement {
+export interface EmergencyContactScreenProps {
+  /** Moves on once saved, where this is one step of several. */
+  onSaved?: () => void;
+  onSkip?: () => void;
+}
+
+export function EmergencyContactScreen({
+  onSaved,
+  onSkip,
+}: EmergencyContactScreenProps): React.ReactElement {
   const navigation = useNavigation();
   const { settings, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
@@ -87,6 +97,7 @@ export function EmergencyContactScreen(): React.ReactElement {
     try {
       await settings.set({ key: STORAGE_KEY, value: JSON.stringify(contact) });
       setSavedAt(Date.now());
+      onSaved?.();
     } catch (error) {
       // This used to be a bare `catch {}` commented "Persistence failure is
       // silent". On a crisis plan that is the worst place in the app to drop a
@@ -100,7 +111,7 @@ export function EmergencyContactScreen(): React.ReactElement {
     } finally {
       setSaving(false);
     }
-  }, [contact, isReady, reportWriteFailure, saving, settings]);
+  }, [contact, isReady, onSaved, reportWriteFailure, saving, settings]);
 
   const canSave =
     contact.name.trim().length > 0 && contact.phone.trim().length > 0;
@@ -133,8 +144,8 @@ export function EmergencyContactScreen(): React.ReactElement {
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.title}>Who can we call</Text>
-          <Text style={styles.italicTitle}>for you?</Text>
+          <Text style={styles.title}>Who would you call</Text>
+          <Text style={styles.italicTitle}>on a hard day?</Text>
           {/*
             Truthfulness contract (Phase 1): this previously read "one trusted
             person we can reach if our AI detects you may be in distress.
@@ -150,8 +161,8 @@ export function EmergencyContactScreen(): React.ReactElement {
             crisis screen. Encryption at rest is Phase 7.
           */}
           <Text style={styles.body}>
-            Pick one trusted person you may want to reach quickly. We&apos;ll
-            keep them one tap away on the crisis screen.
+            Pick one person you trust. We'll keep them one tap away on the
+            crisis screen.
           </Text>
           <Text testID="storage-disclosure" style={styles.disclosure}>
             Saved only on this device. Solace never calls or messages anyone on
@@ -246,6 +257,16 @@ export function EmergencyContactScreen(): React.ReactElement {
             {saving ? "Saving…" : "Save contact"}
           </Text>
         </TouchableOpacity>
+
+        {onSkip ? (
+          <Button
+            testID="skip-button"
+            label="Skip for now"
+            variant="ghost"
+            fullWidth
+            onPress={onSkip}
+          />
+        ) : null}
 
         {failureToast}
       </ScreenContainer>

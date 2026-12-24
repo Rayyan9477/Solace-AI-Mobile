@@ -335,9 +335,12 @@ exports[`renders and matches snapshot 1`] = `
                       "selected": false,
                     }
                   }
+                  autoCapitalize="none"
                   autoComplete="email"
+                  autoCorrect={false}
                   keyboardType="email-address"
                   onChangeText={[Function]}
+                  onSubmitEditing={[Function]}
                   placeholder="you@example.com"
                   placeholderTextColor="#7C8AA6"
                   secureTextEntry={false}
@@ -406,9 +409,12 @@ exports[`renders and matches snapshot 1`] = `
                       "selected": false,
                     }
                   }
-                  autoComplete="password"
+                  autoCapitalize="none"
+                  autoComplete="current-password"
+                  autoCorrect={false}
                   keyboardType="default"
                   onChangeText={[Function]}
+                  onSubmitEditing={[Function]}
                   placeholder="Password"
                   placeholderTextColor="#7C8AA6"
                   secureTextEntry={true}
@@ -643,241 +649,6 @@ exports[`renders and matches snapshot 1`] = `
               >
                 Sign In
               </Text>
-            </View>
-          </View>
-          <View
-            accessibilityElementsHidden={true}
-            importantForAccessibility="no-hide-descendants"
-            style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "gap": 12,
-                "marginBottom": 20,
-                "marginTop": 4,
-              }
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "flex": 1,
-                    "height": 1,
-                    "opacity": 0.3,
-                  },
-                  {
-                    "backgroundColor": "#7C8AA6",
-                  },
-                ]
-              }
-            />
-            <Text
-              style={
-                [
-                  {
-                    "fontFamily": "FiraCode_400Regular",
-                    "fontSize": 10,
-                    "letterSpacing": 1.6,
-                  },
-                  {
-                    "color": "#7C8AA6",
-                  },
-                ]
-              }
-            >
-              OR
-            </Text>
-            <View
-              style={
-                [
-                  {
-                    "flex": 1,
-                    "height": 1,
-                    "opacity": 0.3,
-                  },
-                  {
-                    "backgroundColor": "#7C8AA6",
-                  },
-                ]
-              }
-            />
-          </View>
-          <View
-            accessibilityLabel="Sign in with social provider"
-            style={
-              {
-                "flexDirection": "row",
-                "gap": 12,
-                "justifyContent": "center",
-                "marginBottom": 24,
-              }
-            }
-          >
-            <View
-              accessibilityLabel="Sign in with google"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 8,
-                  "right": 8,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#161D3D",
-                  "borderColor": "rgba(255,255,255,0.08)",
-                  "borderRadius": 16,
-                  "borderWidth": 1,
-                  "height": 88,
-                  "justifyContent": "center",
-                  "opacity": 1,
-                  "width": 88,
-                }
-              }
-              testID="social-google"
-            >
-              <Text />
-            </View>
-            <View
-              accessibilityLabel="Sign in with apple"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 8,
-                  "right": 8,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#161D3D",
-                  "borderColor": "rgba(255,255,255,0.08)",
-                  "borderRadius": 16,
-                  "borderWidth": 1,
-                  "height": 88,
-                  "justifyContent": "center",
-                  "opacity": 1,
-                  "width": 88,
-                }
-              }
-              testID="social-apple"
-            >
-              <Text />
-            </View>
-            <View
-              accessibilityLabel="Sign in with github"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 8,
-                  "right": 8,
-                  "top": 8,
-                }
-              }
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#161D3D",
-                  "borderColor": "rgba(255,255,255,0.08)",
-                  "borderRadius": 16,
-                  "borderWidth": 1,
-                  "height": 88,
-                  "justifyContent": "center",
-                  "opacity": 1,
-                  "width": 88,
-                }
-              }
-              testID="social-github"
-            >
-              <Text />
             </View>
           </View>
           <View

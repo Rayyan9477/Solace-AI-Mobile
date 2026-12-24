@@ -60,6 +60,8 @@ export type AuthStackParamList = {
   /** Sign in (user-service, or the local demo) */
   SignIn: undefined;
 
+  SignUp: undefined;
+
   /** Forgot password */
   ForgotPassword: undefined;
 };
@@ -72,8 +74,8 @@ export type AuthStackParamList = {
 // ============================================================================
 
 export type OnboardingStackParamList = {
-  /** Profile setup details (consolidates name + birthdate + gender + location) */
-  ProfileDetails: undefined;
+  /** What to call someone, when their account does not say. */
+  Name: undefined;
 
   /** Emergency contact (deferred S9 move to crisis feature — kept as orphan route) */
   ProfileEmergencyContact: undefined;
@@ -100,12 +102,6 @@ export type OnboardingStackParamList = {
 
   /** Theme picker — 5 cosmic-mood cards (S7) */
   ThemePicker: undefined;
-
-  /** Notification primer — sage CTA + Not now (S7) */
-  NotificationPrimer: undefined;
-
-  /** Face ID primer — kept route name `ProfileBiometricSetup` for backward compat */
-  ProfileBiometricSetup: undefined;
 
   /** 4-step OnboardingCarousel (S7) */
   OnboardingCarousel: undefined;
@@ -305,6 +301,12 @@ export type ProfileStackParamList = {
   ProfileNotificationSettings: undefined;
 
   Appearance: undefined;
+
+  ChangePassword: undefined;
+
+  Agreements: undefined;
+
+  Goals: undefined;
 };
 
 // ============================================================================
@@ -368,7 +370,21 @@ export type CrisisStackParamList = {
   EmergencyContact: undefined;
 };
 
+/** The links in our emails. Names match their query parameters. */
+export type AccountLinkParamList = {
+  VerifyEmail: { token?: string; user_id?: string } | undefined;
+  ResetPassword: { token?: string } | undefined;
+};
+
 export type RootStackParamList = {
+  /** Agreeing to the documents, before anything else once signed in. */
+  ConsentFlow: undefined;
+
+  /** The same, over the app, when they changed. */
+  ConsentModal: undefined;
+
+  AccountLinkModal: NavigatorScreenParams<AccountLinkParamList>;
+
   /** Auth flow */
   AuthFlow: NavigatorScreenParams<AuthStackParamList>;
 

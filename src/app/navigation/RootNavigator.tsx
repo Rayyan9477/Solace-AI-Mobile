@@ -25,7 +25,9 @@ import { colors } from "../../shared/theme";
 import { DialogFrame } from "../../shared/layout/DialogFrame";
 import { useIsWideWindow } from "../../shared/layout/layout";
 import { useAuth } from "../AuthContext";
+import { AccountLinkStack } from "./AccountLinks";
 import { closeFlow } from "./closeFlow";
+import { ConsentAgain, ConsentGate } from "./ConsentFlow";
 
 // Flow Navigators
 import { AuthStack } from "./AuthStack";
@@ -46,18 +48,21 @@ type DialogName =
   | "NotificationsModal"
   | "MindfulModal"
   | "SearchModal"
+  | "ConsentModal"
+  | "AccountLinkModal"
   | "CrisisModal";
 
 /** Shows a flow in a {@link DialogFrame}. */
 function inDialog(
-  Flow: React.ComponentType,
+  Flow: React.ComponentType<any>,
   label: string,
 ): React.ComponentType<NativeStackScreenProps<RootStackParamList, DialogName>> {
-  return function Dialog({ navigation }) {
+  return function Dialog(props) {
+    const { navigation } = props;
     const dismiss = React.useCallback(() => closeFlow(navigation), [navigation]);
     return (
       <DialogFrame label={label} onDismiss={dismiss}>
-        <Flow />
+        <Flow {...props} />
       </DialogFrame>
     );
   };
@@ -68,6 +73,8 @@ const DIALOGS = [
   { name: "NotificationsModal", component: inDialog(NotificationsStack, "Notifications") },
   { name: "MindfulModal", component: inDialog(MindfulStack, "Mindfulness") },
   { name: "SearchModal", component: inDialog(SearchStack, "Search") },
+  { name: "ConsentModal", component: inDialog(ConsentAgain, "Agreements") },
+  { name: "AccountLinkModal", component: inDialog(AccountLinkStack, "Your account") },
   { name: "CrisisModal", component: inDialog(CrisisStack, "Crisis support") },
 ] as const;
 
@@ -77,6 +84,8 @@ const DIALOGS = [
 interface RootNavigatorProps {
   /** Whether the user is authenticated */
   isAuthenticated: boolean;
+  /** Whether the user has agreed to the current documents */
+  hasConsented: boolean;
   /** Whether the user has completed onboarding */
   hasCompletedOnboarding: boolean;
 }
@@ -89,6 +98,7 @@ interface RootNavigatorProps {
  */
 export function RootNavigator({
   isAuthenticated,
+  hasConsented,
   hasCompletedOnboarding,
 }: RootNavigatorProps): React.ReactElement {
   /**
@@ -100,6 +110,9 @@ export function RootNavigator({
   const getInitialRouteName = (): keyof RootStackParamList => {
     if (!isAuthenticated) {
       return "AuthFlow";
+    }
+    if (!hasConsented) {
+      return "ConsentFlow";
     }
     if (!hasCompletedOnboarding) {
       return "OnboardingFlow";
@@ -131,8 +144,16 @@ export function RootNavigator({
         />
       )}
 
+      {isAuthenticated && !hasConsented && (
+        <Stack.Screen
+          name="ConsentFlow"
+          component={ConsentGate}
+          options={{ gestureEnabled: false }}
+        />
+      )}
+
       {/* Onboarding Flow */}
-      {isAuthenticated && !hasCompletedOnboarding && (
+      {isAuthenticated && hasConsented && !hasCompletedOnboarding && (
         <Stack.Screen
           name="OnboardingFlow"
           component={OnboardingStack}
@@ -144,7 +165,7 @@ export function RootNavigator({
       )}
 
       {/* Main App Flow */}
-      {isAuthenticated && hasCompletedOnboarding && (
+      {isAuthenticated && hasConsented && hasCompletedOnboarding && (
         <Stack.Screen
           name="MainFlow"
           component={MainTabNavigator}
@@ -180,7 +201,7 @@ const styles = StyleSheet.create({
  * Default export connected to AuthContext
  */
 export default function RootNavigatorContainer(): React.ReactElement {
-  const { isAuthenticated, hasCompletedOnboarding, isLoading } = useAuth();
+  const { isAuthenticated, hasConsented, hasCompletedOnboarding, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -193,6 +214,7 @@ export default function RootNavigatorContainer(): React.ReactElement {
   return (
     <RootNavigator
       isAuthenticated={isAuthenticated}
+      hasConsented={hasConsented}
       hasCompletedOnboarding={hasCompletedOnboarding}
     />
   );

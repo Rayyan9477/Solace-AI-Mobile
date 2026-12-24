@@ -27,7 +27,7 @@ function gradientStopsOf(bar: {
 
 describe("AssessmentResultsScreen (prototype v4.2)", () => {
   const onContinue = jest.fn();
-  const onViewDetails = jest.fn();
+  const onCrisisSupport = jest.fn();
   const onShare = jest.fn();
 
   const baseProps = {
@@ -45,12 +45,11 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
       { iconName: "message-circle", label: "Talk to Solace about work", duration: "Now" },
     ],
     onContinue,
-    onViewDetails,
   };
 
   beforeEach(() => {
     onContinue.mockClear();
-    onViewDetails.mockClear();
+    onCrisisSupport.mockClear();
     onShare.mockClear();
   });
 
@@ -186,10 +185,21 @@ describe("AssessmentResultsScreen (prototype v4.2)", () => {
     expect(onContinue).toHaveBeenCalledTimes(1);
   });
 
-  it("calls onViewDetails when details link is pressed", () => {
-    const { getByTestId } = render(<AssessmentResultsScreen {...baseProps} />);
-    fireEvent.press(getByTestId("view-details-button"));
-    expect(onViewDetails).toHaveBeenCalledTimes(1);
+  it("offers crisis support only where the caller asks for it", () => {
+    const { getByTestId, queryByTestId, rerender } = render(
+      <AssessmentResultsScreen {...baseProps} />,
+    );
+    expect(queryByTestId("crisis-support-button")).toBeNull();
+    rerender(<AssessmentResultsScreen {...baseProps} onCrisisSupport={onCrisisSupport} />);
+    fireEvent.press(getByTestId("crisis-support-button"));
+    expect(onCrisisSupport).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows a suggestion with nowhere to go as text, not as a button", () => {
+    const { getByTestId } = render(
+      <AssessmentResultsScreen {...baseProps} recommendations={["Sleep well"]} />,
+    );
+    expect(getByTestId("rec-sleep-well").props.accessibilityRole).toBeUndefined();
   });
 
   it("hides share button when onShare is omitted", () => {

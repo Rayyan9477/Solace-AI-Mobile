@@ -3,6 +3,7 @@ import React from "react";
 import { Platform, Share, Text } from "react-native";
 
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
+import { getBackend } from "../../../shared/services/backend";
 import { useTheme } from "../../../shared/theme/useTheme";
 import { localDateKey } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
@@ -30,7 +31,7 @@ export function useDataSettings(): {
   dialogs: React.ReactElement;
 } {
   const repositories = useRepositories();
-  const { signOut } = useAuth();
+  const { signOut, user } = useAuth();
   const { palette } = useTheme();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
   const [asking, setAsking] = React.useState(false);
@@ -50,6 +51,8 @@ export function useDataSettings(): {
     setAsking(false);
     try {
       await repositories.eraseData();
+      const backend = getBackend();
+      if (user && backend.mode === "remote") await backend.conversations.clear(user.id);
       void signOut();
     } catch (error) {
       reportWriteFailure({
@@ -76,8 +79,10 @@ export function useDataSettings(): {
         >
           <Text style={{ color: palette.warm[200] }}>
             Your moods, journal, sleep, practices, thought records and settings are
-            erased and cannot be brought back. You will be signed out. Your account
-            itself stays.
+            erased and cannot be brought back. You will be signed out.
+            {user
+              ? " Your account itself stays, and so do the conversations kept on our servers."
+              : ""}
           </Text>
         </Modal>
         {failureToast}

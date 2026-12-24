@@ -110,15 +110,6 @@ it("calls onBack when back button is pressed", () => {
   expect(mockOnBack).toHaveBeenCalledTimes(1);
 });
 
-// 10 ── social buttons ─────────────────────────────────────────────────────────
-
-it("renders google, apple, and github SocialButtons", () => {
-  const { getByTestId } = render(<SignInScreen {...defaultProps} />);
-  expect(getByTestId("social-google")).toBeTruthy();
-  expect(getByTestId("social-apple")).toBeTruthy();
-  expect(getByTestId("social-github")).toBeTruthy();
-});
-
 // 11 ── loading state ─────────────────────────────────────────────────────────
 
 it("marks sign-in button as disabled in accessibilityState when loading=true", () => {

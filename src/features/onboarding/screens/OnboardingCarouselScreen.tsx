@@ -58,7 +58,7 @@ const STEPS: StepDefinition[] = [
     titleStart: "Meet Solace, your AI ",
     titleItalic: "companion",
     titleEnd: ".",
-    body: "Always-on emotional support, grounded in CBT and mindfulness.",
+    body: "Somewhere to think out loud, day or night, with ideas from CBT and mindfulness.",
     iconName: "sparkles",
   },
   {
@@ -66,15 +66,15 @@ const STEPS: StepDefinition[] = [
     titleStart: "Quick check-ins, ",
     titleItalic: "deep insights",
     titleEnd: ".",
-    body: "A 30-second mood log unlocks weekly patterns and personalized practices.",
+    body: "Log your mood in 30 seconds. After a week or two, your own patterns start to show.",
     iconName: "heart",
   },
   {
     bracket: "JOURNAL & REFLECT",
     titleStart: "Your private journal, ",
-    titleItalic: "AI-enriched",
+    titleItalic: "kept here",
     titleEnd: ".",
-    body: "Solace notices patterns in your writing and offers gentle reframes.",
+    body: "A sentence or a page. Your entries stay on this device.",
     iconName: "book-open",
   },
   {
@@ -82,7 +82,7 @@ const STEPS: StepDefinition[] = [
     titleStart: "Breathing, sleep, ",
     titleItalic: "mindful audio",
     titleEnd: ".",
-    body: "An ever-growing library of practices for your nervous system.",
+    body: "Short practices, sounds and sleep notes, from two minutes up.",
     iconName: "moon",
   },
 ];

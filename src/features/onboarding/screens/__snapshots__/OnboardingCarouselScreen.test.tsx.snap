@@ -622,7 +622,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               ]
             }
           >
-            Always-on emotional support, grounded in CBT and mindfulness.
+            Somewhere to think out loud, day or night, with ideas from CBT and mindfulness.
           </Text>
         </View>
       </View>

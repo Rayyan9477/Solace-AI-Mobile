@@ -9,6 +9,7 @@ export interface RecordedCall {
   readonly method: string;
   readonly path: string;
   readonly token: string | null;
+  readonly headers: Readonly<Record<string, string>>;
   readonly body: Record<string, unknown> | undefined;
 }
 
@@ -29,6 +30,7 @@ export function createTestServer(routes: Record<string, Handler>): {
     const call: RecordedCall = {
       method: init.method ?? "GET",
       path: input.replace(/^https?:\/\/[^/]+/, ""),
+      headers,
       token: headers.Authorization?.replace("Bearer ", "") ?? null,
       body: init.body ? JSON.parse(init.body as string) : undefined,
     };

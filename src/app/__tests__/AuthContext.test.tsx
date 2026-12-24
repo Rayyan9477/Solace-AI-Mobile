@@ -34,8 +34,17 @@ function remote(overrides: Record<string, unknown> = {}) {
     }),
     ...overrides,
   };
-  mockGetBackend.mockReturnValue({ mode: "remote", auth });
-  return { auth, expire: () => expire() };
+  const account = {
+    changePassword: jest.fn().mockResolvedValue(true),
+    deleteAccount: jest.fn().mockResolvedValue(undefined),
+    hasRequiredConsents: jest.fn().mockResolvedValue(true),
+    recordConsents: jest.fn().mockResolvedValue(undefined),
+    register: jest.fn().mockResolvedValue(undefined),
+    updateDisplayName: jest.fn(),
+  };
+  const conversations = { clear: jest.fn().mockResolvedValue(undefined) };
+  mockGetBackend.mockReturnValue({ account, auth, conversations, mode: "remote" });
+  return { account, auth, conversations, expire: () => expire() };
 }
 
 async function mount() {
@@ -89,6 +98,7 @@ describe("remote mode", () => {
       const result = await auth.current.signIn(CREDENTIALS);
       expect(result).toEqual({
         ok: false,
+        mustConfirmEmail: false,
         message: expect.stringMatching(copy),
       });
     });
@@ -128,6 +138,114 @@ describe("remote mode", () => {
     await act(async () => void (await auth.current.signIn(CREDENTIALS)));
     expect(auth.current.hasCompletedOnboarding).toBe(true);
   });
+});
+
+it("tells an unconfirmed address apart from an account that is shut", async () => {
+  const { auth } = remote();
+  const result = await mount();
+  for (const [code, mustConfirmEmail] of [["EMAIL_NOT_VERIFIED", true], [undefined, false]] as const) {
+    auth.signIn.mockRejectedValueOnce(new ApiError("forbidden", 403, false, code));
+    await act(async () =>
+      expect(await result.current.signIn(CREDENTIALS)).toMatchObject({ mustConfirmEmail, ok: false }),
+    );
+  }
+});
+
+describe("creating an account", () => {
+  const NEW = { ...CREDENTIALS, displayName: "Tester" };
+
+  it("signs in at once where addresses need no confirming", async () => {
+    remote();
+    const result = await mount();
+    await act(async () =>
+      expect(await result.current.signUp(NEW)).toEqual({ status: "signedIn" }),
+    );
+    expect(result.current.isAuthenticated).toBe(true);
+  });
+
+  it.each([
+    ["the address must be confirmed first", new ApiError("forbidden", 403, false, "EMAIL_NOT_VERIFIED")],
+    ["it already had an account with another password", new ApiError("unauthorized", 401)],
+  ])("gives one answer, not two, when %s", async (_case, refusal) => {
+    remote({ signIn: jest.fn().mockRejectedValue(refusal) });
+    const result = await mount();
+    await act(async () =>
+      expect(await result.current.signUp(NEW)).toEqual({ status: "checkInbox" }),
+    );
+    expect(result.current.isAuthenticated).toBe(false);
+  });
+
+  it("does not send anyone to an inbox when nothing was created", async () => {
+    const { account, auth } = remote();
+    account.register.mockRejectedValue(new ApiError("server", 503));
+    const result = await mount();
+    await act(async () =>
+      expect(await result.current.signUp(NEW)).toMatchObject({ status: "failed" }),
+    );
+    expect(auth.signIn).not.toHaveBeenCalled();
+  });
+});
+
+describe("consent", () => {
+  it("is asked for once, then remembered on this device", async () => {
+    const { account } = remote({ restore: jest.fn().mockResolvedValue(USER) });
+    account.hasRequiredConsents.mockResolvedValue(false);
+    const first = await mount();
+    expect(first.current.hasConsented).toBe(false);
+    await act(async () => void (await first.current.acceptConsents({ crisisContact: true })));
+    expect(first.current.hasConsented).toBe(true);
+    expect(account.recordConsents).toHaveBeenCalledWith({ crisisContact: true });
+
+    const second = await mount();
+    expect(second.current.hasConsented).toBe(true);
+    expect(account.hasRequiredConsents).toHaveBeenCalledTimes(1);
+  });
+
+  it("is not assumed when the server cannot be asked, or did not record it", async () => {
+    const { account } = remote({ restore: jest.fn().mockResolvedValue(USER) });
+    account.hasRequiredConsents.mockRejectedValue(new ApiError("network"));
+    account.recordConsents.mockRejectedValue(new ApiError("network"));
+    const result = await mount();
+    expect(result.current.hasConsented).toBe(false);
+    await act(async () =>
+      expect(await result.current.acceptConsents({ crisisContact: false })).toMatchObject({
+        ok: false,
+      }),
+    );
+    expect(result.current.hasConsented).toBe(false);
+  });
+});
+
+describe("deleting the account", () => {
+  it("erases this device only after the server agreed", async () => {
+    const { account, conversations } = remote({ restore: jest.fn().mockResolvedValue(USER) });
+    const erase = jest.fn().mockResolvedValue(undefined);
+    account.deleteAccount.mockRejectedValueOnce(new ApiError("unauthorized", 401));
+    const result = await mount();
+    await act(async () =>
+      expect(await result.current.deleteAccount("wrong", erase)).toEqual({
+        message: "That isn't your current password. Please try again.",
+        ok: false,
+      }),
+    );
+    expect(erase).not.toHaveBeenCalled();
+    expect(result.current.isAuthenticated).toBe(true);
+
+    await act(async () => void (await result.current.deleteAccount("right", erase)));
+    expect(erase).toHaveBeenCalledTimes(1);
+    expect(conversations.clear).toHaveBeenCalledWith("user-1");
+    expect(result.current.isAuthenticated).toBe(false);
+    expect(result.current.sessionNotice).toMatch(/deleted/);
+  });
+});
+
+it("asks to sign in again when the password changed but the session ended", async () => {
+  const { account } = remote({ restore: jest.fn().mockResolvedValue(USER) });
+  account.changePassword.mockResolvedValue(false);
+  const result = await mount();
+  await act(async () => void (await result.current.changePassword("a", "b")));
+  expect(result.current.isAuthenticated).toBe(false);
+  expect(result.current.sessionNotice).toMatch(/sign in with the new one/);
 });
 
 it("never lets a misconfigured build act as the demo", async () => {

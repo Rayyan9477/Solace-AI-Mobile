@@ -2,17 +2,13 @@
  * Onboarding Stack Navigator
  * @description Navigation stack for first-time user onboarding flow.
  *
- * Sprint 7 final flow (prototype v4.2):
- *   ProfileDetails
- *     → AssessmentIntro
- *       → AssessmentQuestion (×N internal pager)
- *         → AssessmentResults
- *           → GoalsPicker
- *             → ThemePicker
- *               → NotificationPrimer
- *                 → ProfileBiometricSetup (Face ID primer)
- *                   → OnboardingCarousel (4-step)
- *                     → completeOnboarding() → MainFlow
+ *   Name (only when the account does not say)
+ *     → AssessmentIntro → AssessmentQuestion ×5 → AssessmentResults
+ *       → GoalsPicker → ThemePicker → ProfileEmergencyContact
+ *         → OnboardingCarousel → completeOnboarding() → MainFlow
+ *
+ * Every step can be skipped, and what is answered is kept on the device. The
+ * notification and Face ID steps come back when those features exist.
  *
  * Adapter components own local state per the Sprint 6 stack-adapter pattern.
  */
@@ -27,13 +23,14 @@ import { calculateSolaceScore } from "../../features/assessment/utils/scoreCalcu
 import { useAuth } from "../AuthContext";
 import type { AssessmentAnswers } from "../../features/assessment/utils/scoreCalculator";
 import { useRepositories } from "../providers/RepositoryProvider";
-import { ProfileSetupDetailsScreen } from "../../features/onboarding/screens/ProfileSetupDetailsScreen";
+import type { NavigationProp } from "@react-navigation/native";
+import { NameScreen } from "../../features/onboarding/screens/NameScreen";
+import { GOALS_KEY } from "../../shared/content/goals";
+import { PROFILE_KEYS } from "./useAccountProfile";
 import { EmergencyContactScreen } from "../../features/crisis/screens/EmergencyContactScreen";
-import { FingerprintSetupScreen } from "../../features/onboarding/screens/FingerprintSetupScreen";
 import { GoalsPickerScreen } from "../../features/onboarding/screens/GoalsPickerScreen";
 import type { GoalId } from "../../features/onboarding/screens/GoalsPickerScreen";
 import { ThemePickerScreen } from "../../features/onboarding/screens/ThemePickerScreen";
-import { NotificationPrimerScreen } from "../../features/onboarding/screens/NotificationPrimerScreen";
 import { OnboardingCarouselScreen } from "../../features/onboarding/screens/OnboardingCarouselScreen";
 import { colors } from "../../shared/theme";
 import type { ThemeId } from "../../shared/theme/presets";
@@ -42,11 +39,19 @@ import { useWriteFailureToast } from "../../shared/utils/useWriteFailureToast";
 import type {
   OnboardingScreenProps,
   OnboardingStackParamList,
+  RootStackParamList,
 } from "../../shared/types/navigation";
 
 const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 
 const TOTAL_ASSESSMENT_STEPS = 5;
+
+const openCrisisSupport = (
+  navigation: Pick<NavigationProp<OnboardingStackParamList>, "getParent">,
+): void =>
+  navigation
+    .getParent<NavigationProp<RootStackParamList>>()
+    ?.navigate("CrisisModal", { screen: "CrisisSupport" });
 
 /**
  * One assessment question, plus the mapping from its own option vocabulary
@@ -209,26 +214,69 @@ function AssessmentProvider({
   );
 }
 
-function ProfileDetailsRoute({
-  navigation,
-}: OnboardingScreenProps<"ProfileDetails">): React.ReactElement {
+/** Saves one answer, then moves on. A failure says so and offers the way on. */
+function useSaveThen(): {
+  saveThen: (setting: { key: string; value: string }, message: string, advance: () => void) => void;
+  failureToast: React.ReactElement | null;
+} {
+  const { settings } = useRepositories();
+  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const saveThen = useCallback(
+    (setting: { key: string; value: string }, message: string, advance: () => void): void => {
+      void settings
+        .set(setting)
+        .then(advance)
+        .catch((error: unknown) => {
+          // Nobody should be stuck in onboarding over a preference.
+          reportWriteFailure({
+            action: { label: "Continue", onPress: advance },
+            context: { key: setting.key },
+            error,
+            message,
+            operation: "settings.set",
+          });
+        });
+    },
+    [reportWriteFailure, settings],
+  );
+  return { failureToast, saveThen };
+}
+
+function NameRoute({ navigation }: OnboardingScreenProps<"Name">): React.ReactElement {
+  const { signUpName } = useAuth();
+  const { saveThen, failureToast } = useSaveThen();
+  const advance = (): void => navigation.navigate("AssessmentIntro");
   return (
-    <ProfileSetupDetailsScreen
-      onBack={() => navigation.goBack()}
-      onContinue={() => navigation.navigate("AssessmentIntro")}
-      onEditPhoto={() => {}}
-      onGenderPress={() => {}}
-      onLocationPress={() => {}}
-    />
+    <>
+      <NameScreen
+        initialName={signUpName ?? ""}
+        onContinue={(name) =>
+          saveThen(
+            { key: PROFILE_KEYS.name, value: name },
+            "We couldn't save your name. You can add it later in Settings.",
+            advance,
+          )
+        }
+        onSkip={advance}
+        onCrisisSupport={() => openCrisisSupport(navigation)}
+      />
+      {failureToast}
+    </>
   );
 }
 
 function AssessmentIntroRoute({
   navigation,
 }: OnboardingScreenProps<"AssessmentIntro">): React.ReactElement {
+  const { signOut } = useAuth();
   return (
     <AssessmentIntroScreen
-      onBack={() => navigation.goBack()}
+      onBack={() => {
+        // The first step for someone whose account already has a name.
+        if (navigation.canGoBack()) navigation.goBack();
+        else signOut();
+      }}
+      onSkip={() => navigation.navigate("GoalsPicker")}
       onStart={() =>
         navigation.navigate("AssessmentQuestion", {
           currentStep: 1,
@@ -339,7 +387,9 @@ function AssessmentResultsRoute({
         breakdown={result.breakdown}
         recommendations={result.recommendations}
         onContinue={() => navigation.navigate("GoalsPicker")}
-        onViewDetails={() => {}}
+        onCrisisSupport={
+          category === "critical" ? () => openCrisisSupport(navigation) : undefined
+        }
       />
       {failureToast}
     </>
@@ -350,15 +400,26 @@ function GoalsPickerRoute({
   navigation,
 }: OnboardingScreenProps<"GoalsPicker">): React.ReactElement {
   const [selected, setSelected] = useState<GoalId[]>([]);
+  const { saveThen, failureToast } = useSaveThen();
+  const advance = (): void => navigation.navigate("ThemePicker");
   return (
-    <GoalsPickerScreen
-      selectedGoals={selected}
-      onGoalsChange={setSelected}
-      onBack={() => navigation.goBack()}
-      onSkip={() => navigation.navigate("ThemePicker")}
-      onContinue={() => navigation.navigate("ThemePicker")}
-      stepLabel="Step 1 of 4"
-    />
+    <>
+      <GoalsPickerScreen
+        selectedGoals={selected}
+        onGoalsChange={setSelected}
+        onBack={() => navigation.goBack()}
+        onSkip={advance}
+        onContinue={() =>
+          saveThen(
+            { key: GOALS_KEY, value: JSON.stringify(selected) },
+            "We couldn't save your goals. You can pick them again later in Settings.",
+            advance,
+          )
+        }
+        stepLabel="Step 1 of 3"
+      />
+      {failureToast}
+    </>
   );
 }
 
@@ -366,8 +427,7 @@ function ThemePickerRoute({
   navigation,
 }: OnboardingScreenProps<"ThemePicker">): React.ReactElement {
   const { id: currentThemeId, setTheme } = useTheme();
-  const { settings } = useRepositories();
-  const { reportWriteFailure, failureToast } = useWriteFailureToast();
+  const { saveThen, failureToast } = useSaveThen();
 
   const handleChange = useCallback(
     (id: ThemeId) => {
@@ -375,32 +435,12 @@ function ThemePickerRoute({
     },
     [setTheme],
   );
-
-  // Sprint 11: persist the picked theme on continue/skip so the next launch
-  // can restore it from disk. Phase 1.6: advance only once the write lands.
-  // The toast carries a "Continue" action so a broken settings table can
-  // never trap someone inside onboarding over a cosmetic preference.
-  const persistThenAdvance = useCallback(
-    (id: ThemeId): void => {
-      const advance = (): void => {
-        navigation.navigate("NotificationPrimer");
-      };
-      void settings
-        .set({ key: "preferredTheme", value: id })
-        .then(advance)
-        .catch((error: unknown) => {
-          reportWriteFailure({
-            operation: "settings.set",
-            error,
-            message:
-              "We couldn't save your theme. It's applied for now, but the next launch won't remember it.",
-            context: { key: "preferredTheme" },
-            action: { label: "Continue", onPress: advance },
-          });
-        });
-    },
-    [navigation, reportWriteFailure, settings],
-  );
+  const persistThenAdvance = (id: ThemeId): void =>
+    saveThen(
+      { key: "preferredTheme", value: id },
+      "We couldn't save your theme. It's applied for now, but the next launch won't remember it.",
+      () => navigation.navigate("ProfileEmergencyContact"),
+    );
 
   return (
     <>
@@ -413,35 +453,18 @@ function ThemePickerRoute({
         onSystemDefault={() => {
           void setTheme("cosmic");
         }}
-        stepLabel="Step 2 of 4"
+        stepLabel="Step 2 of 3"
       />
       {failureToast}
     </>
   );
 }
 
-function NotificationPrimerRoute({
+function EmergencyContactRoute({
   navigation,
-}: OnboardingScreenProps<"NotificationPrimer">): React.ReactElement {
-  return (
-    <NotificationPrimerScreen
-      onBack={() => navigation.goBack()}
-      onAllow={() => navigation.navigate("ProfileBiometricSetup")}
-      onSkip={() => navigation.navigate("ProfileBiometricSetup")}
-    />
-  );
-}
-
-function ProfileBiometricRoute({
-  navigation,
-}: OnboardingScreenProps<"ProfileBiometricSetup">): React.ReactElement {
-  return (
-    <FingerprintSetupScreen
-      onBack={() => navigation.goBack()}
-      onContinue={() => navigation.navigate("OnboardingCarousel")}
-      onSkip={() => navigation.navigate("OnboardingCarousel")}
-    />
-  );
+}: OnboardingScreenProps<"ProfileEmergencyContact">): React.ReactElement {
+  const advance = (): void => navigation.navigate("OnboardingCarousel");
+  return <EmergencyContactScreen onSaved={advance} onSkip={advance} />;
 }
 
 function OnboardingCarouselRoute(): React.ReactElement {
@@ -456,10 +479,11 @@ function OnboardingCarouselRoute(): React.ReactElement {
 
 /** OnboardingStack Navigator Component */
 export function OnboardingStack(): React.ReactElement {
+  const { user } = useAuth();
   return (
     <AssessmentProvider>
       <Stack.Navigator
-        initialRouteName="ProfileDetails"
+        initialRouteName={user?.displayName ? "AssessmentIntro" : "Name"}
         screenOptions={{
           animation: "slide_from_right",
           contentStyle: {
@@ -469,10 +493,10 @@ export function OnboardingStack(): React.ReactElement {
           headerShown: false,
         }}
       >
-        <Stack.Screen name="ProfileDetails" component={ProfileDetailsRoute} />
+        <Stack.Screen name="Name" component={NameRoute} />
         <Stack.Screen
           name="ProfileEmergencyContact"
-          component={EmergencyContactScreen}
+          component={EmergencyContactRoute}
         />
         <Stack.Screen name="AssessmentIntro" component={AssessmentIntroRoute} />
         <Stack.Screen
@@ -486,14 +510,6 @@ export function OnboardingStack(): React.ReactElement {
         />
         <Stack.Screen name="GoalsPicker" component={GoalsPickerRoute} />
         <Stack.Screen name="ThemePicker" component={ThemePickerRoute} />
-        <Stack.Screen
-          name="NotificationPrimer"
-          component={NotificationPrimerRoute}
-        />
-        <Stack.Screen
-          name="ProfileBiometricSetup"
-          component={ProfileBiometricRoute}
-        />
         <Stack.Screen
           name="OnboardingCarousel"
           component={OnboardingCarouselRoute}

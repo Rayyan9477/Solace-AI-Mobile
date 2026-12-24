@@ -44,14 +44,19 @@
 - [ ] Notifications inbox and reminders (hidden: nothing sends any yet)
 - [ ] Voice session (hidden: a mock-up)
 - [x] Settings: name, appearance, export, delete
-- [ ] Settings: change password, biometrics (hidden)
+- [x] Settings: change password, goals, agreements
+- [ ] Biometrics (hidden)
 - [ ] Error, offline and not-found screens in use; plans screen (without paid crisis support)
 
 ## 5. Accounts
-- [ ] Sign up, verify email, forgot password, consent
-- [ ] Onboarding answers saved; no second request for email and password
+- [x] Sign up, verify email, forgot and change password, consent, delete account
+- [ ] Legal texts (`src/shared/content/legal.ts`) are drafts; approved texts before the pilot
+- [ ] Waiting on the backend: password reset, working email links, recording the AI disclosure and
+      crisis-contact choices, erasing conversations when an account is deleted
+- [x] Onboarding answers saved; no second request for email and password
 
 ## 6. Ready to connect
 - [ ] Production web build, installable, offline shell
 - [ ] End-to-end suite at three widths; accessibility pass
-- [ ] Backend slice re-verified against the then-current contract
+- [x] Accounts, chat and crisis run against the backend at `1a720d35` (2026-12-24)
+- [ ] The same again once the backend's account changes land
