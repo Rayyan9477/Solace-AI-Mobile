@@ -401,9 +401,13 @@ export function ActiveChatScreen({
 
   const excess = inputValue.trim().length - MAX_MESSAGE_LENGTH;
 
+  /** Not in danger, but carrying a lot. Then a person is offered, and nothing opens. */
+  const [soundsHeavy, setSoundsHeavy] = useState(false);
   /** Before anything else, so that help is there even when nothing is sent. */
   const lookForCrisis = (text: string): void => {
-    if (!onCrisisDetected || !detectCrisisSignals(text).matched) return;
+    const { isHeavy, matched } = detectCrisisSignals(text);
+    if (isHeavy) setSoundsHeavy(true);
+    if (!onCrisisDetected || !matched) return;
     crisisShownRef.current = true;
     noteCrisis(conversationId);
     onCrisisDetected(text);
@@ -666,6 +670,19 @@ export function ActiveChatScreen({
           />
         ) : null}
 
+        {soundsHeavy && onCrisisSupport ? (
+          <TouchableOpacity
+            testID="heavy-support-link"
+            onPress={onCrisisSupport}
+            accessibilityRole="button"
+            style={styles.supportLink}
+          >
+            <Text style={[styles.supportText, { color: palette.peach[300] }]}>
+              Would it help to talk to someone? Support is here, day and night
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+
         {excess > 0 ? (
           <Text
             testID="message-too-long"
@@ -756,6 +773,8 @@ const styles = StyleSheet.create({
   reportText: { fontFamily: "Inter_400Regular", fontSize: 12 },
   resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
   resendText: { fontFamily: "Inter_500Medium", fontSize: 13 },
+  supportLink: { justifyContent: "center", minHeight: 44, paddingHorizontal: 24, paddingVertical: 8 },
+  supportText: { fontFamily: "Inter_500Medium", fontSize: 14, lineHeight: 20, textAlign: "center" },
   tooLong: {
     fontFamily: "Inter_400Regular",
     fontSize: 13,

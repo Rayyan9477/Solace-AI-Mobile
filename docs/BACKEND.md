@@ -40,6 +40,19 @@ Orchestrator:
 |---|---|
 | `POST /api/v1/orchestrator/chat` | `crisis {level, categories, resources: [{name, contact, kind}]}` with each message; 403 `CONSENT_REQUIRED`, also then with `crisis`; 404 `THREAD_NOT_FOUND`. Conversations from before stay readable |
 
+## Crisis words
+
+The app decides on the device, with the rules of `src/solace_clinical/crisis_lexicon_v1.yaml`
+(version 1.0.0). After a change there, run `python scripts/crisis-rules.py <backend folder>`
+here: it takes over the rules, and the sentences both sides are tested with. The rules
+are still provisional until a clinician has signed them off.
+
+- "I feel like ending it all" was answered with `risk_level: NONE`, although these rules
+  find it: the orchestrator does not use them yet.
+- Missing in them, and added on our side in `src/shared/safety/moreRules.ts`: "I'm giving up
+  on life", "I have nothing to live for", "I'm done with life", "I should just die", "want 2
+  die", "I can't take this anymore", "I can't keep myself safe", "blow my brains out" and more.
+
 Suggested, and in no plan yet: a list of someone's conversations
 (`GET /api/v1/orchestrator/sessions`), without which they show only on the device
 they were held on, and erasing one of them

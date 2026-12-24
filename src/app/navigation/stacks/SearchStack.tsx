@@ -33,9 +33,10 @@ import { useStoredData } from "../useStoredData";
 const Stack = createNativeStackNavigator<SearchStackParamList>();
 
 /** Someone may be looking for help here, or for an old entry about it. */
-const looksForHelp = (query: string): boolean =>
-  /suicid|self.?harm|crisis|hotline|helpline|988/i.test(query) ||
-  detectCrisisSignals(query).matched;
+const looksForHelp = (query: string): boolean => {
+  const { isHeavy, matched } = detectCrisisSignals(query);
+  return matched || isHeavy || /suicid|self.?harm|crisis|hotline|helpline|988/i.test(query);
+};
 
 function SearchResultsRoute({ navigation }: any): React.ReactElement {
   const [query, setQuery] = React.useState("");

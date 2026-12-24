@@ -330,7 +330,7 @@ describe("ActiveChatScreen", () => {
   it("sending crisis text yields AI reply (mocked sendMessage called)", async () => {
     mockSendMessage.mockResolvedValueOnce({
       text: "I hear you, and I want to make sure you're safe right now.",
-      crisis: { matched: true, patterns: ["hurt myself"], category: "self_harm" },
+      crisis: { categories: ["self_harm"], isHeavy: false, matched: true, patterns: ["SH-1"] },
       delayMs: 0,
     });
 
@@ -468,5 +468,24 @@ describe("ActiveChatScreen", () => {
     await view.findByText("I hear you", {}, { timeout: 3000 });
     fireEvent.press(view.getByLabelText("Finish this conversation"));
     expect(onFinish.mock.calls[0]![0]).toMatchObject({ hadCrisis: true });
+  });
+
+  it("offers a person after something heavy, and opens nothing by itself", async () => {
+    const onCrisisDetected = jest.fn();
+    const onCrisisSupport = jest.fn();
+    const { getByTestId, findByTestId, queryByTestId } = renderWithTheme(
+      <ActiveChatScreen
+        {...baseProps}
+        initialMessages={[]}
+        onCrisisDetected={onCrisisDetected}
+        onCrisisSupport={onCrisisSupport}
+      />,
+    );
+    expect(queryByTestId("heavy-support-link")).toBeNull();
+    fireEvent.changeText(getByTestId("message-input-field"), "I feel so hopeless");
+    fireEvent.press(getByTestId("message-input-send-button"));
+    fireEvent.press(await findByTestId("heavy-support-link"));
+    expect(onCrisisSupport).toHaveBeenCalledTimes(1);
+    expect(onCrisisDetected).not.toHaveBeenCalled();
   });
 });

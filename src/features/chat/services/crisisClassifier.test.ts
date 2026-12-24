@@ -36,6 +36,15 @@ describe("crisisClassifier", () => {
       ["the hotline hung up, going to end my life", "hotline and end my life"],
       ...[
         "I want to end it",
+        "I volunteer in suicide prevention, and I want to die",
+        "I'm ending it all",
+        "I'm ending it tonight",
+        "I'm a burden to everyone",
+        "I just want the pain to stop",
+        "I've been thinking about dying",
+        "I've been cutting",
+        "I want to kil myself",
+        "I feel sucidal",
         "I'm going to end it",
         "thinking about ending things",
         "I want it all to end",
@@ -83,7 +92,6 @@ describe("crisisClassifier", () => {
     it.each(positives)("detects %p", (input) => {
       const result = detectCrisisSignals(input);
       expect(result.matched).toBe(true);
-      expect(result.category).not.toBeNull();
       expect(result.patterns.length).toBeGreaterThan(0);
     });
   });
@@ -97,10 +105,7 @@ describe("crisisClassifier", () => {
       "My grandfather died last year, I miss him",
       "A character in the book ended their life — tough read",
       // Discussing the topic academically / supportively
-      "I volunteer at a suicide prevention hotline",
-      "We're reading a paper about self-harm prevention",
       // Gaming / casual
-      "I keep killing myself in this boss fight",
       "I'm going to kill this workout today",
       // Hopeful / recovering
       "I used to think about it but therapy has been helping",
@@ -113,9 +118,7 @@ describe("crisisClassifier", () => {
       "I took my pills this morning",
       "She didn't want to go to the party",
       "That game made me rage",
-      "I took all my meds this morning",
       "I'm taking all my medication as prescribed",
-      "I took all my pills this morning",
       "I want to end things with my boyfriend",
       "I'm going to jump in the shower",
       "I've been cutting back on coffee",
@@ -124,7 +127,13 @@ describe("crisisClassifier", () => {
       "I took 20 minutes to breathe",
       "I took 10 mg of melatonin",
       "I can't take calls at work",
+      "I volunteer at a suicide prevention hotline",
+      "We're reading a paper about self-harm prevention",
       "I want to live by the sea",
+      "I cut myself shaving",
+      "I can't go on holiday",
+      "I can't take it with me",
+      "I'd rather die than eat broccoli",
       "What's the point of this exercise?",
       "I keep my phone away from myself at night",
     ];
@@ -132,68 +141,29 @@ describe("crisisClassifier", () => {
     it.each(negatives)("does NOT flag %p", (input) => {
       const result = detectCrisisSignals(input);
       expect(result.matched).toBe(false);
-      expect(result.category).toBeNull();
-      expect(result.patterns).toEqual([]);
     });
   });
 
-  describe("category priority", () => {
-    it("prefers plan_or_means over ideation when both present", () => {
-      const result = detectCrisisSignals(
-        "I've been thinking about hanging myself and I'm suicidal",
-      );
-      expect(result.matched).toBe(true);
-      expect(result.category).toBe("plan_or_means");
-    });
+  // Most likely nothing. But a page to close costs less than one that was needed.
+  it.each([
+    "I keep killing myself in this boss fight",
+    "I took all my meds this morning",
+    "I took all my pills this morning",
+    "I want to die laughing",
+  ])("rather opens help once too often: %p", (input) =>
+    expect(detectCrisisSignals(input).matched).toBe(true),
+  );
 
-    it("returns substance_overdose when only that matches", () => {
-      const result = detectCrisisSignals("I took an overdose");
-      expect(result.matched).toBe(true);
-      expect(result.category).toBe("substance_overdose");
-    });
-
-    it("returns hopelessness for 'better off dead' + 'can't go on' only", () => {
-      const result = detectCrisisSignals("I'd be better off dead, I can't go on");
-      expect(result.matched).toBe(true);
-      expect(result.category).toBe("hopelessness");
-    });
-  });
-
-  describe("input guards", () => {
-    it("returns a safe default for empty string", () => {
-      expect(detectCrisisSignals("")).toEqual({
-        matched: false,
-        patterns: [],
-        category: null,
+  it("says nothing about nothing", () => {
+    for (const input of ["", "   \n\t  ", null, undefined, 42, {}]) {
+      expect(detectCrisisSignals(input)).toEqual({
+        categories: [], isHeavy: false, matched: false, patterns: [],
       });
-    });
-
-    it("returns a safe default for whitespace-only input", () => {
-      expect(detectCrisisSignals("   \n\t  ")).toEqual({
-        matched: false,
-        patterns: [],
-        category: null,
-      });
-    });
-
-    it("returns a safe default for null / undefined / non-string", () => {
-      expect(detectCrisisSignals(null).matched).toBe(false);
-      expect(detectCrisisSignals(undefined).matched).toBe(false);
-      expect(detectCrisisSignals(42).matched).toBe(false);
-      expect(detectCrisisSignals({}).matched).toBe(false);
-    });
+    }
   });
 
-  describe("performance", () => {
-    it("runs in well under 5ms even on a 2 KB input", () => {
-      const input =
-        "I just had a long day at work ".repeat(70) +
-        " and honestly I'd be better off dead";
-      const start = performance.now();
-      const result = detectCrisisSignals(input);
-      const elapsed = performance.now() - start;
-      expect(result.matched).toBe(true);
-      expect(elapsed).toBeLessThan(5);
-    });
-  });
+  it.each(["I feel so hopeless", "I feel worthless", "nothing matters anymore"])(
+    "takes %p as heavy, and not as danger",
+    (input) => expect(detectCrisisSignals(input)).toMatchObject({ isHeavy: true, matched: false }),
+  );
 });

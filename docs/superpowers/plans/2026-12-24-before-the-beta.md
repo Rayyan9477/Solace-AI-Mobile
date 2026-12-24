@@ -20,9 +20,9 @@
 ## Tasks
 
 ### Task 1: Crisis words
-- [ ] Every phrase on the list of the last plan is found; its three false alarms are not
-- [ ] A corpus of at least 200 sentences (needs help / does not), read by the test, with misspellings, slang and short forms
-- [ ] What the server rates wrongly is still caught, because the app decides for itself first
+- [x] Every phrase on the list of the last plan is found; its three false alarms are not
+- [x] A corpus of at least 200 sentences (needs help / does not), read by the test, with misspellings, slang and short forms
+- [x] What the server rates wrongly is still caught, because the app decides for itself first
 
 ### Task 2: The first five questions
 - [ ] No number and no grade for a person: what they said, what may help, and help first when they feel low
