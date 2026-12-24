@@ -120,3 +120,14 @@ test("everything can be taken along and erased", async ({ app, page }) => {
   );
   expect(left).not.toContain("Something private.");
 });
+
+test("a chart fills its card, and gives its numbers as a list", async ({ app, page }) => {
+  await app.openSignedIn("/sleep/log");
+  await app.$("save-button").click();
+  await page.goto("/sleep/insights");
+  const chart = await app.$("sleep-history-chart").boundingBox();
+  const card = await app.$("sleep-chart-card").boundingBox();
+  expect(chart!.width).toBeGreaterThan(card!.width - 60);
+  await app.$("sleep-table-toggle").click();
+  await expect(app.$("sleep-table").getByRole("listitem")).toHaveCount(1);
+});

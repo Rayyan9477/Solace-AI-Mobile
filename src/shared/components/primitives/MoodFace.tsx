@@ -252,3 +252,24 @@ export const MOOD_LABELS: Readonly<Record<MoodLevel, string>> = {
   4: FACES[4].label,
   5: FACES[5].label,
 };
+
+/**
+ * Only the eyes and mouth, to go on something that has the mood's colour
+ * already. Colour alone does not do: to some eyes Neutral and Content are the
+ * same.
+ */
+export function MoodFeatures({
+  level,
+  size,
+  color,
+}: {
+  level: MoodLevel;
+  size: number;
+  color: string;
+}): React.ReactElement {
+  return (
+    <Svg width={size} height={size} viewBox="22 28 56 56" pointerEvents="none">
+      {FACES[level].renderFeatures(color)}
+    </Svg>
+  );
+}

@@ -2,7 +2,7 @@ jest.unmock("@/shared/theme/useTheme");
 jest.mock("@/shared/theme/useTheme", () => jest.requireActual("@/shared/theme/useTheme"));
 
 import React from "react";
-import { render } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 
 import { BarChart, type BarChartBar } from "./BarChart";
 import { ThemeProvider } from "@/shared/theme/useTheme";
@@ -132,6 +132,46 @@ describe("BarChart", () => {
       />,
     );
     expect(getByTestId("barchart")).toBeTruthy();
+  });
+
+  const week = ["Mon", "Tue"].map((label, index) => ({
+    label,
+    name: `${label}, Dec ${index + 1}`,
+    value: index ? 0 : 0.7,
+    valueLabel: index ? undefined : "7.0h",
+  }));
+
+  it("tells screen readers every value, and which days have none", () => {
+    const { getByTestId } = renderWithTheme(
+      <BarChart testID="barchart" bars={week} width={280} height={120} accessibilityLabel="Sleep" />,
+    );
+    expect(getByTestId("barchart").props.accessibilityLabel).toBe(
+      "Sleep: Mon, Dec 1 7.0h, Tue, Dec 2 nothing logged",
+    );
+  });
+
+  it("shows a scale, and the value of the bar that is touched, when there are many", () => {
+    const bars = Array.from({ length: 30 }, (_, index) => ({ ...week[index % 2]! }));
+    const { getByTestId, getByText, queryByText } = renderWithTheme(
+      <BarChart
+        testID="barchart"
+        bars={bars}
+        width={330}
+        height={120}
+        ticks={[{ label: "4h", value: 0.4 }]}
+        caption="Touch a bar"
+        accessibilityLabel="Sleep"
+      />,
+    );
+    expect(getByText("4h")).toBeTruthy();
+    expect(getByText("Touch a bar")).toBeTruthy();
+    // 30 px for the scale, then 10 px per bar.
+    fireEvent(getByTestId("barchart"), "responderGrant", {
+      nativeEvent: { locationX: 35, locationY: 50 },
+    });
+    expect(getByText("Mon, Dec 1: 7.0h")).toBeTruthy();
+    fireEvent(getByTestId("barchart"), "pointerLeave");
+    expect(queryByText("Mon, Dec 1: 7.0h")).toBeNull();
   });
 
   it("renders a stable snapshot", () => {

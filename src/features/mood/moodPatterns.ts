@@ -16,7 +16,8 @@ export const MIN_SLEEP_PAIRS = 5;
 /** Smallest difference on the 1–5 scale worth mentioning. */
 const MIN_DIFFERENCE = 0.5;
 const GOOD_NIGHT_HOURS = 7;
-const MAX_CHART_HOURS = 12;
+/** Narrowest stretch of hours on the chart, so that 7:00 and 7:10 look alike. */
+const MIN_CHART_SPAN = 4;
 const HOUR_MS = 3_600_000;
 
 const WEEKDAYS = [
@@ -30,6 +31,8 @@ const WEEKDAYS = [
 ];
 
 export interface SleepPair {
+  /** The morning, `YYYY-MM-DD`. */
+  readonly date: string;
   readonly hours: number;
   readonly mood: number;
 }
@@ -107,7 +110,7 @@ export function findMoodPatterns(
   const sleepPairs = nights.flatMap((night) => {
     const day = days.get(night.date);
     if (!day) return [];
-    return [{ hours: (night.wokeUp - night.bedtime) / HOUR_MS, mood: average(day.levels) }];
+    return [{ date: night.date, hours: (night.wokeUp - night.bedtime) / HOUR_MS, mood: average(day.levels) }];
   });
   const long = sleepPairs.filter((p) => p.hours >= GOOD_NIGHT_HOURS).map((p) => p.mood);
   const short = sleepPairs.filter((p) => p.hours < GOOD_NIGHT_HOURS).map((p) => p.mood);
@@ -125,15 +128,20 @@ export function nearestLevel(value: number): MoodLevel {
   return Math.min(5, Math.max(1, Math.round(value))) as MoodLevel;
 }
 
-/** Positions sleep and mood on a 0–1 chart; hours run from 0 to 12. */
-export function toScatterPoint(pair: SleepPair): {
-  x: number;
-  y: number;
-  moodLevel: 0 | 1 | 2 | 3 | 4;
+/** The hours the chart runs from and to, with whole hours to label. */
+export function hourAxis(pairs: readonly SleepPair[]): {
+  from: number;
+  to: number;
+  hours: number[];
 } {
-  return {
-    x: Math.min(1, Math.max(0, pair.hours / MAX_CHART_HOURS)),
-    y: (pair.mood - 1) / 4,
-    moodLevel: (nearestLevel(pair.mood) - 1) as 0 | 1 | 2 | 3 | 4,
-  };
+  const hours = pairs.map((pair) => pair.hours);
+  let from = Math.floor(Math.min(...hours));
+  let to = Math.ceil(Math.max(...hours));
+  while (to - from < MIN_CHART_SPAN) {
+    if (from > 0) from -= 1;
+    to += 1;
+  }
+  const step = Math.ceil((to - from) / 6);
+  const count = Math.floor((to - from) / step) + 1;
+  return { from, hours: Array.from({ length: count }, (_, index) => from + index * step), to };
 }

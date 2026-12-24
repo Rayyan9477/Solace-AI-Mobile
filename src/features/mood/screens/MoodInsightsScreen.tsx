@@ -24,13 +24,17 @@ import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
   BracketLabel,
   BreathingOrb,
+  ChartTable,
   GlassCard,
   IconTile,
   ScatterPlot,
+  type AxisTick,
+  type ChartTableRow,
   type IconTileHue,
   type ScatterPoint,
 } from "@/shared/components/primitives";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
+import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -53,6 +57,9 @@ export interface MoodInsightsScreenProps {
   pattern?: { title: string; body: string; high: string; low: string };
   /** One point per night slept and mood logged the next day. */
   scatterPoints?: ScatterPoint[];
+  hourTicks?: readonly AxisTick[];
+  /** The same days in words. */
+  scatterRows?: readonly ChartTableRow[];
   insights: InsightRow[];
   /** What is still needed before patterns can show. */
   notYet?: string;
@@ -60,6 +67,14 @@ export interface MoodInsightsScreenProps {
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
+
+const MOOD_TICKS: readonly AxisTick[] = [
+  "Struggling",
+  "Down",
+  "Neutral",
+  "Content",
+  "Overjoyed",
+].map((label, index) => ({ label, value: index / 4 }));
 
 // ---------------------------------------------------------------------------
 // Private subcomponents
@@ -205,6 +220,8 @@ export function MoodInsightsScreen({
   pageSubtitle,
   pattern,
   scatterPoints,
+  hourTicks,
+  scatterRows,
   insights,
   notYet,
   onBack,
@@ -213,12 +230,14 @@ export function MoodInsightsScreen({
 }: MoodInsightsScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const reducedMotion = useReducedMotion();
+  const twoColumns = useHasTwoColumns() && insights.length > 0;
 
   return (
     <ScreenContainer
       testID={testID}
       backgroundColor={palette.midnight[950]}
       style={style}
+      wide={insights.length > 0}
     >
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* miniHeader */}
@@ -270,6 +289,8 @@ export function MoodInsightsScreen({
           {pageSubtitle}
         </Text>
 
+        <View style={twoColumns && styles.columns}>
+        <View style={twoColumns && styles.mainColumn}>
         {pattern ? <PatternHero {...pattern} reducedMotion={reducedMotion} /> : null}
 
         {notYet ? (
@@ -299,30 +320,28 @@ export function MoodInsightsScreen({
             </Text>
             <BracketLabel variant="muted">{`${scatterPoints.length} days`}</BracketLabel>
           </View>
-          <Text
-            style={[
-              styles.scatterCaption,
-              { color: palette.warm[500], fontFamily: typography.fontFamily.sans },
-            ]}
-          >
-            Each dot is one day
-          </Text>
           <ScatterPlot
             testID="mood-sleep-scatter"
             points={scatterPoints}
-            width={280}
-            height={140}
-            xAxisLabel="Sleep hours"
-            yAxisLabel="Mood"
-            accessibilityLabel="Scatter plot of hours slept against mood the next day"
+            height={220}
+            xTicks={hourTicks}
+            yTicks={MOOD_TICKS}
+            xAxisLabel="Hours slept the night before"
+            caption="Each dot is one day"
+            accessibilityLabel={`Scatter plot of hours slept against mood the next day, ${scatterPoints.length} days`}
           />
+          {scatterRows ? (
+            <ChartTable testID="scatter-table" label="Sleep and mood, day by day" rows={scatterRows} />
+          ) : null}
         </GlassCard>
         ) : null}
 
-        <View testID="insights-list" style={styles.insightsList}>
+        </View>
+        <View testID="insights-list" style={[styles.insightsList, twoColumns && styles.sideColumn]}>
           {insights.map((row) => (
             <InsightCard key={row.id} row={row} />
           ))}
+        </View>
         </View>
       </ScrollView>
     </ScreenContainer>
@@ -334,6 +353,7 @@ export function MoodInsightsScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
+  columns: { alignItems: "flex-start", flexDirection: "row", gap: 24 },
   iconButton: {
     alignItems: "center",
     borderRadius: 22,
@@ -349,6 +369,7 @@ const styles = StyleSheet.create({
   insightTextCol: { flex: 1 },
   insightTitle: { fontSize: 13, lineHeight: 18 },
   insightsList: { gap: 10 },
+  mainColumn: { flex: 3 },
   miniHeader: {
     alignItems: "center",
     flexDirection: "row",
@@ -391,16 +412,16 @@ const styles = StyleSheet.create({
   patternOrbWrapper: { opacity: 0.6, position: "absolute", right: -40, top: -40 },
   patternText: { fontSize: 11, lineHeight: 18, marginTop: 10 },
   patternTitle: { fontSize: 20, fontStyle: "italic", lineHeight: 26 },
-  scatterCaption: { fontSize: 11, marginBottom: 12 },
   scatterCard: { marginBottom: 16, padding: 20 },
   scatterHeader: {
     alignItems: "baseline",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 4,
+    marginBottom: 12,
   },
   scatterTitle: { fontSize: 14 },
   scroll: { paddingBottom: 32, paddingHorizontal: 24, paddingTop: 12 },
+  sideColumn: { flex: 2 },
 });
 
 export default MoodInsightsScreen;

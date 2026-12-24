@@ -99,7 +99,7 @@
 - [x] Runs in CI against the production build in under 5 minutes; commit
 
 ### Task 8: Charts that use a wide screen
-- [ ] Mood and sleep insights and the calendar fill the width at 1440 with readable axes and a text alternative; commit
+- [x] Mood and sleep insights and the calendar fill the width at 1440 with readable axes and a text alternative; commit
 
 ### Task 9: Final check
 - [ ] Accounts, chat and crisis against the real backend again

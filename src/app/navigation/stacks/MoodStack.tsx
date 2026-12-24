@@ -35,12 +35,13 @@ import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkel
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import {
   findMoodPatterns,
+  hourAxis,
   MIN_SLEEP_PAIRS,
   nearestLevel,
-  toScatterPoint,
   type MoodPatterns,
+  type SleepPair,
 } from "../../../features/mood/moodPatterns";
-import { useRepositories } from "../../providers/RepositoryProvider";
+import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
 import { useStoredData } from "../useStoredData";
 import type {
   MoodCalendarCell,
@@ -143,14 +144,18 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 function MoodDashboardRoute({ navigation }: any): React.ReactElement {
-  const recent = useStoredData(({ mood }) => mood.list({ limit: 30 }));
+  const stored = useStoredData(async (repositories) => ({
+    patterns: await loadPatterns(repositories),
+    recent: await repositories.mood.list({ limit: 100 }),
+  }));
 
-  if (!recent) {
+  if (!stored) {
     return (
       <ScreenSkeleton testID="mood-dashboard-skeleton" />
     );
   }
 
+  const { patterns, recent } = stored;
   // Truthfulness contract (Phase 1): with no entries there is nothing to
   // average and no trend to draw. Passing `undefined` lets the screen render
   // its empty state; previously this sent seven flat bars and "Avg 0/5",
@@ -167,6 +172,8 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
       currentMoodLabel={latestLabel}
       weeklyData={weekly}
       averageScore={averageScore}
+      insights={describePatterns(patterns).insights.slice(0, 3)}
+      onSeeInsights={() => navigation.navigate("MoodInsights")}
       onCalendarPress={() => navigation.navigate("MoodCalendar")}
       onLogMood={() => navigation.navigate("MoodSelector", {})}
     />
@@ -227,14 +234,19 @@ function MoodCalendarRoute({ navigation }: any): React.ReactElement {
 // Mood insights — patterns in the last 90 days of moods and nights.
 // ---------------------------------------------------------------------------
 
+async function loadPatterns({
+  mood,
+  sleep,
+}: Pick<Repositories, "mood" | "sleep">): Promise<MoodPatterns> {
+  const [moods, nights] = await Promise.all([
+    mood.list({ limit: 365 }),
+    sleep.list({ limit: 90 }),
+  ]);
+  return findMoodPatterns(moods, nights);
+}
+
 function MoodInsightsRoute({ navigation }: any): React.ReactElement {
-  const patterns = useStoredData(async ({ mood, sleep }) => {
-    const [moods, nights] = await Promise.all([
-      mood.list({ limit: 365 }),
-      sleep.list({ limit: 90 }),
-    ]);
-    return findMoodPatterns(moods, nights);
-  });
+  const patterns = useStoredData(loadPatterns);
 
   if (!patterns) {
     return (
@@ -289,7 +301,9 @@ function buildWeeklyMoodEntries(
         : "peach";
     return {
       day: WEEKDAY_LETTERS[bucket.date.getDay()] ?? "",
+      name: bucket.date.toLocaleDateString([], { weekday: "long" }),
       value,
+      valueLabel: bucket.count > 0 ? String(Math.round(avg * 10) / 10) : undefined,
       hue,
       today: idx === buckets.length - 1,
     };
@@ -381,13 +395,45 @@ function describePatterns(
           low: sleepDifference.short.toFixed(1),
         }
       : undefined,
-    scatterPoints:
-      sleepPairs.length >= MIN_SLEEP_PAIRS ? sleepPairs.map(toScatterPoint) : undefined,
+    ...(sleepPairs.length >= MIN_SLEEP_PAIRS ? sleepChart(sleepPairs) : {}),
     insights,
     notYet:
       insights.length === 0 && !sleepDifference
         ? "No clear patterns yet. Log your mood, what influenced it and how you slept for a week or two, and anything that stands out will appear here."
         : undefined,
+  };
+}
+
+/** Sleep against mood as dots, and the same days in words. */
+function sleepChart(
+  pairs: readonly SleepPair[],
+): Pick<
+  React.ComponentProps<typeof MoodInsightsScreen>,
+  "hourTicks" | "scatterPoints" | "scatterRows"
+> {
+  const { from, to, hours } = hourAxis(pairs);
+  const position = (value: number): number => (value - from) / (to - from);
+  const days = pairs.map((pair) => {
+    const minutes = Math.round(pair.hours * 60);
+    const level = nearestLevel(pair.mood);
+    return {
+      label: new Date(`${pair.date}T12:00`).toLocaleDateString([], {
+        day: "numeric",
+        month: "short",
+        weekday: "short",
+      }),
+      point: {
+        moodLevel: (level - 1) as 0 | 1 | 2 | 3 | 4,
+        x: position(pair.hours),
+        y: (pair.mood - 1) / 4,
+      },
+      value: `${Math.floor(minutes / 60)}h ${minutes % 60}m, ${MOOD_LABELS[level]}`,
+    };
+  });
+  return {
+    hourTicks: hours.map((hour) => ({ label: `${hour}h`, value: position(hour) })),
+    scatterPoints: days.map(({ label, point, value }) => ({ ...point, name: `${label}: ${value}` })),
+    scatterRows: days.map(({ label, value }) => ({ label, value })),
   };
 }
 

@@ -22,12 +22,17 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
   BracketLabel,
+  ChartTable,
   GlassCard,
   HeatmapGrid,
   type HeatmapCell,
   HeroCard,
   IconTile,
+  MoodFeatures,
+  type MoodLevel,
 } from "@/shared/components/primitives";
+import { useMeasuredWidth } from "@/shared/components/primitives/useChart";
+import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
 
@@ -74,6 +79,11 @@ const MONTH_NAMES = [
   "July", "August", "September", "October", "November", "December",
 ] as const;
 
+const SMALLEST_CELL = 36;
+const LARGEST_CELL = 84;
+/** Around and between seven squares: the card's edge, then two on either side. */
+const GRID_MARGINS = 20 + 28;
+
 const WEEKDAY_LABELS = ["M", "T", "W", "T", "F", "S", "S"] as const;
 
 interface LegendItem {
@@ -88,7 +98,7 @@ const LEGEND_ITEMS: readonly LegendItem[] = [
   { level: 1, label: "Down", hue: "lavender", shade: 300 },
   { level: 2, label: "Neutral", hue: "warm", shade: 200 },
   { level: 3, label: "Content", hue: "sage", shade: 300 },
-  { level: 4, label: "Great", hue: "peach", shade: 300 },
+  { level: 4, label: "Overjoyed", hue: "peach", shade: 300 },
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -228,7 +238,13 @@ function Legend(): React.ReactElement {
             <View
               style={[styles.legendSwatch, { backgroundColor: legendColor(palette, item) }]}
               pointerEvents="none"
-            />
+            >
+              <MoodFeatures
+                level={(item.level + 1) as MoodLevel}
+                size={18}
+                color={palette.midnight[950]}
+              />
+            </View>
             <Text
               style={[
                 styles.legendLabel,
@@ -269,6 +285,29 @@ export function MoodCalendarScreen({
     [year, month, entries],
   );
 
+  const twoColumns = useHasTwoColumns();
+  const { width: gridWidth, onLayout } = useMeasuredWidth(
+    7 * SMALLEST_CELL + GRID_MARGINS,
+  );
+  const cellSize = Math.min(
+    LARGEST_CELL,
+    Math.max(SMALLEST_CELL, Math.floor((gridWidth - GRID_MARGINS) / 7)),
+  );
+  const logged = entries.flatMap(({ day, level }) =>
+    level === null
+      ? []
+      : [
+          {
+            label: new Date(year, month, day).toLocaleDateString([], {
+              day: "numeric",
+              month: "long",
+              weekday: "long",
+            }),
+            value: LEGEND_ITEMS[level]?.label ?? "",
+          },
+        ],
+  );
+
   const monthLabel = `${MONTH_NAMES[month]} ${year}`;
 
   return (
@@ -276,6 +315,7 @@ export function MoodCalendarScreen({
       testID={testID}
       backgroundColor={palette.midnight[950]}
       style={style}
+      wide
     >
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <MiniHeader monthLabel={monthLabel} onBack={onBack} onChangeView={onChangeView} />
@@ -326,6 +366,8 @@ export function MoodCalendarScreen({
           </TouchableOpacity>
         </View>
 
+        <View style={twoColumns && styles.columns}>
+        <View onLayout={onLayout} style={twoColumns && styles.gridColumn}>
         {/* Month grid */}
         <HeroCard radius={24} style={styles.gridCard}>
           <GlassCard variant="strong" radius={23} style={styles.gridInner}>
@@ -335,6 +377,7 @@ export function MoodCalendarScreen({
                   key={`weekday-${idx}`}
                   style={[
                     styles.weekdayText,
+                    { width: cellSize + 4 },
                     { color: palette.warm[500], fontFamily: typography.fontFamily.monoMedium },
                   ]}
                 >
@@ -347,12 +390,18 @@ export function MoodCalendarScreen({
               testID="month-heatmap"
               cells={cells}
               weeks={weeks}
-              cellSize={36}
+              cellSize={cellSize}
+              showDays
               accessibilityLabel={`${monthLabel} mood heatmap`}
             />
           </GlassCard>
         </HeroCard>
+        {logged.length > 0 ? (
+          <ChartTable testID="month-table" label={`${monthLabel}, day by day`} rows={logged} />
+        ) : null}
+        </View>
 
+        <View style={twoColumns && styles.sideColumn}>
         <Legend />
 
         {/* Summary callout */}
@@ -382,6 +431,8 @@ export function MoodCalendarScreen({
           </View>
         </GlassCard>
         ) : null}
+        </View>
+        </View>
       </ScrollView>
     </ScreenContainer>
   );
@@ -392,7 +443,9 @@ export function MoodCalendarScreen({
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
+  columns: { alignItems: "flex-start", flexDirection: "row", gap: 24 },
   gridCard: { marginBottom: 16 },
+  gridColumn: { flex: 5 },
   gridInner: { alignItems: "center", paddingHorizontal: 8, paddingVertical: 16 },
   highlightSubtitle: { fontSize: 11, lineHeight: 16, marginTop: 2 },
   highlightTitle: { fontSize: 13, lineHeight: 18 },
@@ -414,7 +467,13 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 8,
   },
-  legendSwatch: { borderRadius: 6, height: 22, width: 22 },
+  legendSwatch: {
+    alignItems: "center",
+    borderRadius: 6,
+    height: 26,
+    justifyContent: "center",
+    width: 26,
+  },
   miniHeader: {
     alignItems: "center",
     flexDirection: "row",
@@ -432,18 +491,18 @@ const styles = StyleSheet.create({
     width: 44,
   },
   scroll: { paddingBottom: 32, paddingHorizontal: 24, paddingTop: 12 },
+  sideColumn: { flex: 3 },
   summaryCard: { marginBottom: 16, padding: 14 },
   summaryRow: { alignItems: "center", flexDirection: "row", gap: 12 },
   summarySubtitle: { fontSize: 13, lineHeight: 18, marginBottom: 20, marginTop: 4 },
   summaryTextCol: { flex: 1 },
   summaryTitle: { fontSize: 30, lineHeight: 34 },
-  weekdayRow: { flexDirection: "row", marginBottom: 8, width: 280 },
+  weekdayRow: { flexDirection: "row", marginBottom: 8 },
   weekdayText: {
     fontSize: 11,
     letterSpacing: 1.5,
     textAlign: "center",
     textTransform: "uppercase",
-    width: 40,
   },
 });
 

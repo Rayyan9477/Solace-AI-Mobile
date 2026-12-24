@@ -20,6 +20,7 @@
 import React from "react";
 import {
   View,
+  Text,
   TouchableOpacity,
   StyleSheet,
   type StyleProp,
@@ -27,6 +28,8 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
+
+import { MoodFeatures, type MoodLevel } from "./MoodFace";
 
 export interface HeatmapCell {
   date: string; // ISO YYYY-MM-DD
@@ -39,11 +42,16 @@ export interface HeatmapGridProps {
   cells: (HeatmapCell | null)[];
   weeks?: number; // default 5 — rows
   cellSize?: number; // default 36
+  /** Puts the day and a face into each square, and the mood's name if it fits. */
+  showDays?: boolean;
   accessibilityLabel: string;
   onCellPress?: (cell: HeatmapCell) => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
+
+/** From here on a square has room for "Struggling". */
+const SIZE_WITH_MOOD = 72;
 
 const MOOD_LABELS = ["Struggling", "Down", "Neutral", "Content", "Overjoyed"];
 
@@ -51,6 +59,7 @@ export function HeatmapGrid({
   cells,
   weeks = 5,
   cellSize = 36,
+  showDays = false,
   accessibilityLabel,
   onCellPress,
   style,
@@ -89,7 +98,8 @@ export function HeatmapGrid({
                 ? moodColors[cell.moodLevel]
                 : palette.midnight[700];
 
-            const opacity = cell.moodLevel !== null ? 1 : 0.4;
+            const opacity = cell.moodLevel !== null || showDays ? 1 : 0.4;
+            const ink = cell.moodLevel !== null ? palette.midnight[950] : palette.warm[400];
 
             const cellLabel = buildCellLabel(cell);
 
@@ -111,7 +121,27 @@ export function HeatmapGrid({
                     opacity: 1,
                   },
                 ]}
-              />
+              >
+                {showDays ? (
+                  <View style={styles.inside}>
+                    <Text style={[styles.day, { color: ink }]}>{Number(cell.date.slice(-2))}</Text>
+                    {cell.moodLevel !== null ? (
+                      <View style={styles.face}>
+                        <MoodFeatures
+                          level={(cell.moodLevel + 1) as MoodLevel}
+                          size={Math.round(cellSize * 0.44)}
+                          color={ink}
+                        />
+                      </View>
+                    ) : null}
+                    {cell.moodLevel !== null && cellSize >= SIZE_WITH_MOOD ? (
+                      <Text numberOfLines={1} style={[styles.mood, { color: ink }]}>
+                        {MOOD_LABELS[cell.moodLevel]}
+                      </Text>
+                    ) : null}
+                  </View>
+                ) : null}
+              </View>
             );
 
             if (onCellPress) {
@@ -182,9 +212,13 @@ const styles = StyleSheet.create({
   cell: {
     overflow: "hidden",
   },
+  day: { fontFamily: "Inter_600SemiBold", fontSize: 11, lineHeight: 13 },
+  face: { alignItems: "center", flex: 1, justifyContent: "center" },
   grid: {
     alignItems: "flex-start",
   },
+  inside: { flex: 1, justifyContent: "space-between", paddingHorizontal: 5, paddingVertical: 3 },
+  mood: { fontFamily: "Inter_500Medium", fontSize: 11, lineHeight: 14 },
   row: {
     flexDirection: "row",
     marginBottom: 4,

@@ -2,270 +2,297 @@
 
 exports[`ScatterPlot renders a stable snapshot 1`] = `
 <View
-  accessibilityLabel="Snapshot scatter"
-  accessibilityRole="image"
+  onLayout={[Function]}
   style={
     [
       {
-        "height": 216,
         "width": 300,
       },
       undefined,
     ]
   }
 >
-  <RNSVGSvgView
-    bbHeight={200}
-    bbWidth={300}
-    focusable={false}
-    height={200}
-    style={
-      [
-        {
-          "backgroundColor": "transparent",
-          "borderWidth": 0,
-        },
-        {
-          "flex": 0,
-          "height": 200,
-          "width": 300,
-        },
-      ]
-    }
-    width={300}
-  >
-    <RNSVGGroup
-      fill={
-        {
-          "payload": 4278190080,
-          "type": 0,
-        }
-      }
-    >
-      <RNSVGLine
-        fill={
-          {
-            "payload": 4278190080,
-            "type": 0,
-          }
-        }
-        opacity={0.3}
-        propList={
-          [
-            "stroke",
-            "strokeWidth",
-          ]
-        }
-        stroke={
-          {
-            "payload": 4287337896,
-            "type": 0,
-          }
-        }
-        strokeWidth={1}
-        x1={24}
-        x2={24}
-        y1={8}
-        y2={176}
-      />
-      <RNSVGLine
-        fill={
-          {
-            "payload": 4278190080,
-            "type": 0,
-          }
-        }
-        opacity={0.3}
-        propList={
-          [
-            "stroke",
-            "strokeWidth",
-          ]
-        }
-        stroke={
-          {
-            "payload": 4287337896,
-            "type": 0,
-          }
-        }
-        strokeWidth={1}
-        x1={24}
-        x2={292}
-        y1={176}
-        y2={176}
-      />
-      <RNSVGLine
-        fill={
-          {
-            "payload": 4278190080,
-            "type": 0,
-          }
-        }
-        opacity={0.6}
-        propList={
-          [
-            "stroke",
-            "strokeWidth",
-            "strokeDasharray",
-          ]
-        }
-        stroke={
-          {
-            "payload": 4287337896,
-            "type": 0,
-          }
-        }
-        strokeDasharray={
-          [
-            "4",
-            "4",
-          ]
-        }
-        strokeWidth={1.5}
-        x1={24}
-        x2={292}
-        y1={142.4}
-        y2={41.599999999999994}
-      />
-      <RNSVGCircle
-        cx={50.8}
-        cy={142.4}
-        fill={
-          {
-            "payload": 4287331528,
-            "type": 0,
-          }
-        }
-        opacity={0.9}
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={5}
-      />
-      <RNSVGCircle
-        cx={104.39999999999999}
-        cy={92}
-        fill={
-          {
-            "payload": 4289239776,
-            "type": 0,
-          }
-        }
-        opacity={0.9}
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={5}
-      />
-      <RNSVGCircle
-        cx={158}
-        cy={108.8}
-        fill={
-          {
-            "payload": 4291280553,
-            "type": 0,
-          }
-        }
-        opacity={0.9}
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={5}
-      />
-      <RNSVGCircle
-        cx={211.6}
-        cy={41.599999999999994}
-        fill={
-          {
-            "payload": 4288398512,
-            "type": 0,
-          }
-        }
-        opacity={0.9}
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={5}
-      />
-      <RNSVGCircle
-        cx={265.20000000000005}
-        cy={24.799999999999997}
-        fill={
-          {
-            "payload": 4294223742,
-            "type": 0,
-          }
-        }
-        opacity={0.9}
-        propList={
-          [
-            "fill",
-          ]
-        }
-        r={5}
-      />
-    </RNSVGGroup>
-  </RNSVGSvgView>
   <View
-    pointerEvents="none"
+    accessibilityLabel="Snapshot scatter"
+    accessibilityRole="image"
     style={
       {
-        "bottom": 0,
-        "left": 0,
-        "position": "absolute",
-        "right": 0,
-        "top": 0,
+        "height": 200,
+        "width": 300,
       }
     }
   >
-    <Text
-      numberOfLines={1}
+    <View
+      pointerEvents="none"
       style={
-        [
-          {
-            "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
-            "left": 0,
-            "position": "absolute",
-            "textAlign": "left",
-            "top": 0,
-          },
-          {
-            "color": "#8B95A8",
-          },
-        ]
+        {
+          "bottom": 0,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
       }
     >
-      Mood
-    </Text>
-    <Text
-      numberOfLines={1}
-      style={
-        [
-          {
-            "bottom": 0,
-            "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
-            "position": "absolute",
-            "right": 8,
-            "textAlign": "right",
-          },
-          {
-            "color": "#8B95A8",
-          },
-        ]
-      }
-    >
-      Sleep
-    </Text>
+      <RNSVGSvgView
+        bbHeight={200}
+        bbWidth={300}
+        focusable={false}
+        height={200}
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 200,
+              "width": 300,
+            },
+          ]
+        }
+        width={300}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGLine
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            stroke={
+              {
+                "payload": 4286352038,
+                "type": 0,
+              }
+            }
+            strokeWidth={1}
+            x1={8}
+            x2={300}
+            y1={176}
+            y2={176}
+          />
+          <RNSVGLine
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "stroke",
+                "strokeWidth",
+                "strokeDasharray",
+              ]
+            }
+            stroke={
+              {
+                "payload": 4291280553,
+                "type": 0,
+              }
+            }
+            strokeDasharray={
+              [
+                "6",
+                "4",
+              ]
+            }
+            strokeWidth={1.5}
+            x1={20}
+            x2={288}
+            y1={137.6}
+            y2={58.39999999999999}
+          />
+          <RNSVGCircle
+            cx={46.8}
+            cy={137.6}
+            fill={
+              {
+                "payload": 4287331528,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={5}
+            stroke={
+              {
+                "payload": 4279112752,
+                "type": 0,
+              }
+            }
+            strokeWidth={2}
+          />
+          <RNSVGCircle
+            cx={100.39999999999999}
+            cy={98}
+            fill={
+              {
+                "payload": 4289239776,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={5}
+            stroke={
+              {
+                "payload": 4279112752,
+                "type": 0,
+              }
+            }
+            strokeWidth={2}
+          />
+          <RNSVGCircle
+            cx={154}
+            cy={111.19999999999999}
+            fill={
+              {
+                "payload": 4291280553,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={5}
+            stroke={
+              {
+                "payload": 4279112752,
+                "type": 0,
+              }
+            }
+            strokeWidth={2}
+          />
+          <RNSVGCircle
+            cx={207.6}
+            cy={58.39999999999999}
+            fill={
+              {
+                "payload": 4288398512,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={5}
+            stroke={
+              {
+                "payload": 4279112752,
+                "type": 0,
+              }
+            }
+            strokeWidth={2}
+          />
+          <RNSVGCircle
+            cx={261.20000000000005}
+            cy={45.2}
+            fill={
+              {
+                "payload": 4294223742,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+                "stroke",
+                "strokeWidth",
+              ]
+            }
+            r={5}
+            stroke={
+              {
+                "payload": 4279112752,
+                "type": 0,
+              }
+            }
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+      <Text
+        style={
+          [
+            [
+              {
+                "fontFamily": "Inter_500Medium",
+                "fontSize": 11,
+                "lineHeight": 15,
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ],
+            {
+              "left": 0,
+              "position": "absolute",
+              "top": 0,
+            },
+          ]
+        }
+      >
+        Mood
+      </Text>
+      <Text
+        style={
+          [
+            [
+              {
+                "fontFamily": "Inter_500Medium",
+                "fontSize": 11,
+                "lineHeight": 15,
+              },
+              {
+                "color": "#8B95A8",
+              },
+            ],
+            {
+              "bottom": 0,
+              "position": "absolute",
+              "right": 0,
+            },
+          ]
+        }
+      >
+        Sleep
+      </Text>
+    </View>
   </View>
 </View>
 `;

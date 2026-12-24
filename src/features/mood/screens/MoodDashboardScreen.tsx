@@ -46,6 +46,10 @@ export interface WeeklyMoodEntry {
   value: number;
   hue: MoodDayHue;
   today?: boolean;
+  /** In full, e.g. "Tuesday". */
+  name?: string;
+  /** The average, e.g. "3.5"; left out when nothing was logged. */
+  valueLabel?: string;
 }
 
 export interface MoodInsight {
@@ -66,6 +70,8 @@ export interface MoodDashboardScreenProps {
   averageScore?: string;
   insights?: MoodInsight[];
   onCalendarPress: () => void;
+  /** Everything that was found, beyond the few shown here. */
+  onSeeInsights?: () => void;
   onLogMood: () => void;
   testID?: string;
   style?: StyleProp<ViewStyle>;
@@ -164,6 +170,7 @@ export function MoodDashboardScreen({
   averageScore,
   insights,
   onCalendarPress,
+  onSeeInsights,
   onLogMood,
   testID = "mood-dashboard-screen",
   style,
@@ -182,6 +189,8 @@ export function MoodDashboardScreen({
     label: entry.day,
     value: entry.value,
     highlighted: entry.today === true,
+    name: entry.name,
+    valueLabel: entry.valueLabel,
   }));
   const hasChartData = bars.length > 0;
   const insightList = insights ?? [];
@@ -352,10 +361,9 @@ export function MoodDashboardScreen({
             <BarChart
               testID="weekly-bar-chart"
               bars={bars}
-              width={300}
               height={140}
               variant="sage"
-              accessibilityLabel="7-day mood trend"
+              accessibilityLabel="7-day mood trend, from 1 to 5"
             />
           ) : (
             <View testID="weekly-chart-empty" style={styles.chartEmpty}>
@@ -373,10 +381,7 @@ export function MoodDashboardScreen({
 
         </View>
 
-        {/* Insights — rendered ONLY when real insights are supplied. The
-            `[ AI-ANALYZED ]` kicker is a claim about the user's data; showing
-            it above hardcoded copy (as this screen previously did) presents
-            fabricated analysis as clinical insight. */}
+        {/* Only what was found in the person's own entries. */}
         {hasInsights ? (
           <View testID="insights-section">
             <View style={styles.insightsHeader}>
@@ -389,12 +394,31 @@ export function MoodDashboardScreen({
               >
                 Insights
               </Text>
-              <BracketLabel variant="muted">AI-analyzed</BracketLabel>
+              {onSeeInsights ? (
+                <TouchableOpacity
+                  testID="see-insights-link"
+                  onPress={onSeeInsights}
+                  accessibilityRole="link"
+                  accessibilityLabel="See all insights"
+                  style={styles.seeAll}
+                >
+                  <Text
+                    style={{
+                      color: palette.aurora[300],
+                      fontFamily: typography.fontFamily.sansMedium,
+                    }}
+                  >
+                    See all
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
 
-            <View testID="insights-list" style={styles.insightsList}>
+            <View testID="insights-list" style={[styles.insightsList, twoColumns && styles.columns]}>
               {insightList.map((insight) => (
-                <InsightCard key={insight.id} insight={insight} />
+                <View key={insight.id} style={twoColumns && styles.column}>
+                  <InsightCard insight={insight} />
+                </View>
               ))}
             </View>
           </View>
@@ -492,6 +516,7 @@ const styles = StyleSheet.create({
   insightsList: { gap: 10 },
   insightsTitle: { fontSize: 18, lineHeight: 22 },
   scroll: { paddingBottom: 140, paddingHorizontal: 24, paddingTop: 12 },
+  seeAll: { justifyContent: "center", minHeight: 44 },
   trendCard: { marginTop: 16, padding: 20 },
   trendHeaderRow: {
     alignItems: "center",

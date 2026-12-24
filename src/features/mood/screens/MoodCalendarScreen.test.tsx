@@ -55,7 +55,9 @@ jest.mock("@/shared/components/primitives", () => {
 
   return {
     BracketLabel: BracketLabelMock,
+    ChartTable: Mock("ChartTable"),
     GlassCard: Mock("GlassCard"),
+    MoodFeatures: Mock("MoodFeatures"),
     HeatmapGrid: HeatmapGridMock,
     HeroCard: Mock("HeroCard"),
     IconTile: Mock("IconTile"),

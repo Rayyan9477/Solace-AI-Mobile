@@ -2,7 +2,7 @@ jest.unmock("@/shared/theme/useTheme");
 jest.mock("@/shared/theme/useTheme", () => jest.requireActual("@/shared/theme/useTheme"));
 
 import React from "react";
-import { render } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 
 import { ScatterPlot, type ScatterPoint } from "./ScatterPlot";
 import { ThemeProvider } from "@/shared/theme/useTheme";
@@ -131,6 +131,27 @@ describe("ScatterPlot", () => {
       />,
     );
     expect(getByTestId("scatter")).toBeTruthy();
+  });
+
+  it("names the dot closest to the finger", () => {
+    const { getByTestId, getByText } = renderWithTheme(
+      <ScatterPlot
+        testID="scatter"
+        points={[
+          { moodLevel: 0, name: "Monday", x: 0, y: 0 },
+          { moodLevel: 4, name: "Tuesday", x: 1, y: 1 },
+        ]}
+        width={300}
+        height={200}
+        accessibilityLabel="Scatter"
+      />,
+    );
+    const touch = (locationX: number, locationY: number) =>
+      fireEvent(getByTestId("scatter"), "responderMove", { nativeEvent: { locationX, locationY } });
+    touch(250, 30);
+    expect(getByText("Tuesday")).toBeTruthy();
+    touch(40, 150);
+    expect(getByText("Monday")).toBeTruthy();
   });
 
   it("renders a stable snapshot", () => {

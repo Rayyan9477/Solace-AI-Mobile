@@ -494,10 +494,7 @@ const styles = StyleSheet.create({
   historyAvg: {
     fontSize: 11,
   },
-  historyBarsWrap: {
-    alignItems: "center",
-    marginTop: 12,
-  },
+  historyBarsWrap: { marginTop: 12 },
   historyCard: {
     marginTop: 16,
     padding: 20,

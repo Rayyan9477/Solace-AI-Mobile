@@ -1,190 +1,206 @@
 /**
- * ScatterPlot — mood × sleep scatter with dashed trend line (prototype v4.2).
+ * ScatterPlot — how one thing goes with another, one dot per day.
  *
- * Used on screen 23 Mood insights. Each point is color-coded by mood level
- * (0 = Struggling … 4 = Overjoyed) using the cosmic palette. Includes optional
- * dashed trend line and decorative axis lines.
- *
- * No animation — purely declarative SVG.
- *
- * @example
- *   <ScatterPlot
- *     points={[
- *       { x: 0.3, y: 0.6, moodLevel: 3 },
- *       { x: 0.7, y: 0.8, moodLevel: 4 },
- *     ]}
- *     width={300}
- *     height={200}
- *     xAxisLabel="Sleep hours"
- *     yAxisLabel="Mood"
- *     accessibilityLabel="Mood versus sleep scatter, 2 data points"
- *   />
+ * @description Fills the width it gets. Dots take the colour of their mood,
+ *   which the height tells as well. Pointing anywhere picks the closest dot
+ *   and says what it stands for.
  */
-
 import React from "react";
-import { View, Text, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
-import Svg, {
-  Circle,
-  Line,
-  Defs,
-  LinearGradient as SvgLinearGradient,
-  Stop,
-} from "react-native-svg";
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import Svg, { Circle, Line } from "react-native-svg";
 
 import { useTheme } from "@/shared/theme/useTheme";
+
+import { useChartPointer, useMeasuredWidth } from "./useChart";
 
 export interface ScatterPoint {
   x: number; // 0-1 normalized
   y: number; // 0-1 normalized
   moodLevel: 0 | 1 | 2 | 3 | 4; // 0=Struggling, 4=Overjoyed
+  /** What the dot stands for, e.g. "Dec 3: 7h 10m, Content". */
+  name?: string;
+}
+
+export interface AxisTick {
+  /** Where, 0–1. */
+  value: number;
+  label: string;
 }
 
 export interface ScatterPlotProps {
   points: ScatterPoint[];
-  width: number;
+  /** Fixed width; fills the available one if left out. */
+  width?: number;
   height: number;
   trendLine?: { from: ScatterPoint; to: ScatterPoint } | null;
+  xTicks?: readonly AxisTick[];
+  yTicks?: readonly AxisTick[];
   xAxisLabel?: string;
   yAxisLabel?: string;
+  /** Below the chart, until a dot is pointed at. */
+  caption?: string;
   accessibilityLabel: string;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
 
-/** Padding reserved for axes inside the SVG canvas */
-const AXIS_PADDING = { top: 8, right: 8, bottom: 24, left: 24 };
+const DOT = 5;
+/** Keeps dots at either end off the axes. */
+const INSET = 12;
+const TICK_GUTTER = 72;
 
 export function ScatterPlot({
   points,
-  width,
+  width: fixedWidth,
   height,
   trendLine,
+  xTicks = [],
+  yTicks = [],
   xAxisLabel,
   yAxisLabel,
+  caption,
   accessibilityLabel,
   style,
   testID,
 }: ScatterPlotProps): React.ReactElement {
   const { palette } = useTheme();
+  const { width: measured, onLayout } = useMeasuredWidth(280);
+  const [pointedAt, setPointedAt] = React.useState<number | null>(null);
 
-  const moodColors = MOOD_COLOR(palette);
+  const width = fixedWidth ?? measured;
+  const left = yTicks.length > 0 ? TICK_GUTTER : 8;
+  const top = yAxisLabel ? 20 : 0;
+  const bottom = height - 8 - (xTicks.length > 0 ? 16 : 0) - (xAxisLabel ? 16 : 0);
+  const xOf = (x: number): number => left + INSET + x * (width - left - INSET * 2);
+  const yOf = (y: number): number => bottom - INSET - y * (bottom - top - INSET * 2);
 
-  // Usable plot area (inside axes)
-  const plotW = width - AXIS_PADDING.left - AXIS_PADDING.right;
-  const plotH = height - AXIS_PADDING.top - AXIS_PADDING.bottom;
-
-  // Convert normalized point to pixel coords within the plot area
-  const toX = (nx: number) => AXIS_PADDING.left + nx * plotW;
-  const toY = (ny: number) => AXIS_PADDING.top + (1 - ny) * plotH;
+  const colors = moodColors(palette);
+  const canPoint = points.some(({ name }) => name);
+  const pointer = useChartPointer(
+    (x, y) => {
+      const distances = points.map((point) => Math.hypot(xOf(point.x) - x, yOf(point.y) - y));
+      const closest = distances.indexOf(Math.min(...distances));
+      setPointedAt(closest >= 0 ? closest : null);
+    },
+    () => setPointedAt(null),
+  );
+  const pointed = pointedAt === null ? undefined : points[pointedAt];
+  const text = [styles.label, { color: palette.warm[400] }];
 
   return (
-    <View
-      testID={testID}
-      accessibilityRole="image"
-      accessibilityLabel={accessibilityLabel}
-      style={[{ width, height: height + (xAxisLabel ? 16 : 0) }, style]}
-    >
-      <Svg width={width} height={height}>
-        {/* Decorative axis lines */}
-        <Line
-          x1={AXIS_PADDING.left}
-          y1={AXIS_PADDING.top}
-          x2={AXIS_PADDING.left}
-          y2={AXIS_PADDING.top + plotH}
-          stroke={palette.warm[400]}
-          strokeWidth={1}
-          opacity={0.3}
-        />
-        <Line
-          x1={AXIS_PADDING.left}
-          y1={AXIS_PADDING.top + plotH}
-          x2={AXIS_PADDING.left + plotW}
-          y2={AXIS_PADDING.top + plotH}
-          stroke={palette.warm[400]}
-          strokeWidth={1}
-          opacity={0.3}
-        />
-
-        {/* Dashed trend line */}
-        {trendLine ? (
-          <Line
-            x1={toX(trendLine.from.x)}
-            y1={toY(trendLine.from.y)}
-            x2={toX(trendLine.to.x)}
-            y2={toY(trendLine.to.y)}
-            stroke={palette.warm[400]}
-            strokeWidth={1.5}
-            strokeDasharray="4,4"
-            opacity={0.6}
-          />
-        ) : null}
-
-        {/* Data points */}
-        {points.map((pt, i) => (
-          <Circle
-            key={i}
-            cx={toX(pt.x)}
-            cy={toY(pt.y)}
-            r={5}
-            fill={moodColors[pt.moodLevel]}
-            opacity={0.9}
-          />
-        ))}
-      </Svg>
-
-      {/* Axis labels rendered outside SVG for font flexibility */}
-      {(xAxisLabel || yAxisLabel) ? (
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
-          {yAxisLabel ? (
+    <View onLayout={onLayout} style={[fixedWidth ? { width } : styles.fill, style]}>
+      <View
+        testID={testID}
+        accessibilityRole="image"
+        accessibilityLabel={accessibilityLabel}
+        style={{ height, width }}
+        {...(canPoint ? pointer : {})}
+      >
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <Svg width={width} height={height}>
+            {yTicks.map((tick) => (
+              <Line
+                key={`y-${tick.label}`}
+                x1={left}
+                x2={width}
+                y1={yOf(tick.value)}
+                y2={yOf(tick.value)}
+                stroke={palette.midnight[600]}
+                strokeWidth={1}
+              />
+            ))}
+            <Line
+              x1={left}
+              x2={width}
+              y1={bottom}
+              y2={bottom}
+              stroke={palette.warm[500]}
+              strokeWidth={1}
+            />
+            {trendLine ? (
+              <Line
+                x1={xOf(trendLine.from.x)}
+                y1={yOf(trendLine.from.y)}
+                x2={xOf(trendLine.to.x)}
+                y2={yOf(trendLine.to.y)}
+                stroke={palette.warm[200]}
+                strokeWidth={1.5}
+                strokeDasharray="6,4"
+              />
+            ) : null}
+            {points.map((point, index) => (
+              <Circle
+                key={index}
+                cx={xOf(point.x)}
+                cy={yOf(point.y)}
+                r={DOT}
+                fill={colors[point.moodLevel]}
+                stroke={palette.midnight[800]}
+                strokeWidth={2}
+              />
+            ))}
+            {pointed ? (
+              // Drawn last, so that no neighbour covers it.
+              <Circle
+                cx={xOf(pointed.x)}
+                cy={yOf(pointed.y)}
+                r={DOT + 2}
+                fill={colors[pointed.moodLevel]}
+                stroke={palette.warm[50]}
+                strokeWidth={2}
+              />
+            ) : null}
+          </Svg>
+          {yAxisLabel ? <Text style={[text, styles.yLabel]}>{yAxisLabel}</Text> : null}
+          {yTicks.map((tick) => (
             <Text
-              style={[styles.yLabel, { color: palette.warm[400] }]}
+              key={tick.label}
               numberOfLines={1}
+              style={[text, styles.yTick, { top: yOf(tick.value) - 8 }]}
             >
-              {yAxisLabel}
+              {tick.label}
             </Text>
-          ) : null}
-          {xAxisLabel ? (
+          ))}
+          {xTicks.map((tick) => (
             <Text
-              style={[styles.xLabel, { color: palette.warm[400] }]}
-              numberOfLines={1}
+              key={tick.label}
+              style={[text, styles.xTick, { left: xOf(tick.value) - 20, top: bottom + 4 }]}
             >
-              {xAxisLabel}
+              {tick.label}
             </Text>
-          ) : null}
+          ))}
+          {xAxisLabel ? <Text style={[text, styles.xLabel]}>{xAxisLabel}</Text> : null}
         </View>
+      </View>
+      {canPoint ? (
+        <Text
+          testID={testID && `${testID}-readout`}
+          style={[styles.readout, { color: palette.warm[200] }]}
+        >
+          {pointed?.name ?? caption ?? " "}
+        </Text>
       ) : null}
     </View>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Mood color map — exact palette tokens per spec
-// ---------------------------------------------------------------------------
-function MOOD_COLOR(p: any): [string, string, string, string, string] {
-  return [
-    p.lavender[500], // 0 Struggling
-    p.lavender[300], // 1 Down
-    p.warm[200],     // 2 Neutral
-    p.sage[300],     // 3 Content
-    p.peach[300],    // 4 Overjoyed
-  ];
+/** The same colours as the calendar, Struggling to Overjoyed. */
+function moodColors(p: any): [string, string, string, string, string] {
+  return [p.lavender[500], p.lavender[300], p.warm[200], p.sage[300], p.peach[300]];
 }
 
 const styles = StyleSheet.create({
-  xLabel: {
-    bottom: 0,
+  fill: { alignSelf: "stretch" },
+  label: { fontFamily: "Inter_500Medium", fontSize: 11, lineHeight: 15 },
+  readout: {
     fontFamily: "Inter_500Medium",
-    fontSize: 11,
-    position: "absolute",
-    right: 8,
-    textAlign: "right",
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 8,
+    minHeight: 18,
   },
-  yLabel: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 11,
-    left: 0,
-    position: "absolute",
-    textAlign: "left",
-    top: 0,
-  },
+  xLabel: { bottom: 0, position: "absolute", right: 0 },
+  xTick: { position: "absolute", textAlign: "center", width: 40 },
+  yLabel: { left: 0, position: "absolute", top: 0 },
+  yTick: { left: 0, position: "absolute", width: TICK_GUTTER - 8 },
 });

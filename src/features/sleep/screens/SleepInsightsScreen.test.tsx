@@ -7,6 +7,10 @@ const props = () => ({
   selectedRange: 7 as const,
   nightsLogged: 5,
   figures: [{ label: "Average", value: "7h 12m" }],
+  history: [
+    { hours: 7.2, label: "W", name: "Wed, Dec 23" },
+    { hours: 0, isToday: true, label: "T", name: "Thu, Dec 24" },
+  ],
   suggestions: [
     {
       id: "more-sleep",

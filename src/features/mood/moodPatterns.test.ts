@@ -1,6 +1,6 @@
 import type { MoodEntry, MoodLevel, SleepEntry } from "@/shared/data/types";
 import { countStreak, localDateKey } from "@/shared/utils/dates";
-import { findMoodPatterns, toScatterPoint } from "./moodPatterns";
+import { findMoodPatterns, hourAxis } from "./moodPatterns";
 
 const base = { syncStatus: "pending" as const, updatedAt: 0 };
 const at = (day: number, hour = 12): number => new Date(2026, 5, day, hour).getTime();
@@ -52,7 +52,7 @@ describe("findMoodPatterns", () => {
   it("counts a day once, however many moods were logged on it", () => {
     const result = findMoodPatterns([mood(1, 1), mood(1, 5)], [night(1, 8)]);
     expect(result.daysLogged).toBe(1);
-    expect(result.sleepPairs).toEqual([{ hours: 8, mood: 3 }]);
+    expect(result.sleepPairs).toEqual([expect.objectContaining({ hours: 8, mood: 3 })]);
   });
 
   it("compares long and short nights", () => {
@@ -61,8 +61,15 @@ describe("findMoodPatterns", () => {
     expect(findMoodPatterns(moods, nights).sleepDifference).toEqual({ long: 4, short: 2 });
   });
 
-  it("keeps chart points inside the chart", () => {
-    expect(toScatterPoint({ hours: 15, mood: 5 })).toEqual({ x: 1, y: 1, moodLevel: 4 });
+  it.each([
+    ["similar nights", [7, 7.2], { from: 5, to: 10 }],
+    ["very different ones", [1.5, 15], { from: 1, to: 15 }],
+    ["next to no sleep", [0, 0.5], { from: 0, to: 4 }],
+  ])("draws the hours around %s", (_name, hours, expected) => {
+    const axis = hourAxis(hours.map((h) => ({ date: "2026-06-01", hours: h, mood: 3 })));
+    expect(axis).toMatchObject(expected);
+    expect(axis.hours.length).toBeLessThanOrEqual(7);
+    expect(Math.max(...axis.hours)).toBeLessThanOrEqual(axis.to);
   });
 });
 

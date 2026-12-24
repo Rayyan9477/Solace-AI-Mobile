@@ -12,11 +12,13 @@ import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
   BracketLabel,
+  ChartTable,
   GlassCard,
   IconTile,
   type IconTileHue,
 } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
+import { HistoryBars, type SleepHistoryDay } from "@/shared/components/organisms/sleep";
 import { a11yState } from "@/shared/utils/a11y";
 
 export const SLEEP_RANGES = [
@@ -45,6 +47,8 @@ export interface SleepInsightsScreenProps {
   /** How many nights in the range were logged. */
   nightsLogged: number;
   figures: readonly SleepFigure[];
+  /** Every day of the range, also those without a night. */
+  history: readonly SleepHistoryDay[];
   suggestions: readonly SleepSuggestion[];
   onBack: () => void;
   onRangeChange: (days: SleepRangeDays) => void;
@@ -55,6 +59,7 @@ export function SleepInsightsScreen({
   selectedRange,
   nightsLogged,
   figures,
+  history,
   suggestions,
   onBack,
   onRangeChange,
@@ -159,6 +164,28 @@ export function SleepInsightsScreen({
                 </GlassCard>
               ))}
             </View>
+            <GlassCard radius={20} style={styles.chart} testID="sleep-chart-card">
+              <Text style={{ color: palette.warm[50], fontFamily: fontFamily.sansMedium }}>
+                Hours slept
+              </Text>
+              <HistoryBars
+                testID="sleep-history"
+                days={history}
+                height={180}
+                caption="Touch or point at a bar to see the night"
+              />
+              <ChartTable
+                testID="sleep-table"
+                label="Hours slept, night by night"
+                rows={history
+                  .filter(({ hours }) => hours > 0)
+                  .map(({ label, name, hours }) => ({
+                    label: name ?? label,
+                    value: `${hours.toFixed(1)}h`,
+                  }))
+                  .reverse()}
+              />
+            </GlassCard>
           </>
         )}
 
@@ -195,6 +222,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     width: 44,
   },
+  chart: { gap: 16, marginBottom: 12, padding: 16 },
   empty: { gap: 8, padding: 20 },
   figure: { flexBasis: 140, flexGrow: 1, gap: 8, padding: 16 },
   figures: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginVertical: 12 },

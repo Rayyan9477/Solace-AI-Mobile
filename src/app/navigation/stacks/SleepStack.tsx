@@ -69,7 +69,7 @@ function SleepDashboardRoute({
     <SleepDashboardScreen
       lastNight={latest ? toDashboardEntry(latest) : undefined}
       // With nothing logged this would be seven empty days posing as a week.
-      weekHistory={latest ? weekHistory(nights) : undefined}
+      weekHistory={latest ? history(nights, 7) : undefined}
       onBack={() => navigation.goBack()}
       onLogSleep={() => navigation.navigate("SleepLogEntry")}
       onMore={() => navigation.navigate("SleepInsights")}
@@ -196,6 +196,7 @@ function SleepInsightsRoute({
       selectedRange={range}
       nightsLogged={nights.length}
       figures={figures}
+      history={history(nights, range)}
       suggestions={suggestionsFor(nights, minutes)}
       onBack={() => navigation.goBack()}
       onRangeChange={setRange}
@@ -228,15 +229,25 @@ function toDashboardEntry(entry: SleepEntry): DashboardSleepEntry {
   };
 }
 
-function weekHistory(nights: readonly SleepEntry[]): SleepHistoryDay[] {
+/** The past days up to today, with 0 hours where nothing was logged. */
+function history(nights: readonly SleepEntry[], length: number): SleepHistoryDay[] {
   const today = new Date();
-  return Array.from({ length: 7 }, (_, index) => {
-    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6 + index);
-    const night = nights.find((entry) => entry.date === localDateKey(day));
+  const byDate = new Map(nights.map((night) => [night.date, night]));
+  return Array.from({ length }, (_, index) => {
+    const day = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() - length + 1 + index,
+    );
+    const night = byDate.get(localDateKey(day));
     return {
-      label: DAY_LETTERS[day.getDay()] ?? "",
       hours: night ? minutesSlept(night) / 60 : 0,
-      isToday: index === 6,
+      isToday: index === length - 1,
+      label:
+        length === 7
+          ? (DAY_LETTERS[day.getDay()] ?? "")
+          : day.toLocaleDateString([], { day: "numeric", month: "short" }),
+      name: day.toLocaleDateString([], { day: "numeric", month: "short", weekday: "short" }),
     };
   });
 }

@@ -4,7 +4,7 @@
  * system (theme tokens + react-native-svg + expo-blur + expo-linear-gradient)
  * and nothing about features.
  *
- * Sprint 1: MoodFace, BracketLabel
+ * Sprint 1: MoodFace, MoodFeatures, BracketLabel
  * Sprint 2: BreathingOrb, SmokeBlob, AuroraHairline, StatBar,
  *           GlassCard, GlassAuroraCard, HeroCard, RingProgress
  * Sprint 5: ConcentricRings, StarField, ScoreRing, AvatarRing,
@@ -12,7 +12,7 @@
  */
 
 // Mood + editorial
-export { MoodFace, MOOD_LABELS, MOOD_LEVELS } from "./MoodFace";
+export { MoodFace, MOOD_LABELS, MOOD_LEVELS, MoodFeatures } from "./MoodFace";
 export type { MoodFaceProps, MoodLevel } from "./MoodFace";
 
 export { BracketLabel } from "./BracketLabel";
@@ -74,11 +74,14 @@ export type { IconTileProps, IconTileHue } from "./IconTile";
 export { LineChart } from "./LineChart";
 export type { LineChartProps, LineChartPoint } from "./LineChart";
 
+export { ChartTable } from "./ChartTable";
+export type { ChartTableProps, ChartTableRow } from "./ChartTable";
+
 export { BarChart } from "./BarChart";
-export type { BarChartProps, BarChartBar } from "./BarChart";
+export type { BarChartProps, BarChartBar, BarChartMark } from "./BarChart";
 
 export { ScatterPlot } from "./ScatterPlot";
-export type { ScatterPlotProps, ScatterPoint } from "./ScatterPlot";
+export type { ScatterPlotProps, ScatterPoint, AxisTick } from "./ScatterPlot";
 
 export { HeatmapGrid } from "./HeatmapGrid";
 export type { HeatmapGridProps, HeatmapCell } from "./HeatmapGrid";
