@@ -343,6 +343,7 @@ export function RemoteActiveChat({
     <ActiveChatScreen
       key={conversationId}
       conversationId={conversationId}
+      account={userId}
       initialMessages={state.messages}
       statusLabel="AI companion"
       notice={

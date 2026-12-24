@@ -7,7 +7,7 @@
  * reaction chips to match the visual ground truth.
  */
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -32,6 +32,7 @@ import {
 } from "@/shared/components/organisms/chat";
 import { ServiceNotice } from "@/shared/components/molecules/feedback/ServiceNotice";
 import { sendMessage } from "@/features/chat/services/mockChatService";
+import { keepDraft, onItsWay, takeDraft } from "@/features/chat/drafts";
 import { crisisSeenAt, describeSession, noteCrisis, type SessionFacts } from "@/features/chat/session";
 import { announce } from "@/shared/platform/announce";
 import { joinWords } from "@/shared/speech/types";
@@ -88,6 +89,8 @@ export type SendMessage = (text: string) => Promise<{
 
 export interface ActiveChatScreenProps {
   conversationId?: string;
+  /** Whose unsent words these are. See `drafts`. */
+  account?: string;
   /** Optional pre-populated messages */
   initialMessages?: ChatMessage[];
   onClose?: () => void;
@@ -330,6 +333,7 @@ function MessageRow({
 
 export function ActiveChatScreen({
   conversationId,
+  account = "demo",
   initialMessages = DEFAULT_INITIAL_MESSAGES,
   onClose,
   onPhonePress,
@@ -350,7 +354,25 @@ export function ActiveChatScreen({
   useReducedMotion();
 
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
-  const [inputValue, setInputValue] = useState<string>("");
+  const [inputValue, setValue] = useState(() =>
+    takeDraft(account, conversationId, initialMessages.filter(({ role }) => role === "user").pop()?.text),
+  );
+  const typed = useRef(inputValue);
+  /** Kept at once: the session can end before the page is drawn again. */
+  const setInputValue = (next: string): void => {
+    typed.current = next;
+    keepDraft(account, conversationId, next);
+    setValue(next);
+  };
+  // Written before the conversation had its id: it moves along.
+  const idBefore = useRef(conversationId);
+  useEffect(() => {
+    if (idBefore.current === undefined && conversationId !== undefined) {
+      keepDraft(account, conversationId, typed.current);
+      keepDraft(account, undefined, "");
+    }
+    idBefore.current = conversationId;
+  }, [account, conversationId]);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [failure, setFailure] = useState<{
     readonly messageId: string;
@@ -460,7 +482,7 @@ export function ActiveChatScreen({
   ): Promise<string | null> => {
     setFailure(null);
     setIsTyping(true);
-
+    const unsent = onItsWay(account, conversationId, trimmed);
 
     try {
       let reply: string;
@@ -475,6 +497,7 @@ export function ActiveChatScreen({
         const result = await sendMessage({ input: trimmed, mode: "cbt" });
         reply = result.text;
       }
+      unsent.sent();
 
       // 600ms typing pause minimum (mockChatService already delays, but
       // onSendMessage override may not — keep the indicator visible briefly)
@@ -499,6 +522,7 @@ export function ActiveChatScreen({
       if (!isTalkingRef.current) announce(`Solace: ${reply}`);
       return reply;
     } catch (error) {
+      unsent.failed();
       // Only a positive counts here: an outage says nothing about the user.
       if (error instanceof SendMessageError && error.crisis) {
         reportServiceCrisis(trimmed, true);
@@ -565,7 +589,7 @@ export function ActiveChatScreen({
         onType={(unsent) => {
           if (unsent) lookAtUnsent(unsent);
           setIsTalking(false);
-          setInputValue((typed) => joinWords(typed, unsent));
+          setInputValue(joinWords(typed.current, unsent));
         }}
       />
     );

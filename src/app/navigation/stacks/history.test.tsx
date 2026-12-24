@@ -143,6 +143,18 @@ it("deletes a conversation, after asking", async () => {
   expect(await view.findByTestId("empty-state-text")).toBeTruthy();
 });
 
+it("keeps what was being written when the page is left and opened again", async () => {
+  const view = await renderWithRepos(<ChatStack />, { databaseName: "draft.db" });
+  fireEvent.press(await view.findByTestId("new-conversation-fab"));
+  fireEvent.changeText(await view.findByTestId("message-input-field"), "not sent yet");
+  fireEvent.press(view.getByTestId("active-chat-screen-header-back"));
+  const [conversation] = await view.repos.chat.listConversations();
+  fireEvent.press(await view.findByTestId(`conversation-row-${conversation!.id}`));
+  await waitFor(() =>
+    expect(view.getByTestId("message-input-field").props.value).toBe("not sent yet"),
+  );
+});
+
 it("keeps when the short check was done", async () => {
   const view = await renderWithRepos(<CheckStack />);
   fireEvent.press(await view.findByTestId("begin-button"));
