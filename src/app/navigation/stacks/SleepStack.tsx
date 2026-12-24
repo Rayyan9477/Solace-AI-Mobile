@@ -32,7 +32,7 @@ import { TimePicker } from "../../../shared/components/molecules/pickers/TimePic
 import { to24Hour } from "../../../shared/components/molecules/pickers/TimePicker.types";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import type { SleepHistoryDay } from "../../../shared/components/organisms/sleep";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
 import { addDays, dayFromKey, localDateKey } from "../../../shared/utils/dates";

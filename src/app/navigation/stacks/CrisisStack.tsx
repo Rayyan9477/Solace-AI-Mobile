@@ -7,7 +7,6 @@
  *
  * Routes:
  *   CrisisSupport        — cosmic prototype #12 reskin (Wave 1)
- *   CrisisSupportAlert   — legacy "Crisis Pattern Detected" alert (preserved)
  *   EmergencyContact     — emergency contact form (preserved)
  */
 
@@ -21,7 +20,6 @@ import {
 import type { CrisisStackParamList, RootStackParamList } from "../../../shared/types/navigation";
 
 import { CrisisSupportScreen } from "../../../features/crisis/screens/CrisisSupportScreen";
-import { CrisisSupportAlertScreen } from "../../../features/crisis/screens/CrisisSupportAlertScreen";
 import { EmergencyContactScreen } from "../../../features/crisis/screens/EmergencyContactScreen";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useAuth } from "../../AuthContext";
@@ -99,34 +97,25 @@ function useDialing(): {
   return { dial, numberToDial: shown };
 }
 
-function CrisisSupportAlertRoute({ navigation }: any): React.ReactElement | null {
-  return (
-    <CrisisSupportAlertScreen
-      visible
-      onCrisisSupport={() => navigation.navigate("CrisisSupport")}
-      onCallForHelp={() => {
-        void openCrisisResource("tel:988", "lifeline-988");
-        // Also shows the number, for a device that cannot call.
-        navigation.navigate("CrisisSupport", { called: true });
-      }}
-      onDismiss={() => closeFlow(navigation)}
-      onClose={() => closeFlow(navigation)}
-    />
-  );
-}
-
 const LIFELINE = {
   instruction: "If no call has started, dial this from any phone in the US:",
   number: "988",
   resource: "call",
 } as const;
 
+const EMERGENCY = {
+  instruction: "If no call has started, dial this, or your local emergency number:",
+  number: "911",
+  resource: "emergency",
+} as const;
+
 const publicResources = (
   dial: ReturnType<typeof useDialing>["dial"],
 ): Pick<
   CrisisSupportScreenProps,
-  "onCallHotline" | "onChatOnline" | "onInternational" | "onTextLine"
+  "onCallEmergency" | "onCallHotline" | "onChatOnline" | "onInternational" | "onTextLine"
 > => ({
+  onCallEmergency: () => dial("tel:911", EMERGENCY),
   onCallHotline: () => dial("tel:988", LIFELINE),
   onChatOnline: () =>
     void openCrisisResource("https://988lifeline.org/chat/", "lifeline-chat"),
@@ -217,7 +206,6 @@ export function CrisisStack(): React.ReactElement {
       }}
     >
       <Stack.Screen name="CrisisSupport" component={CrisisSupportRoute} />
-      <Stack.Screen name="CrisisSupportAlert" component={CrisisSupportAlertRoute} />
       {isAuthenticated ? (
         <Stack.Screen name="EmergencyContact" component={EmergencyContactRoute} />
       ) : null}

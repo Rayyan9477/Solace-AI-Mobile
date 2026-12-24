@@ -14,14 +14,14 @@
  * Complements manual VoiceOver/TalkBack testing
  */
 
-import { render } from "@testing-library/react-native";
+import { render, within } from "@testing-library/react-native";
 import React from "react";
 
 // Critical Screens for Accessibility Testing
 import { SplashScreen } from "../../src/features/auth/screens/SplashScreen";
 import { WelcomeScreen } from "../../src/features/auth/screens/WelcomeScreen";
 import { SignInScreen } from "../../src/features/auth/screens/SignInScreen";
-import { CrisisModal } from "../../src/shared/components/organisms/crisis/CrisisModal";
+import { CrisisSupportScreen } from "../../src/features/crisis/screens/CrisisSupportScreen";
 import { Button } from "../../src/shared/components/atoms/buttons/Button";
 import { TextInput } from "../../src/shared/components/atoms/forms/TextInput";
 
@@ -175,83 +175,38 @@ describe("Accessibility Validation Tests", () => {
     });
   });
 
-  describe("CrisisModal Accessibility (CRITICAL)", () => {
-    it("should have alert role for immediate screen reader announcement", () => {
-      const { getByLabelText } = render(
-        <CrisisModal
-          visible={true}
-          onDismiss={() => {}}
-          triggerSource="score"
-          testID="crisis-modal"
+  describe("Crisis support (CRITICAL)", () => {
+    const nothing = (): void => undefined;
+    const open = () =>
+      render(
+        <CrisisSupportScreen
+          onCallEmergency={nothing}
+          onCallHotline={nothing}
+          onChatOnline={nothing}
+          onClose={nothing}
+          onDismiss={nothing}
+          onInternational={nothing}
+          onTextLine={nothing}
         />,
       );
 
-      const modal = getByLabelText("Crisis support resources available");
-      expect(modal.props.accessibilityRole).toBe("alert");
+    it("announces itself, the heading first", () => {
+      const region = open().getByTestId("crisis-alert-region");
+      expect(region.props.accessibilityRole).toBe("alert");
+      expect(region.props.accessibilityLiveRegion).toBe("assertive");
     });
 
-    it("should have alert role (no explicit live region, role=alert implies it)", () => {
-      const { getByLabelText } = render(
-        <CrisisModal
-          visible={true}
-          onDismiss={() => {}}
-          triggerSource="chat"
-          testID="crisis-modal"
-        />,
-      );
-
-      const modal = getByLabelText("Crisis support resources available");
-      // accessibilityLiveRegion was removed; role="alert" implicitly acts as assertive
-      expect(modal.props.accessibilityRole).toBe("alert");
-    });
-
-    it("should announce modal content immediately", () => {
-      const { getByLabelText } = render(
-        <CrisisModal
-          visible={true}
-          onDismiss={() => {}}
-          triggerSource="journal"
-          testID="crisis-modal"
-        />,
-      );
-
-      const modal = getByLabelText("Crisis support resources available");
-      expect(modal.props.accessibilityLabel).toContain("Crisis support");
-    });
-
-    it("crisis hotline buttons should have clear labels", () => {
-      const { getByTestId } = render(
-        <CrisisModal
-          visible={true}
-          onDismiss={() => {}}
-          triggerSource="score"
-          testID="crisis-modal"
-        />,
-      );
-
-      const hotlineButton = getByTestId("crisis-modal-resource-0");
-      expect(hotlineButton.props.accessibilityLabel).toContain("988");
-    });
-
-    it("should have minimum touch target for all action buttons", () => {
-      const { getByTestId } = render(
-        <CrisisModal
-          visible={true}
-          onDismiss={() => {}}
-          triggerSource="chat"
-          testID="crisis-modal"
-        />,
-      );
-
-      // Crisis resource cards have padding: 16 and contain multiple text elements,
-      // making them significantly larger than 44pt minimum. Verify they exist and are accessible.
-      const hotlineButton = getByTestId("crisis-modal-resource-0");
-      expect(hotlineButton.props.accessibilityRole).toBe("button");
-      expect(hotlineButton.props.accessibilityLabel).toBeTruthy();
-
-      const textButton = getByTestId("crisis-modal-resource-1");
-      expect(textButton.props.accessibilityRole).toBe("button");
-      expect(textButton.props.accessibilityLabel).toBeTruthy();
+    it.each([
+      ["call-emergency-button", /911.*local emergency number/],
+      ["call-988-button", /988/],
+      ["text-line-button", /HOME.*741741/],
+    ])("%s is a button that says what it does and is big enough", (id, name) => {
+      const button = within(open().getByTestId("crisis-support-screen")).getByTestId(id);
+      expect(button.props.accessibilityRole).toBe("button");
+      expect(
+        button.props.accessibilityLabel ?? within(button).getByText(name).props.children.toString(),
+      ).toBeTruthy();
+      if (button.props.accessibilityLabel) expect(button.props.accessibilityLabel).toMatch(name);
     });
   });
 

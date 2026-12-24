@@ -1283,52 +1283,60 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
           </View>
         </View>
         <View
-          testID="mood-note-input"
+          style={
+            {
+              "paddingHorizontal": 24,
+            }
+          }
         >
           <View
-            style={
-              [
-                {
-                  "alignItems": "center",
-                  "borderRadius": 12,
-                  "borderWidth": 1,
-                  "flexDirection": "row",
-                  "minHeight": 52,
-                  "paddingHorizontal": 14,
-                },
-                {
-                  "backgroundColor": "#161D3D",
-                  "borderColor": "rgba(255,255,255,0.08)",
-                },
-              ]
-            }
+            testID="mood-note-input"
           >
-            <TextInput
-              accessibilityLabel="Add a note about how you're feeling"
-              keyboardType="default"
-              onBlur={[Function]}
-              onChangeText={[Function]}
-              onFocus={[Function]}
-              placeholder="What's on your mind?"
-              placeholderTextColor="#7C8AA6"
-              secureTextEntry={false}
+            <View
               style={
                 [
                   {
-                    "flex": 1,
-                    "fontFamily": "Inter_400Regular",
-                    "fontSize": 16,
-                    "paddingVertical": 14,
+                    "alignItems": "center",
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "minHeight": 52,
+                    "paddingHorizontal": 14,
                   },
-                  null,
                   {
-                    "color": "#F5F1EA",
+                    "backgroundColor": "#161D3D",
+                    "borderColor": "rgba(255,255,255,0.08)",
                   },
                 ]
               }
-              testID="mood-note-input-input"
-              value=""
-            />
+            >
+              <TextInput
+                accessibilityLabel="Add a note about how you're feeling"
+                keyboardType="default"
+                onBlur={[Function]}
+                onChangeText={[Function]}
+                onFocus={[Function]}
+                placeholder="What's on your mind?"
+                placeholderTextColor="#7C8AA6"
+                secureTextEntry={false}
+                style={
+                  [
+                    {
+                      "flex": 1,
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "paddingVertical": 14,
+                    },
+                    null,
+                    {
+                      "color": "#F5F1EA",
+                    },
+                  ]
+                }
+                testID="mood-note-input-input"
+                value=""
+              />
+            </View>
           </View>
         </View>
         <View

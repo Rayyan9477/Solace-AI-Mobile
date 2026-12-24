@@ -38,12 +38,14 @@ import type {
   JournalMoodHue,
 } from "../../../features/journal/screens/JournalDashboardScreen";
 import type { JournalEntry as DetailJournalEntry } from "../../../features/journal/screens/JournalEntryDetailScreen";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { EmptyStateScreen } from "../../../features/errors/screens/EmptyStateScreen";
 import { countStreak, formatDay, localDateKey } from "../../../shared/utils/dates";
 import { useRepositories } from "../../providers/RepositoryProvider";
+import { SupportButton } from "../SupportButton";
+import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
 import type { JournalEntry } from "../../../shared/data/types";
@@ -111,6 +113,7 @@ function TextJournalComposerScreenAdapter({
   const [createdAt, setCreatedAt] = useState<number>();
   const [isMissing, setIsMissing] = useState(false);
   const [isTooEmpty, setIsTooEmpty] = useState(false);
+  const { openSupport } = useCrisisCheck(navigation);
   const { dialog, leave } = useUnsavedGuard(navigation, !isSameDraft(draft, stored));
   /** Pressed twice is still one entry. */
   const isSaving = React.useRef(false);
@@ -204,13 +207,8 @@ function TextJournalComposerScreenAdapter({
         onHashtagsChange={(hashtags) => change({ hashtags })}
         onClose={() => navigation.goBack()}
         onSave={handleSave}
-        onCrisisDetected={() => {
-          // Classifier tripwire — open the root-mounted crisis modal.
-          // Save is not blocked; modal is additive overlay.
-          navigation
-            .getParent<NavigationProp<RootStackParamList>>()
-            ?.navigate("CrisisModal", { screen: "CrisisSupport" });
-        }}
+        // Saving goes on underneath.
+        onCrisisDetected={openSupport}
       />
       {dialog}
       <Toast
@@ -250,6 +248,7 @@ function JournalDashboardScreenAdapter({
           navigation.navigate("CreateJournalEntry", { prompt })
         }
         onCta={() => navigation.navigate("CreateJournalEntry")}
+        headerAction={<SupportButton navigation={navigation} />}
         testID="journal-empty"
       />
     );
@@ -259,6 +258,7 @@ function JournalDashboardScreenAdapter({
 
   return (
     <JournalDashboardScreen
+      headerAction={<SupportButton navigation={navigation} />}
       entries={shown.map(toScreenEntry)}
       entryCount={entries.length}
       streakDays={countStreak(entries.map((entry) => entry.createdAt))}

@@ -60,6 +60,8 @@ export interface MoodSelectorScreenProps {
   onInfluencesChange?: (ids: string[]) => void;
   note?: string;
   onNoteChange?: (text: string) => void;
+  /** Offered with the two lowest moods. */
+  onCrisisSupport?: () => void;
   /** Defaults to onBack when omitted */
   onClose?: () => void;
 }
@@ -98,6 +100,7 @@ export function MoodSelectorScreen({
   onInfluencesChange,
   note = "",
   onNoteChange,
+  onCrisisSupport,
   onClose,
 }: MoodSelectorScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
@@ -298,6 +301,7 @@ export function MoodSelectorScreen({
         </View>
 
         {/* Optional note */}
+        <View style={styles.note}>
         <GlassInput
           testID="mood-note-input"
           value={note}
@@ -305,6 +309,25 @@ export function MoodSelectorScreen({
           placeholder="What's on your mind?"
           accessibilityLabel="Add a note about how you're feeling"
         />
+        </View>
+
+        {moodLevel <= 2 && onCrisisSupport ? (
+          <TouchableOpacity
+            testID="mood-support-link"
+            onPress={onCrisisSupport}
+            accessibilityRole="button"
+            style={styles.supportLink}
+          >
+            <Text
+              style={[
+                styles.supportText,
+                { color: palette.peach[300], fontFamily: typography.fontFamily.sansMedium },
+              ]}
+            >
+              Would it help to talk to someone? Support is here, day and night
+            </Text>
+          </TouchableOpacity>
+        ) : null}
 
         {/* Bottom padding for sticky CTA */}
         <View style={styles.scrollBottomPad} />
@@ -403,6 +426,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: "center",
   },
+  note: { paddingHorizontal: 24 },
   orbWrapper: {
     alignItems: "center",
     left: 0,
@@ -449,6 +473,8 @@ const styles = StyleSheet.create({
     marginTop: 16,
     textAlign: "center",
   },
+  supportLink: { justifyContent: "center", minHeight: 44 },
+  supportText: { fontSize: 14, lineHeight: 20, textAlign: "center" },
 });
 
 export default MoodSelectorScreen;

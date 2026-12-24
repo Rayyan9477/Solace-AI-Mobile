@@ -29,7 +29,7 @@ import {
 } from "../../../features/dashboard/screens/HomeDashboardScreen";
 import type { MoodLevel } from "../../../shared/components/primitives";
 import type { MoodEntry } from "../../../shared/data/types";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { GOALS_KEY, parseGoals, practicesFor } from "../../../shared/content/goals";
 import { localDateKey } from "../../../shared/utils/dates";

@@ -146,7 +146,7 @@ export function TextJournalComposerScreen({
     // optional callback BEFORE the host's onSave so a CrisisModal can open
     // even if save persistence is async.
     if (onCrisisDetected) {
-      const detection = detectCrisisSignals(body);
+      const detection = detectCrisisSignals(`${title}\n${body}`);
       if (detection.matched) {
         onCrisisDetected(body);
       }

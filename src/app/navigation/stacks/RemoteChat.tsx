@@ -27,7 +27,7 @@ import {
 } from "../../../features/chat/screens/ChatsListScreen";
 import { ServiceNotice } from "../../../shared/components/molecules/feedback/ServiceNotice";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import {
   ApiError,
   createRemoteConversation,

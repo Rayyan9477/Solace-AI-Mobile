@@ -48,6 +48,8 @@ export interface JournalEntry {
 }
 
 export interface JournalDashboardScreenProps {
+  /** Next to the other buttons at the top. */
+  headerAction?: React.ReactNode;
   entries: JournalEntry[];
   entryCount?: number;
   /** Days in a row with an entry. */
@@ -187,6 +189,7 @@ function EntryRow({
 // ---------------------------------------------------------------------------
 
 export function JournalDashboardScreen({
+  headerAction,
   entries,
   entryCount,
   streakDays = 0,
@@ -235,20 +238,23 @@ export function JournalDashboardScreen({
             </Text>
           </View>
 
-          <TouchableOpacity
-            testID="search-button"
-            onPress={onSearch}
-            accessibilityRole="button"
-            accessibilityLabel="Search journal"
-            hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-            style={{
-              ...styles.iconButton,
-              backgroundColor: palette.midnight[800],
-              borderColor: palette.midnight[600],
-            }}
-          >
-            <AppIcon name="search" size={18} color={palette.warm[100]} />
-          </TouchableOpacity>
+          <View style={styles.headerActions}>
+            {headerAction}
+            <TouchableOpacity
+              testID="search-button"
+              onPress={onSearch}
+              accessibilityRole="button"
+              accessibilityLabel="Search journal"
+              hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
+              style={{
+                ...styles.iconButton,
+                backgroundColor: palette.midnight[800],
+                borderColor: palette.midnight[600],
+              }}
+            >
+              <AppIcon name="search" size={18} color={palette.warm[100]} />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {streakDays > 0 ? (
@@ -407,6 +413,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
   },
+  headerActions: { flexDirection: "row", gap: 8 },
   headerLeft: {
     flex: 1,
     gap: 6,

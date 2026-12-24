@@ -38,7 +38,7 @@ import {
   type CbtField,
   type CbtStepIndex,
 } from "../../../features/chat/screens/CbtThoughtRecordScreen";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";

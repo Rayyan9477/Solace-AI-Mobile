@@ -31,7 +31,7 @@ import type {
   CalendarMoodLevel,
 } from "../../../features/mood/screens/MoodCalendarScreen";
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import {
@@ -43,6 +43,8 @@ import {
   type SleepPair,
 } from "../../../features/mood/moodPatterns";
 import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
+import { SupportButton } from "../SupportButton";
+import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
 import type {
@@ -82,6 +84,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     [],
   );
   const [note, setNote] = React.useState("");
+  const { check, openSupport } = useCrisisCheck(navigation);
   const { dialog, leave } = useUnsavedGuard(navigation, note.trim().length > 0);
   /** Pressed twice is still one check-in. */
   const isSaving = React.useRef(false);
@@ -97,6 +100,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
     // anyway, which is how the web preview silently dropped every check-in.
     if (isSaving.current) return;
     isSaving.current = true;
+    check(note);
     void (async () => {
       try {
         await mood.create({
@@ -122,6 +126,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
       }
     })();
   }, [
+    check,
     leave,
     mood,
     note,
@@ -142,6 +147,7 @@ function MoodSelectorRoute({ navigation }: any): React.ReactElement {
         onInfluencesChange={setSelectedInfluences}
         note={note}
         onNoteChange={setNote}
+        onCrisisSupport={openSupport}
       />
       {dialog}
       {failureToast}
@@ -178,6 +184,7 @@ function MoodDashboardRoute({ navigation }: any): React.ReactElement {
 
   return (
     <MoodDashboardScreen
+      headerAction={<SupportButton navigation={navigation} />}
       currentMoodLevel={latestLevel}
       currentMoodLabel={latestLabel}
       weeklyData={weekly}

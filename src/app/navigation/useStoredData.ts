@@ -1,9 +1,10 @@
 /** Loads what a screen shows, and loads it again each time the screen returns. */
 import React from "react";
-import { useFocusEffect } from "@react-navigation/native";
+import { AppState } from "react-native";
+import { useIsFocused } from "@react-navigation/native";
 
 import { logSilentFailure } from "../../shared/utils/logSilentFailure";
-import { useRepositories, type Repositories } from "../providers/RepositoryProvider";
+import { useReadTrouble, useRepositories, type Repositories } from "../providers/RepositoryProvider";
 
 /**
  * Screens stay mounted underneath the one on top. Loading only once meant that
@@ -18,30 +19,50 @@ export function useStoredData<T>(
   key?: string | number,
 ): T | null {
   const repositories = useRepositories();
+  const { report } = useReadTrouble();
   const [data, setData] = React.useState<T | null>(null);
   const latestLoad = React.useRef(load);
   latestLoad.current = load;
 
-  useFocusEffect(
-    React.useCallback(() => {
-      if (!repositories.isReady) {
-        // Signed out or switching account: nothing of the last person's stays.
-        setData(null);
-        return undefined;
-      }
-      let cancelled = false;
-      latestLoad.current(repositories).then(
-        (result) => {
-          if (!cancelled) setData(result);
-        },
-        (error: unknown) => logSilentFailure("useStoredData", error),
-      );
-      return () => {
-        cancelled = true;
-      };
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` is the trigger
-    }, [repositories, key]),
-  );
+  // Behind a dialog a page shows without having the focus. It loads once then,
+  // and again when someone returns to it.
+  const isFocused = useIsFocused();
+  const [returns, setReturns] = React.useState(0);
+  React.useEffect(() => {
+    // Midnight may have passed meanwhile, or another tab saved something.
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") setReturns((count) => count + 1);
+    });
+    return () => subscription.remove();
+  }, []);
+  const loadedFor = React.useRef<unknown>(null);
+
+  React.useEffect(() => {
+    if (!repositories.isReady) {
+      // Signed out or switching account: nothing of the last person's stays.
+      setData(null);
+      loadedFor.current = null;
+      return undefined;
+    }
+    if (!isFocused && loadedFor.current === repositories) return undefined;
+    let cancelled = false;
+    latestLoad.current(repositories).then(
+      (result) => {
+        if (cancelled) return;
+        loadedFor.current = repositories;
+        report(false);
+        setData(result);
+      },
+      (error: unknown) => {
+        logSilentFailure("useStoredData", error);
+        // Seen by whatever is still waiting. A page that has something keeps it.
+        if (!cancelled) report(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [repositories, key, report, isFocused, returns]);
 
   return data;
 }

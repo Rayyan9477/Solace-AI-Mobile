@@ -59,6 +59,8 @@ export interface MindfulnessLibraryScreenProps {
   onClose: () => void;
   onSounds: () => void;
   onSearch: () => void;
+  /** The way to a person, for whom a practice is not enough. */
+  onSupport?: () => void;
   onCategoryChange: (_id: string) => void;
   onSelectSession: (_id: string) => void;
   onFeatured: () => void;
@@ -105,6 +107,7 @@ export function MindfulnessLibraryScreen({
   onClose,
   onSounds,
   onSearch,
+  onSupport,
   onCategoryChange,
   onSelectSession,
   onFeatured,
@@ -178,19 +181,36 @@ export function MindfulnessLibraryScreen({
             </Text>
           </View>
 
-          <TouchableOpacity
-            testID="search-button"
-            style={[
-              styles.iconBtn,
-              { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-            ]}
-            onPress={onSearch}
-            accessibilityRole="button"
-            accessibilityLabel="Search practices"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <AppIcon name="search" size={18} color={palette.warm[100]} />
-          </TouchableOpacity>
+          <View style={styles.headerActions}>
+            {onSupport ? (
+              <TouchableOpacity
+                testID="library-support-button"
+                style={[
+                  styles.iconBtn,
+                  { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+                ]}
+                onPress={onSupport}
+                accessibilityRole="button"
+                accessibilityLabel="Crisis support"
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <AppIcon name="phone" size={18} color={palette.warm[100]} />
+              </TouchableOpacity>
+            ) : null}
+            <TouchableOpacity
+              testID="search-button"
+              style={[
+                styles.iconBtn,
+                { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+              ]}
+              onPress={onSearch}
+              accessibilityRole="button"
+              accessibilityLabel="Search practices"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <AppIcon name="search" size={18} color={palette.warm[100]} />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Featured hero */}
@@ -480,6 +500,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingTop: 8,
   },
+  headerActions: { flexDirection: "row", gap: 8 },
   headerText: {
     flex: 1,
     paddingLeft: 14,

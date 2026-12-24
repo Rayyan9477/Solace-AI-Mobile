@@ -175,7 +175,6 @@ export const linking: LinkingOptions<RootStackParamList> = {
         initialRouteName: "CrisisSupport",
         screens: {
           CrisisSupport: "",
-          CrisisSupportAlert: "alert",
           EmergencyContact: "contact",
         },
       },

@@ -127,6 +127,17 @@ describe("OnboardingStack — the assessment score reflects the answers", () => 
       .toBeNull();
   });
 
+  it("offers support for a low mood even when the total is not low", async () => {
+    // Exercise and a day without much stress lift the total over the line.
+    const low = await completeAssessment(["focus", "neutral", "low", "rare", "daily"], "low.db");
+    expect(scoreOf(low)).toBeGreaterThanOrEqual(40);
+    expect(low.getByText("Talk to someone now")).toBeTruthy();
+    low.unmount();
+    await closeDatabase();
+    const fine = await completeAssessment(HEALTHY_ANSWERS, "fine.db");
+    expect(fine.queryByText("Talk to someone now")).toBeNull();
+  });
+
   it("persists the score that was actually calculated", async () => {
     const view = await completeAssessment(
       HEALTHY_ANSWERS,

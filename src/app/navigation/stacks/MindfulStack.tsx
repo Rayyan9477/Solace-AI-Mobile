@@ -25,7 +25,7 @@ import {
 import { SessionCompleteScreen } from "../../../features/mindful/screens/SessionCompleteScreen";
 import { SoundscapesScreen } from "../../../features/mindful/screens/SoundscapesScreen";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { findPractice } from "../../../shared/content/catalog";
 import { guidanceFor, lineAt } from "../../../shared/content/guidance";
 import type { MindfulSessionType } from "../../../shared/data/types";
@@ -132,6 +132,7 @@ function MindfulnessLibraryRoute({
       onSearch={() =>
         root?.navigate("SearchModal", { screen: "SearchResults" })
       }
+      onSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
       onCategoryChange={setCategory}
       onSelectSession={open}
       onFeatured={() => open("monday-reset")}

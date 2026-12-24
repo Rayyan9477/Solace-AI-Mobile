@@ -17,7 +17,7 @@ import {
   formatTime,
   to24Hour,
 } from "../../../shared/components/molecules/pickers/TimePicker.types";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { InboxItem } from "../../../shared/data/repositories/InboxRepository";
 import { REMINDER_CONTENT } from "../../../shared/reminders/content";
 import {

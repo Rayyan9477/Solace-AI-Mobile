@@ -12,6 +12,7 @@ import { palette } from "../shared/theme";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
 
 const HELP = [
+  { id: "emergency", label: "In danger right now: call 911 or your local emergency number", url: "tel:911" },
   { id: "call", label: "Call 988", url: "tel:988" },
   { id: "text", label: "Text HOME to 741741", url: "sms:741741?&body=HOME" },
   { id: "find", label: "Find a helpline in your country", url: "https://findahelpline.com" },
@@ -19,17 +20,38 @@ const HELP = [
 
 export function CrashScreen({ onRetry }: { onRetry: () => void }): React.ReactElement {
   return (
-    <ScrollView
+    <TroubleScreen
       testID="crash-screen"
+      title="Something went wrong on this page"
+      text="It isn't anything you did. What you saved before is still there. The last thing you were typing may not be."
+      onRetry={onRetry}
+    />
+  );
+}
+
+/** Something does not work, with a way to try again and one to a person. */
+export function TroubleScreen({
+  testID,
+  title,
+  text,
+  onRetry,
+}: {
+  testID: string;
+  title: string;
+  text: string;
+  onRetry: () => void;
+}): React.ReactElement {
+  return (
+    <ScrollView
+      testID={testID}
       style={styles.screen}
       contentContainerStyle={styles.content}
     >
       <Text accessibilityRole="header" style={styles.title}>
-        Something went wrong on this page
+        {title}
       </Text>
       <Text style={styles.text}>
-        It isn&apos;t anything you did. What you saved before is still there. The last thing you
-        were typing may not be.
+        {text}
       </Text>
       <TouchableOpacity
         testID="crash-retry"

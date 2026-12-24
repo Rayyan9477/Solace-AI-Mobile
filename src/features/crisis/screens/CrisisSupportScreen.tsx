@@ -67,7 +67,7 @@ export interface CrisisEmergencyContact {
 
 /** A number to dial by hand, shown right below what was pressed. */
 export interface NumberToDial {
-  readonly resource: "call" | "text" | "contact";
+  readonly resource: "call" | "text" | "contact" | "emergency";
   readonly number: string;
   /** What to do with it, e.g. "Text HOME to this number". */
   readonly instruction: string;
@@ -87,6 +87,7 @@ export interface CrisisSupportScreenProps {
   onEditEmergencyContact?: () => void;
   onClose: () => void;
   onCallHotline: () => void;
+  onCallEmergency: () => void;
   /**
    * The user's saved emergency contact, if they recorded one. Absent means
    * they have not — render nothing rather than a prompt, so the crisis screen
@@ -113,6 +114,7 @@ export function CrisisSupportScreen({
   onEditEmergencyContact,
   onClose,
   onCallHotline,
+  onCallEmergency,
   emergencyContact,
   onCallEmergencyContact,
   onTextLine,
@@ -247,6 +249,32 @@ export function CrisisSupportScreen({
 
         {/* Resource cards */}
         <View style={styles.resources}>
+          <TouchableOpacity
+            testID="call-emergency-button"
+            onPress={onCallEmergency}
+            accessibilityRole="button"
+            style={[styles.emergency, { borderColor: palette.peach[300] }]}
+          >
+            <Text
+              style={[
+                styles.emergencyText,
+                { color: palette.warm[50], fontFamily: typography.fontFamily.sans },
+              ]}
+            >
+              {"In danger right now? "}
+              <Text
+                style={{
+                  color: palette.peach[300],
+                  fontFamily: typography.fontFamily.sansSemibold,
+                }}
+              >
+                Call 911
+              </Text>
+              {" or your local emergency number."}
+            </Text>
+          </TouchableOpacity>
+          {numberToDial?.resource === "emergency" ? <DialCard {...numberToDial} /> : null}
+
           {/* 988 hotline — HeroCard with peach accent */}
           <HeroCard testID="resource-988-hero" radius={20}>
             <TouchableOpacity
@@ -734,6 +762,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   editContact: { alignItems: "center", justifyContent: "center", minHeight: 44 },
+  emergency: {
+    borderRadius: 16,
+    borderWidth: 1,
+    justifyContent: "center",
+    minHeight: 48,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  emergencyText: { fontSize: 14, lineHeight: 20, textAlign: "center" },
   fallbackBadge: {
     borderRadius: 18,
     height: 36,

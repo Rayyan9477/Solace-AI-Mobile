@@ -33,12 +33,12 @@
 
 ### Task 2: Safety
 **Files:** `MoodSelectorScreen`, `CbtThoughtRecordScreen`, `CrisisStack`, `scoreCalculator`, crisis screens, `AppNotices`, `tests/web/reliability.spec.ts`, `a11y-validation.test.tsx`
-- [ ] The crisis page says to call the local emergency number when someone is in danger now
-- [ ] The crisis check runs on mood notes and thought records; "Struggling" offers support
-- [ ] Low-mood answers in the first-day check always show the help button, whatever the total
-- [ ] The "Our AI noticed patterns in your journal" page goes: nothing does that
-- [ ] Storage failure: a real page with "try again" and crisis support, not endless grey blocks
-- [ ] The two tests that prove nothing check the shipped page, and fail when help is taken off a page
+- [x] The crisis page says to call the local emergency number when someone is in danger now
+- [x] The crisis check runs on mood notes and thought records; "Struggling" offers support
+- [x] Low-mood answers in the first-day check always show the help button, whatever the total
+- [x] The "Our AI noticed patterns in your journal" page goes: nothing does that
+- [x] Storage failure: a real page with "try again" and crisis support, not endless grey blocks
+- [x] The two tests that prove nothing check the shipped page, and fail when help is taken off a page
 
 ### Task 3: History, correcting and deleting
 **Files:** mood calendar and new day view, `SleepStack`, journal detail, chat list, repositories

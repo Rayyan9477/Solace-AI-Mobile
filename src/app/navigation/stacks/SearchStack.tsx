@@ -21,7 +21,7 @@ import {
   type SearchCategory,
   type SearchResultType,
 } from "../../../features/search/screens/SearchResultsScreen";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { JournalEntry } from "../../../shared/data/types";
 import { searchContent } from "../../../shared/services/search/searchService";
 import type { SearchStackParamList } from "../../../shared/types/navigation";

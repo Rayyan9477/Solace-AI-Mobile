@@ -1,4 +1,6 @@
 /** When something is missing, broken or in the wrong hands. */
+import type { Locator } from "@playwright/test";
+
 import { expect, test } from "./app";
 
 const EVERYWHERE = [
@@ -7,21 +9,34 @@ const EVERYWHERE = [
   "/mindful/breathing", "/notifications", "/search",
 ];
 
-test("help is never more than two steps away", async ({ app, page }) => {
-  test.slow();
-  await app.openSignedIn("/home");
-  for (const path of EVERYWHERE) {
-    await page.goto(path);
-    await page.waitForLoadState("networkidle");
-    // Straight from the page, or after leaving it once.
-    const direct = page.locator(
-      '[data-testid="rail-crisis"]:visible, [data-testid^="crisis"]:visible, [aria-label*="risis"]:visible, [data-testid*="support"]:visible',
-    );
-    if ((await direct.count()) > 0) continue;
-    await page.goto("/home");
-    await expect(page.getByText("Get help").last(), `from ${path}`).toBeVisible();
-  }
-});
+for (const path of EVERYWHERE) {
+  test(`help is at most two steps away from ${path}`, async ({ app, page }) => {
+    await app.openSignedIn(path);
+    const named = (name: RegExp) =>
+      page
+        .getByRole("button", { name })
+        .or(page.getByRole("link", { name }))
+        .or(page.getByRole("tab", { name }))
+        .filter({ visible: true });
+    const help = named(/get help|crisis support/i);
+    const out = named(/^(home|close|go back|back)\b/i);
+    // Behind an open dialog something can be seen, but not pressed.
+    const press = async (controls: Locator): Promise<boolean> => {
+      await expect(help.or(out).first()).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator('[data-testid$="-skeleton"]:visible')).toHaveCount(0);
+      for (const control of (await controls.all()).reverse()) {
+        if (await control.click({ timeout: 700 }).then(() => true, () => false)) return true;
+      }
+      return false;
+    };
+    if (!(await press(help))) {
+      expect(await press(out), `a way out of ${path}`).toBe(true);
+      expect(await press(help), `one step out of ${path}`).toBe(true);
+    }
+    await expect(app.$("call-988-button")).toBeVisible();
+  });
+}
 
 test("help is on every page before the app itself", async ({ app, page }) => {
   await app.openSignedIn("/auth/welcome", { hasCompletedOnboarding: false, isAuthenticated: false });

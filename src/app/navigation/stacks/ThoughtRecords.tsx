@@ -12,7 +12,7 @@ import { AppIcon } from "../../../shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { BracketLabel, GlassCard } from "../../../shared/components/primitives";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { ThoughtRecordContent } from "../../../shared/data/repositories/ThoughtRecordRepository";
 import { useTheme } from "../../../shared/theme/useTheme";
 import type { ChatStackParamList } from "../../../shared/types/navigation";
@@ -20,6 +20,7 @@ import { keepStorage } from "../../../shared/platform/keepStorage";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
 import { formatDay } from "../../../shared/utils/dates";
+import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
 import { useUnsavedGuard } from "../useUnsavedGuard";
 
@@ -144,6 +145,7 @@ export function ThoughtRecordRoute({
     setDraft(record);
   }, [record]);
   const isSaving = React.useRef(false);
+  const { check } = useCrisisCheck(navigation);
   const { dialog, leave } = useUnsavedGuard(navigation, !isSameRecord(draft, record ?? EMPTY));
 
   const finish = (): void => leave(() => navigation.navigate("ThoughtRecords"));
@@ -204,9 +206,11 @@ export function ThoughtRecordRoute({
         onBack={() =>
           step > 1 ? setStep((step - 1) as CbtStepIndex) : navigation.goBack()
         }
-        onNext={() =>
-          step < LAST_STEP ? setStep((step + 1) as CbtStepIndex) : void save()
-        }
+        onNext={() => {
+          check(draft[FIELD_BY_STEP[step]]);
+          if (step < LAST_STEP) setStep((step + 1) as CbtStepIndex);
+          else void save();
+        }}
         onDelete={record ? () => setDeleting(true) : undefined}
       />
       <Modal

@@ -31,7 +31,7 @@ import type {
 
 import { ProfileDashboardScreen } from "../../../features/profile/screens/ProfileDashboardScreen";
 import { AccountSettingsScreen } from "../../../features/profile/screens/AccountSettingsScreen";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
 import { useLock } from "../../LockProvider";

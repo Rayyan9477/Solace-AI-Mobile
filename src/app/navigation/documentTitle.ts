@@ -13,7 +13,6 @@ const TITLES: Record<string, string> = {
   ConsentModal: "Before we go on",
   CreateJournalEntry: "New journal entry",
   CrisisSupport: "Crisis support",
-  CrisisSupportAlert: "Crisis support",
   EditJournalEntry: "Edit journal entry",
   EmergencyContact: "Emergency contact",
   ForgotPassword: "Forgot password",

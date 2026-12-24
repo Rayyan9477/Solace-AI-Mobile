@@ -81,7 +81,7 @@ const TABS: readonly {
 }[] = [
   { name: "DashboardTab", component: withCrashBoundary(DashboardStack), label: "Home", icon: "home", accessibilityLabel: "Home dashboard" },
   { name: "MoodTab", component: withCrashBoundary(MoodStack), label: "Mood", icon: "heart", accessibilityLabel: "Mood tracking" },
-  { name: "ChatTab", component: withCrashBoundary(ChatStack), label: "Chat", icon: "chatbubbles", accessibilityLabel: "AI therapy chat" },
+  { name: "ChatTab", component: withCrashBoundary(ChatStack), label: "Chat", icon: "chatbubbles", accessibilityLabel: "Chat with Solace" },
   { name: "JournalTab", component: withCrashBoundary(JournalStack), label: "Journal", icon: "book", accessibilityLabel: "Mental health journal" },
   { name: "ProfileTab", component: withCrashBoundary(ProfileStack), label: "Profile", icon: "person", accessibilityLabel: "User profile and settings" },
 ];

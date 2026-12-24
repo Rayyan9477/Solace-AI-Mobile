@@ -352,8 +352,6 @@ export type MainTabParamList = {
 export type CrisisStackParamList = {
   /** Cosmic crisis support hub (prototype #12) */
   CrisisSupport: { /** Came here by pressing "Call". */ called?: boolean } | undefined;
-  /** Legacy crisis-pattern detection alert from journal AI */
-  CrisisSupportAlert: undefined;
   /** Emergency contact form */
   EmergencyContact: undefined;
 };

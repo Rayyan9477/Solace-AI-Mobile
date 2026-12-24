@@ -27,7 +27,7 @@ import { useNavigation, type NavigationProp } from "@react-navigation/native";
 import { StyleSheet, View } from "react-native";
 import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
 import { NameScreen } from "../../features/onboarding/screens/NameScreen";
-import { ScreenSkeleton } from "../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "./ScreenSkeleton";
 import { GOALS_KEY } from "../../shared/content/goals";
 import { PROFILE_KEYS } from "./useAccountProfile";
 import { EmergencyContactScreen } from "../../features/crisis/screens/EmergencyContactScreen";
@@ -174,6 +174,14 @@ function answersFrom(selections: AssessmentSelections): AssessmentAnswers {
   });
   return answers as AssessmentAnswers;
 }
+
+/** Other answers can raise the total, but not make this any less true. */
+const soundsLow = ({ moodLevel, sadnessFrequency, stressLevel }: AssessmentAnswers): boolean =>
+  moodLevel === "sad" ||
+  moodLevel === "depressed" ||
+  sadnessFrequency === "often" ||
+  sadnessFrequency === "always" ||
+  stressLevel === 5;
 
 interface AssessmentState {
   readonly selections: AssessmentSelections;
@@ -356,7 +364,8 @@ function AssessmentResultsRoute({
   // the same answers. Previously the score came from a route param while the
   // breakdown and recommendations came from `calculateSolaceScore({})`, so a
   // high scorer was still shown the base breakdown and the "unstable" advice.
-  const result = calculateSolaceScore(answersFrom(selections));
+  const answers = answersFrom(selections);
+  const result = calculateSolaceScore(answers);
   // Not after a reload: the answers are gone, and the score is saved already.
   const answered = Object.keys(selections).length > 0;
   const { score } = result;
@@ -397,7 +406,9 @@ function AssessmentResultsRoute({
         recommendations={result.recommendations}
         onContinue={() => navigation.navigate("GoalsPicker")}
         onCrisisSupport={
-          category === "critical" ? () => openCrisisSupport(navigation) : undefined
+          category === "critical" || soundsLow(answers)
+            ? () => openCrisisSupport(navigation)
+            : undefined
         }
       />
       {failureToast}

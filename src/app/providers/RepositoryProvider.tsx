@@ -87,6 +87,18 @@ const NOOP_REPOSITORIES: Repositories = buildNoopRepositories();
 
 const RepositoryContext = createContext<Repositories>(NOOP_REPOSITORIES);
 
+/** Apart from the repositories: a page that cannot be read is no new storage. */
+interface ReadTrouble {
+  /** The last thing that was read could not be. */
+  readonly hasTrouble: boolean;
+  readonly report: (hasTrouble: boolean) => void;
+}
+const ReadTroubleContext = createContext<ReadTrouble>({
+  hasTrouble: false,
+  report: () => undefined,
+});
+export const useReadTrouble = (): ReadTrouble => useContext(ReadTroubleContext);
+
 /** Props accepted by {@link RepositoryProvider}. */
 export interface RepositoryProviderProps {
   readonly children: React.ReactNode;
@@ -104,9 +116,11 @@ export function RepositoryProvider(
   const { children, databaseName } = props;
   const [repos, setRepos] = useState<Repositories>(NOOP_REPOSITORIES);
   const [attempt, setAttempt] = useState(0);
+  const [hasTrouble, report] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+    report(false);
     if (databaseName === null) {
       setRepos(NOOP_REPOSITORIES);
       return undefined;
@@ -150,7 +164,7 @@ export function RepositoryProvider(
           syncQueue,
           isReady: true,
           failed: false,
-          retry: () => undefined,
+          retry: () => setAttempt((count) => count + 1),
         };
         open(repositories);
         setRepos(repositories);
@@ -176,10 +190,12 @@ export function RepositoryProvider(
 
   const value = useMemo<Repositories>(() => repos, [repos]);
 
+  const trouble = useMemo<ReadTrouble>(() => ({ hasTrouble, report }), [hasTrouble]);
+
   return React.createElement(
     RepositoryContext.Provider,
     { value },
-    children,
+    React.createElement(ReadTroubleContext.Provider, { value: trouble }, children),
   );
 }
 

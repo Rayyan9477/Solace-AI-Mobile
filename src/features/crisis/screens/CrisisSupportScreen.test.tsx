@@ -12,6 +12,7 @@ import { CrisisSupportScreen } from "./CrisisSupportScreen";
 
 const makeProps = (overrides = {}) => ({
   onClose: jest.fn(),
+  onCallEmergency: jest.fn(),
   onCallHotline: jest.fn(),
   onTextLine: jest.fn(),
   onInternational: jest.fn(),

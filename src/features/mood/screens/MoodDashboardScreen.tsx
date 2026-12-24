@@ -61,6 +61,8 @@ export interface MoodInsight {
 }
 
 export interface MoodDashboardScreenProps {
+  /** Next to the other buttons at the top. */
+  headerAction?: React.ReactNode;
   currentMoodLevel?: MoodLevel;
   currentMoodLabel?: string;
   timestampLabel?: string;
@@ -161,6 +163,7 @@ function InsightCard({ insight }: InsightCardProps): React.ReactElement {
 // ---------------------------------------------------------------------------
 
 export function MoodDashboardScreen({
+  headerAction,
   currentMoodLevel,
   currentMoodLabel,
   timestampLabel,
@@ -221,19 +224,22 @@ export function MoodDashboardScreen({
             </Text>
           </View>
 
-          <TouchableOpacity
-            testID="calendar-button"
-            onPress={onCalendarPress}
-            accessibilityRole="button"
-            accessibilityLabel="View calendar"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            style={[
-              styles.iconButton,
-              { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-            ]}
-          >
-            <AppIcon name="calendar-days" size={18} color={palette.warm[100]} />
-          </TouchableOpacity>
+          <View style={styles.headerActions}>
+            {headerAction}
+            <TouchableOpacity
+              testID="calendar-button"
+              onPress={onCalendarPress}
+              accessibilityRole="button"
+              accessibilityLabel="View calendar"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              style={[
+                styles.iconButton,
+                { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
+              ]}
+            >
+              <AppIcon name="calendar-days" size={18} color={palette.warm[100]} />
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={twoColumns && styles.columns}>
@@ -480,6 +486,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 4,
   },
+  headerActions: { flexDirection: "row", gap: 8 },
   headline: { fontSize: 32, lineHeight: 36, marginTop: 4 },
   heroCard: { marginTop: 24, overflow: "hidden", padding: 20 },
   heroFaceCircle: {

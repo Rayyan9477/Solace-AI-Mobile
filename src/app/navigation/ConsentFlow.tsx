@@ -5,7 +5,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { ConsentScreen } from "../../features/auth/screens/ConsentScreen";
 import { ScreenContainer } from "../../shared/components/atoms/layout";
 import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
-import { ScreenSkeleton } from "../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "./ScreenSkeleton";
 import type { RootStackParamList } from "../../shared/types/navigation";
 import { useAuth } from "../AuthContext";
 import { closeFlow } from "./closeFlow";

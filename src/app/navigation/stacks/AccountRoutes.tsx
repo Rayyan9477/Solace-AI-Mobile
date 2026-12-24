@@ -16,7 +16,7 @@ import { useTheme } from "../../../shared/theme/useTheme";
 import { Button } from "../../../shared/components/atoms/buttons/Button";
 import { GlassInput } from "../../../shared/components/molecules/forms/GlassInput";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
-import { ScreenSkeleton } from "../../../shared/components/primitives/ScreenSkeleton";
+import { ScreenSkeleton } from "../ScreenSkeleton";
 import { GOALS_KEY, parseGoals } from "../../../shared/content/goals";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "../../../shared/content/legal";
 import type {

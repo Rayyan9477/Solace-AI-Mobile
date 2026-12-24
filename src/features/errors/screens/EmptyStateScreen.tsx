@@ -68,6 +68,8 @@ export interface EmptyStateScreenProps {
   onPromptPress?: (_prompt: string) => void;
   onCta: () => void;
   onBack?: () => void;
+  /** In the corner at the top. */
+  headerAction?: React.ReactNode;
   testID?: string;
 }
 
@@ -116,6 +118,7 @@ export function EmptyStateScreen({
   onPromptPress,
   onCta,
   onBack,
+  headerAction,
   testID = "empty-state-screen",
 }: EmptyStateScreenProps): React.ReactElement {
   const { palette } = useTheme();
@@ -165,7 +168,7 @@ export function EmptyStateScreen({
           <View style={styles.headerSpacer} />
         )}
 
-        <View style={styles.headerSpacer} />
+        {headerAction ?? <View style={styles.headerSpacer} />}
       </View>
 
       <ScrollView
