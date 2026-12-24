@@ -45,7 +45,8 @@ and the same as settings for two hosts:
    Answer a missing `.js` or `.wasm` file with 404, not with the page.
 3. Send the headers in `dist-headers.json`. `connect-src` in it lists the two
    servers, so build and headers belong together.
-4. Compress `.js`, `.wasm`, `.ttf` and `.json`. It makes them about a third of the size.
+4. Compress `.js`, `.wasm` and `.json`. It makes them about a third of the size.
+   Fonts (`.woff2`) are compressed already.
 5. Keep the files of the last few versions for a day: a page opened before an
    update may still ask for them.
 

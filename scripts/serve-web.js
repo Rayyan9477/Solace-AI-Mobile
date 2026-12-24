@@ -19,6 +19,7 @@ const TYPES = {
   ".json": "application/json",
   ".png": "image/png",
   ".ttf": "font/ttf",
+  ".woff2": "font/woff2",
   ".wasm": "application/wasm",
   ".wav": "audio/wav",
 };

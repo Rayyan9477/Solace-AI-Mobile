@@ -14,6 +14,27 @@
     <link rel="icon" href="/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Solace" />
+    <!--
+      The web app's Inter has Latin letters only. For other alphabets a sans-serif
+      font of the system, and not the browser's serif.
+    -->
+    <style>
+      @font-face {
+        font-family: Inter_400Regular;
+        src: local("Roboto"), local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+        unicode-range: U+180-217, U+21C-2C5, U+370-6FF, U+1E00-1FFF;
+      }
+      @font-face {
+        font-family: Inter_500Medium;
+        src: local("Roboto"), local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+        unicode-range: U+180-217, U+21C-2C5, U+370-6FF, U+1E00-1FFF;
+      }
+      @font-face {
+        font-family: Inter_600SemiBold;
+        src: local("Roboto"), local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+        unicode-range: U+180-217, U+21C-2C5, U+370-6FF, U+1E00-1FFF;
+      }
+    </style>
     <style id="expo-reset">
       html,
       body {

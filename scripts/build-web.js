@@ -15,6 +15,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
+const { shrinkFonts } = require("./web-fonts");
 const { headersFor } = require("./web-headers");
 const { nginxSettings, vercelSettings } = require("./web-hosts");
 
@@ -96,7 +97,7 @@ function essentialFiles() {
       file === "/manifest.json" ||
       (file.startsWith("/_expo/static/") && file.endsWith(".js")) ||
       file.endsWith(".wasm") ||
-      /\/Ionicons\.[0-9a-f]+\.ttf$/.test(file) ||
+      /\/Ionicons\.[0-9a-f]+\.woff2$/.test(file) ||
       fonts.some((font) => file.includes(`/${font}.`)),
   );
   for (const font of [...fonts, "Ionicons", "sql-wasm-browser"]) {
@@ -150,27 +151,32 @@ execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT,
   stdio: "inherit",
 });
 
-const files = essentialFiles();
-const version = crypto.createHash("sha256");
-for (const file of files) version.update(file).update(fs.readFileSync(path.join(DIST, file)));
-const worker = path.join(DIST, "sw.js");
-const source = fs.readFileSync(worker, "utf8");
-fs.writeFileSync(
-  worker,
-  source
-    .replace('"__VERSION__"', JSON.stringify(version.digest("hex").slice(0, 16)))
-    .replace('["__FILES__"]', JSON.stringify(files, null, 2)),
-);
+async function finish() {
+  await shrinkFonts(DIST);
+  const files = essentialFiles();
+  const version = crypto.createHash("sha256");
+  for (const file of files) version.update(file).update(fs.readFileSync(path.join(DIST, file)));
+  const worker = path.join(DIST, "sw.js");
+  const source = fs.readFileSync(worker, "utf8");
+  fs.writeFileSync(
+    worker,
+    source
+      .replace('"__VERSION__"', JSON.stringify(version.digest("hex").slice(0, 16)))
+      .replace('["__FILES__"]', JSON.stringify(files, null, 2)),
+  );
 
-fs.writeFileSync(
-  path.join(ROOT, `${OUT}-headers.json`),
-  `${JSON.stringify(headers, null, 2)}\n`,
-);
-writeAppLinks(DIST);
-fs.writeFileSync(path.join(DIST, "vercel.json"), vercelSettings(headers));
-fs.writeFileSync(path.join(ROOT, `${OUT}-nginx.conf`), nginxSettings(headers));
-const megabytes = files.reduce((sum, file) => sum + fs.statSync(path.join(DIST, file)).size, 0) / 1e6;
-console.log(
-  `\nBuilt ${isDemo ? "the demo" : `for ${[...new Set(origins)].join(" and ")}`}. ` +
-    `${files.length} files (${megabytes.toFixed(1)} MB) open offline.`,
-);
+  fs.writeFileSync(
+    path.join(ROOT, `${OUT}-headers.json`),
+    `${JSON.stringify(headers, null, 2)}\n`,
+  );
+  writeAppLinks(DIST);
+  fs.writeFileSync(path.join(DIST, "vercel.json"), vercelSettings(headers));
+  fs.writeFileSync(path.join(ROOT, `${OUT}-nginx.conf`), nginxSettings(headers));
+  const megabytes = files.reduce((sum, file) => sum + fs.statSync(path.join(DIST, file)).size, 0) / 1e6;
+  console.log(
+    `\nBuilt ${isDemo ? "the demo" : `for ${[...new Set(origins)].join(" and ")}`}. ` +
+      `${files.length} files (${megabytes.toFixed(1)} MB) open offline.`,
+  );
+}
+
+finish().catch((error) => fail(error.message));
