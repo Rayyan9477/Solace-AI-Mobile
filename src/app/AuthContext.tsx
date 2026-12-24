@@ -53,6 +53,8 @@ export type SignInResult =
       readonly message: string;
       /** Right password, but the address was never confirmed. */
       readonly mustConfirmEmail?: boolean;
+      /** The server does not say whether that is the reason, so it is offered. */
+      readonly mayNeedConfirming?: boolean;
     };
 
 export type SignUpResult =
@@ -344,6 +346,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       logSilentFailure("auth.signIn", error);
       return {
         message: describeSignInFailure(error),
+        mayNeedConfirming: error instanceof ApiError && error.kind === "unauthorized",
         mustConfirmEmail: error instanceof ApiError && error.code === "EMAIL_NOT_VERIFIED",
         ok: false,
       };
@@ -388,7 +391,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       await backend.account.recordConsents(choices);
     } catch (error) {
       logSilentFailure("auth.acceptConsents", error);
-      return { message: describeServiceFailure(error), ok: false };
+      const isOutdated = error instanceof ApiError && error.code === "CONSENT_VERSION_MISMATCH";
+      return {
+        message: isOutdated
+          ? "There is a newer version of these agreements. Please reload or update Solace to read it."
+          : describeServiceFailure(error),
+        ok: false,
+      };
     }
     if (!isStillSignedIn(backend, current)) return { ok: true };
     if (current) {

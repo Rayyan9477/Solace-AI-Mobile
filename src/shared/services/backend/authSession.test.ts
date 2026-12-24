@@ -321,3 +321,19 @@ it("keeps the new tokens when the profile changes while they are fetched", async
     user: { displayName: "Renamed" },
   });
 });
+
+it("asks once more with the same token when the answer got lost", async () => {
+  let asked = 0;
+  const { auth, calls, clock } = setup({
+    [REFRESH]: () => {
+      asked += 1;
+      if (asked === 1) throw new TypeError("Failed to fetch");
+      return { json: tokens(2) };
+    },
+  });
+  await signIn(auth);
+  clock.now += 900_000;
+  await expect(auth.refreshProfile()).resolves.toEqual(USER);
+  const used = calls.filter(({ path }) => path.endsWith("/refresh")).map(({ body }) => body);
+  expect(used).toEqual([{ refresh_token: "refresh-1" }, { refresh_token: "refresh-1" }]);
+});

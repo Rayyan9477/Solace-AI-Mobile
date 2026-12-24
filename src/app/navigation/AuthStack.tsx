@@ -226,6 +226,8 @@ function SignInRoute({
         ? SESSION_EXPIRED_NOTICE
         : (sessionNotice ?? undefined);
   const [waitingFor, setWaitingFor] = React.useState<string>();
+  /** Refused for a reason that may be a missing confirmation. */
+  const [refused, setRefused] = React.useState<string>();
 
   if (waitingFor) {
     return (
@@ -260,14 +262,19 @@ function SignInRoute({
           return;
         }
         setErrorMessage(undefined);
+        setRefused(undefined);
         setSubmitting(true);
         const result = await signIn({ email, password, keep });
         // On success this route is unmounted by RootNavigator.
         if (result.ok) return;
         setSubmitting(false);
         if (result.mustConfirmEmail) setWaitingFor(email.trim());
-        else setErrorMessage(result.message);
+        else {
+          setErrorMessage(result.message);
+          if (result.mayNeedConfirming) setRefused(email.trim());
+        }
       }}
+      onConfirmEmail={refused ? () => setWaitingFor(refused) : undefined}
       onForgotPassword={() => navigation.navigate("ForgotPassword")}
       onSignUp={() => navigation.navigate("SignUp")}
     />

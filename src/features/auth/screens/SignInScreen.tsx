@@ -46,6 +46,8 @@ export interface SignInScreenProps {
   /** Asks whether to stay signed in. Left out where that is not a question. */
   keepSignedIn?: { initially: boolean };
   onForgotPassword: () => void;
+  /** Offers a new confirmation link, after a refused sign-in. */
+  onConfirmEmail?: () => void;
   onSignUp: () => void;
   loading?: boolean;
   errorMessage?: string;
@@ -61,6 +63,7 @@ export function SignInScreen({
   onSignIn,
   keepSignedIn,
   onForgotPassword,
+  onConfirmEmail,
   onSignUp,
   loading = false,
   errorMessage,
@@ -257,6 +260,19 @@ export function SignInScreen({
             </Text>
           ) : null}
 
+          {onConfirmEmail ? (
+            <TouchableOpacity
+              testID="confirm-email-link"
+              style={styles.confirmLink}
+              onPress={onConfirmEmail}
+              accessibilityRole="button"
+            >
+              <Text style={[styles.signUpText, { color: palette.aurora[300] }]}>
+                New here? You may still have to confirm your email address
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+
           {/* Sign In CTA */}
           <Button
             testID="sign-in-button"
@@ -322,6 +338,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44,
   },
+  confirmLink: { justifyContent: "center", minHeight: 44 },
   crisisLink: {
     alignItems: "center",
     justifyContent: "center",

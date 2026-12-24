@@ -98,6 +98,7 @@ describe("remote mode", () => {
       const result = await auth.current.signIn(CREDENTIALS);
       expect(result).toEqual({
         ok: false,
+        mayNeedConfirming: kind === "unauthorized",
         mustConfirmEmail: false,
         message: expect.stringMatching(copy),
       });
@@ -298,4 +299,19 @@ it("keeps demo mode working as before", async () => {
   expect(await AsyncStorage.getItem("@solace/auth_state")).toContain(
     '"isAuthenticated":true',
   );
+});
+
+it("says that newer agreements need a newer app, instead of something vague", async () => {
+  const { account } = remote();
+  const auth = await mount();
+  await act(async () => void (await auth.current.signIn(CREDENTIALS)));
+  account.recordConsents.mockRejectedValue(
+    new ApiError("rejected", 400, false, "CONSENT_VERSION_MISMATCH"),
+  );
+  await act(async () => {
+    await expect(auth.current.acceptConsents({ crisisContact: false })).resolves.toEqual({
+      message: expect.stringMatching(/newer version/),
+      ok: false,
+    });
+  });
 });

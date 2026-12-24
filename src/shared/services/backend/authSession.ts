@@ -84,6 +84,9 @@ const PASSWORD_REFUSALS = new Set(["INVALID_CREDENTIALS", "INVALID_PASSWORD"]);
 const isPasswordRefusal = (error: ApiError): boolean =>
   error.code !== undefined && PASSWORD_REFUSALS.has(error.code);
 
+/** Two tries have to fit into the time other tabs wait, see `webTokenStorage`. */
+const REFRESH_TIMEOUT_MS = 8_000;
+
 /** Refresh slightly early so a token cannot expire in flight. */
 const EXPIRY_MARGIN_MS = 30_000;
 
@@ -155,6 +158,28 @@ export function createAuthSession({
     throw new ApiError("unauthorized", 401);
   };
 
+  /**
+   * An answer that gets lost leaves a token that is used up. The server takes
+   * the same one again for 30 seconds, so the second try is made at once and
+   * not whenever something is needed next.
+   */
+  const askForTokens = async (refreshToken: string): Promise<unknown> => {
+    const ask = (): Promise<unknown> =>
+      requestJson(fetchImpl, `${api}/auth/refresh`, {
+        body: { refresh_token: refreshToken },
+        method: "POST",
+        timeoutMs: REFRESH_TIMEOUT_MS,
+      });
+    try {
+      return await ask();
+    } catch (error) {
+      const gotNoAnswer =
+        error instanceof ApiError && (error.kind === "network" || error.kind === "timeout");
+      if (!gotNoAnswer || session?.refreshToken !== refreshToken) throw error;
+      return ask();
+    }
+  };
+
   /** Same person, and the server has given out no newer tokens since. */
   const isStill = (from: StoredSession): boolean =>
     session?.user.id === from.user.id && session.refreshToken === from.refreshToken;
@@ -168,12 +193,7 @@ export function createAuthSession({
         throw new ApiError("unauthorized", 401);
       }
       try {
-        const tokens = parseTokens(
-          await requestJson(fetchImpl, `${api}/auth/refresh`, {
-            method: "POST",
-            body: { refresh_token: from.refreshToken },
-          }),
-        );
+        const tokens = parseTokens(await askForTokens(from.refreshToken));
         // Signed out while this was in flight: do not resurrect the session.
         if (!session || !isStill(from)) throw new ApiError("unauthorized", 401);
         const next = { ...tokens, user: session.user };

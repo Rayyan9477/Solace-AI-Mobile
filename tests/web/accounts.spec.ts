@@ -167,3 +167,11 @@ test("a message in crisis brings up help and nothing else, also when it is refus
   await expect(app.$("call-988-button")).toBeVisible();
   await expect(page).toHaveURL(/\/crisis$/);
 });
+
+test("a refused sign-in offers a new confirmation link", async ({ app, page, servers }) => {
+  await signIn(page, "nobody@example.com");
+  await app.$("confirm-email-link").click();
+  await expect(page.getByText("nobody@example.com")).toBeVisible();
+  await page.getByRole("button", { name: /send.*again|resend|new link/i }).click();
+  await expect.poll(() => servers.count("POST /auth/resend-verification")).toBe(1);
+});

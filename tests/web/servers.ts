@@ -84,6 +84,7 @@ export class Servers {
       await new Promise((resolve) => setTimeout(resolve, 50));
       return this.hasRevoked || !holder ? { json: {}, status: 401 } : { json: this.tokens(holder) };
     }
+    if (call === "POST /auth/resend-verification") return { status: 204 };
     if (!account) return { json: {}, status: 401 };
     switch (call) {
       case "POST /auth/logout":
