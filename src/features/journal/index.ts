@@ -5,7 +5,6 @@
 
 export {
   JournalDashboardScreen,
-  JournalEntryEditorScreen,
   JournalEntryDetailScreen,
   TextJournalComposerScreen,
 } from "./screens";

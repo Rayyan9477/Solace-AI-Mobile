@@ -67,7 +67,7 @@ const colors = {
  * <BottomSheet
  *   visible={isOpen}
  *   onDismiss={() => setIsOpen(false)}
- *   title="Filter Freud Score"
+ *   title="Filter Solace Score"
  *   headerRight={<HelpButton />}
  *   height="60%"
  * >

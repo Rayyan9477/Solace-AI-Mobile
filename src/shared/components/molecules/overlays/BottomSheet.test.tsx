@@ -348,7 +348,7 @@ describe("BottomSheet", () => {
         <BottomSheet
           visible={true}
           onDismiss={onDismissMock}
-          title="Filter Freud Score"
+          title="Filter Solace Score"
           showDragHandle={true}
           height="60%"
           dismissOnBackdropPress={true}
@@ -362,7 +362,7 @@ describe("BottomSheet", () => {
 
       expect(getByTestId("sheet")).toBeTruthy();
       expect(getByTestId("sheet-drag-handle")).toBeTruthy();
-      expect(getByText("Filter Freud Score")).toBeTruthy();
+      expect(getByText("Filter Solace Score")).toBeTruthy();
       expect(getByText("Filter content goes here")).toBeTruthy();
       expect(getByTestId("help-btn")).toBeTruthy();
     });

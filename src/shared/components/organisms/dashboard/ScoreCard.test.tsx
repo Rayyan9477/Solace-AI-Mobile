@@ -56,7 +56,7 @@ describe("ScoreCard", () => {
         <ScoreCard testID="score-card" score={80} />,
       );
 
-      expect(getByText("Freud Score")).toBeTruthy();
+      expect(getByText("Solace Score")).toBeTruthy();
     });
 
     it("displays custom title", () => {
@@ -333,7 +333,7 @@ describe("ScoreCard", () => {
 
       const card = getByTestId("score-card");
       expect(card.props.accessibilityLabel).toBe(
-        "Freud Score: 80, Mentally Stable",
+        "Solace Score: 80, Mentally Stable",
       );
     });
 

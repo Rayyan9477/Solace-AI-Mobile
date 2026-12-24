@@ -35,6 +35,10 @@ beforeEach(() => jest.clearAllMocks());
 
 describe("PaywallScreen", () => {
   // 1. Render
+  it("never sells help in a crisis", () => {
+    expect(JSON.stringify(DEFAULT_FEATURES)).not.toMatch(/crisis|emergency|988/i);
+  });
+
   it("renders without crashing", () => {
     const { getByTestId } = renderScreen();
     expect(getByTestId("paywall-screen")).toBeTruthy();

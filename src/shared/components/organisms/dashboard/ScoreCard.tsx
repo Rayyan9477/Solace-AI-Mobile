@@ -189,7 +189,7 @@ function ScoreCardSkeleton({ testID, size }: SkeletonProps) {
 export function ScoreCard({
   score,
   maxScore = 100,
-  title = "Freud Score",
+  title = "Solace Score",
   statusLabel,
   trend,
   trendValue,

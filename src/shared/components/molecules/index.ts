@@ -35,8 +35,6 @@ export type {
 } from "./search";
 
 // Auth
-export { SocialButton } from "./auth";
-export type { SocialButtonProps } from "./auth";
 
 // Cards
 export { Card, SuggestionCard } from "./cards";
@@ -99,13 +97,8 @@ export type {
 } from "./overlays";
 
 // Pickers
-export { DatePicker, TimePicker, DropdownSelect } from "./pickers";
+export { TimePicker, DropdownSelect } from "./pickers";
 export type {
-  DatePickerProps,
-  DateRange,
-  QuickSelectOption,
-  DayState,
-  DatePickerMode,
   TimePickerProps,
   TimeValue,
   TimeFormat,
@@ -119,7 +112,6 @@ export type {
   DropdownSize,
 } from "./pickers";
 export {
-  defaultQuickSelectOptions,
   to24Hour,
   to12Hour,
   formatTime,

@@ -469,9 +469,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                <ViewManagerAdapter_ExpoBlur
-                  blurMethod="none"
+                <ViewManagerAdapter_ExpoBlurView
                   blurReductionFactor={4}
+                  experimentalBlurMethod="none"
                   intensity={20}
                   style={
                     {
@@ -677,9 +677,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                <ViewManagerAdapter_ExpoBlur
-                  blurMethod="none"
+                <ViewManagerAdapter_ExpoBlurView
                   blurReductionFactor={4}
+                  experimentalBlurMethod="none"
                   intensity={20}
                   style={
                     {
@@ -885,9 +885,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                <ViewManagerAdapter_ExpoBlur
-                  blurMethod="none"
+                <ViewManagerAdapter_ExpoBlurView
                   blurReductionFactor={4}
+                  experimentalBlurMethod="none"
                   intensity={20}
                   style={
                     {
@@ -1093,9 +1093,9 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
                   ]
                 }
               >
-                <ViewManagerAdapter_ExpoBlur
-                  blurMethod="none"
+                <ViewManagerAdapter_ExpoBlurView
                   blurReductionFactor={4}
+                  experimentalBlurMethod="none"
                   intensity={20}
                   style={
                     {

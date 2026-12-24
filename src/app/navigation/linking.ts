@@ -13,7 +13,7 @@
  */
 
 import * as Linking from "expo-linking";
-import type { LinkingOptions } from "@react-navigation/native";
+import { getStateFromPath, type LinkingOptions } from "@react-navigation/native";
 import type { RootStackParamList } from "../../shared/types/navigation";
 
 /** React Navigation's types stop short of `initialRouteName` this deep down. */
@@ -180,6 +180,19 @@ export const linking: LinkingOptions<RootStackParamList> = {
         },
       },
     },
+  },
+
+  /**
+   * Broken `%` escapes in a link make the library behind this take
+   * exponentially long to read it, so such a link is not read at all.
+   */
+  getStateFromPath(path, options) {
+    try {
+      decodeURIComponent(path);
+    } catch {
+      return undefined;
+    }
+    return getStateFromPath(path, options);
   },
 
   async getInitialURL(): Promise<string | null> {

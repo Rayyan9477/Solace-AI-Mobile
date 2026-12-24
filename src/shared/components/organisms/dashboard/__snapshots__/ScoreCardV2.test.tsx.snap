@@ -49,9 +49,9 @@ exports[`ScoreCardV2 renders snapshot — compact size 1`] = `
         ]
       }
     >
-      <ViewManagerAdapter_ExpoBlur
-        blurMethod="none"
+      <ViewManagerAdapter_ExpoBlurView
         blurReductionFactor={4}
+        experimentalBlurMethod="none"
         intensity={20}
         style={
           {
@@ -361,9 +361,9 @@ exports[`ScoreCardV2 renders snapshot — hero size 1`] = `
         ]
       }
     >
-      <ViewManagerAdapter_ExpoBlur
-        blurMethod="none"
+      <ViewManagerAdapter_ExpoBlurView
         blurReductionFactor={4}
+        experimentalBlurMethod="none"
         intensity={20}
         style={
           {

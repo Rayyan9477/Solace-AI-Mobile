@@ -43,7 +43,7 @@ export interface ScoreCardProps {
 
   /**
    * Card title
-   * @default "Freud Score"
+   * @default "Solace Score"
    */
   title?: string;
 

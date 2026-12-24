@@ -59,12 +59,12 @@ export interface PaywallScreenProps {
 
 // ─── Defaults ────────────────────────────────────────────────────────────────
 
+/** Never crisis support: help in an emergency is not something to sell. */
 export const DEFAULT_FEATURES: PaywallFeature[] = [
   { id: "ai-chat", label: "Unlimited AI conversations" },
   { id: "cbt", label: "Personalized CBT thought records" },
   { id: "insights", label: "Advanced mood + sleep insights" },
   { id: "soundscapes", label: "Premium soundscapes & meditations" },
-  { id: "crisis", label: "Priority crisis support" },
 ];
 
 export const DEFAULT_PLANS: PaywallPlan[] = [

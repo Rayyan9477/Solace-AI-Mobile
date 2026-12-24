@@ -103,6 +103,14 @@ describe("an address nobody knows", () => {
   });
 });
 
+it("does not hang on a link made to be unreadable", () => {
+  const nasty = `/crisis?x=${"%FF%FE".repeat(5000)}%`;
+  const start = Date.now();
+  expect(linking.getStateFromPath?.(nasty, linking.config as never)).toBeUndefined();
+  expect(Date.now() - start).toBeLessThan(200);
+  expect(linking.getStateFromPath?.("/reset-password?token=a%2Bb", linking.config as never)).toBeDefined();
+});
+
 describe("the bar on top", () => {
   const auth = useAuth as jest.Mock;
   const base = auth();

@@ -236,9 +236,9 @@ exports[`2. matches snapshot 1`] = `
                   ]
                 }
               >
-                <ViewManagerAdapter_ExpoBlur
-                  blurMethod="none"
+                <ViewManagerAdapter_ExpoBlurView
                   blurReductionFactor={4}
+                  experimentalBlurMethod="none"
                   intensity={20}
                   style={
                     {
@@ -1632,9 +1632,9 @@ exports[`2. matches snapshot 1`] = `
                     ]
                   }
                 >
-                  <ViewManagerAdapter_ExpoBlur
-                    blurMethod="none"
+                  <ViewManagerAdapter_ExpoBlurView
                     blurReductionFactor={4}
+                    experimentalBlurMethod="none"
                     intensity={20}
                     style={
                       {
@@ -1842,9 +1842,9 @@ exports[`2. matches snapshot 1`] = `
                     ]
                   }
                 >
-                  <ViewManagerAdapter_ExpoBlur
-                    blurMethod="none"
+                  <ViewManagerAdapter_ExpoBlurView
                     blurReductionFactor={4}
+                    experimentalBlurMethod="none"
                     intensity={20}
                     style={
                       {

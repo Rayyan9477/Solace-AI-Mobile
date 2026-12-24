@@ -52,3 +52,11 @@ when there is one. What people saved on their device is kept.
 - [ ] `/crisis` opens signed out, and offline after one visit
 - [ ] Sign-up, consent, a conversation and deleting the account work against the real servers
 - [ ] The page does not say "Demo mode" anywhere
+
+## Known warnings from `npm audit`
+
+As of 2026-12-24 none is critical. What is left sits in tools that build the app
+(`tar`, `postcss`, `image-size`, `minimatch`, `domutils`) and never reaches users,
+except `decode-uri-component`, which reads addresses: links that could trigger it
+are dropped in `src/app/navigation/linking.ts`. The rest goes away with the next
+Expo SDK and React Navigation 7.

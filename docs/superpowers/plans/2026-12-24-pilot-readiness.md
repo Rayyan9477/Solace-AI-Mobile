@@ -86,10 +86,10 @@
 - [x] `npm run build:web` fails when only one backend address is set; hosting notes with security headers; commit
 
 ### Task 6: Dependencies, permissions, dead code
-- [ ] Compatible security updates (`npm audit fix`, never `--force`); list what remains and whether it reaches users
-- [ ] Remove unused packages and the camera, Apple sign-in and speech permissions that came with them; remove the unused Supabase code
-- [ ] "Priority crisis support" off the plans list, with a test
-- [ ] Full tests, production build, commit
+- [x] Compatible security updates (`npm audit fix`, never `--force`); list what remains and whether it reaches users
+- [x] Remove unused packages and the camera, Apple sign-in and speech permissions that came with them; remove the unused Supabase code
+- [x] "Priority crisis support" off the plans list, with a test
+- [x] Full tests, production build, commit
 
 ### Task 7: Browser tests and accessibility
 **Files:** replace the outdated `tests/*.spec.js` with `tests/web/*.spec.ts`; modify `playwright.config.js`, `ci.yml`.

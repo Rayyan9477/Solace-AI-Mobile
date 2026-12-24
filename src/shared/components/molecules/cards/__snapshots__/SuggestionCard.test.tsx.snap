@@ -210,9 +210,9 @@ exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
       ]
     }
   >
-    <ViewManagerAdapter_ExpoBlur
-      blurMethod="none"
+    <ViewManagerAdapter_ExpoBlurView
       blurReductionFactor={4}
+      experimentalBlurMethod="none"
       intensity={20}
       style={
         {
