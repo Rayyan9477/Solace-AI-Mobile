@@ -70,7 +70,14 @@ function iconCharacters() {
   return iconNames().map((name) => String.fromCodePoint(glyphs[name])).join("");
 }
 
-const shrink = (font, characters) => subsetFont(font, characters, { targetFormat: "woff2" });
+/**
+ * Kerning, ligatures and the other things a browser applies by itself, and
+ * figures of one width. Inter's many optional letter shapes are never asked for.
+ */
+const FEATURES = ["calt", "ccmp", "clig", "kern", "liga", "locl", "mark", "mkmk", "rlig", "tnum"];
+
+const shrink = (font, characters) =>
+  subsetFont(font, characters, { targetFormat: "woff2", keepFeatures: FEATURES });
 
 const hashOf = (bytes) => crypto.createHash("md5").update(bytes).digest("hex");
 
