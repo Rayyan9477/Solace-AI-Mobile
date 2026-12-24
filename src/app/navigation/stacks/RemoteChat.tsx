@@ -43,6 +43,7 @@ import type {
   RootStackParamList,
 } from "../../../shared/types/navigation";
 import { finishSession } from "./SessionSummary";
+import { useWriteToUs } from "../WriteToUs";
 import { useVoice } from "../useVoice";
 import { ConversationMenu, conversationTitle } from "./ConversationMenu";
 import { formatTimeAgo } from "../../../shared/utils/formatTimeAgo";
@@ -241,6 +242,7 @@ export function RemoteActiveChat({
   const [state, setState] = React.useState<ChatState>({ status: "loading" });
   const [isRemoving, setIsRemoving] = React.useState(false);
   const voice = useVoice();
+  const writeToUs = useWriteToUs();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
 
   React.useEffect(() => {
@@ -347,6 +349,7 @@ export function RemoteActiveChat({
       onClose={besideList ? undefined : () => navigation.navigate("ChatsList")}
       onCrisisSupport={showCrisisSupport}
       voice={voice}
+      onReportReply={writeToUs.report ?? undefined}
       onMorePress={() => setIsRemoving(true)}
       moreLabel="Take this conversation off your list"
       onFinish={(facts) => conversationId && finishSession(navigation, conversationId, facts)}
@@ -365,6 +368,7 @@ export function RemoteActiveChat({
       onDelete={() => void remove()}
     />
     {failureToast}
+    {writeToUs.dialog}
     </>
   );
 }

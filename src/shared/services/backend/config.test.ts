@@ -44,4 +44,9 @@ describe("resolveBackendConfig", () => {
       ).mode,
     ).toBe("remote");
   });
+
+  it("never turns a release build into the demo by accident", () => {
+    expect(resolveBackendConfig({}, false, false).mode).toBe("misconfigured");
+    expect(resolveBackendConfig({}, false, true).mode).toBe("demo");
+  });
 });

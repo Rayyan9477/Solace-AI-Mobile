@@ -1,0 +1,27 @@
+{
+  "cli": { "appVersionSource": "remote", "version": ">=16.0.0" },
+  "build": {
+    "base": { "node": "20.20.2", "env": { "NPM_CONFIG_LEGACY_PEER_DEPS": "true" } },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "demo": {
+      "extends": "base",
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_SOLACE_DEMO": "1" }
+    },
+    "pilot": {
+      "extends": "base",
+      "distribution": "internal",
+      "environment": "preview"
+    },
+    "production": {
+      "extends": "base",
+      "autoIncrement": true,
+      "environment": "production"
+    }
+  },
+  "submit": { "production": {} }
+}

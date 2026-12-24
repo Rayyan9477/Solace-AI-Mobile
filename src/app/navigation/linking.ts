@@ -22,8 +22,8 @@ const startingAt = (initialRouteName: string): object => ({ initialRouteName });
 export const linking: LinkingOptions<RootStackParamList> = {
   prefixes: [
     "solace://",
-    "https://solace-ai.app",
-    "https://*.solace-ai.app",
+    // The web app, for the links in its emails. See `app.config.js`.
+    ...(process.env.EXPO_PUBLIC_SOLACE_WEB_URL ? [process.env.EXPO_PUBLIC_SOLACE_WEB_URL] : []),
   ],
 
   config: {

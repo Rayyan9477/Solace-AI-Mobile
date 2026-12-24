@@ -105,6 +105,35 @@ function essentialFiles() {
   return essential.sort();
 }
 
+/** Lets the links in emails open the phone app. Both values are public. */
+function writeAppLinks(folder) {
+  const { SOLACE_APPLE_TEAM_ID: team, SOLACE_ANDROID_CERT_SHA256: certificate } = process.env;
+  const { android, ios } = require("../app.json").expo;
+  const known = path.join(folder, ".well-known");
+  const write = (name, value) => {
+    fs.mkdirSync(known, { recursive: true });
+    fs.writeFileSync(path.join(known, name), JSON.stringify(value));
+  };
+  if (team) {
+    const components = ["/verify-email", "/reset-password"].map((address) => ({ "/": address }));
+    write("apple-app-site-association", {
+      applinks: { details: [{ appIDs: [`${team}.${ios.bundleIdentifier}`], components }] },
+    });
+  }
+  if (certificate) {
+    write("assetlinks.json", [
+      {
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: android.package,
+          sha256_cert_fingerprints: certificate.split(","),
+        },
+      },
+    ]);
+  }
+}
+
 const isDemo = process.argv.includes("--demo");
 const origins = serverOrigins(isDemo);
 const headers = headersFor([...origins, ...checkOptional()]);
@@ -116,6 +145,7 @@ execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT,
     NODE_ENV: "production",
     // Said here, because otherwise Expo reads them from `.env.local`.
     ...Object.fromEntries([...VARIABLES, REPORTS, SUPPORT].map((name) => [name, process.env[name] ?? ""])),
+    EXPO_PUBLIC_SOLACE_DEMO: isDemo ? "1" : "",
   },
   stdio: "inherit",
 });
@@ -136,6 +166,7 @@ fs.writeFileSync(
   path.join(ROOT, `${OUT}-headers.json`),
   `${JSON.stringify(headers, null, 2)}\n`,
 );
+writeAppLinks(DIST);
 fs.writeFileSync(path.join(DIST, "vercel.json"), vercelSettings(headers));
 fs.writeFileSync(path.join(ROOT, `${OUT}-nginx.conf`), nginxSettings(headers));
 const megabytes = files.reduce((sum, file) => sum + fs.statSync(path.join(DIST, file)).size, 0) / 1e6;

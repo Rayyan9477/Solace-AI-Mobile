@@ -1,7 +1,7 @@
 /** ChatStack in remote mode, rendered under a root that has a crisis route. */
 import React from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Text } from "react-native";
+import { Linking, Text } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -212,4 +212,25 @@ it("starts no second conversation while one is being created", async () => {
   fireEvent.press(button);
   await waitFor(() => expect(chat.createConversation).toHaveBeenCalled());
   expect(chat.createConversation).toHaveBeenCalledTimes(1);
+});
+
+it("lets someone report a reply, when there is an address to report to", async () => {
+  process.env.EXPO_PUBLIC_SOLACE_SUPPORT_EMAIL = "help@example.com";
+  const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+  try {
+    chat.loadHistory.mockResolvedValue([
+      { id: "1", role: "user", text: "My question", createdAt: 1, crisis: false },
+      { id: "2", role: "assistant", text: "A bad reply", createdAt: 2, crisis: false },
+    ]);
+    const view = await openSaved(2);
+    expect(await view.findAllByText("Report")).toHaveLength(1);
+    fireEvent.press(view.getByLabelText("Report this reply: A bad reply"));
+    fireEvent.press(view.getByText("Open my mail"));
+    const mail = decodeURIComponent(open.mock.calls[0]![0]);
+    expect(mail).toContain("A bad reply");
+    // What someone wrote themselves is theirs to add.
+    expect(mail).not.toContain("My question");
+  } finally {
+    delete process.env.EXPO_PUBLIC_SOLACE_SUPPORT_EMAIL;
+  }
 });

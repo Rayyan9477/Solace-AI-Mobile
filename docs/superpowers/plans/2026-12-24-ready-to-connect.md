@@ -81,9 +81,9 @@
 - [x] The freeze through a crafted link: reproduced (22 seconds for 3,600 characters); such links are no longer read at all
 
 ### Task 9: Phone app ready for a first test build
-- [ ] Diary out of Android and iCloud backups; no unneeded permissions; privacy manifest; background sound
-- [ ] A build without server addresses fails, and never becomes the demo; `eas.json`; email links open the app
-- [ ] Export as a file; report an AI reply; both phone bundles are built in CI
+- [x] Diary out of Android and iCloud backups; no unneeded permissions; privacy manifest; background sound
+- [x] A build without server addresses fails, and never becomes the demo; `eas.json`; email links open the app
+- [x] Export as a file; report an AI reply; both phone bundles are built in CI
 
 ### Task 10: Tests that would notice
 - [ ] Browser, with accounts: chat (reply, failure, retry, reload), confirm email, reset and change password, delete account, expired session, agreeing in the middle of a chat, back online

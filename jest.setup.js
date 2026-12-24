@@ -384,6 +384,14 @@ jest.mock("expo-speech", () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => undefined),
 }));
+jest.mock("expo-file-system", () => ({
+  Directory: function Directory() {
+    this.exists = false;
+  },
+  File: function File() {},
+  Paths: {},
+}));
+jest.mock("expo-sharing", () => ({ shareAsync: jest.fn(async () => undefined) }));
 jest.mock("expo-speech-recognition", () => ({
   ExpoSpeechRecognitionModule: { supportsOnDeviceRecognition: jest.fn(() => false) },
 }));

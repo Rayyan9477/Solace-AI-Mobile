@@ -92,6 +92,8 @@ export interface ActiveChatScreenProps {
   onClose?: () => void;
   onPhonePress?: () => void;
   onMorePress?: () => void;
+  /** Offers to report a reply. Left out where there is nobody to report to. */
+  onReportReply?: (reply: string) => void;
   /** Called with what is known about the talk, once something was said. */
   onFinish?: (facts: SessionFacts) => void;
   /** What `onMorePress` does, in words. */
@@ -225,12 +227,14 @@ interface MessageRowProps {
   onReactionToggle: (msgId: string, reactionId: string) => void;
   /** Left out while an answer is on its way. */
   onRetry?: (message: ChatMessage) => void;
+  onReport?: (reply: string) => void;
 }
 
 function MessageRow({
   item,
   onReactionToggle,
   onRetry,
+  onReport,
 }: MessageRowProps): React.ReactElement {
   const { palette } = useTheme();
   const isUser = item.role === "user";
@@ -265,6 +269,18 @@ function MessageRow({
           style={styles.resend}
         >
           <Text style={[styles.resendText, { color: palette.aurora[300] }]}>Send again</Text>
+        </TouchableOpacity>
+      ) : null}
+
+      {!isUser && onReport ? (
+        <TouchableOpacity
+          testID={`report-${item.id}`}
+          onPress={() => onReport(item.text)}
+          accessibilityRole="button"
+          accessibilityLabel={`Report this reply: ${item.text}`}
+          style={styles.report}
+        >
+          <Text style={[styles.reportText, { color: palette.warm[400] }]}>Report</Text>
         </TouchableOpacity>
       ) : null}
 
@@ -316,6 +332,7 @@ export function ActiveChatScreen({
   onPhonePress,
   onMorePress,
   onFinish,
+  onReportReply,
   moreLabel,
   statusLabel,
   notice,
@@ -498,9 +515,10 @@ export function ActiveChatScreen({
         onReactionToggle={handleReactionToggle}
         // The notice below has the button for the latest one.
         onRetry={isTyping || item.id === failure?.messageId ? undefined : (message) => resend.current(message)}
+        onReport={onReportReply}
       />
     ),
-    [failure?.messageId, handleReactionToggle, isTyping],
+    [failure?.messageId, handleReactionToggle, isTyping, onReportReply],
   );
 
   const session = describeSession(messages, sawCrisisRef.current);
@@ -717,6 +735,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 4,
   },
+  report: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 44, minHeight: 44, minWidth: 44 },
+  reportText: { fontFamily: "Inter_400Regular", fontSize: 12 },
   resend: { alignSelf: "flex-end", justifyContent: "center", marginHorizontal: 16, minHeight: 44 },
   resendText: { fontFamily: "Inter_500Medium", fontSize: 13 },
   tooLong: {

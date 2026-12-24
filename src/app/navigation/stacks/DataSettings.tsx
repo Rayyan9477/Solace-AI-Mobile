@@ -1,8 +1,9 @@
 /** Taking your data with you, and erasing it. */
 import React from "react";
-import { Platform, Share, Text } from "react-native";
+import { Text } from "react-native";
 
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
+import { forgetHandedOver, handOverFile } from "../../../shared/platform/handOverFile";
 import { getBackend } from "../../../shared/services/backend";
 import { useTheme } from "../../../shared/theme/useTheme";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
@@ -10,20 +11,6 @@ import { localDateKey } from "../../../shared/utils/dates";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useAuth } from "../../AuthContext";
 import { useRepositories } from "../../providers/RepositoryProvider";
-
-/** Saves a file in a browser; opens the share sheet on a phone. */
-async function handOver(json: string): Promise<void> {
-  if (Platform.OS !== "web") {
-    await Share.share({ message: json, title: "Solace data" });
-    return;
-  }
-  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `solace-${localDateKey(Date.now())}.json`;
-  link.click();
-  URL.revokeObjectURL(url);
-}
 
 /**
  * Erases everything on this device and signs out. Rejects, with everything
@@ -34,6 +21,7 @@ export function useEraseDevice(): () => Promise<void> {
   const { signOut, user } = useAuth();
   return async () => {
     await eraseData();
+    forgetHandedOver();
     const backend = getBackend();
     if (user && backend.mode === "remote") {
       try {
@@ -62,7 +50,7 @@ export function useDataSettings(): {
 
   const exportData = async (): Promise<void> => {
     try {
-      await handOver(await repositories.exportData());
+      await handOverFile(`solace-${localDateKey(Date.now())}.json`, await repositories.exportData());
     } catch (error) {
       reportWriteFailure({
         operation: "exportData",

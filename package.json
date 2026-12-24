@@ -22,6 +22,7 @@
     "expo:install": "npx install-expo-modules@latest",
     "prebuild": "expo prebuild",
     "prepare": "husky",
+    "check:phones": "node scripts/check-phones.js",
     "build:web": "node scripts/build-web.js",
     "serve:web": "node scripts/serve-web.js",
     "test:web": "playwright test"
@@ -50,6 +51,7 @@
     "expo-local-authentication": "~17.0.8",
     "expo-notifications": "^0.32.17",
     "expo-secure-store": "~15.0.8",
+    "expo-sharing": "~14.0.8",
     "expo-speech": "~14.0.8",
     "expo-speech-recognition": "3.1.3",
     "expo-splash-screen": "~31.0.13",

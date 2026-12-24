@@ -7,7 +7,8 @@ const folderOf = (pattern) => pattern.replace(/\*$/, "");
 /** `vercel deploy dist` reads this file from the folder. */
 function vercelSettings(headers) {
   const folders = Object.keys(headers).filter(isFolder);
-  const elsewhere = `/((?!${folders.map((pattern) => folderOf(pattern).slice(1)).join("|")}).*)`;
+  const apart = [...folders.map((pattern) => folderOf(pattern).slice(1)), "\\.well-known/"];
+  const elsewhere = `/((?!${apart.join("|")}).*)`;
   const list = (values) => Object.entries(values).map(([key, value]) => ({ key, value }));
   const { "Cache-Control": caching, ...always } = headers["/*"];
   return `${JSON.stringify(
@@ -21,6 +22,10 @@ function vercelSettings(headers) {
       headers: [
         { source: "/(.*)", headers: list(always) },
         { source: elsewhere, headers: list({ "Cache-Control": caching }) },
+        {
+          source: "/.well-known/(.*)",
+          headers: list({ "Content-Type": "application/json" }),
+        },
         ...folders.map((pattern) => ({
           source: `${folderOf(pattern)}(.*)`,
           headers: list(headers[pattern]),
@@ -64,6 +69,7 @@ gzip_min_length 1024;
 gzip_types application/javascript text/javascript application/json application/wasm font/ttf;
 
 location = /vercel.json { return 404; }
+location /.well-known/ { default_type application/json; try_files $uri =404; }
 
 ${locations.join("\n\n")}
 

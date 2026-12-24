@@ -9,6 +9,7 @@
  *
  *   - `EXPO_PUBLIC_SOLACE_USER_SERVICE_URL` (local Compose: port 8001)
  *   - `EXPO_PUBLIC_SOLACE_ORCHESTRATOR_URL` (local Compose: port 8000)
+ *   - `EXPO_PUBLIC_SOLACE_DEMO=1` makes a release build the demo
  *
  *   These are public by definition (inlined in the bundle). Never put a
  *   secret in them.
@@ -44,14 +45,20 @@ function readEnv(): BackendEnv {
  * @param env - raw values; defaults to the build's environment
  * @param allowHttp - plain HTTP is for local development only: these requests
  *   carry credentials and mental-health conversations
+ * @param isDemoAllowed - a release build is the demo only when it was asked for
  */
 export function resolveBackendConfig(
   env: BackendEnv = readEnv(),
   allowHttp: boolean = __DEV__,
+  isDemoAllowed: boolean = __DEV__ || process.env.EXPO_PUBLIC_SOLACE_DEMO === "1",
 ): BackendConfig {
   const user = env.userServiceUrl?.trim() ?? "";
   const orchestrator = env.orchestratorUrl?.trim() ?? "";
-  if (!user && !orchestrator) return { mode: "demo" };
+  if (!user && !orchestrator) {
+    return isDemoAllowed
+      ? { mode: "demo" }
+      : { mode: "misconfigured", reason: "no service URL is set" };
+  }
   if (!user || !orchestrator) {
     return { mode: "misconfigured", reason: "only one service URL is set" };
   }
