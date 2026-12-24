@@ -63,6 +63,9 @@ const STORE = "databases";
 /** Matches no saved file, so the next operation reloads. */
 const UNKNOWN_REVISION = -1;
 
+/** Then something else holds the storage, and saying so beats waiting on. */
+const PATIENCE_MS = 10_000;
+
 export async function openWebDatabase(
   sql: SqlJsModule,
   name: string,
@@ -219,44 +222,161 @@ interface FileStore {
   close(): void;
 }
 
-function openFileStore(): Promise<FileStore> {
-  return new Promise((resolve, reject) => {
+/**
+ * Ends what is under way when its page is left.
+ *
+ * Safari freezes a page someone leaves, to have it ready for "back". A
+ * transaction that was open at that moment never ends, and every page opened
+ * after it waits for it: the app can read nothing until the browser restarts.
+ */
+function createPageGuard(): {
+  /** Resolves at once, or when the page is back. */
+  whenShown: () => Promise<void>;
+  /** @returns whether it was ended because the page was left */
+  watch: (transaction: IDBTransaction) => () => boolean;
+  stop: () => void;
+} {
+  const open = new Set<IDBTransaction>();
+  const ended = new WeakSet<IDBTransaction>();
+  let shown: Promise<void> = Promise.resolve();
+  let show: (() => void) | null = null;
+
+  const leave = (): void => {
+    if (!show) {
+      shown = new Promise((resolve) => {
+        show = resolve;
+      });
+    }
+    for (const transaction of open) {
+      try {
+        // Not `commit()`, even when nothing is missing any more: measured in
+        // WebKit, that one still blocks others now and then.
+        transaction.abort();
+        ended.add(transaction);
+      } catch {
+        // It has just finished.
+      }
+    }
+  };
+  const comeBack = (): void => {
+    show?.();
+    show = null;
+  };
+  // Not there in tests.
+  const page = typeof window === "undefined" ? undefined : window;
+  page?.addEventListener?.("pagehide", leave);
+  page?.addEventListener?.("pageshow", comeBack);
+
+  return {
+    stop: () => {
+      page?.removeEventListener?.("pagehide", leave);
+      page?.removeEventListener?.("pageshow", comeBack);
+    },
+    watch: (transaction) => {
+      open.add(transaction);
+      // A transaction that is still waiting for its turn can be taken back.
+      const limit = setTimeout(() => transaction.abort(), PATIENCE_MS);
+      const forget = (): void => {
+        clearTimeout(limit);
+        open.delete(transaction);
+      };
+      transaction.addEventListener("complete", forget);
+      transaction.addEventListener("abort", forget);
+      return () => ended.has(transaction);
+    },
+    whenShown: () => shown,
+  };
+}
+
+type PageGuard = ReturnType<typeof createPageGuard>;
+
+async function openStorage(page: PageGuard): Promise<IDBDatabase> {
+  await page.whenShown();
+  return new Promise((done, fail) => {
     const request = indexedDB.open(IDB_NAME, 1);
+    let wasLeft = (): boolean => false;
+    let isLate = false;
+    const limit = setTimeout(() => {
+      isLate = true;
+      fail(new Error("Could not open the storage in time"));
+    }, PATIENCE_MS);
     request.onupgradeneeded = () => {
+      if (request.transaction) wasLeft = page.watch(request.transaction);
       request.result.createObjectStore(STORE);
     };
-    request.onerror = () => reject(request.error);
+    request.onerror = () => {
+      clearTimeout(limit);
+      if (wasLeft()) openStorage(page).then(done, fail);
+      else fail(request.error);
+    };
     request.onsuccess = () => {
-      const idb = request.result;
-      resolve({
-        get: (name) =>
-          new Promise((done, fail) => {
-            const read = idb.transaction(STORE).objectStore(STORE).get(name);
-            read.onsuccess = () => done(read.result as SavedFile | undefined);
-            read.onerror = () => fail(read.error);
-          }),
-        replace: (name, expected, file) =>
-          new Promise((done, fail) => {
-            // One transaction, so nothing can be saved between check and write.
-            const transaction = idb.transaction(STORE, "readwrite");
-            const store = transaction.objectStore(STORE);
-            let saved = false;
-            const current = store.get(name);
-            current.onsuccess = () => {
-              const found = current.result as SavedFile | undefined;
-              if ((found?.revision ?? 0) !== expected) return;
-              store.put(file, name);
-              saved = true;
-            };
-            // `oncomplete`, not the request's success: only then is it on disk.
-            transaction.oncomplete = () => done(saved);
-            transaction.onerror = () => fail(transaction.error);
-            // `error` is null when the browser gives no reason.
-            transaction.onabort = () =>
-              fail(transaction.error ?? new Error("Could not save"));
-          }),
-        close: () => idb.close(),
-      });
+      clearTimeout(limit);
+      if (isLate) request.result.close();
+      else done(request.result);
     };
   });
+}
+
+async function openFileStore(): Promise<FileStore> {
+  const page = createPageGuard();
+  let idb: IDBDatabase;
+  try {
+    idb = await openStorage(page);
+  } catch (error) {
+    page.stop();
+    throw error;
+  }
+
+      const get = async (name: string): Promise<SavedFile | undefined> => {
+        await page.whenShown();
+        return new Promise((done, fail) => {
+          const transaction = idb.transaction(STORE);
+          const wasLeft = page.watch(transaction);
+          const read = transaction.objectStore(STORE).get(name);
+          read.onsuccess = () => done(read.result as SavedFile | undefined);
+          transaction.onabort = () => {
+            if (wasLeft()) get(name).then(done, fail);
+            else fail(read.error ?? new Error("Could not read"));
+          };
+        });
+      };
+
+      const replace = async (
+        name: string,
+        expected: number,
+        file: SavedFile,
+      ): Promise<boolean> => {
+        await page.whenShown();
+        return new Promise((done, fail) => {
+          // One transaction, so nothing can be saved between check and write.
+          const transaction = idb.transaction(STORE, "readwrite");
+          const wasLeft = page.watch(transaction);
+          const store = transaction.objectStore(STORE);
+          let saved = false;
+          const current = store.get(name);
+          current.onsuccess = () => {
+            const found = current.result as SavedFile | undefined;
+            if ((found?.revision ?? 0) !== expected) return;
+            store.put(file, name);
+            saved = true;
+          };
+          // `oncomplete`, not the request's success: only then is it on disk.
+          transaction.oncomplete = () => done(saved);
+          // `error` is null when the browser gives no reason.
+          transaction.onabort = () => {
+            // Not saved, but not refused either: it is done again.
+            if (wasLeft()) done(false);
+            else fail(transaction.error ?? new Error("Could not save"));
+          };
+        });
+      };
+
+  return {
+    close: () => {
+      page.stop();
+      idb.close();
+    },
+    get,
+    replace,
+  };
 }

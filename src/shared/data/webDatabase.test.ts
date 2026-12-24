@@ -94,6 +94,75 @@ describe("browser database", () => {
     await expect(settings.getValue("k")).resolves.toBe("again");
   });
 
+  it("leaves nothing open when its page is left, and saves when it is back", async () => {
+    const page = new EventTarget();
+    const before = Object.getOwnPropertyDescriptor(globalThis, "window");
+    Object.defineProperty(globalThis, "window", { configurable: true, value: page });
+    try {
+      const name = uniqueName();
+      const mood = createSqliteMoodRepository(await open(name));
+      // Left at a different moment of saving each time.
+      for (let turns = 0; turns < 30; turns += 1) {
+        const saving = mood.create({ level: 4 });
+        for (let turn = 0; turn < turns; turn += 1) await new Promise(setImmediate);
+        page.dispatchEvent(new Event("pagehide"));
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        page.dispatchEvent(new Event("pageshow"));
+        await saving;
+        expect(await mood.list()).toHaveLength(turns + 1);
+      }
+    } finally {
+      if (before) Object.defineProperty(globalThis, "window", before);
+      else delete (globalThis as { window?: unknown }).window;
+    }
+  });
+
+  it("starts nothing while its page is left", async () => {
+    const page = new EventTarget();
+    const before = Object.getOwnPropertyDescriptor(globalThis, "window");
+    Object.defineProperty(globalThis, "window", { configurable: true, value: page });
+    try {
+      const mood = createSqliteMoodRepository(await open(uniqueName()));
+      page.dispatchEvent(new Event("pagehide"));
+      const start = jest.spyOn(IDBDatabase.prototype, "transaction");
+      const saving = mood.create({ level: 4 });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(start).not.toHaveBeenCalled();
+      page.dispatchEvent(new Event("pageshow"));
+      await saving;
+      start.mockRestore();
+      expect(await mood.list()).toHaveLength(1);
+    } finally {
+      if (before) Object.defineProperty(globalThis, "window", before);
+      else delete (globalThis as { window?: unknown }).window;
+    }
+  });
+
+  it("says so when something else holds the storage, instead of waiting on", async () => {
+    const mood = createSqliteMoodRepository(await open(uniqueName()));
+    // Never ends, like that of a page a browser has frozen.
+    const holder = await new Promise<IDBDatabase>((resolve) => {
+      const request = indexedDB.open("solace-storage", 1);
+      request.onsuccess = () => resolve(request.result);
+    });
+    let isHolding = true;
+    const store = holder.transaction("databases", "readwrite").objectStore("databases");
+    const goOn = (): void => {
+      if (isHolding) store.get("x").onsuccess = goOn;
+    };
+    goOn();
+    const realSetTimeout = globalThis.setTimeout;
+    const later = jest.spyOn(globalThis, "setTimeout");
+    later.mockImplementation(((work: () => void, ms: number) =>
+      realSetTimeout(work, ms === 10_000 ? 50 : ms)) as never);
+    await expect(mood.create({ level: 4 })).rejects.toThrow();
+    later.mockRestore();
+    isHolding = false;
+    await mood.create({ level: 5 });
+    expect((await mood.list()).map(({ level }) => level)).toEqual([5]);
+    holder.close();
+  });
+
   it("rolls back a failed transaction", async () => {
     const db = await open(uniqueName());
     await expect(

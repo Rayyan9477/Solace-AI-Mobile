@@ -25,6 +25,7 @@
     "check:phones": "node scripts/check-phones.js",
     "build:web": "node scripts/build-web.js",
     "serve:web": "node scripts/serve-web.js",
+    "test:engines": "node tests/engines/run.js",
     "test:web": "playwright test"
   },
   "dependencies": {
