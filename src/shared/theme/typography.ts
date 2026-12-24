@@ -32,9 +32,9 @@ export const fontFamily = {
   displayItalic: "Fraunces_400Regular_Italic",
   displayRegular: "Fraunces_400Regular",
 
-  /** Monospace — numbers, brackets, versions */
-  mono: "FiraCode_400Regular",
-  monoMedium: "FiraCode_500Medium",
+  /** For figures. Once a typewriter face, which is harder to read. */
+  mono: "Inter_400Regular",
+  monoMedium: "Inter_500Medium",
 } as const;
 
 export const fontWeight = {

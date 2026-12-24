@@ -1,6 +1,4 @@
 /** When something is missing, broken or in the wrong hands. */
-import type { Locator } from "@playwright/test";
-
 import { expect, test } from "./app";
 
 const EVERYWHERE = [
@@ -10,31 +8,14 @@ const EVERYWHERE = [
 ];
 
 for (const path of EVERYWHERE) {
-  test(`help is at most two steps away from ${path}`, async ({ app, page }) => {
+  test(`two presses to a call from ${path}`, async ({ app, page }) => {
     await app.openSignedIn(path);
-    const named = (name: RegExp) =>
-      page
-        .getByRole("button", { name })
-        .or(page.getByRole("link", { name }))
-        .or(page.getByRole("tab", { name }))
-        .filter({ visible: true });
-    const help = named(/get help|crisis support/i);
-    const out = named(/^(home|close|go back|back)\b/i);
-    // Behind an open dialog something can be seen, but not pressed.
-    const press = async (controls: Locator): Promise<boolean> => {
-      await expect(help.or(out).first()).toBeVisible();
-      await page.waitForLoadState("networkidle");
-      await expect(page.locator('[data-testid$="-skeleton"]:visible')).toHaveCount(0);
-      for (const control of (await controls.all()).reverse()) {
-        if (await control.click({ timeout: 700 }).then(() => true, () => false)) return true;
-      }
-      return false;
-    };
-    if (!(await press(help))) {
-      expect(await press(out), `a way out of ${path}`).toBe(true);
-      expect(await press(help), `one step out of ${path}`).toBe(true);
-    }
-    await expect(app.$("call-988-button")).toBeVisible();
+    await expect(page.locator('[data-testid$="-skeleton"]:visible')).toHaveCount(0);
+    // In the title bar on a phone, in the menu on a computer.
+    const help = app.$("help-button").or(app.$("rail-support")).filter({ visible: true }).last();
+    await expect(help).toBeInViewport({ ratio: 1 });
+    await help.click();
+    await expect(app.$("call-988-button")).toBeInViewport({ ratio: 1 });
   });
 }
 
