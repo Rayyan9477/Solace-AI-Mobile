@@ -1,19 +1,4 @@
-/**
- * SearchResultsScreen — prototype v4.2 #36 reskin (Sprint 9).
- *
- * Cosmic search surface. Top row: back IconButton + glass-strong rounded search
- * input with aurora search icon and X clear. Bracket "N results for "{query}""
- * with `accessibilityLiveRegion="polite"`. Horizontal FilterPills (All /
- * Journal / Practices) with counts. Then the category sections
- * each with bracket label + "All N" link aurora and glass result rows.
- *
- * Maps to `prototypes/screens/36-search.js`.
- *
- * Phase 1 (truthfulness): the "Chats" pill was removed. This screen has no
- * chat-result renderer, so the pill could only ever report a count it could not
- * show. Chat search is Phase 2 work, alongside the chat-result row.
- */
-
+/** Search: the field first, a few things to try, and results as cards. */
 import React, { useMemo } from "react";
 import {
   ScrollView,
@@ -25,17 +10,14 @@ import {
   type ViewStyle,
 } from "react-native";
 
-import { sectionStyles, styles } from "./SearchResultsScreen.styles";
+import { styles } from "./SearchResultsScreen.styles";
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
-import {
-  BracketLabel,
-  GlassCard,
-  IconTile,
-  type IconTileHue,
-} from "@/shared/components/primitives";
+import { Chip, GlassCard, IconTile, type IconTileHue } from "@/shared/components/primitives";
+import { useHasTwoColumns } from "@/shared/layout/layout";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 
 // ---------------------------------------------------------------------------
@@ -108,65 +90,18 @@ export interface SearchResultsScreenProps {
   style?: StyleProp<ViewStyle>;
 }
 
-// ---------------------------------------------------------------------------
-// Sections
-// ---------------------------------------------------------------------------
+/** Words that each find something the app has. */
+const SUGGESTIONS = ["Breathing", "Sleep", "Rain", "Stress"];
 
-interface SectionHeaderProps {
-  title: string;
-  link: string;
-  testID: string;
-  onPress?: () => void;
-}
-
-function SectionHeader({
-  title,
-  link,
-  testID,
-  onPress,
-}: SectionHeaderProps): React.ReactElement {
-  const { palette, typography } = useTheme();
-
-  return (
-    <View style={sectionStyles.header}>
-      <BracketLabel variant="muted">{title}</BracketLabel>
-      <TouchableOpacity
-        testID={testID}
-        onPress={onPress}
-        accessibilityRole="link"
-        accessibilityLabel={`${link} ${title}`}
-        hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-        style={sectionStyles.link}
-      >
-        <Text
-          style={[
-            sectionStyles.linkText,
-            {
-              color: palette.aurora[300],
-              fontFamily: typography.fontFamily.sansMedium,
-            },
-          ]}
-        >
-          {link}
-        </Text>
-      </TouchableOpacity>
-    </View>
-  );
-}
-
-interface ResultRowBaseProps {
+interface ResultCardProps {
   testID: string;
   onPress: () => void;
   accessibilityLabel: string;
   children: React.ReactNode;
 }
 
-function ResultRow({
-  testID,
-  onPress,
-  accessibilityLabel,
-  children,
-}: ResultRowBaseProps): React.ReactElement {
+function ResultCard({ testID, onPress, accessibilityLabel, children }: ResultCardProps): React.ReactElement {
+  const twoColumns = useHasTwoColumns();
   return (
     <TouchableOpacity
       testID={testID}
@@ -174,11 +109,9 @@ function ResultRow({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       activeOpacity={0.85}
-      style={sectionStyles.rowTouchable}
+      style={[styles.cardWrap, twoColumns && styles.half]}
     >
-      <GlassCard radius={20} style={sectionStyles.rowCard}>
-        {children}
-      </GlassCard>
+      <GlassCard style={styles.card}>{children}</GlassCard>
     </TouchableOpacity>
   );
 }
@@ -228,100 +161,58 @@ export function SearchResultsScreen({
   const showsCategory = (category: Exclude<SearchCategory, "all">): boolean =>
     selectedCategory === "all" || selectedCategory === category;
 
-  const handleCategoryChange = (id: string): void => {
-    onCategoryChange?.(id as SearchCategory);
-  };
-
-  const handleResultPress = (id: string, type: SearchResultType): void => {
-    onResultPress?.(id, type);
-  };
+  const { fontFamily } = typography;
+  const heading = [styles.heading, { color: palette.warm[50], fontFamily: fontFamily.display }];
+  const title = [styles.title, { color: palette.warm[50], fontFamily: fontFamily.sansSemibold }];
+  const soft = [styles.soft, { color: palette.warm[200], fontFamily: fontFamily.sans }];
 
   return (
     <ScreenContainer
       testID={testID}
       backgroundColor={palette.midnight[950]}
       style={style as ViewStyle | undefined}
+      wide
     >
+      <PageHeader title="Search" onBack={onBack} />
+      <View style={styles.searchRow}>
+        <View
+          testID="search-input-wrap"
+          style={[
+            styles.searchField,
+            { backgroundColor: palette.midnight[700], borderColor: palette.aurora[300] },
+          ]}
+        >
+          <AppIcon name="search" size={20} color={palette.aurora[300]} />
+          <TextInput
+            testID="search-input"
+            value={query}
+            onChangeText={(text) => onQueryChange?.(text)}
+            autoFocus
+            placeholder="Your journal and practices"
+            placeholderTextColor={palette.warm[500]}
+            accessibilityLabel="Search your journal and practices"
+            style={[styles.searchInput, { color: palette.warm[50], fontFamily: fontFamily.sans }]}
+            returnKeyType="search"
+          />
+          {query ? (
+            <TouchableOpacity
+              testID="clear-button"
+              onPress={() => onClear?.()}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+              style={styles.clearButton}
+            >
+              <AppIcon name="x" size={18} color={palette.warm[200]} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
+      </View>
+
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Search bar row */}
-        <View style={styles.searchRow}>
-          <TouchableOpacity
-            testID="back-button"
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-            style={[
-              styles.iconButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-          >
-            <AppIcon name="arrow-left" size={16} color={palette.warm[400]} />
-          </TouchableOpacity>
-
-          <View
-            testID="search-input-wrap"
-            style={[
-              styles.searchField,
-              {
-                backgroundColor: palette.midnight[700],
-                borderColor: palette.aurora[300],
-              },
-            ]}
-          >
-            <AppIcon name="search" size={16} color={palette.aurora[300]} />
-            <TextInput
-              testID="search-input"
-              value={query}
-              onChangeText={(text) => onQueryChange?.(text)}
-              placeholder="Search"
-              placeholderTextColor={palette.warm[500]}
-              accessibilityLabel="Search everything"
-              style={[
-                styles.searchInput,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.sans,
-                },
-              ]}
-              returnKeyType="search"
-            />
-            {query ? <TouchableOpacity
-              testID="clear-button"
-              onPress={() => onClear?.()}
-              accessibilityRole="button"
-              accessibilityLabel="Clear search"
-              hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-              style={[
-                styles.clearButton,
-                { backgroundColor: palette.opacity.white08 },
-              ]}
-            >
-              <AppIcon name="x" size={12} color={palette.warm[400]} />
-            </TouchableOpacity> : null}
-          </View>
-        </View>
-
-        {/* Result count line — only once a query exists to count against */}
-        {hasQuery ? (
-          <View
-            testID="results-count"
-            accessibilityLiveRegion="polite"
-            style={styles.countLine}
-          >
-            <BracketLabel variant="muted">
-              {`${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`}
-            </BracketLabel>
-          </View>
-        ) : null}
-
         {onCrisisSupport ? (
           <TouchableOpacity
             testID="search-crisis-link"
@@ -330,215 +221,112 @@ export function SearchResultsScreen({
             style={[styles.crisisLink, { borderColor: palette.peach[300] }]}
           >
             <AppIcon name="phone" size={18} color={palette.peach[300]} />
-            <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}>
-              Talk to someone now
-            </Text>
+            <Text style={title}>Talk to someone now</Text>
           </TouchableOpacity>
         ) : null}
 
-        {/* Category tabs */}
-        <View style={styles.filterRow}>
+        {!hasQuery ? (
+          <View testID="search-idle-state" style={styles.stateBlock}>
+            <Text accessibilityRole="header" style={heading}>
+              Try one of these
+            </Text>
+            <View style={styles.suggestions}>
+              {SUGGESTIONS.map((word) => (
+                <Chip
+                  key={word}
+                  testID={`suggestion-${word.toLowerCase()}`}
+                  label={word}
+                  onPress={() => onQueryChange?.(word)}
+                />
+              ))}
+            </View>
+            <Text style={soft}>Or type a word you wrote in your journal.</Text>
+          </View>
+        ) : (
+          <View testID="results-count" accessibilityLiveRegion="polite">
+            <Text style={soft}>
+              {`${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`}
+            </Text>
+          </View>
+        )}
+
+        {hasQuery && !hasResults ? (
+          <View testID="search-empty-state" style={styles.stateBlock}>
+            <Text accessibilityRole="header" style={heading}>
+              Nothing found
+            </Text>
+            <Text style={soft}>Try a different word, or a shorter one.</Text>
+          </View>
+        ) : null}
+
+        {hasResults ? (
           <FilterPills
             testID="category-pills"
             pills={filterPills}
             activeId={selectedCategory}
-            onChange={handleCategoryChange}
+            onChange={(id) => onCategoryChange?.(id as SearchCategory)}
           />
-        </View>
-
-        {/* Nothing searched yet */}
-        {!hasQuery ? (
-          <View testID="search-idle-state" style={styles.stateBlock}>
-            <BracketLabel variant="muted">Search</BracketLabel>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.stateHeadline,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.displayItalic,
-                },
-              ]}
-            >
-              What are you looking for?
-            </Text>
-            <Text
-              style={[
-                styles.stateBody,
-                {
-                  color: palette.warm[400],
-                  fontFamily: typography.fontFamily.sans,
-                },
-              ]}
-            >
-              Search your journal entries and practices.
-            </Text>
-          </View>
         ) : null}
 
-        {/* Searched, found nothing */}
-        {hasQuery && !hasResults ? (
-          <View testID="search-empty-state" style={styles.stateBlock}>
-            <BracketLabel variant="muted">No matches</BracketLabel>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.stateHeadline,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.displayItalic,
-                },
-              ]}
-            >
-              Nothing found
-            </Text>
-            <Text
-              style={[
-                styles.stateBody,
-                {
-                  color: palette.warm[400],
-                  fontFamily: typography.fontFamily.sans,
-                },
-              ]}
-            >
-              {`No journal entries or practices match "${query}". Try a different word.`}
-            </Text>
-          </View>
-        ) : null}
-
-        {/* Practices section */}
         {showsCategory("practices") && results.practices.length > 0 ? (
           <View testID="practices-section" style={styles.section}>
-            <SectionHeader
-              title="Practices"
-              link={`All ${counts.practices}`}
-              testID="practices-all-link"
-              onPress={() => handleCategoryChange("practices")}
-            />
+            <Text accessibilityRole="header" style={heading}>
+              Practices
+            </Text>
             <View style={styles.list}>
               {results.practices.map((p) => (
-                <ResultRow
+                <ResultCard
                   key={p.id}
                   testID={`result-row-${p.id}`}
                   accessibilityLabel={`${p.title}. ${p.caption}.`}
-                  onPress={() => handleResultPress(p.id, "practice")}
+                  onPress={() => onResultPress?.(p.id, "practice")}
                 >
-                  <View style={sectionStyles.rowInner}>
-                    <IconTile
-                      iconName={p.iconName}
-                      hue={p.hue}
-                      size={36}
-                      iconSize={16}
-                      style={sectionStyles.rowIcon}
-                    />
-                    <View style={sectionStyles.rowBody}>
-                      <Text
-                        style={[
-                          sectionStyles.rowTitle,
-                          {
-                            color: palette.warm[50],
-                            fontFamily: typography.fontFamily.sansMedium,
-                          },
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {p.title}
-                      </Text>
-                      <Text
-                        style={[
-                          sectionStyles.rowCaption,
-                          { color: palette.warm[500] },
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {p.caption}
-                      </Text>
+                  <View style={styles.row}>
+                    <IconTile iconName={p.iconName} hue={p.hue} size={44} iconSize={20} />
+                    <View style={styles.words}>
+                      <Text style={title}>{p.title}</Text>
+                      <Text style={soft}>{p.caption}</Text>
                     </View>
-                    <AppIcon
-                      name="chevron-right"
-                      size={14}
-                      color={palette.warm[500]}
-                    />
+                    <AppIcon name="chevron-right" size={18} color={palette.warm[200]} />
                   </View>
-                </ResultRow>
+                </ResultCard>
               ))}
             </View>
           </View>
         ) : null}
 
-        {/* Journal section */}
         {showsCategory("journal") && results.journal.length > 0 ? (
           <View testID="journal-section" style={styles.section}>
-            <SectionHeader
-              title="Journal"
-              link={`All ${counts.journal}`}
-              testID="journal-all-link"
-              onPress={() => handleCategoryChange("journal")}
-            />
+            <Text accessibilityRole="header" style={heading}>
+              Journal
+            </Text>
             <View style={styles.list}>
               {results.journal.map((j) => (
-                <ResultRow
+                <ResultCard
                   key={j.id}
                   testID={`result-row-${j.id}`}
-                  accessibilityLabel={`Journal entry from ${j.date}, mood ${j.mood}: ${j.title}`}
-                  onPress={() => handleResultPress(j.id, "journal")}
+                  accessibilityLabel={`Journal entry from ${j.date}${j.mood ? `, mood ${j.mood}` : ""}: ${j.title}`}
+                  onPress={() => onResultPress?.(j.id, "journal")}
                 >
-                  <View style={sectionStyles.journalInner}>
-                    <View
-                      style={[
-                        sectionStyles.accentBar,
-                        { backgroundColor: palette.lavender[300] },
-                      ]}
-                      accessibilityElementsHidden aria-hidden
-                      importantForAccessibility="no-hide-descendants"
-                    />
-                    <View style={sectionStyles.journalBody}>
-                      <View style={sectionStyles.journalHeader}>
-                        <BracketLabel variant="muted">{j.date}</BracketLabel>
-                        <Text
-                          style={[
-                            sectionStyles.journalDot,
-                            { color: palette.warm[500] },
-                          ]}
-                        >
-                          ·
-                        </Text>
-                        <Text
-                          style={[
-                            sectionStyles.journalMood,
-                            {
-                              color: palette.lavender[300],
-                              fontFamily: typography.fontFamily.sansMedium,
-                            },
-                          ]}
-                        >
+                  <View style={styles.entry}>
+                    <View style={styles.meta}>
+                      <Text style={[styles.soft, { color: palette.warm[400], fontFamily: fontFamily.sans }]}>
+                        {j.date}
+                      </Text>
+                      {j.mood ? (
+                        <Text style={[styles.soft, { color: palette.lavender[300], fontFamily: fontFamily.sansMedium }]}>
                           {j.mood}
                         </Text>
-                      </View>
-                      <Text
-                        style={[
-                          sectionStyles.rowTitle,
-                          {
-                            color: palette.warm[50],
-                            fontFamily: typography.fontFamily.sansMedium,
-                          },
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {j.title}
-                      </Text>
-                      <Text
-                        style={[
-                          sectionStyles.rowCaption,
-                          { color: palette.warm[500] },
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {j.preview}
-                      </Text>
+                      ) : null}
                     </View>
+                    <Text style={title} numberOfLines={2}>
+                      {j.title}
+                    </Text>
+                    <Text style={soft} numberOfLines={2}>
+                      {j.preview}
+                    </Text>
                   </View>
-                </ResultRow>
+                </ResultCard>
               ))}
             </View>
           </View>

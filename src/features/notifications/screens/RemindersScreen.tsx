@@ -2,12 +2,13 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { ToggleRow } from "@/shared/components/molecules/forms/ToggleRow";
-import { BracketLabel, GlassCard } from "@/shared/components/primitives";
+import { GlassCard } from "@/shared/components/primitives";
 import { REMINDER_CONTENT } from "@/shared/reminders/content";
 import type { Reminder, ReminderKind } from "@/shared/reminders/reminders";
+import { useHasTwoColumns } from "@/shared/layout/layout";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 
 export interface RemindersScreenProps {
@@ -31,34 +32,11 @@ export function RemindersScreen({
   noteAction,
 }: RemindersScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const twoColumns = useHasTwoColumns();
   return (
-    <ScreenContainer testID="reminders-screen" backgroundColor={palette.midnight[950]}>
-      <View style={styles.header}>
-        <TouchableOpacity
-          testID="back-button"
-          onPress={onBack}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          style={[
-            styles.back,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-        >
-          <AppIcon name="arrow-left" size={18} color={palette.warm[200]} />
-        </TouchableOpacity>
-        <BracketLabel variant="muted">Reminders</BracketLabel>
-        <View style={styles.spacer} />
-      </View>
+    <ScreenContainer testID="reminders-screen" backgroundColor={palette.midnight[950]} wide>
+      <PageHeader title="Reminders" subtitle="A nudge, when you want one" onBack={onBack} />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Text
-          accessibilityRole="header"
-          style={[
-            styles.headline,
-            { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-          ]}
-        >
-          A nudge, when you want one
-        </Text>
         <Text
           testID="reminders-note"
           accessibilityLiveRegion="polite"
@@ -83,10 +61,11 @@ export function RemindersScreen({
             </Text>
           </TouchableOpacity>
         ) : null}
+        <View style={styles.cards}>
         {reminders.map(({ enabled, hour, kind, minute }) => {
           const { description, title } = REMINDER_CONTENT[kind];
           return (
-            <GlassCard key={kind} style={styles.card}>
+            <GlassCard key={kind} style={[styles.card, twoColumns && styles.half]}>
               <ToggleRow
                 testID={`reminder-${kind}`}
                 label={title}
@@ -107,7 +86,7 @@ export function RemindersScreen({
                     style={{
                       color: palette.warm[200],
                       fontFamily: typography.fontFamily.sans,
-                      fontSize: 15,
+                      fontSize: 16,
                     }}
                   >
                     {"Every day at "}
@@ -125,33 +104,19 @@ export function RemindersScreen({
             </GlassCard>
           );
         })}
+        </View>
       </ScrollView>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  back: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  card: { paddingVertical: 4 },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-  },
-  headline: { fontSize: 28, lineHeight: 34 },
-  note: { fontSize: 15, lineHeight: 22 },
+  card: { flexBasis: "100%", flexGrow: 1, paddingVertical: 4 },
+  cards: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  half: { flexBasis: "48%" },
+  note: { fontSize: 16, lineHeight: 23 },
   noteAction: { alignSelf: "flex-start", justifyContent: "center", minHeight: 44 },
   row: { borderBottomWidth: 0 },
-  scroll: { gap: 12, paddingBottom: 32, paddingHorizontal: 24, paddingTop: 8 },
-  spacer: { height: 44, width: 44 },
+  scroll: { gap: 12, paddingBottom: 32, paddingHorizontal: 20 },
   time: { justifyContent: "center", minHeight: 44, paddingHorizontal: 16 },
 });

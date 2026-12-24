@@ -35,49 +35,48 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
   >
     <View
       style={
-        {
-          "alignItems": "center",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
-        }
+        [
+          {
+            "gap": 16,
+            "paddingBottom": 16,
+            "paddingHorizontal": 20,
+            "paddingTop": 16,
+          },
+          false,
+        ]
       }
+      testID="page-header"
     >
       <View
         style={
           {
-            "height": 44,
-            "width": 44,
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
+            "minHeight": 44,
           }
         }
-      />
-      <View
-        style={
-          {
-            "height": 44,
-            "width": 44,
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+            }
           }
-        }
-      />
-      <View
-        style={
-          {
-            "height": 44,
-            "width": 44,
-          }
-        }
-      />
+        />
+      </View>
     </View>
     <RCTScrollView
       contentContainerStyle={
         {
           "alignItems": "center",
+          "alignSelf": "center",
           "flexGrow": 1,
+          "gap": 12,
           "justifyContent": "center",
-          "paddingBottom": 40,
-          "paddingHorizontal": 24,
-          "paddingTop": 16,
+          "maxWidth": 480,
+          "padding": 20,
+          "width": "100%",
         }
       }
       showsVerticalScrollIndicator={false}
@@ -87,210 +86,150 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
           accessibilityElementsHidden={true}
           aria-hidden={true}
           importantForAccessibility="no-hide-descendants"
-          style={
-            {
-              "alignItems": "center",
-              "marginBottom": 24,
-            }
-          }
           testID="empty-illustration-wrap"
         >
           <View
-            style={
-              {
-                "alignItems": "center",
-                "height": 176,
-                "justifyContent": "center",
-                "width": 176,
-              }
-            }
-          >
-            <View
-              accessibilityElementsHidden={true}
-              aria-hidden={true}
-              importantForAccessibility="no-hide-descendants"
-              pointerEvents="none"
-              style={
-                [
-                  {
-                    "height": 176,
-                    "width": 176,
-                  },
-                  undefined,
-                ]
-              }
-              testID="empty-default-orb"
-            >
-              <View
-                style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "opacity": 1,
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
-                }
-              >
-                <RNSVGSvgView
-                  bbHeight={176}
-                  bbWidth={176}
-                  focusable={false}
-                  height={176}
-                  style={
-                    [
-                      {
-                        "backgroundColor": "transparent",
-                        "borderWidth": 0,
-                      },
-                      {
-                        "flex": 0,
-                        "height": 176,
-                        "width": 176,
-                      },
-                    ]
-                  }
-                  width={176}
-                >
-                  <RNSVGGroup
-                    fill={
-                      {
-                        "payload": 4278190080,
-                        "type": 0,
-                      }
-                    }
-                  >
-                    <RNSVGDefs>
-                      <RNSVGRadialGradient
-                        cx="50%"
-                        cy="50%"
-                        fx="36%"
-                        fy="34%"
-                        gradient={
-                          [
-                            0,
-                            -1801730896,
-                            0.45,
-                            1466667007,
-                            0.75,
-                            866687712,
-                            1,
-                            11049696,
-                          ]
-                        }
-                        gradientTransform={null}
-                        gradientUnits={0}
-                        name="BreathingOrb"
-                        rx="50%"
-                        ry="50%"
-                      />
-                    </RNSVGDefs>
-                    <RNSVGEllipse
-                      cx={88}
-                      cy={88}
-                      fill={
-                        {
-                          "brushRef": "BreathingOrb",
-                          "type": 1,
-                        }
-                      }
-                      propList={
-                        [
-                          "fill",
-                        ]
-                      }
-                      rx={88}
-                      ry={88}
-                    />
-                  </RNSVGGroup>
-                </RNSVGSvgView>
-              </View>
-            </View>
-          </View>
-        </View>
-        <View
-          testID="empty-bracket-label"
-        >
-          <Text
-            accessibilityLabel="Start somewhere"
-            accessibilityRole="text"
+            accessibilityElementsHidden={true}
+            aria-hidden={true}
+            importantForAccessibility="no-hide-descendants"
+            pointerEvents="none"
             style={
               [
                 {
-                  "fontSize": 11,
-                  "lineHeight": 12,
+                  "height": 120,
+                  "width": 120,
                 },
-                {
-                  "color": "#8AA3FF",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 8,
-                  "textAlign": "center",
-                },
+                undefined,
               ]
             }
+            testID="empty-default-orb"
           >
-            [ START SOMEWHERE ]
-          </Text>
+            <View
+              style={
+                [
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  },
+                  {
+                    "opacity": 1,
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <RNSVGSvgView
+                bbHeight={120}
+                bbWidth={120}
+                focusable={false}
+                height={120}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 120,
+                      "width": 120,
+                    },
+                  ]
+                }
+                width={120}
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                >
+                  <RNSVGDefs>
+                    <RNSVGRadialGradient
+                      cx="50%"
+                      cy="50%"
+                      fx="36%"
+                      fy="34%"
+                      gradient={
+                        [
+                          0,
+                          -1801730896,
+                          0.45,
+                          1466667007,
+                          0.75,
+                          866687712,
+                          1,
+                          11049696,
+                        ]
+                      }
+                      gradientTransform={null}
+                      gradientUnits={0}
+                      name="BreathingOrb"
+                      rx="50%"
+                      ry="50%"
+                    />
+                  </RNSVGDefs>
+                  <RNSVGEllipse
+                    cx={60}
+                    cy={60}
+                    fill={
+                      {
+                        "brushRef": "BreathingOrb",
+                        "type": 1,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                    rx={60}
+                    ry={60}
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+          </View>
         </View>
         <Text
           accessibilityRole="header"
           style={
             [
               {
-                "fontFamily": "Fraunces_300Light",
-                "fontSize": 30,
+                "fontSize": 26,
                 "lineHeight": 32,
-                "marginBottom": 12,
                 "textAlign": "center",
               },
               {
                 "color": "#F5F1EA",
+                "fontFamily": "Fraunces_500Medium",
               },
             ]
           }
           testID="empty-headline"
         >
-          Your story
-          
-
-          <Text
-            style={
-              {
-                "fontFamily": "Fraunces_400Regular_Italic",
-                "fontStyle": "italic",
-              }
-            }
-          >
-            begins here.
-          </Text>
+          Your story begins here.
         </Text>
         <Text
-          accessibilityRole="text"
           style={
             [
               {
                 "fontFamily": "Inter_400Regular",
-                "fontSize": 13,
-                "lineHeight": 19,
-                "marginBottom": 28,
-                "maxWidth": 260,
+                "fontSize": 16,
+                "lineHeight": 23,
                 "textAlign": "center",
               },
               {
-                "color": "#8B95A8",
+                "color": "#C7BEA9",
               },
             ]
           }
@@ -301,9 +240,8 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
         <View
           style={
             {
-              "gap": 8,
-              "marginBottom": 28,
-              "width": "100%",
+              "alignSelf": "stretch",
+              "gap": 12,
             }
           }
           testID="empty-prompts"
@@ -358,94 +296,19 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
               style={
                 [
                   {
-                    "borderWidth": 1,
                     "overflow": "hidden",
-                    "position": "relative",
                   },
                   {
-                    "borderColor": "rgba(255,255,255,0.06)",
-                    "borderRadius": 18,
+                    "backgroundColor": "#0E1430",
+                    "borderRadius": 24,
                   },
                   {
-                    "paddingHorizontal": 14,
+                    "paddingHorizontal": 16,
                     "paddingVertical": 12,
                   },
                 ]
               }
             >
-              <View
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                    },
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 18,
-                      },
-                    ],
-                  ]
-                }
-              >
-                <ViewManagerAdapter_ExpoBlurView
-                  blurReductionFactor={4}
-                  experimentalBlurMethod="none"
-                  intensity={20}
-                  style={
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    }
-                  }
-                  tint="dark"
-                />
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
-              <View
-                pointerEvents="none"
-                style={
-                  [
-                    {
-                      "borderTopColor": "rgba(255,255,255,0.05)",
-                      "borderTopWidth": 1,
-                      "height": 1,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
               <View
                 style={
                   {
@@ -485,14 +348,13 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                     <Text />
                   </View>
                   <Text
-                    numberOfLines={2}
                     style={
                       [
                         {
                           "flex": 1,
                           "fontFamily": "Inter_400Regular",
-                          "fontSize": 13,
-                          "lineHeight": 18,
+                          "fontSize": 16,
+                          "lineHeight": 23,
                         },
                         {
                           "color": "#EAE3D5",
@@ -557,94 +419,19 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
               style={
                 [
                   {
-                    "borderWidth": 1,
                     "overflow": "hidden",
-                    "position": "relative",
                   },
                   {
-                    "borderColor": "rgba(255,255,255,0.06)",
-                    "borderRadius": 18,
+                    "backgroundColor": "#0E1430",
+                    "borderRadius": 24,
                   },
                   {
-                    "paddingHorizontal": 14,
+                    "paddingHorizontal": 16,
                     "paddingVertical": 12,
                   },
                 ]
               }
             >
-              <View
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                    },
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 18,
-                      },
-                    ],
-                  ]
-                }
-              >
-                <ViewManagerAdapter_ExpoBlurView
-                  blurReductionFactor={4}
-                  experimentalBlurMethod="none"
-                  intensity={20}
-                  style={
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    }
-                  }
-                  tint="dark"
-                />
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
-              <View
-                pointerEvents="none"
-                style={
-                  [
-                    {
-                      "borderTopColor": "rgba(255,255,255,0.05)",
-                      "borderTopWidth": 1,
-                      "height": 1,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
               <View
                 style={
                   {
@@ -684,14 +471,13 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                     <Text />
                   </View>
                   <Text
-                    numberOfLines={2}
                     style={
                       [
                         {
                           "flex": 1,
                           "fontFamily": "Inter_400Regular",
-                          "fontSize": 13,
-                          "lineHeight": 18,
+                          "fontSize": 16,
+                          "lineHeight": 23,
                         },
                         {
                           "color": "#EAE3D5",
@@ -756,94 +542,19 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
               style={
                 [
                   {
-                    "borderWidth": 1,
                     "overflow": "hidden",
-                    "position": "relative",
                   },
                   {
-                    "borderColor": "rgba(255,255,255,0.06)",
-                    "borderRadius": 18,
+                    "backgroundColor": "#0E1430",
+                    "borderRadius": 24,
                   },
                   {
-                    "paddingHorizontal": 14,
+                    "paddingHorizontal": 16,
                     "paddingVertical": 12,
                   },
                 ]
               }
             >
-              <View
-                style={
-                  [
-                    {
-                      "backgroundColor": "transparent",
-                    },
-                    [
-                      {
-                        "bottom": 0,
-                        "left": 0,
-                        "position": "absolute",
-                        "right": 0,
-                        "top": 0,
-                      },
-                      {
-                        "borderRadius": 18,
-                      },
-                    ],
-                  ]
-                }
-              >
-                <ViewManagerAdapter_ExpoBlurView
-                  blurReductionFactor={4}
-                  experimentalBlurMethod="none"
-                  intensity={20}
-                  style={
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    }
-                  }
-                  tint="dark"
-                />
-              </View>
-              <View
-                style={
-                  [
-                    {
-                      "bottom": 0,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "backgroundColor": "rgba(22, 29, 61, 0.5)",
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
-              <View
-                pointerEvents="none"
-                style={
-                  [
-                    {
-                      "borderTopColor": "rgba(255,255,255,0.05)",
-                      "borderTopWidth": 1,
-                      "height": 1,
-                      "left": 0,
-                      "position": "absolute",
-                      "right": 0,
-                      "top": 0,
-                    },
-                    {
-                      "borderRadius": 18,
-                    },
-                  ]
-                }
-              />
               <View
                 style={
                   {
@@ -883,14 +594,13 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                     <Text />
                   </View>
                   <Text
-                    numberOfLines={2}
                     style={
                       [
                         {
                           "flex": 1,
                           "fontFamily": "Inter_400Regular",
-                          "fontSize": 13,
-                          "lineHeight": 18,
+                          "fontSize": 16,
+                          "lineHeight": 23,
                         },
                         {
                           "color": "#EAE3D5",
@@ -953,11 +663,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                 "width": "100%",
               },
               {},
-              {
-                "backgroundColor": "#F4A77E",
-                "borderRadius": 28,
-                "marginTop": 4,
-              },
+              undefined,
               false,
             ]
           }
@@ -1000,9 +706,7 @@ exports[`EmptyStateScreen renders + matches snapshot 1`] = `
                     "fontWeight": "600",
                     "textAlign": "center",
                   },
-                  {
-                    "color": "#040818",
-                  },
+                  undefined,
                   false,
                 ]
               }

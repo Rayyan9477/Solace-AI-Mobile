@@ -14,13 +14,12 @@ import {
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import {
-  BracketLabel,
   GlassCard,
   IconTile,
   type IconTileHue,
 } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yState } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -39,10 +38,8 @@ export interface NotificationItem {
 
 export interface NotificationGroup {
   id: string;
-  /** Bracket label (Today / Yesterday / Earlier this week). */
+  /** Today, Yesterday or Earlier. */
   label: string;
-  /** Whether the whole section renders at 65% opacity (read state). */
-  faded?: boolean;
   items: NotificationItem[];
 }
 
@@ -58,21 +55,16 @@ export interface NotificationsDashboardScreenProps {
   style?: StyleProp<ViewStyle>;
 }
 
-// ---------------------------------------------------------------------------
-// Notification row
-// ---------------------------------------------------------------------------
-
-interface NotificationRowProps {
-  item: NotificationItem;
-  onPress: (id: string) => void;
-}
-
 function NotificationRow({
   item,
   onPress,
-}: NotificationRowProps): React.ReactElement {
+}: {
+  item: NotificationItem;
+  onPress: (id: string) => void;
+}): React.ReactElement {
   const { palette, typography } = useTheme();
-
+  const { fontFamily } = typography;
+  const soft = [styles.soft, { color: palette.warm[200], fontFamily: fontFamily.sans }];
   const a11yLabel = `${item.title}. ${item.description.replace(/\.$/, "")}. ${item.time}${
     item.unread ? ", unread" : ""
   }.`;
@@ -84,70 +76,33 @@ function NotificationRow({
       accessibilityRole="button"
       accessibilityLabel={a11yLabel}
       activeOpacity={0.85}
-      style={rowStyles.touchable}
     >
-      <GlassCard radius={20} style={rowStyles.card}>
-        {item.unread ? (
-          <View
-            testID={`unread-dot-${item.id}`}
-            style={[
-              rowStyles.unreadDot,
-              { backgroundColor: palette.peach[300] },
-            ]}
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
-          />
-        ) : null}
-
-        <View style={rowStyles.inner}>
-          <IconTile
-            iconName={item.iconName}
-            hue={item.hue}
-            size={40}
-            iconSize={16}
-            style={rowStyles.iconTile}
-          />
-          <View style={rowStyles.body}>
-            <Text
-              style={[
-                rowStyles.title,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.sansMedium,
-                },
-              ]}
-              numberOfLines={2}
-            >
+      <GlassCard style={styles.card}>
+        <View style={styles.row}>
+          <IconTile iconName={item.iconName} hue={item.hue} size={44} iconSize={20} />
+          <View style={styles.words}>
+            <Text style={[styles.title, { color: palette.warm[50], fontFamily: fontFamily.sansSemibold }]}>
               {item.title}
             </Text>
-            <Text
-              style={[rowStyles.description, { color: palette.warm[500] }]}
-              numberOfLines={2}
-            >
-              {item.description}
-            </Text>
+            <Text style={soft}>{item.description}</Text>
             <Text
               testID={`notification-time-${item.id}`}
-              style={[
-                rowStyles.time,
-                {
-                  color: palette.warm[500],
-                  fontFamily: typography.fontFamily.mono,
-                },
-              ]}
+              style={[styles.soft, { color: palette.warm[400], fontFamily: fontFamily.sans }]}
             >
               {item.time}
             </Text>
           </View>
+          {item.unread ? (
+            <View testID={`unread-dot-${item.id}`} style={styles.unread}>
+              <View style={[styles.dot, { backgroundColor: palette.peach[300] }]} />
+              <Text style={[styles.soft, { color: palette.peach[300], fontFamily: fontFamily.sansSemibold }]}>New</Text>
+            </View>
+          ) : null}
         </View>
       </GlassCard>
     </TouchableOpacity>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
 
 export function NotificationsDashboardScreen({
   notifications,
@@ -160,11 +115,11 @@ export function NotificationsDashboardScreen({
   style,
 }: NotificationsDashboardScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const { fontFamily } = typography;
   const groups = notifications ?? [];
-
-  const handleNotificationPress = (id: string): void => {
-    onNotificationPress?.(id);
-  };
+  const soft = [styles.soft, { color: palette.warm[200], fontFamily: fontFamily.sans }];
+  const heading = [styles.heading, { color: palette.warm[50], fontFamily: fontFamily.display }];
+  const link = [styles.title, { color: palette.aurora[300], fontFamily: fontFamily.sansMedium }];
 
   return (
     <ScreenContainer
@@ -172,251 +127,76 @@ export function NotificationsDashboardScreen({
       backgroundColor={palette.midnight[950]}
       style={style as ViewStyle | undefined}
     >
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* miniHeader: back / "Notifications" / Mark all read */}
-        <View style={styles.miniHeader}>
-          <TouchableOpacity
-            testID="back-button"
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-            style={[
-              styles.iconButton,
-              {
-                backgroundColor: palette.midnight[800],
-                borderColor: palette.midnight[600],
-              },
-            ]}
-          >
-            <AppIcon name="arrow-left" size={16} color={palette.warm[400]} />
-          </TouchableOpacity>
-
-          <BracketLabel variant="muted">Notifications</BracketLabel>
-
-          {onMarkAllRead ? (
+      <PageHeader
+        testID="inbox"
+        title="Notifications"
+        subtitle={unreadCount ? `${unreadCount} new` : "You're all caught up"}
+        onBack={onBack}
+      />
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {onMarkAllRead ? (
           <TouchableOpacity
             testID="mark-all-read-button"
             onPress={onMarkAllRead}
             accessibilityRole="button"
-            accessibilityLabel="Mark all notifications as read"
-            hitSlop={{ bottom: 8, left: 8, right: 8, top: 8 }}
-            style={styles.markAllButton}
+            accessibilityLabel="Mark all read"
+            style={styles.markAll}
           >
-            <Text
-              style={[
-                styles.markAllText,
-                {
-                  color: palette.aurora[300],
-                  fontFamily: typography.fontFamily.sansMedium,
-                },
-              ]}
-            >
-              Mark all read
-            </Text>
+            <Text style={link}>Mark all read</Text>
           </TouchableOpacity>
-          ) : (
-            <View style={styles.markAllButton} />
-          )}
-        </View>
+        ) : null}
 
-        {/* Inbox headline + subtitle */}
-        <Text
-          testID="inbox-headline"
-          accessibilityRole="header"
-          style={[
-            styles.headline,
-            {
-              color: palette.warm[50],
-              fontFamily: typography.fontFamily.displayRegular,
-            },
-          ]}
-        >
-          Inbox
-        </Text>
-        <Text
-          testID="inbox-subtitle"
-          style={[styles.subtitle, { color: palette.warm[400] }]}
-        >
-          <Text
-            style={[
-              styles.subtitleAccent,
-              {
-                color: palette.peach[300],
-                fontFamily: typography.fontFamily.sansMedium,
-              },
-            ]}
-          >
-            {unreadCount ? `${unreadCount} new` : "All caught up"}
-          </Text>
-          
-        </Text>
-
-        <TouchableOpacity
-          testID="reminders-link"
-          onPress={onReminders}
-          accessibilityRole="button"
-          style={styles.remindersLink}
-        >
-          <AppIcon name="bell" size={16} color={palette.aurora[300]} />
-          <Text
-            style={{ color: palette.aurora[300], fontFamily: typography.fontFamily.sansMedium }}
-          >
-            {groups.length === 0 ? "Set up reminders" : "Change reminders"}
-          </Text>
-        </TouchableOpacity>
-
-        {/* Sections — nothing is rendered until real notifications exist */}
         {groups.length === 0 ? (
-          <View testID="inbox-empty-state" style={styles.section}>
-            <BracketLabel variant="muted">Nothing yet</BracketLabel>
-            <Text style={[styles.subtitle, { color: palette.warm[400] }]}>
-              Reminders you switch on will wait here for you.
-            </Text>
-          </View>
+          <GlassCard style={styles.empty}>
+            <View testID="inbox-empty-state" style={styles.words}>
+              <Text accessibilityRole="header" style={heading}>
+                Nothing yet
+              </Text>
+              <Text style={soft}>Reminders you switch on will wait here for you.</Text>
+            </View>
+          </GlassCard>
         ) : null}
 
         {groups.map((group) => (
-          <View
-            key={group.id}
-            testID={`notification-group-${group.id}`}
-            style={[styles.section, group.faded ? styles.sectionFaded : null]}
-          >
-            <View style={styles.sectionHeader}>
-              <BracketLabel variant="muted">{group.label}</BracketLabel>
-            </View>
-            <View style={styles.list}>
-              {group.items.map((item) => (
-                <NotificationRow
-                  key={item.id}
-                  item={item}
-                  onPress={handleNotificationPress}
-                />
-              ))}
-            </View>
+          <View key={group.id} testID={`notification-group-${group.id}`} style={styles.section}>
+            <Text accessibilityRole="header" style={heading}>
+              {group.label}
+            </Text>
+            {group.items.map((item) => (
+              <NotificationRow key={item.id} item={item} onPress={(id) => onNotificationPress?.(id)} />
+            ))}
           </View>
         ))}
+
+        <TouchableOpacity testID="reminders-link" onPress={onReminders} accessibilityRole="button">
+          <GlassCard style={styles.card}>
+            <View style={styles.row}>
+              <AppIcon name="bell" size={22} color={palette.aurora[300]} />
+              <Text style={[link, styles.words]}>
+                {groups.length === 0 ? "Set up reminders" : "Change reminders"}
+              </Text>
+              <AppIcon name="chevron-right" size={18} color={palette.warm[200]} />
+            </View>
+          </GlassCard>
+        </TouchableOpacity>
       </ScrollView>
     </ScreenContainer>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Styles (alphabetically sorted)
-// ---------------------------------------------------------------------------
-
 const styles = StyleSheet.create({
-  headline: {
-    fontSize: 30,
-    fontWeight: "300",
-    lineHeight: 36,
-    marginTop: 16,
-  },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  list: {
-    gap: 8,
-  },
-  markAllButton: {
-    alignItems: "center",
-    height: 44,
-    justifyContent: "center",
-    paddingHorizontal: 8,
-  },
-  markAllText: {
-    fontSize: 13,
-  },
-  miniHeader: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 8,
-  },
-  remindersLink: {
-    alignItems: "center",
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    gap: 8,
-    minHeight: 44,
-  },
-  scroll: {
-    paddingBottom: 80,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-  },
-  section: {
-    marginTop: 20,
-  },
-  sectionFaded: {
-    opacity: 0.65,
-  },
-  sectionHeader: {
-    marginBottom: 10,
-  },
-  subtitle: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 14,
-    marginTop: 4,
-  },
-  subtitleAccent: {
-    fontSize: 14,
-  },
-});
-
-const rowStyles = StyleSheet.create({
-  body: {
-    flex: 1,
-    minWidth: 0,
-  },
-  card: {
-    minHeight: 76,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    position: "relative",
-  },
-  description: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    lineHeight: 18,
-    marginTop: 2,
-  },
-  iconTile: {
-    flexShrink: 0,
-    marginRight: 12,
-  },
-  inner: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-  },
-  time: {
-    fontSize: 13,
-    marginTop: 6,
-  },
-  title: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  touchable: {
-    width: "100%",
-  },
-  unreadDot: {
-    borderRadius: 999,
-    height: 8,
-    position: "absolute",
-    right: 14,
-    top: 14,
-    width: 8,
-    zIndex: 2,
-  },
+  card: { padding: 16 },
+  dot: { borderRadius: 999, height: 8, width: 8 },
+  empty: { padding: 20 },
+  heading: { fontSize: 22, lineHeight: 28 },
+  markAll: { alignSelf: "flex-end", justifyContent: "center", minHeight: 44 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12 },
+  scroll: { gap: 12, paddingBottom: 32, paddingHorizontal: 20 },
+  section: { gap: 12, marginBottom: 12 },
+  soft: { fontSize: 14, lineHeight: 21 },
+  title: { fontSize: 16, lineHeight: 23 },
+  unread: { alignItems: "center", alignSelf: "flex-start", flexDirection: "row", gap: 6 },
+  words: { flex: 1, gap: 2 },
 });
 
 export default NotificationsDashboardScreen;

@@ -49,33 +49,10 @@ describe("NotFound404Screen", () => {
     expect(getByTestId("not-found-back-button")).toBeTruthy();
   });
 
-  // 4
-  it("renders ghost '404' wordmark", () => {
-    const { getByTestId } = renderScreen();
-    const ghost = getByTestId("not-found-ghost-404", {
-      includeHiddenElements: true,
-    });
-    expect(ghost).toBeTruthy();
-    expect(ghost.props.children).toBe("404");
-  });
-
-  // 5
-  it("renders aurora 'This page doesn't exist' bracket", () => {
-    const { getByText } = renderScreen();
-    expect(getByText(/THIS PAGE DOESN'T EXIST/i)).toBeTruthy();
-  });
-
-  // 6
-  it("renders editorial 'Let's get you / back to calm.' headline", () => {
-    const { getByText } = renderScreen();
-    expect(getByText(/Let's get you/)).toBeTruthy();
-    expect(getByText(/back to calm/)).toBeTruthy();
-  });
-
-  // 7
-  it("renders supporting copy", () => {
-    const { getByText } = renderScreen();
-    expect(getByText(/has moved, or perhaps/)).toBeTruthy();
+  it("says in one sentence that the page is not here, without an error number", () => {
+    const { getByTestId, queryByText } = renderScreen();
+    expect(getByTestId("not-found-headline").props.children).toBe("This page isn't here.");
+    expect(queryByText("404", { includeHiddenElements: true })).toBeNull();
   });
 
   // 8
@@ -106,7 +83,7 @@ describe("NotFound404Screen", () => {
     const { getByTestId } = renderScreen();
     const btn = getByTestId("not-found-back-button");
     expect(btn.props.accessibilityRole).toBe("button");
-    expect(btn.props.accessibilityLabel).toBe("Go back");
+    expect(btn.props.accessibilityLabel).toBe("Back");
   });
 
   // 12
@@ -146,31 +123,12 @@ describe("NotFound404Screen", () => {
     expect(flat.backgroundColor).toBe("#040818");
   });
 
-  // 15
-  it("renders the BreathingOrb compass overlay", () => {
-    const { getByTestId } = renderScreen();
-    expect(
-      getByTestId("not-found-compass", { includeHiddenElements: true }),
-    ).toBeTruthy();
-  });
-
-  // 16
-  it("renders the ambient BreathingOrb", () => {
-    const { getByTestId } = renderScreen();
-    expect(
-      getByTestId("not-found-ambient-orb", { includeHiddenElements: true }),
-    ).toBeTruthy();
-  });
-
   // 17
-  it("respects reduced motion (orbs still mount)", () => {
+  it("respects reduced motion (the orb still shows)", () => {
     mockUseReducedMotion.mockReturnValue(true);
     const { getByTestId } = renderScreen();
     expect(
-      getByTestId("not-found-compass", { includeHiddenElements: true }),
-    ).toBeTruthy();
-    expect(
-      getByTestId("not-found-ambient-orb", { includeHiddenElements: true }),
+      getByTestId("not-found-orb", { includeHiddenElements: true }),
     ).toBeTruthy();
   });
 

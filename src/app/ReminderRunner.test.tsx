@@ -107,7 +107,7 @@ describe("the inbox", () => {
     await act(async () => void (await view.repos.inbox.add({ dueAt: Date.now(), id: "one", kind: "mood" })));
     await waitFor(() => expect(view.getByTestId("mark-all-read-button")).toBeTruthy());
     fireEvent.press(view.getByTestId("mark-all-read-button"));
-    await waitFor(() => expect(view.getByText("All caught up")).toBeTruthy());
+    await waitFor(() => expect(view.getByText("You're all caught up")).toBeTruthy());
     expect(view.queryByTestId("mark-all-read-button")).toBeNull();
   });
 });
