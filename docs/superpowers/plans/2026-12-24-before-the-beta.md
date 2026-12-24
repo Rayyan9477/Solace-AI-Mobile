@@ -32,32 +32,32 @@
 - [ ] From every page, at every width, at most two presses to a call; measured by a test
 
 ### Task 4: Nothing unsent is lost
-- [ ] A message being written survives the end of a session, leaving the page and coming back. In memory, per account and conversation; gone after signing out
+- [x] A message being written survives the end of a session, leaving the page and coming back. In memory, per account and conversation; gone after signing out
 
 ### Task 5: Navigation 7
-- [ ] `@react-navigation/*` 7; `decode-uri-component` and `query-string` leave the app
-- [ ] Where a page went back with `navigate`, it still goes back
+- [x] `@react-navigation/*` 7; `decode-uri-component` and `query-string` leave the app
+- [x] Where a page went back with `navigate`, it still goes back
 
 ### Task 6: Fast on a slow phone
 Measured at 1.6 Mbps, 150 ms and a processor four times slower: usable in about 11 seconds today, six is the target.
-- [ ] The web app gets fonts with only the characters and icons it shows (about 1.2 MB today)
-- [ ] No animation library: the few movements use React Native's own
+- [x] The web app gets fonts with only the characters and icons it shows (about 1.2 MB today)
+- [x] No animation library: the few movements use React Native's own
 - [ ] The database engine starts loading with the app, not after it
 
 ### Task 7: Small things left
-- [ ] A phone app that was deleted and installed again starts signed out
+- [x] A phone app that was deleted and installed again starts signed out
 - [ ] A page with the licences of the packages in the app
-- [ ] On a computer Enter sends and Shift+Enter starts a line
+- [x] On a computer Enter sends and Shift+Enter starts a line
 - [ ] Searching "entry" does not find "White noise"
 - [ ] `npm audit`: fix what can be fixed without changing Expo
 
 ### Task 8: The worst day
-- [ ] Storage full, denied, damaged or slow; server down, slow or answering nonsense; a lost connection in the middle of everything; two windows; a wrong clock. In each: help works, nothing written is lost silently, and the page says what is true
+- [x] Storage full, denied, damaged or slow; server down, slow or answering nonsense; a lost connection in the middle of everything; two windows; a wrong clock. In each: help works, nothing written is lost silently, and the page says what is true
 
 ### Task 9: A design of today
 Asked for by the owner: easy for everyone, also for people who rarely use an app, and good to look at.
 - [ ] Review: every page at three widths against the current guidelines (Apple, Material, WCAG 2.2) and what comparable apps do; sources and findings in `docs/DESIGN_REVIEW.md`
-- [ ] One set of rules for navigation, title bars, rounding, spacing, type and touch sizes, in the theme and not in the pages
+- [x] One set of rules for navigation, title bars, rounding, spacing, type and touch sizes, in the theme and not in the pages
 - [ ] Navigation bar, title bars, cards, buttons, fields and dialogs follow them; every page looked at again
 
 ### Task 10: Final check

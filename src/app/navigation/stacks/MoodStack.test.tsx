@@ -119,6 +119,7 @@ describe("MoodStack — a failed write is surfaced, not swallowed", () => {
       .spyOn(repos.mood, "create")
       .mockRejectedValue(new Error("database is locked"));
 
+    fireEvent.press(getByTestId("mood-radio-3"));
     fireEvent.press(getByTestId("log-mood-button"));
 
     await waitFor(() => {
@@ -142,12 +143,26 @@ describe("MoodStack — a failed write is surfaced, not swallowed", () => {
       .spyOn(repos.mood, "create")
       .mockRejectedValue(new Error("database is locked"));
 
+    fireEvent.press(getByTestId("mood-radio-3"));
     fireEvent.press(getByTestId("log-mood-button"));
 
     await waitFor(() => {
       expect(getByTestId("write-failure-toast")).toBeTruthy();
     });
     expect(queryByTestId("mood-selector-screen")).not.toBeNull();
+  });
+
+  it("does not save a mood that nobody chose, but says what is missing", async () => {
+    const view = await renderWithRepos(<MoodStack />, {
+      databaseName: "moodstack_no_mood.db",
+      navigationState: SELECTOR_STATE,
+    });
+    fireEvent.press(await view.findByTestId("log-mood-button"));
+    expect(await view.findByText("Choose how you feel first, then save.")).toBeTruthy();
+    expect(await view.repos.mood.list()).toHaveLength(0);
+    fireEvent.press(view.getByTestId("mood-radio-2"));
+    fireEvent.press(view.getByTestId("log-mood-button"));
+    await waitFor(async () => expect(await view.repos.mood.list()).toMatchObject([{ level: 2 }]));
   });
 
   it("still dismisses the composer and persists when the write succeeds", async () => {
@@ -163,6 +178,7 @@ describe("MoodStack — a failed write is surfaced, not swallowed", () => {
       expect(getByTestId("mood-selector-screen")).toBeTruthy();
     });
 
+    fireEvent.press(getByTestId("mood-radio-3"));
     fireEvent.press(getByTestId("log-mood-button"));
 
     await waitFor(async () => {

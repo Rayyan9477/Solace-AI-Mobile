@@ -52,8 +52,11 @@ async function open(Flow: React.ComponentType, screen: string, before = "First")
 it("in a mood note, and still saves the check-in", async () => {
   const view = await open(MoodStack, "MoodSelector");
   fireEvent.changeText(await view.findByPlaceholderText("What's on your mind?"), WORDS);
+  // Help comes for the words, whether a face was chosen or not.
   fireEvent.press(view.getByTestId("log-mood-button"));
   expect(await view.findByText("help is here")).toBeTruthy();
+  fireEvent.press(view.getByTestId("mood-radio-1", { includeHiddenElements: true }));
+  fireEvent.press(view.getByTestId("log-mood-button", { includeHiddenElements: true }));
   await waitFor(async () => expect(await repos.mood.list()).toHaveLength(1));
 });
 

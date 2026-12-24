@@ -20,8 +20,8 @@ import { SUBHEADING } from "@/shared/utils/a11y";
 // ---------------------------------------------------------------------------
 
 export interface MoodSelectorScreenProps {
-  /** 0–4; maps to MoodLevel 1–5 via +1 offset */
-  selectedMoodIndex: number;
+  /** 0–4; maps to MoodLevel 1–5 via +1 offset. `null` while nothing is chosen. */
+  selectedMoodIndex: number | null;
   onBack: () => void;
   onMoodChange: (index: number) => void;
   onSetMood: () => void;
@@ -78,11 +78,10 @@ export function MoodSelectorScreen({
   const { palette, typography } = useTheme();
   const { display, sans, sansMedium } = typography.fontFamily;
 
-  // Convert 0-based index to 1-based MoodLevel (clamp to valid range)
-  const moodLevel: MoodLevel = (Math.min(
-    Math.max(selectedMoodIndex + 1, 1),
-    5,
-  ) as MoodLevel);
+  const moodLevel =
+    selectedMoodIndex === null
+      ? null
+      : (Math.min(Math.max(selectedMoodIndex + 1, 1), 5) as MoodLevel);
 
   const handleInfluenceToggle = (id: string): void => {
     if (!onInfluencesChange) return;
@@ -118,7 +117,7 @@ export function MoodSelectorScreen({
           accessibilityLabel="Mood intensity"
         />
 
-        {moodLevel <= 2 && onCrisisSupport ? (
+        {moodLevel !== null && moodLevel <= 2 && onCrisisSupport ? (
           <TouchableOpacity
             testID="mood-support-link"
             onPress={onCrisisSupport}

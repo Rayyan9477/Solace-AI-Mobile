@@ -35,6 +35,7 @@ import type {
 import type { WeeklyMoodEntry } from "../../../features/mood/screens/MoodDashboardScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { confirmSaved } from "../../../shared/platform/confirmSaved";
+import { Toast } from "../../../shared/components/molecules/feedback/Toast";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import {
   findMoodPatterns,
@@ -78,7 +79,9 @@ function MoodSelectorRoute({
   const entryId = route.params?.entryId;
   const { mood } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
-  const [selectedIndex, setSelectedIndex] = React.useState(2);
+  // Nothing until someone chooses: a mood nobody chose would count in every insight.
+  const [selectedIndex, setSelectedIndex] = React.useState<number | null>(null);
+  const [isMissingMood, setIsMissingMood] = React.useState(false);
   const [selectedInfluences, setSelectedInfluences] = React.useState<string[]>(
     [],
   );
@@ -111,15 +114,16 @@ function MoodSelectorRoute({
   const isSaving = React.useRef(false);
 
   const handleSetMood = React.useCallback(() => {
-    const moodLevel = (Math.min(
-      Math.max(selectedIndex + 1, 1),
-      5,
-    ) as MoodLevel);
     // No `isReady` guard: the no-op bundle's `create` rejects with
     // "Repositories not ready", which lands in the same catch and tells the
     // user the truth. The old guard returned early and then navigated back
     // anyway, which is how the web preview silently dropped every check-in.
     if (isSaving.current) return;
+    if (selectedIndex === null) {
+      if (!check(note)) setIsMissingMood(true);
+      return;
+    }
+    const moodLevel = (selectedIndex + 1) as MoodLevel;
     isSaving.current = true;
     check(note);
     void (async () => {
@@ -171,7 +175,10 @@ function MoodSelectorRoute({
         editingLabel={entry ? formatDay(entry.createdAt) : undefined}
         selectedMoodIndex={selectedIndex}
         onBack={() => navigation.goBack()}
-        onMoodChange={setSelectedIndex}
+        onMoodChange={(index) => {
+          setSelectedIndex(index);
+          setIsMissingMood(false);
+        }}
         onSetMood={handleSetMood}
         selectedInfluences={selectedInfluences}
         onInfluencesChange={setSelectedInfluences}
@@ -180,6 +187,14 @@ function MoodSelectorRoute({
         onCrisisSupport={openSupport}
       />
       {dialog}
+      <Toast
+        visible={isMissingMood}
+        testID="mood-missing-toast"
+        variant="info"
+        position="bottom"
+        message="Choose how you feel first, then save."
+        onDismiss={() => setIsMissingMood(false)}
+      />
       {failureToast}
     </>
   );
