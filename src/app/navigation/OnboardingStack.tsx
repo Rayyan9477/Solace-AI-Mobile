@@ -127,7 +127,7 @@ function GoalsPickerRoute({
             advance,
           )
         }
-        stepLabel="Step 1 of 3"
+        step={{ number: 1, total: 3 }}
       />
       {failureToast}
     </>
@@ -164,7 +164,7 @@ function ThemePickerRoute({
         onSystemDefault={() => {
           void setTheme("cosmic");
         }}
-        stepLabel="Step 2 of 3"
+        step={{ number: 2, total: 3 }}
       />
       {failureToast}
     </>

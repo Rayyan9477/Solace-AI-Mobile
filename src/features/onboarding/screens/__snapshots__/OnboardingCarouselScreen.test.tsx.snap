@@ -36,93 +36,80 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
     <View
       style={
         {
-          "alignItems": "center",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
+          "alignSelf": "center",
+          "maxWidth": 480,
+          "paddingHorizontal": 20,
+          "paddingTop": 16,
+          "width": "100%",
         }
       }
     >
       <View
-        style={
-          {
-            "height": 44,
-            "width": 44,
-          }
-        }
-      />
-      <View
-        accessibilityLabel="Skip onboarding"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
+        accessibilityLabel="Step 1 of 4"
+        accessibilityRole="progressbar"
         accessibilityValue={
           {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
+            "max": 4,
+            "min": 0,
+            "now": 1,
           }
         }
         accessible={true}
-        collapsable={false}
-        focusable={true}
-        hitSlop={
-          {
-            "bottom": 8,
-            "left": 8,
-            "right": 8,
-            "top": 8,
-          }
-        }
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
         style={
           {
-            "alignItems": "flex-end",
-            "height": 44,
-            "justifyContent": "center",
-            "minWidth": 44,
-            "opacity": 1,
-            "paddingHorizontal": 4,
+            "gap": 8,
           }
         }
-        testID="skip-link"
+        testID="step-progress"
       >
         <Text
           style={
+            {
+              "color": "#C7BEA9",
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 14,
+            }
+          }
+        >
+          Step 1 of 4
+        </Text>
+        <View
+          style={
             [
               {
-                "fontFamily": "Inter_400Regular",
-                "fontSize": 14,
+                "borderRadius": 999,
+                "height": 6,
+                "overflow": "hidden",
               },
               {
-                "color": "#8B95A8",
+                "backgroundColor": "#161D3D",
               },
             ]
           }
         >
-          Skip
-        </Text>
+          <View
+            style={
+              [
+                {
+                  "borderTopWidth": 6,
+                  "height": 6,
+                },
+                {
+                  "borderColor": "#9BC4B0",
+                  "width": "25%",
+                },
+              ]
+            }
+            testID="step-progress-fill"
+          />
+        </View>
       </View>
     </View>
     <RCTScrollView
       contentContainerStyle={
         {
           "flexGrow": 1,
+          "justifyContent": "center",
         }
       }
       showsVerticalScrollIndicator={false}
@@ -136,7 +123,7 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             [
               {
                 "alignItems": "center",
-                "height": 280,
+                "height": 260,
                 "justifyContent": "center",
                 "overflow": "hidden",
                 "position": "relative",
@@ -145,104 +132,6 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             ]
           }
         >
-          <View
-            accessibilityElementsHidden={true}
-            aria-hidden={true}
-            importantForAccessibility="no-hide-descendants"
-            pointerEvents="none"
-            style={
-              [
-                {
-                  "height": 280,
-                  "width": 280,
-                },
-                {
-                  "left": -40,
-                  "opacity": 0.6,
-                  "position": "absolute",
-                  "top": 0,
-                },
-              ]
-            }
-          >
-            <RNSVGSvgView
-              bbHeight={280}
-              bbWidth={280}
-              focusable={false}
-              height={280}
-              style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  {
-                    "bottom": 0,
-                    "left": 0,
-                    "position": "absolute",
-                    "right": 0,
-                    "top": 0,
-                  },
-                  {
-                    "flex": 0,
-                    "height": 280,
-                    "width": 280,
-                  },
-                ]
-              }
-              width={280}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "payload": 4278190080,
-                    "type": 0,
-                  }
-                }
-              >
-                <RNSVGDefs>
-                  <RNSVGRadialGradient
-                    cx="50%"
-                    cy="50%"
-                    fx="42%"
-                    fy="42%"
-                    gradient={
-                      [
-                        0,
-                        862687231,
-                        0.5,
-                        309039103,
-                        1,
-                        7049215,
-                      ]
-                    }
-                    gradientTransform={null}
-                    gradientUnits={0}
-                    name="SmokeBlob"
-                    rx="50%"
-                    ry="50%"
-                  />
-                </RNSVGDefs>
-                <RNSVGEllipse
-                  cx={140}
-                  cy={140}
-                  fill={
-                    {
-                      "brushRef": "SmokeBlob",
-                      "type": 1,
-                    }
-                  }
-                  propList={
-                    [
-                      "fill",
-                    ]
-                  }
-                  rx={140}
-                  ry={140}
-                />
-              </RNSVGGroup>
-            </RNSVGSvgView>
-          </View>
           <View
             accessibilityElementsHidden={true}
             aria-hidden={true}
@@ -553,41 +442,18 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             {
               "alignItems": "center",
               "paddingBottom": 8,
-              "paddingHorizontal": 28,
+              "paddingHorizontal": 20,
               "paddingTop": 24,
             }
           }
         >
-          <Text
-            accessibilityLabel="WELCOME"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "fontSize": 11,
-                  "lineHeight": 12,
-                },
-                {
-                  "color": "#F4A77E",
-                  "fontFamily": "FiraCode_500Medium",
-                  "letterSpacing": 1.5,
-                },
-                {
-                  "marginBottom": 10,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            [ WELCOME ]
-          </Text>
           <Text
             accessibilityRole="header"
             style={
               [
                 {
                   "fontFamily": "Fraunces_400Regular",
-                  "fontSize": 30,
+                  "fontSize": 32,
                   "lineHeight": 38,
                   "marginBottom": 12,
                   "textAlign": "center",
@@ -618,13 +484,13 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               [
                 {
                   "fontFamily": "Inter_400Regular",
-                  "fontSize": 14,
-                  "lineHeight": 22,
-                  "maxWidth": 320,
+                  "fontSize": 16,
+                  "lineHeight": 24,
+                  "maxWidth": 360,
                   "textAlign": "center",
                 },
                 {
-                  "color": "#8B95A8",
+                  "color": "#C7BEA9",
                 },
               ]
             }
@@ -637,137 +503,16 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
     <View
       style={
         {
-          "alignItems": "center",
-          "paddingBottom": 32,
-          "paddingHorizontal": 24,
-          "paddingTop": 12,
+          "alignSelf": "center",
+          "gap": 4,
+          "maxWidth": 480,
+          "paddingBottom": 8,
+          "paddingHorizontal": 20,
+          "paddingTop": 8,
+          "width": "100%",
         }
       }
     >
-      <View
-        accessibilityLabel="Step 1 of 4"
-        accessibilityRole="progressbar"
-        accessibilityValue={
-          {
-            "max": 3,
-            "min": 0,
-            "now": 0,
-          }
-        }
-        style={
-          {
-            "flexDirection": "row",
-            "gap": 8,
-            "justifyContent": "center",
-            "marginBottom": 8,
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "borderRadius": 4,
-                "borderWidth": 1.5,
-                "height": 8,
-                "width": 8,
-              },
-              [
-                {
-                  "borderWidth": 0,
-                },
-                {
-                  "backgroundColor": "#9BC4B0",
-                },
-              ],
-            ]
-          }
-          testID="pager-dot-0"
-        />
-        <View
-          style={
-            [
-              {
-                "borderRadius": 4,
-                "borderWidth": 1.5,
-                "height": 8,
-                "width": 8,
-              },
-              [
-                {
-                  "backgroundColor": "transparent",
-                },
-                {
-                  "borderColor": "#7C8AA6",
-                },
-              ],
-            ]
-          }
-          testID="pager-dot-1"
-        />
-        <View
-          style={
-            [
-              {
-                "borderRadius": 4,
-                "borderWidth": 1.5,
-                "height": 8,
-                "width": 8,
-              },
-              [
-                {
-                  "backgroundColor": "transparent",
-                },
-                {
-                  "borderColor": "#7C8AA6",
-                },
-              ],
-            ]
-          }
-          testID="pager-dot-2"
-        />
-        <View
-          style={
-            [
-              {
-                "borderRadius": 4,
-                "borderWidth": 1.5,
-                "height": 8,
-                "width": 8,
-              },
-              [
-                {
-                  "backgroundColor": "transparent",
-                },
-                {
-                  "borderColor": "#7C8AA6",
-                },
-              ],
-            ]
-          }
-          testID="pager-dot-3"
-        />
-      </View>
-      <Text
-        accessibilityLiveRegion="polite"
-        accessibilityRole="text"
-        style={
-          [
-            {
-              "fontFamily": "Inter_400Regular",
-              "fontSize": 12,
-              "marginBottom": 4,
-              "textAlign": "center",
-            },
-            {
-              "color": "#7C8AA6",
-            },
-          ]
-        }
-        testID="position-counter"
-      >
-        1 / 4
-      </Text>
       <View
         accessibilityLabel="Continue to next step"
         accessibilityRole="button"
@@ -810,17 +555,12 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               "borderWidth": 0,
               "flexDirection": "row",
               "justifyContent": "center",
-              "minHeight": 44,
-              "paddingHorizontal": 16,
+              "minHeight": 52,
+              "paddingHorizontal": 24,
               "width": "100%",
             },
             {},
-            {
-              "backgroundColor": "#7AAA94",
-              "borderRadius": 28,
-              "marginTop": 16,
-              "minHeight": 56,
-            },
+            undefined,
             false,
           ]
         }
@@ -850,13 +590,11 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
               [
                 {
                   "color": "#040818",
-                  "fontSize": 16,
+                  "fontSize": 18,
                   "fontWeight": "600",
                   "textAlign": "center",
                 },
-                {
-                  "color": "#040818",
-                },
+                undefined,
                 false,
               ]
             }
@@ -864,6 +602,58 @@ exports[`OnboardingCarouselScreen renders and matches snapshot at step 0 1`] = `
             Continue
           </Text>
         </View>
+      </View>
+      <View
+        accessibilityLabel="Skip onboarding"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "minHeight": 44,
+            "opacity": 1,
+          }
+        }
+        testID="skip-link"
+      >
+        <Text
+          style={
+            {
+              "color": "#C7BEA9",
+              "fontFamily": "Inter_500Medium",
+              "fontSize": 16,
+            }
+          }
+        >
+          Skip
+        </Text>
       </View>
     </View>
   </View>

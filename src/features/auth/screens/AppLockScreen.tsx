@@ -71,7 +71,6 @@ export function AppLockScreen({
   return (
     <AuthForm
       testID="app-lock-screen"
-      label="App lock"
       headline={isOn ? "Solace is locked with a PIN" : "Lock Solace with a PIN"}
       subtitle={`Asked for when you open Solace, and after two minutes away from it. It keeps out someone who picks up this device. It does not encrypt what is saved here. ${forgottenNote}`}
       onBack={onBack}
@@ -92,9 +91,9 @@ export function AppLockScreen({
       ) : null}
       <GlassInput
         testID="pin"
+        label={isOn ? "PIN, to switch the lock off" : "New PIN"}
         value={pin}
         onChangeText={setPin}
-        placeholder={isOn ? "PIN, to switch the lock off" : "New PIN"}
         iconName="lock"
         secureTextEntry
         keyboardType="number-pad"
@@ -106,9 +105,9 @@ export function AppLockScreen({
       {isOn ? null : (
         <GlassInput
           testID="pin-again"
+          label="The same PIN again"
           value={repeated}
           onChangeText={setRepeated}
-          placeholder="The same PIN again"
           iconName="lock"
           secureTextEntry
           keyboardType="number-pad"

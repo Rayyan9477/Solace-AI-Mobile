@@ -65,7 +65,6 @@ export function SignUpScreen({
   return (
     <AuthForm
       testID="sign-up-screen"
-      label="Sign up"
       headline="Make a space of your own"
       subtitle="A name you like to be called, and an email address to come back with."
       onBack={onBack}
@@ -74,9 +73,9 @@ export function SignUpScreen({
       {notice ? <FormMessage>{notice}</FormMessage> : null}
       <GlassInput
         testID="name"
+        label="What should we call you?"
         value={name}
         onChangeText={setName}
-        placeholder="What should we call you?"
         iconName="user"
         autoComplete="name"
         maxLength={100}
@@ -86,6 +85,7 @@ export function SignUpScreen({
       />
       <GlassInput
         testID="email"
+        label="Email address"
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"
@@ -98,9 +98,9 @@ export function SignUpScreen({
       />
       <GlassInput
         testID="password"
+        label="Choose a password"
         value={password}
         onChangeText={setPassword}
-        placeholder="Choose a password"
         iconName="lock"
         secureTextEntry
         autoComplete="new-password"
@@ -156,7 +156,6 @@ export function CheckInboxScreen({
   return (
     <AuthForm
       testID="check-inbox-screen"
-      label="Almost there"
       headline="Check your inbox"
       // Has to be true for a new address and for one that already has an account.
       subtitle={`We've written to ${email}. Follow the link in that email, then sign in. It can take a few minutes, and it may be in your spam folder.`}

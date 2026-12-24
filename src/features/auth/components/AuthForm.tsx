@@ -6,68 +6,65 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { CrisisLink } from "@/shared/components/molecules/feedback/CrisisLink";
-import { BracketLabel, SmokeBlob } from "@/shared/components/primitives";
+import { FlowFooter } from "@/shared/components/molecules/steps/Steps";
+import { HelpContext } from "@/shared/layout/Help";
+import { useIsShortWindow } from "@/shared/layout/layout";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
 import { passwordRules } from "../passwordRules";
 
 export interface AuthFormProps {
-  /** Small bracketed title, e.g. "Sign up". */
-  label: string;
   headline: string;
   subtitle?: string;
   onBack?: () => void;
   /** Help must never depend on having an account. Left out only where the page around has it. */
   onCrisisSupport?: () => void;
-  children: React.ReactNode;
+  crisisTestID?: string;
+  /** The main button where pages follow each other: at the bottom, on each in the same place. */
+  footer?: React.ReactNode;
+  children?: React.ReactNode;
   testID: string;
 }
 
 export function AuthForm({
-  label,
   headline,
   subtitle,
   onBack,
   onCrisisSupport,
+  crisisTestID,
+  footer,
   children,
   testID,
 }: AuthFormProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  // In the app the title bar has "Help" already.
+  const hasHelp = React.useContext(HelpContext) !== null;
+  // Zoomed in or held sideways nothing stays put: it would cover the fields.
+  const isShort = useIsShortWindow();
+  const end = (
+    <>
+      {footer ? <FlowFooter>{footer}</FlowFooter> : null}
+      {onCrisisSupport && !hasHelp ? (
+        <CrisisLink onPress={onCrisisSupport} testID={crisisTestID} />
+      ) : null}
+    </>
+  );
   return (
     <ScreenContainer testID={testID} backgroundColor={palette.midnight[950]}>
-      <SmokeBlob tint="aurora" size={280} opacity={0.22} style={styles.blob} />
-      <View style={styles.header}>
-        {onBack ? (
-          <TouchableOpacity
-            testID="back-button"
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            style={[
-              styles.back,
-              { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-            ]}
-          >
-            <AppIcon name="arrow-left" size={18} color={palette.warm[200]} />
-          </TouchableOpacity>
-        ) : (
-          <View style={styles.spacer} />
-        )}
-        <BracketLabel variant="peach">{label}</BracketLabel>
-        <View style={styles.spacer} />
-      </View>
+      {onBack || hasHelp ? <PageHeader onBack={onBack} leaveLabel="Go back" /> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={styles.fill}
       >
         <ScrollView
-          contentContainerStyle={styles.scroll}
+          contentContainerStyle={[styles.scroll, !onBack && !hasHelp && styles.topSpace]}
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.column}>
@@ -75,10 +72,7 @@ export function AuthForm({
               accessibilityRole="header"
               style={[
                 styles.headline,
-                {
-                  color: palette.warm[50],
-                  fontFamily: typography.fontFamily.displayRegular,
-                },
+                { color: palette.warm[50], fontFamily: typography.fontFamily.display },
               ]}
             >
               {headline}
@@ -94,9 +88,10 @@ export function AuthForm({
               </Text>
             ) : null}
             {children}
-            {onCrisisSupport ? <CrisisLink onPress={onCrisisSupport} /> : null}
           </View>
+          {isShort ? end : null}
         </ScrollView>
+        {isShort ? null : end}
       </KeyboardAvoidingView>
     </ScreenContainer>
   );
@@ -168,30 +163,14 @@ export function PasswordChecklist({
 }
 
 const styles = StyleSheet.create({
-  back: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  blob: { position: "absolute", right: -80, top: -80 },
   column: { alignSelf: "center", gap: 16, maxWidth: 440, width: "100%" },
   fill: { flex: 1 },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-  },
   headline: { fontSize: 32, lineHeight: 38 },
   message: {
-    borderRadius: 16,
+    borderRadius: shape.field,
     borderWidth: 1,
-    fontSize: 15,
-    lineHeight: 21,
+    fontSize: 16,
+    lineHeight: 23,
     padding: 14,
   },
   rule: {
@@ -202,12 +181,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   rules: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  scroll: {
-    flexGrow: 1,
-    paddingBottom: 32,
-    paddingHorizontal: 24,
-    paddingTop: 24,
-  },
-  spacer: { height: 44, width: 44 },
+  scroll: { flexGrow: 1, paddingBottom: 24, paddingHorizontal: 20 },
   subtitle: { fontSize: 16, lineHeight: 23 },
+  topSpace: { paddingTop: 32 },
 });

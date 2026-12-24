@@ -1,35 +1,23 @@
-/**
- * OnboardingCarouselScreen — prototype v4.2 #03 OnboardingCarousel (Sprint 7).
- *
- * 4-step internal pager introducing Solace's core pillars. midnight[950] bg
- * with subtle SmokeBlob decoration, ConcentricRings + BreathingOrb hero per
- * step, pager dots, and a sticky sage CTA.
- *
- * Maps to `prototypes/screens/03-onboarding.js`.
- */
+/** Four short pages on what Solace does, one at a time. */
 
 import React, { useState } from "react";
 import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { Button } from "@/shared/components/atoms/buttons/Button";
+import { FlowFooter, MainButton, StepProgress } from "@/shared/components/molecules/steps/Steps";
 import {
-  BracketLabel,
   BreathingOrb,
   ConcentricRings,
   IconTile,
-  SmokeBlob,
 } from "@/shared/components/primitives";
 import { useIsShortWindow } from "@/shared/layout/layout";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
-import { a11yValue } from "@/shared/utils/a11y";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -46,7 +34,6 @@ export interface OnboardingCarouselScreenProps {
 // ─── Step definitions ────────────────────────────────────────────────────────
 
 interface StepDefinition {
-  bracket: string;
   titleStart: string;
   titleItalic: string;
   titleEnd?: string;
@@ -56,7 +43,6 @@ interface StepDefinition {
 
 const STEPS: StepDefinition[] = [
   {
-    bracket: "WELCOME",
     titleStart: "Meet Solace, your AI ",
     titleItalic: "companion",
     titleEnd: ".",
@@ -64,7 +50,6 @@ const STEPS: StepDefinition[] = [
     iconName: "sparkles",
   },
   {
-    bracket: "DAILY MOMENTS",
     titleStart: "Quick check-ins, ",
     titleItalic: "your own patterns",
     titleEnd: ".",
@@ -72,7 +57,6 @@ const STEPS: StepDefinition[] = [
     iconName: "heart",
   },
   {
-    bracket: "JOURNAL & REFLECT",
     titleStart: "Your private journal, ",
     titleItalic: "kept here",
     titleEnd: ".",
@@ -80,7 +64,6 @@ const STEPS: StepDefinition[] = [
     iconName: "book-open",
   },
   {
-    bracket: "CALM YOUR MIND",
     titleStart: "Breathing, sleep, ",
     titleItalic: "mindful audio",
     titleEnd: ".",
@@ -122,56 +105,16 @@ export function OnboardingCarouselScreen({
   };
 
   const bottom = (
-    <View style={styles.bottomArea}>
-      {/* Pager dots */}
-      <View
-        style={styles.dotsRow}
-        accessibilityRole="progressbar"
-        {...a11yValue({ min: 0, max: STEP_COUNT - 1, now: currentStep })}
-        accessibilityLabel={`Step ${currentStep + 1} of ${STEP_COUNT}`}
-      >
-        {STEPS.map((_, i) => {
-          const isActive = i === currentStep;
-          return (
-            <View
-              key={i}
-              testID={`pager-dot-${i}`}
-              style={[
-                styles.dot,
-                isActive
-                  ? [styles.dotActive, { backgroundColor: palette.sage[300] }]
-                  : [styles.dotInactive, { borderColor: palette.warm[500] }],
-              ]}
-            />
-          );
-        })}
-      </View>
-
-      {/* Position counter */}
-      <Text
-        testID="position-counter"
-        accessibilityRole="text"
-        accessibilityLiveRegion="polite"
-        style={[styles.positionCounter, { color: palette.warm[500] }]}
-      >
-        {`${currentStep + 1} / ${STEP_COUNT}`}
-      </Text>
-
-      {/* CTA */}
-      <Button
+    <FlowFooter
+      skip={onSkip ? { accessibilityLabel: "Skip onboarding", label: "Skip", onPress: onSkip } : undefined}
+    >
+      <MainButton
         testID="continue-button"
         label={ctaLabel}
-        variant="primary"
-        fullWidth
         onPress={handleContinue}
         accessibilityLabel={isLastStep ? "Get started with Solace" : "Continue to next step"}
-        style={{
-          ...styles.ctaButton,
-          backgroundColor: palette.sage[500],
-        }}
-        labelStyle={{ color: palette.midnight[950] }}
       />
-    </View>
+    </FlowFooter>
   );
 
   return (
@@ -180,25 +123,8 @@ export function OnboardingCarouselScreen({
       backgroundColor={palette.midnight[950]}
       style={styles.screen}
     >
-      {/* Skip link — top right */}
-      <View style={styles.skipRow}>
-        <View style={styles.skipSpacer} />
-        {onSkip ? (
-          <TouchableOpacity
-            testID="skip-link"
-            style={styles.skipLink}
-            onPress={onSkip}
-            accessibilityRole="button"
-            accessibilityLabel="Skip onboarding"
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Text style={[styles.skipText, { color: palette.warm[400] }]}>
-              Skip
-            </Text>
-          </TouchableOpacity>
-        ) : (
-          <View style={styles.skipSpacer} />
-        )}
+      <View style={styles.progress}>
+        <StepProgress step={currentStep + 1} total={STEP_COUNT} />
       </View>
 
       <ScrollView
@@ -211,12 +137,6 @@ export function OnboardingCarouselScreen({
           accessibilityElementsHidden aria-hidden
           importantForAccessibility="no-hide-descendants"
         >
-          {/* Ambient SmokeBlob */}
-          <SmokeBlob
-            style={styles.smokeBlob}
-            tint="aurora"
-          />
-
           {/* ConcentricRings with BreathingOrb + IconTile centered */}
           <ConcentricRings
             size={220}
@@ -243,10 +163,6 @@ export function OnboardingCarouselScreen({
 
         {/* Step copy */}
         <View style={styles.copy}>
-          <BracketLabel variant="peach" style={styles.bracket}>
-            {step.bracket}
-          </BracketLabel>
-
           <Text
             testID={`step-title-${currentStep}`}
             accessibilityRole="header"
@@ -258,7 +174,7 @@ export function OnboardingCarouselScreen({
           </Text>
 
           <Text
-            style={[styles.body, { color: palette.warm[400] }]}
+            style={[styles.body, { color: palette.warm[200] }]}
             accessibilityRole="text"
           >
             {step.body}
@@ -277,53 +193,15 @@ export function OnboardingCarouselScreen({
 const styles = StyleSheet.create({
   body: {
     fontFamily: "Inter_400Regular",
-    fontSize: 15,
-    lineHeight: 23,
-    maxWidth: 320,
+    fontSize: 16,
+    lineHeight: 24,
+    maxWidth: 360,
     textAlign: "center",
   },
-  bottomArea: {
-    alignItems: "center",
-    paddingBottom: 32,
-    paddingHorizontal: 24,
-    paddingTop: 12,
-  },
-  bracket: {
-    marginBottom: 10,
-    textAlign: "center",
-  },
-  copy: {
-    alignItems: "center",
-    paddingBottom: 8,
-    paddingHorizontal: 28,
-    paddingTop: 24,
-  },
-  ctaButton: {
-    borderRadius: 24,
-    marginTop: 16,
-    minHeight: 56,
-  },
-  dot: {
-    borderRadius: 999,
-    borderWidth: 1.5,
-    height: 8,
-    width: 8,
-  },
-  dotActive: {
-    borderWidth: 0,
-  },
-  dotInactive: {
-    backgroundColor: "transparent",
-  },
-  dotsRow: {
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "center",
-    marginBottom: 8,
-  },
+  copy: { alignItems: "center", paddingBottom: 8, paddingHorizontal: 20, paddingTop: 24 },
   heroArea: {
     alignItems: "center",
-    height: 280,
+    height: 260,
     justifyContent: "center",
     overflow: "hidden",
     position: "relative",
@@ -334,57 +212,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   noHero: { display: "none" },
-  positionCounter: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 13,
-    marginBottom: 4,
-    textAlign: "center",
-  },
-  screen: {
-    flex: 1,
-  },
-  scroll: {
-    flexGrow: 1,
-  },
-  skipLink: {
-    alignItems: "flex-end",
-    height: 44,
-    justifyContent: "center",
-    minWidth: 44,
-    paddingHorizontal: 4,
-  },
-  skipRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingTop: 12,
-  },
-  skipSpacer: {
-    height: 44,
-    width: 44,
-  },
-  skipText: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 15,
-  },
-  smokeBlob: {
-    left: -40,
-    opacity: 0.6,
-    position: "absolute",
-    top: 0,
-  },
+  progress: { alignSelf: "center", maxWidth: 480, paddingHorizontal: 20, paddingTop: 16, width: "100%" },
+  screen: { flex: 1 },
+  scroll: { flexGrow: 1, justifyContent: "center" },
   title: {
     fontFamily: "Fraunces_400Regular",
-    fontSize: 30,
+    fontSize: 32,
     lineHeight: 38,
     marginBottom: 12,
     textAlign: "center",
   },
-  titleItalic: {
-    fontFamily: "Fraunces_400Regular_Italic",
-    fontStyle: "italic",
-  },
+  titleItalic: { fontFamily: "Fraunces_400Regular_Italic", fontStyle: "italic" },
 });
 
 export default OnboardingCarouselScreen;

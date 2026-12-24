@@ -45,7 +45,6 @@ export function NewPasswordScreen({
   return (
     <AuthForm
       testID="new-password-screen"
-      label="Password"
       headline="Choose a new password"
       subtitle="You'll be signed out on your other devices."
       onBack={onBack}
@@ -54,9 +53,9 @@ export function NewPasswordScreen({
       {askForCurrent ? (
         <GlassInput
           testID="current-password"
+          label="Current password"
           value={current}
           onChangeText={setCurrent}
-          placeholder="Current password"
           iconName="lock"
           secureTextEntry
           autoComplete="current-password"
@@ -67,9 +66,9 @@ export function NewPasswordScreen({
       ) : null}
       <GlassInput
         testID="new-password"
+        label="New password"
         value={next}
         onChangeText={setNext}
-        placeholder="New password"
         iconName="lock"
         secureTextEntry
         autoComplete="new-password"

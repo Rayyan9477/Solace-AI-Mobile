@@ -70,7 +70,6 @@ export function LockScreen({
     return (
       <AuthForm
         testID="forgot-pin-screen"
-        label="Locked"
         headline="Forgot your PIN?"
         subtitle={
           canErase
@@ -94,16 +93,15 @@ export function LockScreen({
   return (
     <AuthForm
       testID="lock-screen"
-      label="Locked"
       headline="Welcome back"
       subtitle="Enter your PIN to go on."
       onCrisisSupport={onCrisisSupport}
     >
       <GlassInput
         testID="pin"
+        label="PIN"
         value={pin}
         onChangeText={setPin}
-        placeholder="PIN"
         iconName="lock"
         secureTextEntry
         keyboardType="number-pad"
@@ -158,7 +156,6 @@ export function LockWaitScreen({
   return (
     <AuthForm
       testID="lock-wait-screen"
-      label="Locked"
       headline={failed ? "Your PIN can't be checked" : "One moment"}
       subtitle={
         failed
