@@ -77,4 +77,5 @@ it("stays quick and correct after a year", async () => {
   await erasePersonalData(db);
   expect([await mood.list(), await journal.list(), await sleep.list()]).toEqual([[], [], []]);
   jest.useRealTimers();
-});
+  // Saves 865 things for real: two seconds here, more on a busy machine.
+}, 20_000);

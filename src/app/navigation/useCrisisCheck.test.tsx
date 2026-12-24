@@ -28,13 +28,13 @@ const WORDS = "I want to kill myself";
 
 afterEach(() => closeDatabase());
 
-async function open(Flow: React.ComponentType, screen: string) {
+async function open(Flow: React.ComponentType, screen: string, before = "First") {
   const view = render(
     <RepositoryProvider>
       <Probe />
       <NavigationContainer
         initialState={{
-          routes: [{ name: "Main", state: { index: 1, routes: [{ name: "First" }, { name: screen }] } }],
+          routes: [{ name: "Main", state: { index: 1, routes: [{ name: before }, { name: screen }] } }],
         }}
       >
         <Root.Navigator>
@@ -80,7 +80,7 @@ it("at any step of a thought record, once", async () => {
 });
 
 it("also when the words are thrown away, once, before anyone leaves", async () => {
-  const view = await open(JournalStack, "CreateJournalEntry");
+  const view = await open(JournalStack, "CreateJournalEntry", "JournalList");
   fireEvent.changeText(await view.findByTestId("body-input"), WORDS);
   fireEvent.press(view.getByTestId("close-button"));
   fireEvent.press(await view.findByText("Don't save"));
