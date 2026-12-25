@@ -1,3 +1,13 @@
+/** Starts the keyboard at this button instead of the first. */
+function StartAt({ button }: { button: React.RefObject<View | null> }): null {
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    // After the dialog's own effect, which notes where the focus has to go back to.
+    queueMicrotask(() => (button.current as unknown as HTMLElement | null)?.focus());
+  }, [button]);
+  return null;
+}
+
 /**
  * Modal Component
  * @description Reusable modal overlay with title, content, and actions
@@ -13,7 +23,7 @@
  * - Full accessibility support
  */
 
-import React, { useMemo, useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -67,8 +77,8 @@ const sizeConfig: Record<
  *   title="Delete Item"
  *   showCloseButton
  *   actions={[
- *     { label: "Cancel", onPress: handleCancel, variant: "secondary" },
- *     { label: "Delete", onPress: handleDelete, variant: "primary" },
+ *     { label: "Delete", onPress: handleDelete, variant: "danger" },
+ *     { label: "Keep it", onPress: handleCancel, variant: "primary" },
  *   ]}
  * >
  *   <Text>This action cannot be undone.</Text>
@@ -95,6 +105,10 @@ export function Modal({
   // On a phone three buttons stand under each other.
   const isStacked =
     useWindowDimensions().width < 600 && (actions?.length ?? 0) > 2;
+
+  // Where something can be deleted, Enter pressed twice must not do it.
+  const safeButton = useRef<View>(null);
+  const hasDanger = actions?.some(({ variant }) => variant === "danger") ?? false;
 
   // Compute container styles
   const containerStyle = useMemo(
@@ -254,13 +268,16 @@ export function Modal({
               testID={testID ? `${testID}-actions` : "modal-actions"}
               style={[styles.actions, isStacked && styles.stacked]}
             >
+              {hasDanger ? <StartAt button={safeButton} /> : null}
               {actions.map((action, index) => {
                 const isPrimary = action.variant === "primary";
                 const isDisabled = action.disabled;
+                const isSafeOne = isPrimary && hasDanger;
 
                 return (
                   <Pressable
                     key={`action-${index}`}
+                    ref={isSafeOne ? safeButton : undefined}
                     testID={
                       testID
                         ? `${testID}-action-${index}`
@@ -290,7 +307,9 @@ export function Modal({
                             ? palette.warm[400]
                             : isPrimary
                               ? palette.midnight[950]
-                              : palette.warm[50],
+                              : action.variant === "danger"
+                                ? palette.peach[300]
+                                : palette.warm[50],
                           fontFamily: typography.fontFamily.sansSemibold,
                         },
                       ]}

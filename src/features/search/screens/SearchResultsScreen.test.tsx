@@ -125,8 +125,7 @@ describe("SearchResultsScreen — truthfulness with no results", () => {
         results={EMPTY_RESULTS}
       />,
     );
-    expect(getByTestId("search-empty-state")).toBeTruthy();
-    expect(queryByText(/0 results for "zzzzqqq"/i)).toBeTruthy();
+    expect(queryByText(/Nothing found for/)).toBeTruthy();
     expect(queryByText(/24 results/i)).toBeNull();
   });
 

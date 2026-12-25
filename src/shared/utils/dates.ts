@@ -47,3 +47,19 @@ export function formatDay(time: number | Date, now = new Date()): string {
     ...(date.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }),
   });
 }
+
+/** "9:05 PM", or "21:05" where that is usual. */
+export function formatTime(time: number | Date): string {
+  return new Date(time).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+/** The same for a time of day that belongs to no date. */
+export const formatClock = (hours: number, minutes: number): string =>
+  formatTime(new Date(2000, 0, 1, hours, minutes));
+
+/** "6 h 12 min", "8 h", "45 min". */
+export function formatDuration(minutes: number): string {
+  const [hours, rest] = [Math.floor(minutes / 60), minutes % 60];
+  if (hours === 0) return `${rest} min`;
+  return `${hours} h${rest ? ` ${rest} min` : ""}`;
+}

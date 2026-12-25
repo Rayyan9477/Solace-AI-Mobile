@@ -26,24 +26,21 @@ import Icon from "react-native-vector-icons/Ionicons";
 
 import type { TypingIndicatorProps } from "./TypingIndicator.types";
 import { sizeSpecs, getTypingText } from "./TypingIndicator.types";
-import { palette } from "../../../theme";
+import { useTheme } from "../../../theme/useTheme";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
+import { shape } from "@/shared/theme/shape";
 
-/**
- * Color tokens from theme
- */
-const colors = {
-  // Background colors
-  background: palette.midnight[700],
-  dot: palette.sage[300],
-
-  // Text colors
-  text: palette.warm[400],
-
-  // Avatar
-  avatarBg: palette.sage[300],
-  avatarText: palette.midnight[950],
-};
+/** The colors of the theme in use. */
+function useColors() {
+  const { palette } = useTheme();
+  return {
+    background: palette.midnight[700],
+    dot: palette.sage[300],
+    text: palette.warm[400],
+    avatarBg: palette.sage[300],
+    avatarText: palette.midnight[950],
+  };
+}
 
 /**
  * Avatar Component
@@ -55,18 +52,19 @@ interface AvatarProps {
 }
 
 function Avatar({ uri, size, testID }: AvatarProps) {
+  const colors = useColors();
   return (
     <View testID={testID} style={[styles.avatar, { width: size, height: size }]}>
       {uri ? (
         <Image
           source={{ uri }}
-          style={[styles.avatarImage, { width: size, height: size, borderRadius: size / 2 }]}
+          style={[styles.avatarImage, { backgroundColor: colors.avatarBg, width: size, height: size, borderRadius: size / 2 }]}
         />
       ) : (
         <View
           style={[
             styles.avatarPlaceholder,
-            { width: size, height: size, borderRadius: size / 2 },
+            { backgroundColor: colors.avatarBg, width: size, height: size, borderRadius: size / 2 },
           ]}
         >
           <Icon name="hardware-chip-outline" size={size * 0.5} color={colors.avatarText} />
@@ -88,6 +86,7 @@ interface AnimatedDotProps {
 }
 
 function AnimatedDot({ size, delay, duration, reduceMotion, testID }: AnimatedDotProps) {
+  const colors = useColors();
   const animatedValue = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -133,7 +132,7 @@ function AnimatedDot({ size, delay, duration, reduceMotion, testID }: AnimatedDo
     <Animated.View
       testID={testID}
       style={[
-        styles.dot,
+        { backgroundColor: colors.dot },
         {
           width: size,
           height: size,
@@ -223,6 +222,7 @@ export function TypingIndicator({
   style,
 }: TypingIndicatorProps): React.ReactElement | null {
   const reduceMotion = useReducedMotion();
+  const colors = useColors();
 
   // Don't render if not typing
   if (!isTyping) {
@@ -254,12 +254,12 @@ export function TypingIndicator({
 
       {/* Content */}
       <View style={styles.contentContainer}>
-        <View style={styles.bubbleContainer}>
+        <View style={[styles.bubbleContainer, { backgroundColor: colors.background }]}>
           {/* Text */}
           {showText && (
             <Text
               testID={`${testID}-text`}
-              style={[styles.text, { fontSize: specs.fontSize }]}
+              style={[styles.text, { color: colors.text, fontSize: specs.fontSize }]}
             >
               {displayText}
             </Text>
@@ -286,20 +286,16 @@ const styles = StyleSheet.create({
   avatar: {
     marginRight: 8,
   },
-  avatarImage: {
-    backgroundColor: colors.avatarBg,
-  },
+  avatarImage: {},
   avatarPlaceholder: {
     alignItems: "center",
-    backgroundColor: colors.avatarBg,
     justifyContent: "center",
   },
   avatarText: {},
   bubbleContainer: {
     alignItems: "center",
-    backgroundColor: colors.background,
     borderBottomLeftRadius: 4,
-    borderRadius: 16,
+    borderRadius: shape.field,
     flexDirection: "row",
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -314,16 +310,13 @@ const styles = StyleSheet.create({
   contentContainer: {
     flexShrink: 1,
   },
-  dot: {
-    backgroundColor: colors.dot,
-  },
   dotsContainer: {
     alignItems: "center",
     flexDirection: "row",
     marginLeft: 8,
   },
   text: {
-    color: colors.text,
+    fontFamily: "Inter_400Regular",
   },
 });
 

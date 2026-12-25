@@ -40,7 +40,7 @@ export function useSignOut(): { ask: () => void; dialog: React.ReactElement } {
           onDismiss={() => setAsking(false)}
           actions={[
             { label: "Stay", onPress: () => setAsking(false), variant: "secondary" },
-            { label: "Erase and sign out", onPress: () => void erase(), variant: "secondary" },
+            { label: "Erase and sign out", onPress: () => void erase(), variant: "danger" },
             {
               label: "Sign out",
               onPress: () => {

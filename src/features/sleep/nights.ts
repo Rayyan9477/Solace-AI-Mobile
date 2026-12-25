@@ -76,11 +76,5 @@ export function averageMinutes(nights: readonly SleepEntry[]): number | null {
   return Math.round(nights.reduce((sum, n) => sum + minutesSlept(n), 0) / nights.length);
 }
 
-/** "6 h 12 min", "8 h". */
-export function formatDuration(minutes: number): string {
-  const rest = minutes % 60;
-  return `${Math.floor(minutes / 60)} h${rest ? ` ${rest} min` : ""}`;
-}
-
 /** In order, so that index + 1 is the stored 1–5 quality. */
 export const QUALITY_WORDS = ["Very poor", "Poor", "Okay", "Good", "Very good"] as const;

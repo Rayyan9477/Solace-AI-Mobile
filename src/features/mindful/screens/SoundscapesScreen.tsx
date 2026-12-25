@@ -18,6 +18,7 @@ import { GlassCard } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
   scroll: { paddingBottom: 32, paddingHorizontal: 20 },
   stop: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     flexDirection: "row",
     gap: 8,
     justifyContent: "center",
@@ -211,7 +212,7 @@ const styles = StyleSheet.create({
   },
   third: { flexBasis: "30%" },
   tile: {
-    borderRadius: 24,
+    borderRadius: shape.card,
     borderWidth: 3,
     flexBasis: "42%",
     flexGrow: 1,

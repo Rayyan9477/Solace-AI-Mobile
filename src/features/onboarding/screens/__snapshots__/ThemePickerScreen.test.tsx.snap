@@ -126,7 +126,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               "gap": 12,
               "paddingBottom": 24,
               "paddingHorizontal": 20,
-              "paddingTop": 16,
             }
           }
         >
@@ -173,7 +172,6 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               "flexDirection": "row",
               "flexWrap": "wrap",
               "gap": 12,
-              "justifyContent": "center",
               "paddingBottom": 8,
               "paddingHorizontal": 20,
             }
@@ -216,10 +214,10 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 "borderColor": "#8AA3FF",
                 "borderRadius": 24,
                 "borderWidth": 3,
-                "flexBasis": 128,
+                "flexBasis": "46%",
                 "flexGrow": 1,
                 "gap": 8,
-                "maxWidth": 240,
+                "maxWidth": "48.5%",
                 "opacity": 1,
                 "padding": 8,
               }
@@ -378,7 +376,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                       "width": 24,
                     },
                     {
-                      "backgroundColor": "#9BC4B0",
+                      "backgroundColor": "#8AA3FF",
                     },
                   ]
                 }
@@ -424,10 +422,10 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 "borderColor": "transparent",
                 "borderRadius": 24,
                 "borderWidth": 3,
-                "flexBasis": 128,
+                "flexBasis": "46%",
                 "flexGrow": 1,
                 "gap": 8,
-                "maxWidth": 240,
+                "maxWidth": "48.5%",
                 "opacity": 1,
                 "padding": 8,
               }
@@ -613,10 +611,10 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 "borderColor": "transparent",
                 "borderRadius": 24,
                 "borderWidth": 3,
-                "flexBasis": 128,
+                "flexBasis": "46%",
                 "flexGrow": 1,
                 "gap": 8,
-                "maxWidth": 240,
+                "maxWidth": "48.5%",
                 "opacity": 1,
                 "padding": 8,
               }
@@ -802,10 +800,10 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 "borderColor": "transparent",
                 "borderRadius": 24,
                 "borderWidth": 3,
-                "flexBasis": 128,
+                "flexBasis": "46%",
                 "flexGrow": 1,
                 "gap": 8,
-                "maxWidth": 240,
+                "maxWidth": "48.5%",
                 "opacity": 1,
                 "padding": 8,
               }
@@ -991,10 +989,10 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
                 "borderColor": "transparent",
                 "borderRadius": 24,
                 "borderWidth": 3,
-                "flexBasis": 128,
+                "flexBasis": "46%",
                 "flexGrow": 1,
                 "gap": 8,
-                "maxWidth": 240,
+                "maxWidth": "48.5%",
                 "opacity": 1,
                 "padding": 8,
               }
@@ -1209,7 +1207,7 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
           "alignSelf": "center",
           "gap": 4,
           "maxWidth": 480,
-          "paddingBottom": 8,
+          "paddingBottom": 16,
           "paddingHorizontal": 20,
           "paddingTop": 8,
           "width": "100%",
@@ -1290,8 +1288,8 @@ exports[`ThemePickerScreen renders and matches snapshot with cosmic selected 1`]
               [
                 {
                   "color": "#040818",
+                  "fontFamily": "Inter_600SemiBold",
                   "fontSize": 18,
-                  "fontWeight": "600",
                   "textAlign": "center",
                 },
                 undefined,

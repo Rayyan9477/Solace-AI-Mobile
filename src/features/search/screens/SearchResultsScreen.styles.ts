@@ -1,6 +1,7 @@
 /** Styles of the search page, kept beside it. */
 
 import { StyleSheet } from "react-native";
+import { shape } from "@/shared/theme/shape";
 
 export const styles = StyleSheet.create({
   card: { flexGrow: 1, padding: 16 },
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
   clearButton: { alignItems: "center", height: 44, justifyContent: "center", width: 44 },
   crisisLink: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 1,
     flexDirection: "row",
     gap: 10,
@@ -25,7 +26,7 @@ export const styles = StyleSheet.create({
   scroll: { gap: 12, paddingBottom: 32, paddingHorizontal: 20 },
   searchField: {
     alignItems: "center",
-    borderRadius: 16,
+    borderRadius: shape.field,
     borderWidth: 1,
     flexDirection: "row",
     gap: 12,

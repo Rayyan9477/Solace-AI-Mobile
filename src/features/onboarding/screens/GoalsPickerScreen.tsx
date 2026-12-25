@@ -21,6 +21,7 @@ import {
 } from "@/shared/components/primitives";
 import type { IconTileHue } from "@/shared/components/primitives";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -225,7 +226,7 @@ export function GoalsPickerScreen({
 const styles = StyleSheet.create({
   checkBadge: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 24,
     justifyContent: "center",
     position: "absolute",

@@ -114,7 +114,8 @@ const styles = StyleSheet.create({
       web: { boxShadow: "0 8px 24px rgba(0, 0, 0, 0.4)" } as object,
     }),
   },
-  fade: { height: 24, left: 0, position: "absolute", right: 0, top: -24 },
+  // No higher than the space under the last button of a page.
+  fade: { height: 16, left: 0, position: "absolute", right: 0, top: -16 },
   patch: {
     alignItems: "center",
     borderRadius: shape.pill,

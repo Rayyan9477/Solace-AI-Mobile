@@ -4,11 +4,12 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { QUALITY_WORDS, formatDuration } from "../nights";
+import { formatDuration } from "@/shared/utils/dates";
+import { QUALITY_WORDS } from "../nights";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import { Chip, GlassCard } from "@/shared/components/primitives";
+import { Chip } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { shape } from "@/shared/theme/shape";
@@ -202,19 +203,17 @@ export function SleepLogEntryScreen({
             How do you feel?
           </Text>
           <Text style={soft}>Only if you like.</Text>
-          <GlassCard style={styles.feelings}>
-            <View style={styles.chips}>
-              {FEELING_TAGS.map(({ id, label }) => (
-                <Chip
-                  key={id}
-                  testID={`feeling-chip-${id}`}
-                  label={label}
-                  selected={feelings.includes(id)}
-                  onPress={() => toggle(id)}
-                />
-              ))}
-            </View>
-          </GlassCard>
+          <View style={styles.chips}>
+            {FEELING_TAGS.map(({ id, label }) => (
+              <Chip
+                key={id}
+                testID={`feeling-chip-${id}`}
+                label={label}
+                selected={feelings.includes(id)}
+                onPress={() => toggle(id)}
+              />
+            ))}
+          </View>
           {onDelete ? (
             <Button testID="delete-night-button" label="Delete this night" variant="ghost" onPress={onDelete} />
           ) : null}
@@ -262,7 +261,6 @@ const styles = StyleSheet.create({
   column: { flex: 1 },
   columns: { alignItems: "flex-start", flexDirection: "row", gap: 24 },
   duration: { fontSize: 16, lineHeight: 23, textAlign: "center" },
-  feelings: { padding: 12 },
   footer: { gap: 8, paddingBottom: 16, paddingHorizontal: 20, paddingTop: 8 },
   gap: { marginTop: 12 },
   heading: { fontSize: 22, lineHeight: 28 },

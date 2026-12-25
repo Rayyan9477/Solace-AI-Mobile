@@ -111,7 +111,7 @@ export function AssessmentQuestionScreen({
                 activeOpacity={0.8}
               >
                 <GlassCard
-                  style={[styles.optionCard, isSelected && { borderColor: palette.sage[300] }]}
+                  style={[styles.optionCard, isSelected && { borderColor: palette.aurora[300] }]}
                   radius={shape.field}
                 >
                   <View style={styles.optionInner}>
@@ -120,7 +120,7 @@ export function AssessmentQuestionScreen({
                       style={[
                         styles.radioCircle,
                         isSelected
-                          ? { backgroundColor: palette.sage[300], borderColor: palette.sage[300] }
+                          ? { backgroundColor: palette.aurora[300], borderColor: palette.aurora[300] }
                           : { backgroundColor: "transparent", borderColor: palette.warm[400] },
                       ]}
                     >
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
   question: { fontFamily: "Fraunces_500Medium", fontSize: 28, lineHeight: 35 },
   radioCircle: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 2,
     flexShrink: 0,
     height: 24,

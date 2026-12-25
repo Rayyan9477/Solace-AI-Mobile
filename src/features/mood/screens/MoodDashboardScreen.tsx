@@ -37,6 +37,7 @@ import { PageHeader } from "@/shared/layout/PageHeader";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -423,7 +424,7 @@ const styles = StyleSheet.create({
   avgDot: { borderRadius: 3, height: 6, width: 6 },
   avgPill: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     borderWidth: 1,
     flexDirection: "row",
     gap: 6,
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
   heroCard: { overflow: "hidden", padding: 20 },
   heroFaceCircle: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 80,
     justifyContent: "center",
     width: 80,

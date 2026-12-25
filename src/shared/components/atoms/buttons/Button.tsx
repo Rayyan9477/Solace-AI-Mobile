@@ -33,9 +33,11 @@ import type {
   SizeSpec,
   VariantColors,
 } from "./Button.types";
-import { shadows, palette } from "../../../theme";
+import { shadows } from "../../../theme";
+import { useTheme, type Theme } from "../../../theme/useTheme";
 import { useHaptic } from "../../../hooks/useHaptic";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 /**
  * Size specifications
@@ -50,7 +52,7 @@ const sizeSpecs: Record<ButtonSize, SizeSpec> = {
  * Variant color configurations (dark mode first)
  * Uses theme tokens for consistency
  */
-const variantColors: Record<ButtonVariant, VariantColors> = {
+const variantColors = (palette: Theme["palette"]): Record<ButtonVariant, VariantColors> => ({
   primary: {
     background: palette.sage[300],
     text: palette.midnight[950],
@@ -99,7 +101,7 @@ const variantColors: Record<ButtonVariant, VariantColors> = {
     disabledBackground: "transparent",
     disabledText: palette.warm[200],
   },
-};
+});
 
 /**
  * Button Component
@@ -140,7 +142,8 @@ export function Button({
 }: ButtonProps): React.ReactElement {
   const isDisabled = disabled || loading;
   const sizeSpec = sizeSpecs[size];
-  const colors = variantColors[variant];
+  const { palette } = useTheme();
+  const colors = useMemo(() => variantColors(palette)[variant], [palette, variant]);
   const haptic = useHaptic();
 
   // Compute button styles
@@ -151,7 +154,7 @@ export function Button({
       justifyContent: "center",
       minHeight: Math.max(sizeSpec.height, 44),
       paddingHorizontal: sizeSpec.paddingHorizontal,
-      borderRadius: 999,
+      borderRadius: shape.pill,
       backgroundColor: isDisabled
         ? colors.disabledBackground
         : colors.background,
@@ -178,13 +181,14 @@ export function Button({
     isDisabled,
     fullWidth,
     variant,
+    palette,
   ]);
 
   // Compute label styles
   const computedLabelStyle = useMemo((): TextStyle => {
     const baseStyle: TextStyle = {
+      fontFamily: "Inter_600SemiBold",
       fontSize: sizeSpec.fontSize,
-      fontWeight: "600",
       color: isDisabled ? colors.disabledText : colors.text,
       textAlign: "center",
     };

@@ -135,6 +135,7 @@ test("a dialog has a name, and the keyboard lands on something that has one", as
   await opener.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog", { name: "Delete everything on this device?" })).toBeVisible();
+  // Whoever presses Enter once more by mistake must not lose everything.
   await expect(page.getByRole("button", { name: "Keep my data" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();

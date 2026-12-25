@@ -16,6 +16,7 @@ import { HelpContext } from "@/shared/layout/Help";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 import { useVoiceTalk, type VoicePhase } from "../useVoiceTalk";
+import { shape } from "@/shared/theme/shape";
 
 export interface VoiceSessionScreenProps {
   isCovered: boolean;
@@ -182,7 +183,7 @@ export function VoiceSessionScreen({
 const styles = StyleSheet.create({
   avatar: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 96,
     justifyContent: "center",
     overflow: "hidden",
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
   headline: { fontSize: 26, lineHeight: 34, textAlign: "center" },
   main: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 68,
     justifyContent: "center",
     width: 68,

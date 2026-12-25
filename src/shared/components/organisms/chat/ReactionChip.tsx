@@ -22,6 +22,7 @@ import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
   },
   pill: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     flexDirection: "row",
     gap: 6,
     height: 32,

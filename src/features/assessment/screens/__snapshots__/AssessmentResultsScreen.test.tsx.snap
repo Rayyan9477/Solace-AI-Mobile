@@ -375,7 +375,7 @@ exports[`thanks, takes up what was said, and gives next steps 1`] = `
           "alignSelf": "center",
           "gap": 4,
           "maxWidth": 480,
-          "paddingBottom": 8,
+          "paddingBottom": 16,
           "paddingHorizontal": 20,
           "paddingTop": 8,
           "width": "100%",
@@ -456,8 +456,8 @@ exports[`thanks, takes up what was said, and gives next steps 1`] = `
               [
                 {
                   "color": "#040818",
+                  "fontFamily": "Inter_600SemiBold",
                   "fontSize": 18,
-                  "fontWeight": "600",
                   "textAlign": "center",
                 },
                 undefined,

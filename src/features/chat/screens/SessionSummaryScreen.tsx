@@ -15,11 +15,11 @@ import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import {
   GlassCard,
   IconTile,
-  MOOD_LABELS,
   MoodPicker,
   type IconTileHue,
   type MoodLevel,
 } from "@/shared/components/primitives";
+import { FlowFooter, MainButton } from "@/shared/components/molecules/steps/Steps";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING } from "@/shared/utils/a11y";
@@ -117,7 +117,7 @@ export function SessionSummaryScreen({
           </Text>
           <MoodPicker value={mood} onChange={onMoodChange} accessibilityLabel="Mood" />
           <Text accessibilityLiveRegion="polite" testID="mood-saved" style={[styles.small, text]}>
-            {mood ? `${MOOD_LABELS[mood]}. Saved as a check-in.` : "Only if you want to."}
+            {mood ? "Saved as a check-in." : "Only if you want to."}
           </Text>
         </Card>
 
@@ -159,7 +159,6 @@ export function SessionSummaryScreen({
           ))}
         </Card>
 
-        <Button testID="done-button" label="Done" fullWidth onPress={onDone} />
         {hadCrisis ? null : (
           <TouchableOpacity
             testID="summary-support-link"
@@ -173,6 +172,9 @@ export function SessionSummaryScreen({
           </TouchableOpacity>
         )}
       </ScrollView>
+      <FlowFooter>
+        <MainButton testID="done-button" label="Done" onPress={onDone} />
+      </FlowFooter>
     </ScreenContainer>
   );
 }

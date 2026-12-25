@@ -1594,14 +1594,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1611,50 +1603,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-sleep"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Sleep
-                </Text>
-              </View>
+                Sleep
+              </Text>
             </View>
             <View
               accessibilityLabel="Work"
@@ -1679,14 +1659,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1696,50 +1668,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-work"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Work
-                </Text>
-              </View>
+                Work
+              </Text>
             </View>
             <View
               accessibilityLabel="Family"
@@ -1764,14 +1724,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1781,50 +1733,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-family"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Family
-                </Text>
-              </View>
+                Family
+              </Text>
             </View>
             <View
               accessibilityLabel="Exercise"
@@ -1849,14 +1789,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1866,50 +1798,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-exercise"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Exercise
-                </Text>
-              </View>
+                Exercise
+              </Text>
             </View>
             <View
               accessibilityLabel="Food"
@@ -1934,14 +1854,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -1951,50 +1863,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-food"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Food
-                </Text>
-              </View>
+                Food
+              </Text>
             </View>
             <View
               accessibilityLabel="Weather"
@@ -2019,14 +1919,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -2036,50 +1928,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-weather"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Weather
-                </Text>
-              </View>
+                Weather
+              </Text>
             </View>
             <View
               accessibilityLabel="Friends"
@@ -2104,14 +1984,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -2121,50 +1993,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-friends"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Friends
-                </Text>
-              </View>
+                Friends
+              </Text>
             </View>
             <View
               accessibilityLabel="Health"
@@ -2189,14 +2049,6 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               accessible={true}
               collapsable={false}
               focusable={true}
-              hitSlop={
-                {
-                  "bottom": 8,
-                  "left": 4,
-                  "right": 4,
-                  "top": 8,
-                }
-              }
               onClick={[Function]}
               onResponderGrant={[Function]}
               onResponderMove={[Function]}
@@ -2206,50 +2058,38 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               onStartShouldSetResponder={[Function]}
               style={
                 {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
                   "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
                 }
               }
               testID="influence-chip-health"
             >
-              <View
-                accessible={false}
+              <Text
                 style={
                   [
                     {
-                      "alignItems": "center",
-                      "alignSelf": "flex-start",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 8,
-                      "minHeight": 44,
-                      "paddingHorizontal": 14,
-                      "paddingVertical": 6,
+                      "flexShrink": 1,
+                      "fontSize": 16,
                     },
                     {
-                      "backgroundColor": "#161D3D",
-                      "borderColor": "transparent",
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
                     },
                   ]
                 }
               >
-                <Text
-                  style={
-                    [
-                      {
-                        "fontFamily": "Inter_500Medium",
-                        "fontSize": 14,
-                        "lineHeight": 19,
-                      },
-                      {
-                        "color": "#C7BEA9",
-                      },
-                    ]
-                  }
-                >
-                  Health
-                </Text>
-              </View>
+                Health
+              </Text>
             </View>
           </View>
           <View
@@ -2389,8 +2229,8 @@ exports[`MoodSelectorScreen matches snapshot (default theme) 1`] = `
               [
                 {
                   "color": "#040818",
+                  "fontFamily": "Inter_600SemiBold",
                   "fontSize": 18,
-                  "fontWeight": "600",
                   "textAlign": "center",
                 },
                 undefined,

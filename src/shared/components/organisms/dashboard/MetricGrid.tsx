@@ -19,6 +19,7 @@ import {
 import { IconTile, StatBar } from "@/shared/components/primitives";
 import type { IconTileHue } from "@/shared/components/primitives";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 export interface MetricTile {
   iconName?: string;
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
     gap: GAP,
   },
   tile: {
-    borderRadius: 16,
+    borderRadius: shape.field,
     padding: 16,
   },
   tileBar: {

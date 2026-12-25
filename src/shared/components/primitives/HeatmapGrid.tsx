@@ -30,6 +30,7 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 
 import { MoodFeatures, type MoodLevel } from "./MoodFace";
+import { shape } from "@/shared/theme/shape";
 
 export interface HeatmapCell {
   date: string; // ISO YYYY-MM-DD
@@ -113,7 +114,7 @@ export function HeatmapGrid({
                     height: cellSize,
                     backgroundColor: fill,
                     opacity,
-                    borderRadius: 8,
+                    borderRadius: shape.mark,
                   },
                   cell.isToday && {
                     borderWidth: 2,

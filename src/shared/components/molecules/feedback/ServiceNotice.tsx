@@ -17,6 +17,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 export interface ServiceNoticeProps {
   readonly message: string;
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   container: {
-    borderRadius: 16,
+    borderRadius: shape.field,
     borderWidth: 1,
     marginHorizontal: 16,
     marginVertical: 8,

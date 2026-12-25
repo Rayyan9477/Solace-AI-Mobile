@@ -5,9 +5,9 @@
  * @phase Phase 3C: Refactored to use theme tokens
  */
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { View, Text, StyleSheet } from "react-native";
-import { colors } from "../../../shared/theme";
+import { useTheme, type Theme } from "../../../shared/theme/useTheme";
 
 interface LoadingProgressScreenProps {
   progress: number;
@@ -18,6 +18,8 @@ export function LoadingProgressScreen({
   progress,
   onComplete,
 }: LoadingProgressScreenProps): React.ReactElement {
+  const theme = useTheme();
+  const styles = useMemo(() => makeStyles(theme), [theme]);
   // Clamp progress between 0 and 100
   const clampedProgress = Math.max(0, Math.min(100, progress));
 
@@ -46,7 +48,8 @@ export function LoadingProgressScreen({
 
 const CIRCLE_SIZE = 400;
 
-const styles = StyleSheet.create({
+const makeStyles = ({ colors }: Theme) =>
+  StyleSheet.create({
   circle: {
     backgroundColor: colors.background.tertiary,
     borderRadius: CIRCLE_SIZE / 2,
@@ -88,8 +91,8 @@ const styles = StyleSheet.create({
   },
   progressText: {
     color: colors.text.primary,
+    fontFamily: "Inter_600SemiBold",
     fontSize: 64,
-    fontWeight: "700",
     zIndex: 10,
   },
 });

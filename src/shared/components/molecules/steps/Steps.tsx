@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     gap: 4,
     maxWidth: 480,
-    paddingBottom: 8,
+    paddingBottom: 16,
     paddingHorizontal: 20,
     paddingTop: 8,
     width: "100%",

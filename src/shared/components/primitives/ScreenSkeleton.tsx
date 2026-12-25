@@ -15,7 +15,7 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 
-import { palette } from "../../theme";
+import { useTheme } from "../../theme/useTheme";
 import { SkeletonShimmer } from "./SkeletonShimmer";
 
 export interface ScreenSkeletonProps {
@@ -29,8 +29,9 @@ export function ScreenSkeleton({
   testID,
   shimmerHeight = 400,
 }: ScreenSkeletonProps): React.ReactElement {
+  const { palette } = useTheme();
   return (
-    <View testID={testID} style={styles.container}>
+    <View testID={testID} style={[styles.container, { backgroundColor: palette.midnight[950] }]}>
       <SkeletonShimmer
         testID={testID ? `${testID}-shimmer` : undefined}
         width="100%"
@@ -42,7 +43,6 @@ export function ScreenSkeleton({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: palette.midnight[950],
     flex: 1,
   },
 });

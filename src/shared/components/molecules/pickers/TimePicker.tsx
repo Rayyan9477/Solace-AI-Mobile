@@ -69,6 +69,8 @@ const WHEEL_ROW = 48;
  */
 interface WheelItemProps {
   value: number;
+  /** Two for minutes and a 24-hour clock: "05". */
+  digits: 1 | 2;
   isSelected: boolean;
   onSelect: (value: number) => void;
   disabled?: boolean;
@@ -77,6 +79,7 @@ interface WheelItemProps {
 
 function WheelItem({
   value,
+  digits,
   isSelected,
   onSelect,
   disabled,
@@ -103,7 +106,7 @@ function WheelItem({
           disabled && styles.wheelItemTextDisabled,
         ]}
       >
-        {String(value).padStart(2, "0")}
+        {digits === 2 ? String(value).padStart(2, "0") : value}
       </Text>
     </TouchableOpacity>
   );
@@ -114,6 +117,7 @@ function WheelItem({
  */
 interface WheelProps {
   label: string;
+  digits: 1 | 2;
   values: number[];
   selectedValue: number;
   onValueChange: (value: number) => void;
@@ -123,6 +127,7 @@ interface WheelProps {
 
 function Wheel({
   label,
+  digits,
   values,
   selectedValue,
   onValueChange,
@@ -154,6 +159,7 @@ function Wheel({
           <WheelItem
             key={value}
             value={value}
+            digits={digits}
             isSelected={value === selectedValue}
             onSelect={onValueChange}
             disabled={disabled}
@@ -324,6 +330,7 @@ export function TimePicker({
         {/* Hour Wheel */}
         <Wheel
           label="Hour"
+          digits={format === "12h" ? 1 : 2}
           testID={`${testID}-hour-wheel`}
           values={hours}
           selectedValue={selectedHour}
@@ -337,6 +344,7 @@ export function TimePicker({
         {/* Minute Wheel */}
         <Wheel
           label="Minutes"
+          digits={2}
           testID={`${testID}-minute-wheel`}
           values={minutes}
           selectedValue={selectedMinute}
@@ -431,7 +439,7 @@ export function TimePicker({
   );
 }
 
-const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
+const makeStyles = ({ aurora, midnight, sage, warm, peach }: Palette) =>
   StyleSheet.create({
     actionsContainer: {
       borderTopColor: midnight[600],
@@ -455,8 +463,8 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
     },
     cancelButtonText: {
       color: warm[50],
+      fontFamily: "Inter_600SemiBold",
       fontSize: 15,
-      fontWeight: "600",
     },
     confirmButton: {
       alignItems: "center",
@@ -469,8 +477,8 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
     },
     confirmButtonText: {
       color: midnight[950],
+      fontFamily: "Inter_600SemiBold",
       fontSize: 15,
-      fontWeight: "600",
     },
     container: {},
     containerError: {
@@ -484,18 +492,20 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
     },
     errorText: {
       color: peach[300],
+      fontFamily: "Inter_400Regular",
       fontSize: 13,
       marginBottom: 12,
     },
     helperText: {
       color: warm[200],
+      fontFamily: "Inter_400Regular",
       fontSize: 13,
       marginBottom: 12,
     },
     label: {
       color: warm[100],
+      fontFamily: "Inter_600SemiBold",
       fontSize: 15,
-      fontWeight: "600",
       marginBottom: 12,
     },
     periodButton: {
@@ -509,8 +519,8 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
       width: 50,
     },
     periodButtonSelected: {
-      backgroundColor: sage[300],
-      borderColor: sage[300],
+      backgroundColor: aurora[300],
+      borderColor: aurora[300],
     },
     periodContainer: {
       gap: 4,
@@ -518,16 +528,16 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
     },
     periodText: {
       color: warm[100],
+      fontFamily: "Inter_600SemiBold",
       fontSize: 15,
-      fontWeight: "600",
     },
     periodTextSelected: {
       color: midnight[950],
     },
     separator: {
       color: warm[100],
+      fontFamily: "Inter_600SemiBold",
       fontSize: 32,
-      fontWeight: "600",
       marginHorizontal: 4,
     },
     wheel: {
@@ -553,19 +563,19 @@ const makeStyles = ({ midnight, sage, warm, peach }: Palette) =>
       opacity: 0.5,
     },
     wheelItemSelected: {
-      backgroundColor: sage[300],
+      backgroundColor: aurora[300],
     },
     wheelItemText: {
       color: warm[100],
+      fontFamily: "Inter_500Medium",
       fontSize: 20,
-      fontWeight: "500",
     },
     wheelItemTextDisabled: {
       color: warm[400],
     },
     wheelItemTextSelected: {
       color: midnight[950],
-      fontWeight: "600",
+      fontFamily: "Inter_600SemiBold",
     },
     wheelScroll: {
       flex: 1,

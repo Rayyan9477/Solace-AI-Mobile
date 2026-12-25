@@ -102,6 +102,7 @@ function isIoniconsGlyph(name: string): boolean {
  *  3. `iconName` prop or object field — the house convention for a name that is
  *     forwarded to `AppIcon`/`IconTile` (`catalog.ts`, `SettingsRow`, …).
  *  4. `icon` prop or object field holding a string literal.
+ *  5. A table of them, as in `const ICONS: Record<Variant, string> = {`.
  *
  * Capture group 1 is a bare string literal; group 2 is a `{…}` expression, from
  * which only ternary *branches* are read. Reading every literal in the
@@ -115,6 +116,7 @@ const ICON_NAME_PATTERNS: readonly string[] = [
   '<Icon\\b[\\s\\S]{0,400}?\\bname=(?:"([^"]+)"|\\{([^{}]*)\\})',
   '\\biconName\\s*[:=]\\s*(?:"([^"]+)"|\\{([^{}]*)\\})',
   '\\bicon\\s*[:=]\\s*"([^"]+)"',
+  '\\b[A-Z_]*ICONS?\\b[^=;]*=\\s*(?:"([^"]+)"|\\{([^{}]*)\\})',
 ];
 
 /** One statically-declared icon name and the `src/`-relative site it came from. */

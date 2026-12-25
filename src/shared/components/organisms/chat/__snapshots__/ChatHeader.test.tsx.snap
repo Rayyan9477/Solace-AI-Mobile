@@ -6,8 +6,9 @@ exports[`ChatHeader renders a stable snapshot with defaults 1`] = `
     [
       {
         "gap": 8,
-        "paddingHorizontal": 12,
-        "paddingVertical": 8,
+        "paddingBottom": 8,
+        "paddingHorizontal": 20,
+        "paddingTop": 16,
       },
       undefined,
     ]
@@ -145,8 +146,9 @@ exports[`ChatHeader renders a stable snapshot with everything 1`] = `
     [
       {
         "gap": 8,
-        "paddingHorizontal": 12,
-        "paddingVertical": 8,
+        "paddingBottom": 8,
+        "paddingHorizontal": 20,
+        "paddingTop": 16,
       },
       undefined,
     ]

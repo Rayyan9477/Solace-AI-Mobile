@@ -20,6 +20,7 @@ import { BreathingOrb } from "@/shared/components/primitives";
 import { useIsShortWindow } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { a11yState, a11yValue } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -180,16 +181,6 @@ export function MindfulPlayerScreen({
           </View>
         </View>
 
-        {/* ── Transport controls ───────────────────────────────────── */}
-        <TransportControls
-          testID="transport-controls"
-          isPlaying={isPlaying}
-          onPlayPause={onPlayPause}
-          onRewind={onRewind}
-          onForward={onForward}
-          style={styles.transport}
-        />
-
         {onReadAloudToggle ? (
           <TouchableOpacity
             testID="read-aloud-button"
@@ -220,6 +211,24 @@ export function MindfulPlayerScreen({
           </TouchableOpacity>
         ) : null}
       </ScrollView>
+      <TransportControls
+        isPlaying={isPlaying}
+        onPlayPause={onPlayPause}
+        playTestID="transport-controls-playpause"
+        left={
+          onRewind && {
+            icon: "rotate-ccw", label: "15 s back", name: "Skip back 15 seconds",
+            onPress: onRewind, testID: "transport-controls-rewind",
+          }
+        }
+        right={
+          onForward && {
+            icon: "rotate-cw", label: "15 s on", name: "Skip forward 15 seconds",
+            onPress: onForward, testID: "transport-controls-forward",
+          }
+        }
+        isShort={isShort}
+      />
     </ScreenContainer>
   );
 }
@@ -228,7 +237,7 @@ const styles = StyleSheet.create({
   artworkTile: {
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 32,
+    borderRadius: shape.sheet,
     justifyContent: "center",
     overflow: "hidden",
   },
@@ -241,13 +250,13 @@ const styles = StyleSheet.create({
     minHeight: 90,
     textAlign: "center",
   },
-  progressFill: { borderRadius: 999, height: 8 },
+  progressFill: { borderRadius: shape.pill, height: 8 },
   progressSection: { gap: 8 },
-  progressTrack: { borderRadius: 999, height: 8, overflow: "hidden" },
+  progressTrack: { borderRadius: shape.pill, height: 8, overflow: "hidden" },
   readAloud: {
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     flexDirection: "row",
     gap: 8,
     minHeight: 48,
@@ -256,7 +265,6 @@ const styles = StyleSheet.create({
   readAloudText: { fontFamily: "Inter_500Medium", fontSize: 16 },
   scroll: { gap: 24, paddingBottom: 24, paddingHorizontal: 20 },
   timeLeft: { fontFamily: "Fraunces_500Medium", fontSize: 32, lineHeight: 38, textAlign: "center" },
-  transport: { alignSelf: "center", maxWidth: 320, width: "100%" },
 });
 
 export default MindfulPlayerScreen;

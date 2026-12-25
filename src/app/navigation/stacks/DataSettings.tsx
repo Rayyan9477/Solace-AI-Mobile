@@ -84,11 +84,11 @@ export function useDataSettings(): {
           title="Delete everything on this device?"
           onDismiss={() => setAsking(false)}
           actions={[
-            { label: "Keep my data", onPress: () => setAsking(false), variant: "secondary" },
-            { label: "Delete", onPress: () => void erase(), variant: "primary" },
+            { label: "Delete", onPress: () => void erase(), variant: "danger" },
+            { label: "Keep my data", onPress: () => setAsking(false), variant: "primary" },
           ]}
         >
-          <Text style={{ color: palette.warm[200] }}>
+          <Text style={{ color: palette.warm[200], fontSize: 16, lineHeight: 23 }}>
             Your moods, journal, sleep, practices, thought records and settings are
             erased and cannot be brought back. You will be signed out.
             {user

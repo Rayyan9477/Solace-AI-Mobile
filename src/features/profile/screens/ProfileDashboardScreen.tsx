@@ -19,6 +19,7 @@ import { GlassCard, IconTile } from "@/shared/components/primitives";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { Columns } from "./Columns";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -296,7 +297,7 @@ const styles = StyleSheet.create({
   signOut: {
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 1,
     flexDirection: "row",
     gap: 8,

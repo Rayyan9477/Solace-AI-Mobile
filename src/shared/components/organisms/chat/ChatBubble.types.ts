@@ -4,6 +4,7 @@
  * @task Task 2.7.1: ChatBubble Component
  */
 
+import { formatTime } from "@/shared/utils/dates";
 import type { StyleProp, ViewStyle } from "react-native";
 import type { ReactNode } from "react";
 
@@ -155,14 +156,7 @@ export interface ChatBubbleProps {
 /**
  * Format timestamp for display
  */
-export function formatTimestamp(date: Date): string {
-  const hours = date.getHours();
-  const minutes = date.getMinutes();
-  const ampm = hours >= 12 ? "PM" : "AM";
-  const displayHours = hours % 12 || 12;
-  const displayMinutes = minutes.toString().padStart(2, "0");
-  return `${displayHours}:${displayMinutes} ${ampm}`;
-}
+export const formatTimestamp = formatTime;
 
 /**
  * Get status icon based on message status

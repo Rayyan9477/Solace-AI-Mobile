@@ -5,7 +5,6 @@ import {
   Easing,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
   type StyleProp,
   type ViewStyle,
@@ -19,8 +18,8 @@ import { useIsShortWindow } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
+import { TransportControls } from "@/shared/components/molecules/controls/TransportControls";
 import { ConcentricRings } from "@/shared/components/primitives";
 import { a11yValue } from "@/shared/utils/a11y";
 
@@ -215,88 +214,30 @@ export function BreathingExerciseActiveScreen({
         </View>
       </View>
 
-      <View style={[styles.controls, isShort && styles.shortControls]}>
-        <Control testID="restart-button" icon="rotate-ccw" label="Start over" onPress={onRestart} />
-        <TouchableOpacity
-          testID="play-pause-button"
-          onPress={onTogglePause}
-          accessibilityRole="button"
-          accessibilityLabel={isPaused ? "Resume breathing exercise" : "Pause breathing exercise"}
-          style={[styles.pause, { backgroundColor: palette.sage[300] }]}
-        >
-          <AppIcon name={isPaused ? "play" : "pause"} size={24} color={palette.midnight[950]} />
-          <Text
-            style={{ color: palette.midnight[950], fontFamily: typography.fontFamily.sansSemibold, fontSize: 18 }}
-          >
-            {isPaused ? "Resume" : "Pause"}
-          </Text>
-        </TouchableOpacity>
-        <Control testID="settings-button" icon="settings-2" label="Pattern" onPress={onSettings} />
-      </View>
+      <TransportControls
+        isPlaying={!isPaused}
+        onPlayPause={onTogglePause}
+        playTestID="play-pause-button"
+        playLabel="Resume"
+        playName={isPaused ? "Resume breathing exercise" : "Pause breathing exercise"}
+        left={{ icon: "rotate-ccw", label: "Start over", onPress: onRestart, testID: "restart-button" }}
+        right={{ icon: "settings-2", label: "Pattern", onPress: onSettings, testID: "settings-button" }}
+        isShort={isShort}
+      />
     </ScreenContainer>
-  );
-}
-
-function Control({
-  icon,
-  label,
-  onPress,
-  testID,
-}: {
-  icon: string;
-  label: string;
-  onPress: () => void;
-  testID: string;
-}): React.ReactElement {
-  const { palette, typography } = useTheme();
-  return (
-    <TouchableOpacity
-      testID={testID}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={styles.control}
-    >
-      <AppIcon name={icon} size={22} color={palette.warm[100]} />
-      <Text style={[styles.controlLabel, { color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }]}>
-        {label}
-      </Text>
-    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   center: { alignItems: "center", flex: 1, gap: 28, justifyContent: "center", paddingHorizontal: 20 },
   container: { flex: 1, overflow: "hidden" },
-  control: { alignItems: "center", flexBasis: 84, flexShrink: 1, gap: 4, justifyContent: "center", minHeight: 56 },
-  controlLabel: { fontSize: 14, lineHeight: 19 },
-  controls: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "center",
-    paddingBottom: 24,
-    paddingHorizontal: 8,
-    paddingTop: 8,
-  },
   inCircle: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center" },
   onlyHeard: { height: 1, opacity: 0, overflow: "hidden", position: "absolute", width: 1 },
   orb: { overflow: "hidden" },
-  pause: {
-    alignItems: "center",
-    borderRadius: shape.pill,
-    flexDirection: "row",
-    gap: 10,
-    height: 64,
-    justifyContent: "center",
-    minWidth: 132,
-    paddingHorizontal: 20,
-  },
   phase: { fontSize: 36, lineHeight: 44, textAlign: "center" },
   pip: { borderRadius: shape.pill, height: 8, width: 8 },
   pipsRow: { flexDirection: "row", gap: 8, justifyContent: "center" },
   seconds: { fontSize: 56, lineHeight: 64 },
-  shortControls: { paddingBottom: 6, paddingTop: 0 },
   sideways: { flexDirection: "row" },
   tinyPhase: { fontSize: 22, lineHeight: 28 },
   tinySeconds: { fontSize: 28, lineHeight: 34 },

@@ -22,7 +22,7 @@ import {
   type NativeStackScreenProps,
 } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../shared/types/navigation";
-import { colors } from "../../shared/theme";
+import { useTheme } from "../../shared/theme/useTheme";
 import { DialogFrame } from "../../shared/layout/DialogFrame";
 import { Rail, type RailPage } from "./NavigationRail";
 import { WithHelp } from "./WithHelp";
@@ -176,6 +176,7 @@ export function RootNavigator({
   };
 
   const isWide = useIsWideWindow();
+  const { colors } = useTheme();
   const isInApp = isAuthenticated && hasConsented && hasCompletedOnboarding;
 
   return (
@@ -272,6 +273,7 @@ const styles = StyleSheet.create({
 export default function RootNavigatorContainer(): React.ReactElement {
   const { isAuthenticated, hasConsented, hasCompletedOnboarding, isLoading, sessionExpired, user } =
     useAuth();
+  const { colors } = useTheme();
   const isInApp = isAuthenticated && hasConsented && hasCompletedOnboarding;
   useSamePlace(isInApp ? user?.id : undefined, sessionExpired);
 

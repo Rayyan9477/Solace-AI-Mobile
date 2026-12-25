@@ -127,7 +127,7 @@ export function ChatHeader({
 
 const styles = StyleSheet.create({
   bar: { alignItems: "center", flexDirection: "row", gap: 8, minHeight: 44 },
-  container: { gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  container: { gap: 8, paddingBottom: 8, paddingHorizontal: 20, paddingTop: 16 },
   identity: { flex: 1, paddingLeft: 4 },
   menu: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end" },
   pill: {

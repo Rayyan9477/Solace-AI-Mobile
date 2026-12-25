@@ -30,7 +30,6 @@ export interface JournalEntry {
   paragraphs: string[];
   tags: string[];
   wordCount: number;
-  readMinutes: number;
 }
 
 export interface JournalEntryDetailScreenProps {
@@ -56,7 +55,6 @@ export function JournalEntryDetailScreen({
   const { sans, sansMedium, display } = typography.fontFamily;
   const quiet = { color: palette.warm[400], fontFamily: sans };
   const words = entry.wordCount === 1 ? "1 word" : `${entry.wordCount} words`;
-  const time = entry.readMinutes > 0 ? `${entry.time} · ${entry.readMinutes} min read` : entry.time;
 
   return (
     <ScreenContainer testID={testID} backgroundColor={palette.midnight[950]}>
@@ -78,14 +76,7 @@ export function JournalEntryDetailScreen({
                 {entry.moodLabel}
               </Text>
             ) : null}
-            <Text
-              style={[styles.meta, quiet]}
-              accessibilityLabel={
-                entry.readMinutes > 0 ? `${entry.time}, ${entry.readMinutes} minute read` : entry.time
-              }
-            >
-              {time}
-            </Text>
+            <Text style={[styles.meta, quiet]}>{entry.time}</Text>
           </View>
 
           <View style={styles.article} testID="entry-body">
@@ -103,7 +94,7 @@ export function JournalEntryDetailScreen({
           {entry.tags.length > 0 ? (
             <View style={styles.tagRow} testID="tag-row" accessibilityLabel="Tags">
               {entry.tags.map((tag) => (
-                <HashtagChip key={tag} testID={`tag-${tag}`} label={tag} selected />
+                <HashtagChip key={tag} testID={`tag-${tag}`} label={tag} />
               ))}
             </View>
           ) : null}

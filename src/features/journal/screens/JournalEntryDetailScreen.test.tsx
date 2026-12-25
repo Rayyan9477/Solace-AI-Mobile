@@ -21,7 +21,6 @@ const ENTRY: JournalEntry = {
   paragraphs: ["First.", "Second.", "Third."],
   tags: ["gratitude", "morning"],
   wordCount: 120,
-  readMinutes: 4,
 };
 
 const makeProps = (overrides = {}) => ({
@@ -36,16 +35,6 @@ beforeEach(() => {
 });
 
 describe("JournalEntryDetailScreen", () => {
-  it("names no reading time for an entry that is only a title", () => {
-    const { getByText, queryByText } = render(
-      <JournalEntryDetailScreen
-        {...makeProps({ entry: { ...ENTRY, paragraphs: [], readMinutes: 0, wordCount: 0 } })}
-      />,
-    );
-    expect(getByText("2:45 PM")).toBeTruthy();
-    expect(queryByText(/min read/)).toBeNull();
-  });
-
   // 1. Render
   it("renders the screen container", () => {
     const { getByTestId } = render(
@@ -97,7 +86,7 @@ describe("JournalEntryDetailScreen", () => {
   // 7. Time + read minutes
   it("renders time and read length", () => {
     const { getByText } = render(<JournalEntryDetailScreen {...makeProps()} />);
-    expect(getByText("2:45 PM · 4 min read")).toBeTruthy();
+    expect(getByText("2:45 PM")).toBeTruthy();
   });
 
   // 8. All paragraphs render

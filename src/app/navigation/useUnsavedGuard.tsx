@@ -78,12 +78,12 @@ export function useUnsavedGuard(
             setAsking(null);
             if (!holdsBack()) leave(asking ?? undefined);
           },
-          variant: "secondary",
+          variant: "danger",
         },
         { label: "Keep writing", onPress: () => setAsking(null), variant: "primary" },
       ]}
     >
-      <Text style={{ color: palette.warm[200] }}>What you wrote will be gone.</Text>
+      <Text style={{ color: palette.warm[200], fontSize: 16, lineHeight: 23 }}>What you wrote will be gone.</Text>
     </Modal>
   );
   return { dialog, leave };

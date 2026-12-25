@@ -21,6 +21,7 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { GlassAuroraCard, IconTile } from "@/shared/components/primitives";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     // radius handled by GlassAuroraCard
   },
   ctaPill: {
-    borderRadius: 999,
+    borderRadius: shape.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },

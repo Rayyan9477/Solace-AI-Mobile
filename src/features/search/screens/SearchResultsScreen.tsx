@@ -249,19 +249,12 @@ export function SearchResultsScreen({
         ) : (
           <View testID="results-count" accessibilityLiveRegion="polite">
             <Text style={soft}>
-              {`${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`}
+              {hasResults
+                ? `${counts.all} ${counts.all === 1 ? "result" : "results"} for "${query}"`
+                : `Nothing found for "${query}". Try a different word, or a shorter one.`}
             </Text>
           </View>
         )}
-
-        {hasQuery && !hasResults ? (
-          <View testID="search-empty-state" style={styles.stateBlock}>
-            <Text accessibilityRole="header" style={heading}>
-              Nothing found
-            </Text>
-            <Text style={soft}>Try a different word, or a shorter one.</Text>
-          </View>
-        ) : null}
 
         {hasResults ? (
           <FilterPills

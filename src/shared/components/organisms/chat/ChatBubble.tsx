@@ -424,16 +424,17 @@ export function ChatBubble({
 
 const styles = StyleSheet.create({
   attachmentContainer: {
-    borderRadius: 12,
+    borderRadius: shape.tile,
     marginBottom: 8,
     overflow: "hidden",
   },
   attachmentImage: {
-    borderRadius: 12,
+    borderRadius: shape.tile,
     height: 120,
     width: "100%",
   },
   attachmentTitle: {
+    fontFamily: "Inter_400Regular",
     fontSize: 13,
     marginTop: 4,
   },
@@ -447,7 +448,7 @@ const styles = StyleSheet.create({
     width: 24,
   },
   avatarImage: {
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 24,
     width: 24,
   },
@@ -494,7 +495,7 @@ const styles = StyleSheet.create({
   },
   emotionBadge: {
     alignSelf: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     marginTop: 8,
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -506,10 +507,11 @@ const styles = StyleSheet.create({
     top: "100%",
   },
   emotionText: {
+    fontFamily: "Inter_500Medium",
     fontSize: 13,
-    fontWeight: "500",
   },
   messageText: {
+    fontFamily: "Inter_400Regular",
     fontSize: 16,
     lineHeight: 22,
   },
@@ -529,17 +531,19 @@ const styles = StyleSheet.create({
   },
   reactionButton: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     flexDirection: "row",
     marginRight: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
   reactionCount: {
+    fontFamily: "Inter_400Regular",
     fontSize: 13,
     marginLeft: 4,
   },
   reactionEmoji: {
+    fontFamily: "Inter_400Regular",
     fontSize: 15,
   },
   reactionsAI: {
@@ -554,16 +558,18 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   senderName: {
+    fontFamily: "Inter_500Medium",
     fontSize: 13,
-    fontWeight: "500",
     marginBottom: 4,
     marginLeft: 4,
   },
   statusIndicator: {
+    fontFamily: "Inter_400Regular",
     fontSize: 13,
     marginLeft: 4,
   },
   timestamp: {
+    fontFamily: "Inter_400Regular",
     fontSize: 13,
   },
 });

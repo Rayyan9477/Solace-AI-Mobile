@@ -9,6 +9,8 @@ import { a11yState } from "@/shared/utils/a11y";
 
 export interface ChipProps {
   label: string;
+  /** Read out in place of the label. */
+  accessibilityLabel?: string;
   onPress: () => void;
   /** Left out for what is only pressed, never chosen. */
   selected?: boolean;
@@ -16,7 +18,7 @@ export interface ChipProps {
   testID?: string;
 }
 
-export function Chip({ label, onPress, selected, role = "button", testID }: ChipProps): React.ReactElement {
+export function Chip({ accessibilityLabel, label, onPress, selected, role = "button", testID }: ChipProps): React.ReactElement {
   const { palette, typography } = useTheme();
   const color = selected ? palette.aurora[300] : palette.warm[100];
   const state =
@@ -26,7 +28,7 @@ export function Chip({ label, onPress, selected, role = "button", testID }: Chip
       testID={testID}
       onPress={onPress}
       accessibilityRole={role}
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       {...a11yState(state, role)}
       style={[
         styles.chip,

@@ -45,6 +45,7 @@ import { practiceRoute } from "../practiceRoute";
 import { wasHelpOpened } from "../../recentCrisis";
 import { useStoredData } from "../useStoredData";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 type Props<Route extends keyof MindfulStackParamList> = NativeStackScreenProps<
   MindfulStackParamList,
@@ -478,7 +479,7 @@ export function MindfulStack(): React.ReactElement {
 }
 
 const styles = StyleSheet.create({
-  choice: { alignItems: "center", borderRadius: 16, borderWidth: 1, flexDirection: "row", gap: 12, padding: 16 },
+  choice: { alignItems: "center", borderRadius: shape.field, borderWidth: 1, flexDirection: "row", gap: 12, padding: 16 },
   choiceAbout: { fontSize: 14, lineHeight: 21 },
   choiceText: { flex: 1, gap: 4 },
   choiceTitle: { fontSize: 16, lineHeight: 23 },

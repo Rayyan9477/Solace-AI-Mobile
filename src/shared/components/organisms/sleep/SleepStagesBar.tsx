@@ -27,6 +27,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 export interface SleepStage {
   type: "awake" | "light" | "rem" | "deep";
@@ -84,7 +85,7 @@ export function SleepStagesBar({
           styles.track,
           {
             height,
-            borderRadius: 999,
+            borderRadius: shape.pill,
             backgroundColor: palette.midnight[700],
           },
         ]}

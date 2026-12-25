@@ -18,6 +18,7 @@ import { presetList } from "@/shared/theme/presets";
 import type { ThemeId, ThemePreset } from "@/shared/theme/presets";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -118,7 +119,7 @@ export function ThemePickerScreen({
             </Text>
           )}
           <Text accessibilityRole="text" style={[styles.subtitleText, { color: palette.warm[200] }]}>
-            You can change them any time in Settings.
+            {title ? "Choose your colors." : "You can change them any time in Settings."}
           </Text>
         </View>
 
@@ -149,7 +150,7 @@ export function ThemePickerScreen({
                   {isSelected ? (
                     <View
                       testID={`card-check-${preset.id}`}
-                      style={[styles.checkBadge, { backgroundColor: palette.sage[300] }]}
+                      style={[styles.checkBadge, { backgroundColor: palette.aurora[300] }]}
                     >
                       <AppIcon name="check" size={14} color={palette.midnight[950]} />
                     </View>
@@ -188,12 +189,13 @@ export function ThemePickerScreen({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 24,
+    borderRadius: shape.card,
     borderWidth: 3,
-    flexBasis: 128,
+    // Two beside each other on a phone, and the last as wide as the others.
+    flexBasis: "46%",
     flexGrow: 1,
     gap: 8,
-    maxWidth: 240,
+    maxWidth: "48.5%",
     padding: 8,
   },
   cardFoot: {
@@ -208,24 +210,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 12,
-    justifyContent: "center",
     paddingBottom: 8,
     paddingHorizontal: 20,
   },
   cardName: { flexShrink: 1, fontFamily: "Inter_500Medium", fontSize: 16 },
   checkBadge: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 24,
     justifyContent: "center",
     width: 24,
   },
   headline: { fontFamily: "Fraunces_500Medium", fontSize: 32, lineHeight: 38 },
-  hero: { gap: 12, paddingBottom: 24, paddingHorizontal: 20, paddingTop: 16 },
-  preview: { borderRadius: 16, gap: 8, height: 108, justifyContent: "space-between", padding: 10 },
-  previewButton: { borderRadius: 999, flex: 1, height: 16 },
-  previewCard: { borderRadius: 12, gap: 8, padding: 10 },
-  previewDot: { borderRadius: 999, height: 16, width: 16 },
+  hero: { gap: 12, paddingBottom: 24, paddingHorizontal: 20 },
+  preview: { borderRadius: shape.field, gap: 8, height: 108, justifyContent: "space-between", padding: 10 },
+  previewButton: { borderRadius: shape.pill, flex: 1, height: 16 },
+  previewCard: { borderRadius: shape.tile, gap: 8, padding: 10 },
+  previewDot: { borderRadius: shape.pill, height: 16, width: 16 },
   previewLine: { borderRadius: 4, height: 8 },
   previewRow: { flexDirection: "row", gap: 6 },
   screen: { flex: 1 },

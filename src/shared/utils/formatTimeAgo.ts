@@ -1,9 +1,12 @@
-/** Compact age of a timestamp: "now", "3m ago", "2h ago", "1d ago", "1w ago". */
+/** How long ago, in short words: "now", "3 min ago", "2 h ago", "yesterday", "4 days ago", "2 weeks ago". */
 export function formatTimeAgo(ms: number): string {
-  const delta = Math.max(0, Date.now() - ms);
-  if (delta < 60_000) return "now";
-  if (delta < 3_600_000) return `${Math.round(delta / 60_000)}m ago`;
-  if (delta < 86_400_000) return `${Math.round(delta / 3_600_000)}h ago`;
-  if (delta < 7 * 86_400_000) return `${Math.round(delta / 86_400_000)}d ago`;
-  return `${Math.round(delta / (7 * 86_400_000))}w ago`;
+  const minutes = Math.max(0, Date.now() - ms) / 60_000;
+  if (minutes < 1) return "now";
+  if (minutes < 59.5) return `${Math.round(minutes)} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  const days = Math.round(hours / 24);
+  if (days < 7) return days === 1 ? "yesterday" : `${days} days ago`;
+  const weeks = Math.round(days / 7);
+  return weeks === 1 ? "last week" : `${weeks} weeks ago`;
 }

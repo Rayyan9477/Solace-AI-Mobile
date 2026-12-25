@@ -14,6 +14,7 @@ import { useTheme } from "../../theme/useTheme";
 import { a11yState } from "../../utils/a11y";
 import { MOOD_LABELS, MOOD_LEVELS, MoodFace, type MoodLevel } from "./MoodFace";
 import { useMeasuredWidth } from "./useChart";
+import { shape } from "@/shared/theme/shape";
 
 /** Around each face: a ring when it is chosen, and air. */
 const AROUND = 8;
@@ -25,7 +26,7 @@ export interface MoodPickerProps {
   size?: number;
   accessibilityLabel: string;
   testID?: string;
-  /** One below the other, each with its word. */
+  /** One below the other, each with its word. Else in a row, with the words of both ends, then of the one chosen. */
   isList?: boolean;
   /** Faces are called `${faceTestID}-1` to `-5`. */
   faceTestID?: string;
@@ -68,13 +69,13 @@ export function MoodPicker({
   const fitting = isList ? size : Math.min(size, Math.floor(width / MOOD_LEVELS.length) - AROUND);
   const onKeyDown = Platform.OS === "web" ? { onKeyDown: moveWithArrows } : null;
 
-  return (
+  const faces = (
     <View
       testID={testID}
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
       onLayout={onLayout}
-      style={[isList ? styles.list : styles.row, style]}
+      style={isList ? [styles.list, style] : styles.row}
       {...onKeyDown}
     >
       {MOOD_LEVELS.map((level) => {
@@ -104,19 +105,46 @@ export function MoodPicker({
       })}
     </View>
   );
+  if (isList) return faces;
+
+  // Not by the faces alone. Screen readers have the word on each face already.
+  const words = value ? [value] : ([1, 5] as const);
+  return (
+    <View style={style}>
+      {faces}
+      <View
+        aria-hidden
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.words, value ? styles.chosenWord : null]}
+      >
+        {words.map((level) => (
+          <Text
+            key={level}
+            style={[styles.small, { color: palette.warm[value ? 50 : 200], fontFamily: typography.fontFamily.sansMedium }]}
+          >
+            {MOOD_LABELS[level]}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  face: { borderRadius: 999, borderWidth: 2, padding: 2 },
+  chosenWord: { justifyContent: "center" },
+  face: { borderRadius: shape.pill, borderWidth: 2, padding: 2 },
   list: { gap: 8 },
   option: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 2,
     flexDirection: "row",
     gap: 16,
     padding: 6,
   },
   row: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  small: { fontSize: 14, lineHeight: 20 },
   word: { flexShrink: 1, fontSize: 18, lineHeight: 24 },
+  words: { flexDirection: "row", gap: 16, justifyContent: "space-between", marginTop: 8 },
 });

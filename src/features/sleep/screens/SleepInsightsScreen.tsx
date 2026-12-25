@@ -21,6 +21,7 @@ import { useTheme } from "@/shared/theme/useTheme";
 import { HistoryBars, type SleepHistoryDay } from "@/shared/components/organisms/sleep";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 
 export const SLEEP_RANGES = [
   { days: 7, label: "7 days" },
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   link: { justifyContent: "center", minHeight: 44 },
   night: {
     alignItems: "center",
-    borderRadius: 24,
+    borderRadius: shape.card,
     flexDirection: "row",
     gap: 12,
     minHeight: 64,

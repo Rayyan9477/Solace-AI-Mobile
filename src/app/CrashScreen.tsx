@@ -10,6 +10,7 @@ import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "r
 
 import { palette } from "../shared/theme";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
+import { shape } from "@/shared/theme/shape";
 
 const HELP = [
   { id: "emergency", label: "In danger right now: call 911 or your local emergency number", url: "tel:911" },
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
   retry: {
     alignItems: "center",
     backgroundColor: palette.sage[300],
-    borderRadius: 999,
+    borderRadius: shape.pill,
     justifyContent: "center",
     minHeight: 52,
   },

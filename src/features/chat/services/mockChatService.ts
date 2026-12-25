@@ -69,13 +69,12 @@ const RESPONSES: Readonly<Record<ChatMode, readonly string[]>> = {
     "I'm glad you brought this here. What would feel like a small, kind next step?",
   ],
   cbt: [
-    "Let's slow this down — what went through your mind right before you felt that way?",
-    "That's a powerful thought. If a close friend said the same to you, how might you respond to them?",
-    "I notice some 'all-or-nothing' language in there. Is there a more balanced way to look at this?",
-    "Can we zoom in on that thought? What evidence supports it, and what evidence pushes back?",
-    "You've named a thought — would you like to try reframing it together?",
-    "Cognitive distortions are sneaky. Does 'catastrophizing' or 'mind-reading' sound like what's happening here?",
-    "If 100 people were in your situation, how many do you think would have this same thought? That's useful data.",
+    "That sounds like a lot. What went through your mind right before you felt that way?",
+    "If a close friend told you the same, what would you say to them?",
+    "Is there another way to look at it, even one you only half believe?",
+    "That can take a lot out of you. Which part has stayed with you the most?",
+    "Thank you for telling me. Would you like to look at that thought together, step by step?",
+    "What would make today a little easier, even something small?",
   ],
   mindfulness: [
     "Let's take a breath together. Inhale for four… hold for four… exhale for six. How does that feel?",
@@ -94,6 +93,12 @@ const RESPONSES: Readonly<Record<ChatMode, readonly string[]>> = {
     "Caffeine after 2 PM is often the hidden culprit. Anything new in your afternoon lately?",
   ],
 };
+
+/** For words that weigh a lot. No exercise and no question about how they think. */
+const HEAVY_RESPONSES: readonly string[] = [
+  "I'm sorry it feels this heavy. You don't have to sort it out right now. What has been the hardest part?",
+  "That sounds really hard, and I'm glad you said it. Is there someone near you who knows how you've been feeling?",
+];
 
 /**
  * Send a user message and receive a scripted response.
@@ -124,17 +129,15 @@ export async function sendMessage({
   }
 
   return {
-    text: pickResponse(mode, text),
+    text: crisis.isHeavy ? pickFrom(HEAVY_RESPONSES, text) : pickFrom(RESPONSES[mode] ?? RESPONSES.general, text),
     crisis: null,
     delayMs,
   };
 }
 
 /** Deterministic-ish response picker — rotates via input length as seed. */
-function pickResponse(mode: ChatMode, input: string): string {
-  const pool = RESPONSES[mode] ?? RESPONSES.general;
-  const seed = (input.length + Date.now()) % pool.length;
-  return pool[seed];
+function pickFrom(pool: readonly string[], input: string): string {
+  return pool[(input.length + Date.now()) % pool.length]!;
 }
 
 function randomDelay(): number {

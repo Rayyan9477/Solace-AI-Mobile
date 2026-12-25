@@ -3,7 +3,7 @@ import React from "react";
 import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { palette } from "../../../theme";
+import { useTheme } from "../../../theme/useTheme";
 
 /** Widest a single column gets before lines are hard to read. */
 const COLUMN = 720;
@@ -22,11 +22,12 @@ interface ScreenContainerProps {
 export const ScreenContainer: React.FC<ScreenContainerProps> = ({
   children,
   style,
-  backgroundColor = palette.midnight[950],
+  backgroundColor,
   wide = false,
   testID,
 }) => {
   const insets = useSafeAreaInsets();
+  const { palette } = useTheme();
 
   return (
     <View
@@ -34,7 +35,7 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
       style={[
         styles.container,
         {
-          backgroundColor,
+          backgroundColor: backgroundColor ?? palette.midnight[950],
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
         },

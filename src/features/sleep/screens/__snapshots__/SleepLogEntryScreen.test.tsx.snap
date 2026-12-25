@@ -815,428 +815,402 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
           </Text>
           <View
             style={
-              [
-                {
-                  "overflow": "hidden",
-                },
-                {
-                  "backgroundColor": "#0E1430",
-                  "borderRadius": 24,
-                },
-                {
-                  "padding": 12,
-                },
-              ]
+              {
+                "flexDirection": "row",
+                "flexWrap": "wrap",
+                "gap": 8,
+              }
             }
           >
             <View
-              style={
+              accessibilityLabel="Refreshed"
+              accessibilityRole="button"
+              accessibilityState={
                 {
-                  "position": "relative",
-                  "zIndex": 1,
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
                 }
               }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-refreshed"
             >
-              <View
+              <Text
                 style={
-                  {
-                    "flexDirection": "row",
-                    "flexWrap": "wrap",
-                    "gap": 8,
-                  }
+                  [
+                    {
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
+                    {
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
                 }
               >
-                <View
-                  accessibilityLabel="Refreshed"
-                  accessibilityRole="button"
-                  accessibilityState={
+                Refreshed
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Groggy"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-groggy"
+            >
+              <Text
+                style={
+                  [
                     {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
                     {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
+                }
+              >
+                Groggy
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Tired"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-tired"
+            >
+              <Text
+                style={
+                  [
                     {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-refreshed"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Refreshed
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Groggy"
-                  accessibilityRole="button"
-                  accessibilityState={
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
                     {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
+                }
+              >
+                Tired
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Full of energy"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-energized"
+            >
+              <Text
+                style={
+                  [
                     {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
                     {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-groggy"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Groggy
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Tired"
-                  accessibilityRole="button"
-                  accessibilityState={
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
+                }
+              >
+                Full of energy
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Foggy"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-foggy"
+            >
+              <Text
+                style={
+                  [
                     {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
                     {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
+                }
+              >
+                Foggy
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Calm"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": false,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#0E1430",
+                  "borderColor": "transparent",
+                  "borderRadius": 999,
+                  "borderWidth": 1,
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "minHeight": 44,
+                  "minWidth": 44,
+                  "opacity": 1,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 8,
+                }
+              }
+              testID="feeling-chip-calm"
+            >
+              <Text
+                style={
+                  [
                     {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-tired"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Tired
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Full of energy"
-                  accessibilityRole="button"
-                  accessibilityState={
+                      "flexShrink": 1,
+                      "fontSize": 16,
+                    },
                     {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-energized"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Full of energy
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Foggy"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-foggy"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Foggy
-                  </Text>
-                </View>
-                <View
-                  accessibilityLabel="Calm"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": false,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#0E1430",
-                      "borderColor": "transparent",
-                      "borderRadius": 999,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "minHeight": 44,
-                      "minWidth": 44,
-                      "opacity": 1,
-                      "paddingHorizontal": 16,
-                      "paddingVertical": 8,
-                    }
-                  }
-                  testID="feeling-chip-calm"
-                >
-                  <Text
-                    style={
-                      [
-                        {
-                          "flexShrink": 1,
-                          "fontSize": 16,
-                        },
-                        {
-                          "color": "#EAE3D5",
-                          "fontFamily": "Inter_500Medium",
-                        },
-                      ]
-                    }
-                  >
-                    Calm
-                  </Text>
-                </View>
-              </View>
+                      "color": "#EAE3D5",
+                      "fontFamily": "Inter_500Medium",
+                    },
+                  ]
+                }
+              >
+                Calm
+              </Text>
             </View>
           </View>
         </View>
@@ -1326,8 +1300,8 @@ exports[`SleepLogEntryScreen matches snapshot 1`] = `
               [
                 {
                   "color": "#040818",
+                  "fontFamily": "Inter_600SemiBold",
                   "fontSize": 16,
-                  "fontWeight": "600",
                   "textAlign": "center",
                 },
                 undefined,

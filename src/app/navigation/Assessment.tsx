@@ -39,7 +39,7 @@ interface AssessmentQuestionConfig {
 
 const ASSESSMENT_QUESTIONS: readonly AssessmentQuestionConfig[] = [
   {
-    question: "What's your primary concern right now?",
+    question: "What is on your mind most right now?",
     field: "concern",
     options: [
       { id: "anxiety", label: "Anxiety" },

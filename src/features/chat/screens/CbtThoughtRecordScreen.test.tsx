@@ -60,17 +60,11 @@ describe("CbtThoughtRecordScreen (v4.2 #27)", () => {
   });
 
   it("says which step of five this is", () => {
-    const { getByTestId } = renderWithTheme(
+    const { getByText, getByTestId } = renderWithTheme(
       <CbtThoughtRecordScreen {...baseProps} currentStep={3} />,
     );
-    expect(getByTestId("step-subtitle").props.children).toBe("Step 3 of 5");
-  });
-
-  it("renders the stepper organism", () => {
-    const { getByTestId } = renderWithTheme(
-      <CbtThoughtRecordScreen {...baseProps} />,
-    );
-    expect(getByTestId("cbt-stepper")).toBeTruthy();
+    expect(getByText("Step 3 of 5")).toBeTruthy();
+    expect(getByTestId("cbt-steps").props.accessibilityLabel).toBe("Step 3 of 5");
   });
 
   it("hides previous-answer card on step 1", () => {

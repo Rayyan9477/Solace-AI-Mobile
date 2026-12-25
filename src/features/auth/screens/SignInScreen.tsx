@@ -9,6 +9,7 @@ import { GlassInput } from "@/shared/components/molecules/forms/GlassInput";
 import { AuthForm } from "../components/AuthForm";
 import { KeepSignedIn } from "../components/KeepSignedIn";
 import { validateSignIn } from "./signInValidation";
+import { shape } from "@/shared/theme/shape";
 
 /**
  * Hint read out when the CTA is disabled. A disabled control with no stated
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   notice: {
-    borderRadius: 16,
+    borderRadius: shape.field,
     borderWidth: 1,
     fontFamily: "Inter_400Regular",
     fontSize: 16,

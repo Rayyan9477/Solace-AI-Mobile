@@ -10,6 +10,7 @@ import { LEGAL_DOCUMENTS, type LegalDocument } from "@/shared/content/legal";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AuthForm, FormMessage } from "../components/AuthForm";
 import { a11yState, SUBHEADING } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 export interface ConsentScreenProps {
   onAccept: (choices: { crisisContact: boolean }) => void;
@@ -200,13 +201,13 @@ function Choice({
 const styles = StyleSheet.create({
   box: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: shape.mark,
     borderWidth: 2,
     height: 26,
     justifyContent: "center",
     width: 26,
   },
-  choice: { borderRadius: 24, borderWidth: 1, padding: 16 },
+  choice: { borderRadius: shape.card, borderWidth: 1, padding: 16 },
   choiceRow: { flexDirection: "row", gap: 14 },
   choiceText: { flex: 1, gap: 4 },
   read: { alignSelf: "flex-start", justifyContent: "center", marginLeft: 40, minHeight: 44 },

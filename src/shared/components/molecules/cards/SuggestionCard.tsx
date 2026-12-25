@@ -20,6 +20,7 @@ import { IconTile } from "@/shared/components/primitives/IconTile";
 import type { IconTileHue } from "@/shared/components/primitives/IconTile";
 import { useHaptic } from "@/shared/hooks/useHaptic";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -166,7 +167,7 @@ export function SuggestionCard({
         colors={gradientColors}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={[StyleSheet.absoluteFill, { borderRadius: 24 }]}
+        style={[StyleSheet.absoluteFill, { borderRadius: shape.card }]}
       />
       <View
         style={[
@@ -191,7 +192,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   borderWrapper: {
-    borderRadius: 24,
+    borderRadius: shape.card,
     overflow: "hidden",
     padding: 1, // 1px border
   },
@@ -202,7 +203,7 @@ const styles = StyleSheet.create({
   },
   ctaPill: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     justifyContent: "center",
     minHeight: 44,
     minWidth: 44,

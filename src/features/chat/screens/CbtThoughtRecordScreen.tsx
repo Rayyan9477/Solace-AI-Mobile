@@ -17,8 +17,8 @@ import {
 
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { Button } from "@/shared/components/atoms/buttons/Button";
-import { GlassCard } from "@/shared/components/primitives";
-import { CbtStepper } from "@/shared/components/organisms/chat/CbtStepper";
+import { Chip, GlassCard } from "@/shared/components/primitives";
+import { StepProgress } from "@/shared/components/molecules/steps/Steps";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { shape } from "@/shared/theme/shape";
 import { useTheme } from "@/shared/theme/useTheme";
@@ -63,11 +63,11 @@ export interface CbtThoughtRecordScreenProps {
 // ---------------------------------------------------------------------------
 
 const STEP_LABELS: readonly string[] = [
-  "Situation",
-  "Thought",
-  "Emotion",
-  "Reframe",
-  "Action",
+  "What happened",
+  "What you thought",
+  "How it felt",
+  "Another way to see it",
+  "What comes next",
 ];
 
 const STEP_FIELDS: readonly CbtField[] = [
@@ -93,8 +93,8 @@ const STEP_COPY: Record<CbtField, StepCopy> = {
     placeholder: "I'm going to mess this up and everyone will judge me…",
   },
   emotion: {
-    prompt: "What emotion is showing up, and how strong is it?",
-    placeholder: "Anxious (8/10), a little frustrated…",
+    prompt: "How did that make you feel, and how strongly?",
+    placeholder: "Very anxious, a little annoyed…",
   },
   reframe: {
     prompt: "If a friend felt this way, what would you tell them?",
@@ -106,54 +106,14 @@ const STEP_COPY: Record<CbtField, StepCopy> = {
   },
 };
 
-const COGNITIVE_DISTORTIONS: readonly string[] = [
-  "Catastrophizing",
-  "Mind reading",
-  "All-or-nothing",
-  "Personalization",
-  "Should statements",
-];
-
-// ---------------------------------------------------------------------------
-// Distortion chip
-// ---------------------------------------------------------------------------
-
-interface DistortionChipProps {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-}
-
-function DistortionChip({
-  label,
-  selected,
-  onPress,
-}: DistortionChipProps): React.ReactElement {
-  const { palette } = useTheme();
-
-  const bg = selected ? `${palette.peach[300]}26` : palette.midnight[700];
-  // Light against the dark, so the choice shows without telling hues apart.
-  const border = selected ? palette.peach[300] : palette.midnight[600];
-  const color = selected ? palette.peach[300] : palette.warm[200];
-
-  return (
-    <TouchableOpacity
-      testID={`distortion-chip-${label}`}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`Cognitive distortion ${label}`}
-      {...a11yState({ selected }, "button")}
-      activeOpacity={0.85}
-      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-      style={[
-        chipStyles.chip,
-        { backgroundColor: bg, borderColor: border },
-      ]}
-    >
-      <Text style={[chipStyles.label, { color }]}>{label}</Text>
-    </TouchableOpacity>
-  );
-}
+/** The names are saved, and those who know CBT know them. Shown is what they mean. */
+const COGNITIVE_DISTORTIONS: Readonly<Record<string, string>> = {
+  Catastrophizing: "Expecting the worst",
+  "Mind reading": "Guessing what others think",
+  "All-or-nothing": "All or nothing",
+  Personalization: "Taking the blame",
+  "Should statements": "\"I should\", \"I must\"",
+};
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -199,12 +159,6 @@ export function CbtThoughtRecordScreen({
     ? STEP_LABELS[stepIdx - 1]
     : "";
 
-  // Stepper data (mark steps before current as completed)
-  const steps = STEP_LABELS.map((label, i) => ({
-    label,
-    completed: i < stepIdx,
-  }));
-
   const showDistortions = currentField === "thought";
 
   return (
@@ -216,18 +170,10 @@ export function CbtThoughtRecordScreen({
       <PageHeader
         testID="step"
         title="Thought record"
-        subtitle={`Step ${currentStep} of 5`}
         onBack={onBack}
       />
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        {/* Stepper */}
-        <View style={styles.stepperWrap}>
-          <CbtStepper
-            testID="cbt-stepper"
-            steps={steps}
-            currentIndex={stepIdx}
-          />
-        </View>
+        <StepProgress testID="cbt-steps" step={currentStep} total={5} />
 
         {/* Previous answer card (only after step 1) */}
         {prevField && prevValue ? (
@@ -276,16 +222,17 @@ export function CbtThoughtRecordScreen({
             </Text>
             <View
               testID="distortion-chips"
-              accessibilityRole="radiogroup"
-              accessibilityLabel="Cognitive distortions"
+              role="group"
+              accessibilityLabel="Ways of thinking"
               style={styles.distortionRow}
             >
-              {COGNITIVE_DISTORTIONS.map((label) => (
-                <DistortionChip
-                  key={label}
+              {Object.entries(COGNITIVE_DISTORTIONS).map(([name, label]) => (
+                <Chip
+                  key={name}
+                  testID={`distortion-chip-${name}`}
                   label={label}
-                  selected={selectedDistortions.includes(label)}
-                  onPress={() => onToggleDistortion(label)}
+                  selected={selectedDistortions.includes(name)}
+                  onPress={() => onToggleDistortion(name)}
                 />
               ))}
             </View>
@@ -330,7 +277,6 @@ const styles = StyleSheet.create({
   previousValue: { fontSize: 14, lineHeight: 20 },
   questionPrompt: { fontSize: 22, lineHeight: 29 },
   scroll: { gap: 16, paddingBottom: 40, paddingHorizontal: 20 },
-  stepperWrap: { marginHorizontal: -16 },
   textarea: {
     borderRadius: shape.field,
     borderWidth: 1,
@@ -341,21 +287,5 @@ const styles = StyleSheet.create({
   },
 });
 
-const chipStyles = StyleSheet.create({
-  chip: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 44,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  label: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 13,
-    lineHeight: 18,
-  },
-});
 
 export default CbtThoughtRecordScreen;

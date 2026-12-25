@@ -18,7 +18,7 @@ import type {
 } from "../../shared/types/navigation";
 import { isInstalled } from "../../shared/platform/isInstalled";
 import { CrisisLink } from "../../shared/components/molecules/feedback/CrisisLink";
-import { colors } from "../../shared/theme";
+import { useTheme } from "../../shared/theme/useTheme";
 import { useAuth } from "../AuthContext";
 
 import { SplashScreen } from "../../features/auth/screens/SplashScreen";
@@ -311,6 +311,7 @@ function SignInRoute({
  */
 export function AuthStack(): React.ReactElement {
   const { sessionExpired, sessionNotice } = useAuth();
+  const { colors } = useTheme();
   return (
     <Stack.Navigator
       initialRouteName={sessionExpired || sessionNotice ? "SignIn" : "Splash"}

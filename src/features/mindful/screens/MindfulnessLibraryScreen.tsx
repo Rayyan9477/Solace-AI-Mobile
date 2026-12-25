@@ -18,6 +18,7 @@ import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { Chip, GlassCard } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
+import { shape } from "@/shared/theme/shape";
 
 export type SessionHue = "sage" | "aurora" | "peach" | "lavender";
 
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 12 },
   featured: {
     alignItems: "center",
-    borderRadius: 32,
+    borderRadius: shape.sheet,
     flexDirection: "row",
     gap: 16,
     minHeight: 128,
@@ -258,7 +259,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   half: { flexBasis: "48%" },
   heading: { fontSize: 22, lineHeight: 28 },
-  play: { alignItems: "center", borderRadius: 999, height: 56, justifyContent: "center", width: 56 },
+  play: { alignItems: "center", borderRadius: shape.pill, height: 56, justifyContent: "center", width: 56 },
   row: { alignItems: "center", flexDirection: "row", gap: 16 },
   scroll: { paddingBottom: 32, paddingHorizontal: 20 },
   section: { marginBottom: 12, marginTop: 24 },
@@ -266,7 +267,7 @@ const styles = StyleSheet.create({
   sessionWrap: { flexBasis: "100%", flexGrow: 1 },
   soft: { fontSize: 14, lineHeight: 21 },
   text: { flex: 1, gap: 2 },
-  tile: { alignItems: "center", borderRadius: 12, height: 56, justifyContent: "center", width: 56 },
+  tile: { alignItems: "center", borderRadius: shape.tile, height: 56, justifyContent: "center", width: 56 },
   title: { fontSize: 18, lineHeight: 24 },
   word: { fontSize: 16, lineHeight: 23 },
 });

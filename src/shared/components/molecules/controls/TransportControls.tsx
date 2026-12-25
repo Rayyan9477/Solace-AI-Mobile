@@ -1,151 +1,107 @@
-/**
- * TransportControls — media transport button row (prototype v4.2)
- *
- * Used on screen 31 Mindful player. Five-button layout:
- *   prev | rewind-15 | play/pause (hero) | forward-15 | next
- *
- * The center play/pause button uses a sage→aurora linear gradient hero style.
- * Outer four buttons use midnight[800] circular surfaces.
- * Disabled state (no handler) renders at 0.4 opacity.
- */
-
+/** The buttons of whatever plays: the main one in words, and one at each side. */
 import React from "react";
-import {
-  View,
-  TouchableOpacity,
-  StyleSheet,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
+import { shape } from "@/shared/theme/shape";
+import { useTheme } from "@/shared/theme/useTheme";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export interface TransportControlsProps {
-  isPlaying: boolean;
-  onPlayPause: () => void;
-  /** Skip back 15 seconds */
-  onRewind?: () => void;
-  /** Skip forward 15 seconds */
-  onForward?: () => void;
-  testID?: string;
-  style?: StyleProp<ViewStyle>;
+export interface SideControl {
+  readonly icon: string;
+  readonly label: string;
+  /** Read out in place of the label, where that is too short. */
+  readonly name?: string;
+  readonly onPress: () => void;
+  readonly testID: string;
 }
 
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
+export interface TransportControlsProps {
+  readonly isPlaying: boolean;
+  readonly onPlayPause: () => void;
+  readonly playTestID: string;
+  /** Read out in place of "Play", "Resume" or "Pause". */
+  readonly playName?: string;
+  /** For what was running already. */
+  readonly playLabel?: string;
+  readonly left?: SideControl;
+  readonly right?: SideControl;
+  readonly isShort?: boolean;
+}
 
 export function TransportControls({
   isPlaying,
   onPlayPause,
-  onRewind,
-  onForward,
-  testID,
-  style,
+  playTestID,
+  playName,
+  playLabel = "Play",
+  left,
+  right,
+  isShort = false,
 }: TransportControlsProps): React.ReactElement {
-  const { palette } = useTheme();
-
-  const sageStop = palette.sage[300];
-  const auroraStop = palette.aurora[300];
-
+  const { palette, typography } = useTheme();
+  const label = isPlaying ? "Pause" : playLabel;
   return (
-    <View
-      testID={testID}
-      accessibilityRole="toolbar"
-      style={[styles.row, style]}
-    >
-      {/* Rewind 15 */}
+    <View accessibilityRole="toolbar" style={[styles.row, isShort && styles.short]}>
+      {left ? <Side {...left} /> : null}
       <TouchableOpacity
-        testID={testID ? `${testID}-rewind` : "transport-rewind"}
-        onPress={onRewind}
-        disabled={!onRewind}
-        accessibilityRole="button"
-        accessibilityLabel="Skip back 15 seconds"
-        style={[
-          styles.outerButton,
-          { backgroundColor: palette.midnight[800] },
-          !onRewind && styles.disabled,
-        ]}
-      >
-        <AppIcon name="rotate-ccw" size={22} color={palette.warm[100]} />
-      </TouchableOpacity>
-
-      {/* Play / Pause — hero button */}
-      <TouchableOpacity
-        testID={testID ? `${testID}-playpause` : "transport-playpause"}
+        testID={playTestID}
         onPress={onPlayPause}
         accessibilityRole="button"
-        accessibilityLabel={isPlaying ? "Pause" : "Play"}
-        style={styles.heroWrapper}
+        accessibilityLabel={playName ?? label}
+        style={[styles.play, { backgroundColor: palette.sage[300] }]}
       >
-        <LinearGradient
-          colors={[sageStop, auroraStop]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.heroGradient}
-        >
-          <AppIcon
-            name={isPlaying ? "pause" : "play"}
-            size={32}
-            color={palette.midnight[950]}
-          />
-        </LinearGradient>
+        <AppIcon name={isPlaying ? "pause" : "play"} size={24} color={palette.midnight[950]} />
+        <Text style={[styles.playLabel, { color: palette.midnight[950], fontFamily: typography.fontFamily.sansSemibold }]}>
+          {label}
+        </Text>
       </TouchableOpacity>
-
-      {/* Forward 15 */}
-      <TouchableOpacity
-        testID={testID ? `${testID}-forward` : "transport-forward"}
-        onPress={onForward}
-        disabled={!onForward}
-        accessibilityRole="button"
-        accessibilityLabel="Skip forward 15 seconds"
-        style={[
-          styles.outerButton,
-          { backgroundColor: palette.midnight[800] },
-          !onForward && styles.disabled,
-        ]}
-      >
-        <AppIcon name="rotate-cw" size={22} color={palette.warm[100]} />
-      </TouchableOpacity>
-
+      {right ? <Side {...right} /> : null}
     </View>
   );
 }
 
+function Side({ icon, label, name, onPress, testID }: SideControl): React.ReactElement {
+  const { palette, typography } = useTheme();
+  return (
+    <TouchableOpacity
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={name ?? label}
+      style={styles.side}
+    >
+      <AppIcon name={icon} size={22} color={palette.warm[100]} />
+      <Text style={[styles.sideLabel, { color: palette.warm[100], fontFamily: typography.fontFamily.sansMedium }]}>
+        {label}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
 const styles = StyleSheet.create({
-  disabled: {
-    opacity: 0.4,
-  },
-  heroGradient: {
+  play: {
     alignItems: "center",
-    flex: 1,
+    borderRadius: shape.pill,
+    flexDirection: "row",
+    gap: 10,
+    height: 64,
     justifyContent: "center",
+    minWidth: 132,
+    paddingHorizontal: 20,
   },
-  heroWrapper: {
-    borderRadius: 999,
-    height: 80,
-    overflow: "hidden",
-    width: 80,
-  },
-  outerButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    height: 48,
-    justifyContent: "center",
-    width: 48,
-  },
+  playLabel: { fontSize: 18 },
   row: {
     alignItems: "center",
     flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
+    gap: 8,
+    justifyContent: "center",
+    paddingBottom: 24,
+    paddingHorizontal: 8,
+    paddingTop: 8,
   },
+  short: { paddingBottom: 6, paddingTop: 0 },
+  side: { alignItems: "center", flexBasis: 84, flexShrink: 1, gap: 4, justifyContent: "center", minHeight: 56 },
+  sideLabel: { fontSize: 14, lineHeight: 19, textAlign: "center" },
 });
 
 export default TransportControls;

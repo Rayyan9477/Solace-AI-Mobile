@@ -20,6 +20,7 @@ import {
 import { useTheme } from "@/shared/theme/useTheme";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { GlassCard, BracketLabel, IconTile } from "@/shared/components/primitives";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -167,7 +168,7 @@ export function TopicSummaryCard({
 const styles = StyleSheet.create({
   actionButton: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     flex: 1,
     height: 44,
     justifyContent: "center",

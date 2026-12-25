@@ -119,7 +119,7 @@ it("renders BreathingOrb with pulsing={false} without error (reduced-motion path
 
 // 11 ── component composition ─────────────────────────────────────────────────
 
-it("screen container mounts without throw (BreathingOrb + SmokeBlob present)", () => {
+it("screen container mounts without throw (BreathingOrb present)", () => {
   // Both decorative SVG elements are hidden from a11y queries but must not
   // cause render errors. We verify the overall tree mounts cleanly.
   expect(() => render(<WelcomeScreen {...defaultProps} />)).not.toThrow();

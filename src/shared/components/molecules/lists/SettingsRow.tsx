@@ -17,6 +17,7 @@ import {
 } from "@/shared/components/primitives/IconTile";
 import { useHaptic } from "@/shared/hooks/useHaptic";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 export interface SettingsRowProps {
   /** Lucide name for the leading IconTile */
@@ -135,7 +136,7 @@ export function SettingsRow({
 const styles = StyleSheet.create({
   badge: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 22,
     justifyContent: "center",
     marginLeft: 8,
@@ -143,8 +144,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   badgeText: {
+    fontFamily: "Inter_600SemiBold",
     fontSize: 13,
-    fontWeight: "700",
   },
   chevron: {
     marginLeft: 4,

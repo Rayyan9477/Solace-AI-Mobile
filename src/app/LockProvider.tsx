@@ -16,7 +16,7 @@ import {
   type SavedLock,
 } from "../shared/lock/pin";
 import { openTabChannel } from "../shared/platform/tabs";
-import { palette } from "../shared/theme";
+import { useTheme } from "../shared/theme/useTheme";
 import { logSilentFailure } from "../shared/utils/logSilentFailure";
 import { useAuth } from "./AuthContext";
 import { PublicCrisisSupport } from "./navigation/stacks/CrisisStack";
@@ -122,6 +122,7 @@ async function tryPin(
 }
 
 export function LockProvider({ children }: { children: React.ReactNode }): React.ReactElement {
+  const { palette } = useTheme();
   const { hasFreshPassword, isAuthenticated, mode, signOut, user } = useAuth();
   const who = user?.id ?? "device";
   const repositories = useRepositories();
@@ -302,10 +303,10 @@ export function LockProvider({ children }: { children: React.ReactNode }): React
         {/* Stays mounted, so that nothing half-written is lost. */}
         <View style={isCovered ? styles.hidden : styles.fill}>{children}</View>
       </CoveredProvider>
-      {isCovered && !showLock && !isWaiting ? <View style={[styles.fill, styles.blank]} /> : null}
+      {isCovered && !showLock && !isWaiting ? <View style={[styles.fill, { backgroundColor: palette.midnight[950] }]} /> : null}
       {/* On top instead of hidden, for the moment it takes: hiding the page
           takes the focus away, and swallows what is being typed. */}
-      {isChecking ? <View pointerEvents="none" style={[styles.over, styles.blank]} /> : null}
+      {isChecking ? <View pointerEvents="none" style={[styles.over, { backgroundColor: palette.midnight[950] }]} /> : null}
       {isWaiting ? (
         <LockWait
           isHelpOpen={isHelpOpen}
@@ -421,7 +422,6 @@ function LockGate({
 }
 
 const styles = StyleSheet.create({
-  blank: { backgroundColor: palette.midnight[950] },
   fill: { flex: 1 },
   hidden: { display: "none" },
   over: { ...StyleSheet.absoluteFillObject, zIndex: 1 },

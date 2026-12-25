@@ -1,5 +1,5 @@
 /** Also run as `npm run test:zones`, far from where it was written. */
-import { addDays, countStreak, dayFromKey, formatDay, localDateKey } from "./dates";
+import { addDays, countStreak, dayFromKey, formatDay, localDateKey, formatClock, formatDuration } from "./dates";
 
 /** Every day of two years, so that whatever zone this runs in, its clock changes are in it. */
 const DAYS = Array.from({ length: 730 }, (_, i) =>
@@ -50,4 +50,14 @@ it("calls the day before Yesterday, also just after midnight", () => {
     expect(formatDay(on(DAYS[i]!, 0, 1), now)).toBe("Today");
     expect(formatDay(on(DAYS[i - 1]!, 23, 59), now)).toBe("Yesterday");
   }
+});
+
+describe("times and durations in words", () => {
+  it.each([[0, "0 min"], [45, "45 min"], [60, "1 h"], [372, "6 h 12 min"]])("%i minutes", (minutes, words) => {
+    expect(formatDuration(minutes)).toBe(words);
+  });
+
+  it("writes a time of day without a leading zero", () => {
+    expect(formatClock(18, 5).replace(/\s/g, " ")).toBe("6:05 PM");
+  });
 });

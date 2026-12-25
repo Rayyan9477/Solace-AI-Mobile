@@ -53,6 +53,52 @@ for (const [name, size] of Object.entries({
   });
 }
 
+test("every text is in one of the two typefaces of the app", async ({ app, page }) => {
+  test.skip(test.info().project.name !== "phone", "The same everywhere");
+  test.setTimeout(90_000);
+  /** What is shown in some typeface of the browser's own. */
+  const others = (): Promise<string[]> =>
+    page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("body *")].flatMap((element) => {
+        if (!element.checkVisibility() || element.closest("#start, [aria-live], [data-testid=spoken-phase]")) return [];
+        const words = [...element.childNodes]
+          .map(({ nodeType, textContent }) => (nodeType === Node.TEXT_NODE ? textContent?.trim() : ""))
+          .join("");
+        if (!words && !element.matches("input, textarea")) return [];
+        const { fontFamily } = getComputedStyle(element);
+        return /^"?(Inter|Fraunces|Ionicons)/i.test(fontFamily)
+          ? []
+          : [`${words || element.getAttribute("aria-label")}: ${fontFamily.slice(0, 20)}`];
+      }),
+    );
+  await app.openSignedIn("/home");
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator("[data-testid$=-skeleton]:visible")).toHaveCount(0);
+    await expect.poll(others, { message: path, timeout: 5_000 }).toEqual([]);
+  }
+  await page.goto("/sleep/log");
+  await page.getByText("Went to bed").click();
+  await expect(page.getByText("When did you go to bed?")).toBeVisible();
+  await expect.poll(others).toEqual([]);
+});
+
+test("the chosen colors are on the page, its buttons and its dialogs", async ({ app, page }) => {
+  test.skip(test.info().project.name !== "phone", "The same everywhere");
+  await app.openSignedIn("/profile/appearance");
+  const button = app.$("continue-button");
+  const color = () => button.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const background = (): Promise<string[]> =>
+    page.evaluate(() => [...new Set(document.elementsFromPoint(195, 30).map((element) => getComputedStyle(element).backgroundColor))].filter((value) => value !== "rgba(0, 0, 0, 0)"));
+  const [before, behind] = [await color(), await background()];
+  await app.$("theme-card-softRose").click();
+  await expect.poll(color).not.toBe(before);
+  expect(await background()).not.toEqual(behind);
+  // Also what the browser draws itself, around the page.
+  const around = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toContain(around);
+});
+
 test("on a phone held sideways, 988 and the way into every part show at once", async ({
   app,
   page,

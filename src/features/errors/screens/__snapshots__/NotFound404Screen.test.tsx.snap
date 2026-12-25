@@ -367,8 +367,8 @@ exports[`NotFound404Screen renders + matches snapshot 1`] = `
                   [
                     {
                       "color": "#040818",
+                      "fontFamily": "Inter_600SemiBold",
                       "fontSize": 16,
-                      "fontWeight": "600",
                       "textAlign": "center",
                     },
                     undefined,

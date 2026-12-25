@@ -9,7 +9,7 @@
  * `emergencyContact` key as a JSON object.
  */
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -17,19 +17,18 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import { palette } from "../../../shared/theme";
+import { useTheme, type Theme } from "../../../shared/theme/useTheme";
 import { ScreenContainer } from "../../../shared/components/atoms/layout";
 import { Button } from "@/shared/components/atoms/buttons/Button";
 import { useRepositories } from "../../../app/providers/RepositoryProvider";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { PageHeader } from "@/shared/layout/PageHeader";
+import { Chip } from "@/shared/components/primitives/Chip";
 import { shape } from "@/shared/theme/shape";
-import { a11yState } from "@/shared/utils/a11y";
 
 const STORAGE_KEY = "emergencyContact";
 
@@ -64,6 +63,9 @@ export function EmergencyContactScreen({
   onSaved,
   onSkip,
 }: EmergencyContactScreenProps): React.ReactElement {
+  const theme = useTheme();
+  const { palette } = theme;
+  const styles = useMemo(() => makeStyles(theme), [theme]);
   const navigation = useNavigation();
   const { settings, isReady } = useRepositories();
   const { reportWriteFailure, failureToast } = useWriteFailureToast();
@@ -169,29 +171,16 @@ export function EmergencyContactScreen({
               {RELATIONSHIP_PRESETS.map((preset) => {
                 const selected = contact.relationship === preset;
                 return (
-                  <TouchableOpacity
+                  <Chip
                     key={preset}
                     testID={`relationship-${preset.toLowerCase()}`}
-                    style={[styles.chip, selected && styles.chipSelected]}
-                    onPress={() =>
-                      setContact((c) => ({
-                        ...c,
-                        relationship: selected ? "" : preset,
-                      }))
-                    }
-                    accessibilityRole="button"
-                    {...a11yState({ selected }, "button")}
+                    label={preset}
                     accessibilityLabel={`Relationship: ${preset}`}
-                  >
-                    <Text
-                      style={[
-                        styles.chipText,
-                        selected && styles.chipTextSelected,
-                      ]}
-                    >
-                      {preset}
-                    </Text>
-                  </TouchableOpacity>
+                    selected={selected}
+                    onPress={() =>
+                      setContact((c) => ({ ...c, relationship: selected ? "" : preset }))
+                    }
+                  />
                 );
               })}
             </View>
@@ -243,20 +232,10 @@ export function EmergencyContactScreen({
 
 export default EmergencyContactScreen;
 
-const styles = StyleSheet.create({
+const makeStyles = ({ palette }: Theme) =>
+  StyleSheet.create({
   body: { color: palette.warm[100], fontFamily: "Inter_400Regular", fontSize: 16, lineHeight: 24 },
-  chip: {
-    borderColor: palette.midnight[600],
-    borderRadius: shape.pill,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 44,
-    paddingHorizontal: 18,
-  },
   chipRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
-  chipSelected: { backgroundColor: palette.aurora[300], borderColor: palette.aurora[300] },
-  chipText: { color: palette.warm[100], fontFamily: "Inter_500Medium", fontSize: 16 },
-  chipTextSelected: { color: palette.midnight[950], fontFamily: "Inter_600SemiBold" },
   container: { flex: 1 },
   disclosure: { color: palette.warm[200], fontFamily: "Inter_400Regular", fontSize: 14, lineHeight: 20, marginTop: 8 },
   end: { gap: 8, paddingBottom: 16, paddingHorizontal: 20, paddingTop: 8 },

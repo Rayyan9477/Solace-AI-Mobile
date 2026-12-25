@@ -14,7 +14,6 @@ import { RemindersScreen } from "../../../features/notifications/screens/Reminde
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { TimePicker } from "../../../shared/components/molecules/pickers/TimePicker";
 import {
-  formatTime,
   to24Hour,
 } from "../../../shared/components/molecules/pickers/TimePicker.types";
 import { ScreenSkeleton } from "../ScreenSkeleton";
@@ -37,7 +36,7 @@ import type {
   NotificationsStackParamList,
   RootStackParamList,
 } from "../../../shared/types/navigation";
-import { localDateKey } from "../../../shared/utils/dates";
+import { formatClock, localDateKey } from "../../../shared/utils/dates";
 import { logSilentFailure } from "../../../shared/utils/logSilentFailure";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
@@ -53,7 +52,6 @@ type Props<Route extends keyof NotificationsStackParamList> = NativeStackScreenP
 
 const Stack = createNativeStackNavigator<NotificationsStackParamList>();
 
-const clock = (hours: number, minutes: number): string => formatTime({ hours, minutes });
 
 /** Today, yesterday, and everything before. */
 export function groupByDay(items: readonly InboxItem[], now = new Date()): NotificationGroup[] {
@@ -75,7 +73,7 @@ export function groupByDay(items: readonly InboxItem[], now = new Date()): Notif
         })
         .map((item) => {
           const due = new Date(item.dueAt);
-          const time = clock(due.getHours(), due.getMinutes());
+          const time = formatClock(due.getHours(), due.getMinutes());
           const { description, hue, iconName, title } = REMINDER_CONTENT[item.kind];
           return {
             description,
@@ -200,7 +198,7 @@ function RemindersRoute({ navigation }: Props<"Reminders">): React.ReactElement 
     <>
       <RemindersScreen
         reminders={reminders}
-        formatTime={clock}
+        formatTime={formatClock}
         note={describeDelivery(permission, anyEnabled)}
         noteAction={
           permission === "undecided" && anyEnabled

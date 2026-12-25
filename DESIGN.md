@@ -46,6 +46,16 @@ They come before everything below that says otherwise. Why: [`docs/DESIGN_REVIEW
 12. Sage: the main button of a page to fill in. Peach: help, and the main action of an overview. Aurora: links and what is
     chosen. Chosen also shows without color: filled icon, tick or ring.
 13. One accent for each page. Colors come from `useTheme()`; nothing is written as a number, or the other themes break.
+    `themeInUse.test.ts` fails when a component imports the fixed colors.
+14. Text always names its typeface (`Inter_400Regular`, `_500Medium`, `_600SemiBold`), never only a `fontWeight`: without
+    the name a browser shows its own. `tests/web/fit.spec.ts` looks at every page.
+
+**Choosing, deleting, telling**
+15. A choice is a `Chip`, on the page and not on a card, which has its color. A row of faces has the words of both ends,
+    and the word of the chosen one (`MoodPicker`).
+16. Deleting is never the filled button. In a dialog it is peach text at the left (`variant: "danger"`), and the way to
+    keep everything is the main button at the right.
+17. A short notice is a `Toast`: light, above the buttons at the bottom, with an icon and in words.
 
 ---
 

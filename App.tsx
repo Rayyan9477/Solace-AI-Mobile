@@ -150,9 +150,9 @@ if (Platform.OS === "web") {
   // Shown when moving with the keyboard, not on mouse clicks.
   const focusRing = document.createElement("style");
   focusRing.textContent = `
-    :focus-visible { outline: 2px solid ${palette.aurora[300]}; outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--chosen, ${palette.aurora[300]}); outline-offset: 2px; }
     /* Focused for the reader's sake, not to be pressed. */
-    h1:focus, h2:focus, [role=heading]:focus { outline: none; }
+    h1:focus, h2:focus, [role=heading]:focus, [role=dialog]:focus { outline: none; }
     /* High-contrast modes drop backgrounds, and with them most of a button. */
     @media (forced-colors: active) {
       button, [role=button], [role=radio], [role=tab] {
@@ -163,7 +163,7 @@ if (Platform.OS === "web") {
       }
       :focus-visible { outline: 3px dashed Highlight; outline-offset: 2px; }
     }
-    html, body { background: ${palette.midnight[950]}; }
+    html, body { background: var(--page, ${palette.midnight[950]}); }
   `;
   document.head.append(focusRing);
   // React Native for the web lets the space bar press buttons only.

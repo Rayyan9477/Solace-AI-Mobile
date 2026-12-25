@@ -47,7 +47,7 @@ import {
 } from "../../../features/mood/moodPatterns";
 import { useRepositories, type Repositories } from "../../providers/RepositoryProvider";
 import { MoodDayScreen } from "../../../features/mood/screens/MoodDayScreen";
-import { addDays, dayFromKey, formatDay, localDateKey } from "../../../shared/utils/dates";
+import { addDays, dayFromKey, formatDay, formatDuration, formatTime, localDateKey } from "../../../shared/utils/dates";
 import { ConfirmDelete } from "../ConfirmDelete";
 import { useCrisisCheck } from "../useCrisisCheck";
 import { useStoredData } from "../useStoredData";
@@ -337,13 +337,10 @@ function MoodDayRoute({
         dayLabel={day.toLocaleDateString([], { day: "numeric", month: "long", weekday: "long" })}
         checkIns={entries.map((entry) => ({
           id: entry.id,
-          influences: entry.influences ?? [],
+          influences: (entry.influences ?? []).map((one) => one.charAt(0).toUpperCase() + one.slice(1)),
           level: entry.level,
           note: entry.note,
-          time: new Date(entry.createdAt).toLocaleTimeString([], {
-            hour: "numeric",
-            minute: "2-digit",
-          }),
+          time: formatTime(entry.createdAt),
         }))}
         onBack={() => navigation.goBack()}
         onChange={(entryId) => navigation.navigate("MoodSelector", { entryId })}
@@ -553,11 +550,11 @@ function sleepChart(
         x: position(pair.hours),
         y: (pair.mood - 1) / 4,
       },
-      value: `${Math.floor(minutes / 60)}h ${minutes % 60}m, ${MOOD_LABELS[level]}`,
+      value: `${formatDuration(minutes)}, ${MOOD_LABELS[level]}`,
     };
   });
   return {
-    hourTicks: hours.map((hour) => ({ label: `${hour}h`, value: position(hour) })),
+    hourTicks: hours.map((hour) => ({ label: `${hour} h`, value: position(hour) })),
     scatterPoints: days.map(({ label, point, value }) => ({ ...point, name: `${label}: ${value}` })),
     scatterRows: days.map(({ label, value }) => ({ label, value })),
   };

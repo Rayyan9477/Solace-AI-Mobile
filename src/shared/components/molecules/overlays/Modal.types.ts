@@ -21,8 +21,8 @@ export interface ModalAction {
   label: string;
   /** Press handler */
   onPress: () => void;
-  /** Button variant - primary or secondary */
-  variant?: "primary" | "secondary";
+  /** "danger" for what cannot be taken back: in words, and never the button that stands out. */
+  variant?: "primary" | "secondary" | "danger";
   /** Whether the action is disabled */
   disabled?: boolean;
 }

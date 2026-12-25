@@ -10,6 +10,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { StatCardProps } from "./StatCard.types";
 import { formatStatDate, calculateProgressPercentage } from "./StatCard.types";
 import { palette } from "../../../theme";
+import { shape } from "@/shared/theme/shape";
 
 export function StatCard({
   id,
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     backgroundColor: palette.midnight[600],
-    borderRadius: 16,
+    borderRadius: shape.field,
     flexDirection: "row",
     padding: 12,
   },
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   dateBadge: {
     alignItems: "center",
     backgroundColor: palette.midnight[700],
-    borderRadius: 12,
+    borderRadius: shape.tile,
     paddingHorizontal: 8,
     paddingVertical: 8,
     width: 56,
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
   },
   progressCircle: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 64,
     justifyContent: "center",
     width: 64,

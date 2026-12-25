@@ -210,7 +210,7 @@ test("a reminder comes at its time, once, and opens the right page", async ({ ap
   await page.clock.install({ time });
   await app.openSignedIn("/notifications/reminders");
   await app.$("reminder-mood").click();
-  await expect(app.$("reminder-mood-time")).toContainText("06:00 PM");
+  await expect(app.$("reminder-mood-time")).toContainText(/\b6:00 PM/);
   // The switch moves at once; the page is only left once it is saved.
   await expect(page.getByTestId("announcements")).toHaveText("Saved");
   await page.goto("/home");

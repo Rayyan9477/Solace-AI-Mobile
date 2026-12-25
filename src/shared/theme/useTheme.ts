@@ -26,6 +26,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { buildColors, type PaletteShape } from "./colors";
@@ -128,6 +129,15 @@ export function ThemeProvider({
       cancelled = true;
     };
   }, []);
+
+  // What the browser draws itself: around the page, and the focus ring.
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    const { aurora, midnight } = presets[id].palette;
+    document.documentElement.style.setProperty("--chosen", aurora[300]);
+    document.documentElement.style.setProperty("--page", midnight[950]);
+    document.querySelector("meta[name=theme-color]")?.setAttribute("content", midnight[950]);
+  }, [id]);
 
   const setTheme = useCallback(async (next: ThemeId): Promise<ThemeId> => {
     if (!(next in presets)) {

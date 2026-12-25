@@ -9,7 +9,6 @@ import {
   averageBedtime,
   averageMinutes,
   clockTime,
-  formatDuration,
   minutesSlept,
   nightEnding,
   nightToLog,
@@ -35,7 +34,7 @@ import type { SleepHistoryDay } from "../../../shared/components/organisms/sleep
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import type { SleepEntry, SleepQuality } from "../../../shared/data/types";
 import type { SleepStackParamList } from "../../../shared/types/navigation";
-import { addDays, dayFromKey, localDateKey } from "../../../shared/utils/dates";
+import { addDays, dayFromKey, formatClock, formatDuration, localDateKey } from "../../../shared/utils/dates";
 import { confirmSaved } from "../../../shared/platform/confirmSaved";
 import { useWriteFailureToast } from "../../../shared/utils/useWriteFailureToast";
 import { useRepositories } from "../../providers/RepositoryProvider";
@@ -59,6 +58,8 @@ const QUALITIES: readonly QualityName[] = [
   "deep",
   "restorative",
 ];
+
+const clock = ({ hours, minutes }: ClockTime): string => formatClock(hours, minutes);
 
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -202,8 +203,8 @@ function SleepLogEntryRoute({
         }
         onDelete={savedEntry ? () => setDeleting(true) : undefined}
         durationMinutes={minutesSlept(night)}
-        bedtime={formatClock(bedtime)}
-        wokeUp={formatClock(wokeUp)}
+        bedtime={clock(bedtime)}
+        wokeUp={clock(wokeUp)}
         quality={quality}
         feelings={feelings}
         onClose={() => navigation.goBack()}
@@ -215,7 +216,7 @@ function SleepLogEntryRoute({
       />
       <Modal
         visible={picking !== null}
-        title={picking === "wokeUp" ? "Woke up" : "Bedtime"}
+        title={picking === "wokeUp" ? "When did you get up?" : "When did you go to bed?"}
         onDismiss={() => setPicking(null)}
       >
         <TimePicker
@@ -256,7 +257,7 @@ function SleepInsightsRoute({
   const rated = nights.flatMap((night) => night.quality ?? []);
   const figures = [
     ...(minutes === null ? [] : [{ label: "Average", value: formatDuration(minutes) }]),
-    ...(bedtime ? [{ label: "Bedtime", value: formatClock(bedtime) }] : []),
+    ...(bedtime ? [{ label: "Bedtime", value: clock(bedtime) }] : []),
     ...(rated.length > 0
       ? [
           {
@@ -299,8 +300,8 @@ function toDashboardEntry(entry: SleepEntry): DashboardSleepEntry {
           }),
     durationMinutes: minutesSlept(entry),
     quality: entry.quality,
-    bedtime: formatClock(clockTime(entry.bedtime)),
-    wakeTime: formatClock(clockTime(entry.wokeUp)),
+    bedtime: clock(clockTime(entry.bedtime)),
+    wakeTime: clock(clockTime(entry.wokeUp)),
     // Only a sleep tracker can know these. Nobody can log them by hand.
     stages: entry.stages && {
       deep: Math.round(entry.stages.deepMinutes),
@@ -363,13 +364,6 @@ function suggestionsFor(
     });
   }
   return suggestions;
-}
-
-function formatClock({ hours, minutes }: ClockTime): string {
-  return new Date(2000, 0, 1, hours, minutes).toLocaleTimeString([], {
-    hour: "numeric",
-    minute: "2-digit",
-  });
 }
 
 export function SleepStack(): React.ReactElement {

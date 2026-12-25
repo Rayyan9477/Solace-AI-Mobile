@@ -18,6 +18,7 @@ import {
 
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   // without them the switch is not there at all.
   thumb: {
     borderColor: "transparent",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 11,
     height: 22,
     width: 22,
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
   thumbOn: { alignSelf: "flex-end" },
   track: {
     borderColor: "transparent",
-    borderRadius: 16,
+    borderRadius: shape.field,
     borderWidth: 1,
     justifyContent: "center",
     padding: 2,

@@ -30,11 +30,11 @@ export function ConfirmDelete({
       title={title}
       onDismiss={onKeep}
       actions={[
-        { label: "Keep it", onPress: onKeep, variant: "secondary" },
-        { label: confirm, onPress: onDelete, variant: "primary" },
+        { label: confirm, onPress: onDelete, variant: "danger" },
+        { label: "Keep it", onPress: onKeep, variant: "primary" },
       ]}
     >
-      <Text style={{ color: palette.warm[200] }}>{text}</Text>
+      <Text style={{ color: palette.warm[200], fontSize: 16, lineHeight: 23 }}>{text}</Text>
     </Modal>
   );
 }

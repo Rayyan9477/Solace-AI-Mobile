@@ -356,38 +356,39 @@ const styles = StyleSheet.create({
   },
   attachmentIcon: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     height: 48,
     justifyContent: "center",
     width: 48,
   },
   attachmentImage: {
-    borderRadius: 12,
+    borderRadius: shape.tile,
     height: 48,
     width: 48,
   },
   attachmentName: {
     flex: 1,
+    fontFamily: "Inter_400Regular",
     fontSize: 13,
     marginHorizontal: 8,
   },
   attachmentPreview: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     flexDirection: "row",
     marginRight: 8,
     padding: 4,
   },
   attachmentRemove: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 20,
     justifyContent: "center",
     width: 20,
   },
   attachmentRemoveText: {
+    fontFamily: "Inter_600SemiBold",
     fontSize: 15,
-    fontWeight: "bold",
   },
   attachmentsContent: {
     paddingHorizontal: 12,
@@ -406,6 +407,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     // Below 16, iPhones zoom in on the field.
+    fontFamily: "Inter_400Regular",
     fontSize: 16,
     lineHeight: 22,
     maxHeight: 124,
@@ -424,29 +426,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   recordingDuration: {
+    fontFamily: "Inter_600SemiBold",
     fontSize: 15,
-    fontWeight: "600",
   },
   recordingIndicator: {
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 8,
     marginRight: 8,
     width: 8,
   },
   recordingText: {
+    fontFamily: "Inter_400Regular",
     fontSize: 15,
     marginRight: 8,
   },
   sendButton: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 48,
     justifyContent: "center",
     width: 48,
   },
   voiceRecordingContainer: {
     alignItems: "center",
-    borderRadius: 12,
+    borderRadius: shape.tile,
     flexDirection: "row",
     marginBottom: 8,
     marginHorizontal: 12,

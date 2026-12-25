@@ -14,7 +14,7 @@
 import React from "react";
 import { StyleProp, ViewStyle } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
-import { colors } from "@/shared/theme";
+import { useTheme } from "@/shared/theme/useTheme";
 import { resolveIconName } from "./lucideToIonicons";
 
 export interface AppIconProps {
@@ -33,16 +33,17 @@ export interface AppIconProps {
 export const AppIcon: React.FC<AppIconProps> = ({
   name,
   size = 24,
-  color = colors.text.primary,
+  color,
   style,
   accessibilityLabel,
 }) => {
+  const { colors } = useTheme();
   const resolved = resolveIconName(name);
   return (
     <Icon
       name={resolved}
       size={size}
-      color={color}
+      color={color ?? colors.text.primary}
       style={style}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={accessibilityLabel ? "image" : "none"}

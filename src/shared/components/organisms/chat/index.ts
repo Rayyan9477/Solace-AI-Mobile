@@ -54,5 +54,3 @@ export type { ReactionChipProps } from "./ReactionChip";
 export { TopicSummaryCard } from "./TopicSummaryCard";
 export type { TopicSummaryCardProps, TopicSummaryItem } from "./TopicSummaryCard";
 
-export { CbtStepper } from "./CbtStepper";
-export type { CbtStepperProps, CbtStep } from "./CbtStepper";

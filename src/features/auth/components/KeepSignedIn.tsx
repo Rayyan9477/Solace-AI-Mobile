@@ -5,6 +5,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 export function KeepSignedIn({
   isOn,
@@ -49,7 +50,7 @@ export function KeepSignedIn({
 const styles = StyleSheet.create({
   box: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: shape.mark,
     borderWidth: 1.5,
     height: 24,
     justifyContent: "center",

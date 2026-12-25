@@ -5,9 +5,9 @@
  * and nothing about features.
  *
  * Sprint 1: MoodFace, MoodFeatures, BracketLabel
- * Sprint 2: BreathingOrb, SmokeBlob, AuroraHairline, StatBar,
+ * Sprint 2: BreathingOrb, AuroraHairline, StatBar,
  *           GlassCard, GlassAuroraCard, HeroCard, RingProgress
- * Sprint 5: ConcentricRings, StarField, ScoreRing, AvatarRing,
+ * Sprint 5: ConcentricRings, ScoreRing,
  *           WaveformBars, SkeletonShimmer, IconTile
  */
 
@@ -23,8 +23,6 @@ export { BreathingOrb } from "./BreathingOrb";
 export type { BreathingOrbProps, OrbTint } from "./BreathingOrb";
 
 // Ambient depth
-export { SmokeBlob } from "./SmokeBlob";
-export type { SmokeBlobProps, SmokeTint } from "./SmokeBlob";
 
 // Dividers
 export { AuroraHairline } from "./AuroraHairline";
@@ -51,14 +49,10 @@ export type { HeroCardProps } from "./HeroCard";
 export { ConcentricRings } from "./ConcentricRings";
 export type { ConcentricRingsProps, ConcentricTint } from "./ConcentricRings";
 
-export { StarField } from "./StarField";
-export type { StarFieldProps } from "./StarField";
 
 export { ScoreRing } from "./ScoreRing";
 export type { ScoreRingProps } from "./ScoreRing";
 
-export { AvatarRing } from "./AvatarRing";
-export type { AvatarRingProps, AvatarRingVariant } from "./AvatarRing";
 
 // Sprint 5 — voice, loading, icon utilities
 export { WaveformBars } from "./WaveformBars";

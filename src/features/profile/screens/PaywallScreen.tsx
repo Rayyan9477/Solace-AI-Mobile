@@ -24,6 +24,7 @@ import { BracketLabel, BreathingOrb, IconTile } from "@/shared/components/primit
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -366,7 +367,7 @@ export function PaywallScreen({
 
 const styles = StyleSheet.create({
   badge: {
-    borderRadius: 24,
+    borderRadius: shape.card,
     marginBottom: 8,
     paddingHorizontal: 10,
     paddingVertical: 3,
@@ -379,7 +380,7 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 1,
     height: 36,
     justifyContent: "center",
@@ -397,7 +398,7 @@ const styles = StyleSheet.create({
   },
   ctaButton: {
     alignItems: "center",
-    borderRadius: 16,
+    borderRadius: shape.field,
     justifyContent: "center",
     minHeight: 52,
     paddingHorizontal: 24,
@@ -423,7 +424,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   featuresCard: {
-    borderRadius: 24,
+    borderRadius: shape.card,
     borderWidth: 1,
     marginTop: 20,
     paddingHorizontal: 16,
@@ -473,7 +474,7 @@ const styles = StyleSheet.create({
   },
   planCard: {
     alignItems: "center",
-    borderRadius: 24,
+    borderRadius: shape.card,
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 10,
@@ -502,7 +503,7 @@ const styles = StyleSheet.create({
   },
   radioOuter: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 2,
     height: 24,
     justifyContent: "center",
@@ -514,7 +515,7 @@ const styles = StyleSheet.create({
   },
   sparkleContainer: {
     alignItems: "center",
-    borderRadius: 24,
+    borderRadius: shape.card,
     bottom: 16,
     height: 56,
     justifyContent: "center",

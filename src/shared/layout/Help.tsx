@@ -4,6 +4,7 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 /** Opens crisis support. Null where the menu beside the page has it already. */
 export const HelpContext = React.createContext<(() => void) | null>(null);
@@ -32,7 +33,7 @@ export function HelpButton(): React.ReactElement | null {
 const styles = StyleSheet.create({
   button: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     borderWidth: 1,
     flexDirection: "row",
     gap: 6,

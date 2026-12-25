@@ -27,6 +27,7 @@ import { PageHeader } from "@/shared/layout/PageHeader";
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { useTheme } from "@/shared/theme/useTheme";
 import { SUBHEADING, a11yState } from "@/shared/utils/a11y";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -394,7 +395,7 @@ const styles = StyleSheet.create({
   },
   legendSwatch: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: shape.mark,
     height: 26,
     justifyContent: "center",
     width: 26,
@@ -402,7 +403,7 @@ const styles = StyleSheet.create({
   monthNav: { alignItems: "center", flexDirection: "row", gap: 8, marginBottom: 12 },
   monthNavButton: {
     alignItems: "center",
-    borderRadius: 999,
+    borderRadius: shape.pill,
     height: 44,
     justifyContent: "center",
     width: 44,

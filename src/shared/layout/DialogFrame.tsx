@@ -1,5 +1,6 @@
 /** On a wide window, shows a flow as a dialog over the app; on a phone, as is. */
 import React from "react";
+import { shape } from "../theme/shape";
 import {
   Platform,
   Pressable,
@@ -8,7 +9,7 @@ import {
   View,
 } from "react-native";
 
-import { palette } from "@/shared/theme";
+import { useTheme } from "@/shared/theme/useTheme";
 import { LayoutWidth, useIsShortWindow, useIsWideWindow } from "./layout";
 
 const DIALOG_WIDTH = 560;
@@ -25,6 +26,7 @@ export function DialogFrame({
   onDismiss: () => void;
   children: React.ReactNode;
 }): React.ReactElement {
+  const { palette } = useTheme();
   const hasRoom = !useIsShortWindow();
   const isWide = useIsWideWindow() && hasRoom;
   const { width, height } = useWindowDimensions();
@@ -65,7 +67,7 @@ export function DialogFrame({
         aria-modal={isWide || undefined}
         style={
           isWide
-            ? [styles.dialog, { height: Math.min(DIALOG_HEIGHT, height - MARGIN * 2) }]
+            ? [styles.dialog, { borderColor: palette.midnight[600], height: Math.min(DIALOG_HEIGHT, height - MARGIN * 2) }]
             : styles.fill
         }
       >
@@ -127,8 +129,7 @@ const FOCUSABLE =
 const styles = StyleSheet.create({
   backdrop: { alignItems: "center", flex: 1, justifyContent: "center" },
   dialog: {
-    borderColor: palette.midnight[600],
-    borderRadius: 28,
+    borderRadius: shape.sheet,
     borderWidth: 1,
     overflow: "hidden",
     width: DIALOG_WIDTH,

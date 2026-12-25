@@ -34,6 +34,7 @@ import {
 } from "./ScoreCard.types";
 import { palette } from "../../../theme";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
+import { shape } from "@/shared/theme/shape";
 
 /**
  * Circular Gauge Component
@@ -315,7 +316,7 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     backgroundColor: palette.midnight[700],
-    borderRadius: 16,
+    borderRadius: shape.field,
   },
   gaugeBackground: {
     borderColor: `${palette.warm[400]}${palette.alpha[20]}`,
@@ -357,7 +358,7 @@ const styles = StyleSheet.create({
   },
   skeletonText: {
     backgroundColor: palette.midnight[600],
-    borderRadius: 8,
+    borderRadius: shape.mark,
     height: 16,
     width: 100,
   },

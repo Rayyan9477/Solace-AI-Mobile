@@ -42,10 +42,9 @@ describe("SearchStack — real search", () => {
     fireEvent.changeText(getByTestId("search-input"), "zzzzqqq");
 
     await waitFor(() => {
-      expect(getByTestId("search-empty-state")).toBeTruthy();
+      expect(queryByText(/Nothing found for/)).toBeTruthy();
     });
     // BracketLabel uppercases, so match case-insensitively.
-    expect(queryByText(/0 results for "zzzzqqq"/i)).toBeTruthy();
     expect(queryByText(/24 results/i)).toBeNull();
   });
 
@@ -85,7 +84,7 @@ describe("SearchStack — real search", () => {
     fireEvent.changeText(getByTestId("search-input"), "deadline");
 
     await waitFor(() => {
-      expect(getByTestId("search-empty-state")).toBeTruthy();
+      expect(queryByText(/Nothing found for/)).toBeTruthy();
     });
     expect(queryByText("Riverside")).toBeNull();
   });

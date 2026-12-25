@@ -14,6 +14,8 @@ import {
 } from "../../../features/onboarding/screens/GoalsPickerScreen";
 import { useTheme } from "../../../shared/theme/useTheme";
 import { Button } from "../../../shared/components/atoms/buttons/Button";
+import { SettingsRow } from "../../../shared/components/molecules/lists/SettingsRow";
+import { GlassCard } from "../../../shared/components/primitives";
 import { GlassInput } from "../../../shared/components/molecules/forms/GlassInput";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { ScreenSkeleton } from "../ScreenSkeleton";
@@ -92,16 +94,17 @@ export function AgreementsRoute({ navigation }: Props<"Agreements">): React.Reac
       onBack={() => navigation.navigate("AccountSettings", undefined, { pop: true })}
       onCrisisSupport={() => openCrisisSupport(navigation)}
     >
-      {LEGAL_DOCUMENTS.map((document) => (
-        <Button
-          key={document.id}
-          testID={`read-${document.id}`}
-          label={document.title}
-          variant="outline"
-          fullWidth
-          onPress={() => setReading(document)}
-        />
-      ))}
+      <GlassCard style={styles.rows}>
+        {LEGAL_DOCUMENTS.map((document) => (
+          <SettingsRow
+            key={document.id}
+            testID={`read-${document.id}`}
+            iconName="file-text"
+            label={document.title}
+            onPress={() => setReading(document)}
+          />
+        ))}
+      </GlassCard>
       <Modal
         visible={reading !== null}
         title={reading?.title}
@@ -241,13 +244,13 @@ export function DeleteAccountDialog({
       title="Delete your account?"
       onDismiss={submitting ? () => undefined : onClose}
       actions={[
-        { disabled: submitting, label: "Keep it", onPress: onClose, variant: "secondary" },
         {
           disabled: submitting || !password,
           label: submitting ? "Deleting…" : "Delete account",
           onPress: () => void submit(),
-          variant: "primary",
+          variant: "danger",
         },
+        { disabled: submitting, label: "Keep it", onPress: onClose, variant: "primary" },
       ]}
     >
       <Text style={[styles.warning, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
@@ -273,5 +276,6 @@ export function DeleteAccountDialog({
 }
 
 const styles = StyleSheet.create({
+  rows: { paddingVertical: 4 },
   warning: { fontSize: 16, lineHeight: 24, marginBottom: 16 },
 });

@@ -20,6 +20,7 @@ import {
 } from "@/shared/components/primitives";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -186,7 +187,7 @@ export function NotificationsDashboardScreen({
 
 const styles = StyleSheet.create({
   card: { padding: 16 },
-  dot: { borderRadius: 999, height: 8, width: 8 },
+  dot: { borderRadius: shape.pill, height: 8, width: 8 },
   empty: { padding: 20 },
   heading: { fontSize: 22, lineHeight: 28 },
   markAll: { alignSelf: "flex-end", justifyContent: "center", minHeight: 44 },

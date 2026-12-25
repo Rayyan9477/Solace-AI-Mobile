@@ -5,7 +5,8 @@
 import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from "react-native";
 
-import { QUALITY_WORDS, formatDuration } from "../nights";
+import { formatDuration } from "@/shared/utils/dates";
+import { QUALITY_WORDS } from "../nights";
 import { MainAction, MAIN_ACTION_SPACE } from "@/shared/components/atoms/buttons/MainAction";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
@@ -14,6 +15,7 @@ import { HistoryBars, SleepStagesBar, type SleepHistoryDay } from "@/shared/comp
 import { useHasTwoColumns } from "@/shared/layout/layout";
 import { PageHeader } from "@/shared/layout/PageHeader";
 import { useTheme } from "@/shared/theme/useTheme";
+import { shape } from "@/shared/theme/shape";
 
 export interface SleepEntry {
   /** Total sleep duration in minutes */
@@ -182,7 +184,7 @@ const styles = StyleSheet.create({
   card: { gap: 8, padding: 20 },
   column: { flex: 1 },
   columns: { alignItems: "flex-start", flexDirection: "row" },
-  dot: { borderRadius: 999, height: 8, width: 8 },
+  dot: { borderRadius: shape.pill, height: 8, width: 8 },
   duration: { fontSize: 48, lineHeight: 58 },
   empty: { gap: 8 },
   heading: { fontSize: 22, lineHeight: 28 },

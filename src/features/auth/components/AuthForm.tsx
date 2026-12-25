@@ -58,6 +58,7 @@ export function AuthForm({
   );
   return (
     <ScreenContainer testID={testID} backgroundColor={palette.midnight[950]}>
+      <View style={styles.page}>
       {onBack || hasHelp ? <PageHeader onBack={onBack} leaveLabel="Go back" /> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -93,6 +94,7 @@ export function AuthForm({
         </ScrollView>
         {isShort ? null : end}
       </KeyboardAvoidingView>
+      </View>
     </ScreenContainer>
   );
 }
@@ -163,7 +165,7 @@ export function PasswordChecklist({
 }
 
 const styles = StyleSheet.create({
-  column: { alignSelf: "center", gap: 16, maxWidth: 440, width: "100%" },
+  column: { gap: 16 },
   fill: { flex: 1 },
   headline: { fontSize: 32, lineHeight: 38 },
   message: {
@@ -173,6 +175,8 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     padding: 14,
   },
+  /** One narrow column, the title bar included: a line of 440 is enough for a form. */
+  page: { alignSelf: "center", flex: 1, maxWidth: 480, width: "100%" },
   rule: {
     alignItems: "center",
     flexBasis: 160,
