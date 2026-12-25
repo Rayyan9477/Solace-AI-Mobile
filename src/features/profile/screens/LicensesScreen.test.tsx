@@ -11,7 +11,7 @@ const list = { packages: [{ license: "MIT", name: "fuse.js", text: 0, version: "
 const open = () =>
   render(
     <ThemeProvider>
-      <LicensesScreen onBack={jest.fn()} onCrisisSupport={jest.fn()} />
+      <LicensesScreen onBack={jest.fn()} />
     </ThemeProvider>,
   );
 

@@ -258,10 +258,7 @@ function NameDialog({
 
 function LicensesRoute({ navigation }: any): React.ReactElement {
   return (
-    <LicensesScreen
-      onBack={() => navigation.navigate("ProfileDashboard")}
-      onCrisisSupport={() => navigation.getParent()?.navigate("CrisisModal", { screen: "CrisisSupport" })}
-    />
+    <LicensesScreen onBack={() => navigation.navigate("ProfileDashboard", undefined, { pop: true })} />
   );
 }
 
