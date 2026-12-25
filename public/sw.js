@@ -47,6 +47,20 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+/** Kept once it was read, so that it can be read again without a connection. */
+async function openList(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request.url, response.clone()).catch(() => undefined);
+    return response;
+  } catch (error) {
+    const saved = await cache.match(request.url);
+    if (saved) return saved;
+    throw error;
+  }
+}
+
 async function openPage(request) {
   const cache = await caches.open(CACHE);
   try {
@@ -103,6 +117,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     event.respondWith(openPage(request));
+  } else if (url.pathname === "/licenses.json") {
+    event.respondWith(openList(request));
   } else if (url.pathname.startsWith("/_expo/static/") || url.pathname.startsWith("/assets/")) {
     event.respondWith(openFile(event));
   }

@@ -15,6 +15,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
+const { missingFrom } = require("./licenses");
 const { shrinkFonts } = require("./web-fonts");
 const { headersFor } = require("./web-headers");
 const { nginxSettings, vercelSettings } = require("./web-hosts");
@@ -86,6 +87,26 @@ function filesIn(folder) {
   });
 }
 
+/**
+ * The source maps say which packages went in: each has to be on the page of
+ * licenses. Then they are removed, and not published.
+ */
+function checkLicenses() {
+  const maps = filesIn(DIST).filter((file) => file.endsWith(".map"));
+  if (maps.length === 0) fail("There is no source map to check the licenses by.");
+  const list = require(path.join(DIST, "licenses.json"));
+  const missing = missingFrom(list, maps);
+  if (missing.length > 0) {
+    fail(`Run node scripts/licenses.js: its list does not have ${missing.join(", ")}.`);
+  }
+  for (const map of maps) {
+    const script = map.slice(0, -".map".length);
+    const source = fs.readFileSync(script, "utf8");
+    fs.writeFileSync(script, source.replace(/\n\/\/# (sourceMappingURL|debugId)=.*/g, ""));
+    fs.rmSync(map);
+  }
+}
+
 /** What the app needs to open offline. Sounds are kept when first played. */
 function essentialFiles() {
   const app = fs.readFileSync(path.join(ROOT, "App.tsx"), "utf8");
@@ -139,7 +160,7 @@ const isDemo = process.argv.includes("--demo");
 const origins = serverOrigins(isDemo);
 const headers = headersFor([...origins, ...checkOptional()]);
 
-execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT, "--clear"], {
+execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT, "--clear", "--source-maps"], {
   cwd: ROOT,
   env: {
     ...process.env,
@@ -152,6 +173,7 @@ execFileSync("npx", ["expo", "export", "--platform", "web", "--output-dir", OUT,
 });
 
 async function finish() {
+  checkLicenses();
   await shrinkFonts(DIST);
   const files = essentialFiles();
   const version = crypto.createHash("sha256");

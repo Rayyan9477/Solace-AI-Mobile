@@ -238,3 +238,14 @@ test("talks to no other server", async ({ app, page }) => {
   }
   expect(elsewhere).toEqual([]);
 });
+
+test("the licenses can be read, also without a connection once they were opened", async ({ app, page, context }) => {
+  await app.openSignedIn("/profile");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await app.$("row-licenses").click();
+  await expect(app.$("license-react")).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await app.$("license-react").click();
+  await expect(page.getByText(/Permission is hereby granted/)).toBeVisible();
+});

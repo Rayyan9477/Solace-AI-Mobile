@@ -29,6 +29,7 @@ import type {
   RootStackParamList,
 } from "../../../shared/types/navigation";
 
+import { LicensesScreen } from "../../../features/profile/screens/LicensesScreen";
 import { ProfileDashboardScreen } from "../../../features/profile/screens/ProfileDashboardScreen";
 import { AccountSettingsScreen } from "../../../features/profile/screens/AccountSettingsScreen";
 import { ScreenSkeleton } from "../ScreenSkeleton";
@@ -114,6 +115,7 @@ function ProfileDashboardRoute({
       }
       onCrisisSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
       onWriteToUs={writeToUs.ask ?? undefined}
+      onLicenses={() => navigation.navigate("Licenses")}
       onSignOut={signOut.ask}
     />
     {writeToUs.dialog}
@@ -254,6 +256,15 @@ function NameDialog({
   );
 }
 
+function LicensesRoute({ navigation }: any): React.ReactElement {
+  return (
+    <LicensesScreen
+      onBack={() => navigation.navigate("ProfileDashboard")}
+      onCrisisSupport={() => navigation.getParent()?.navigate("CrisisModal", { screen: "CrisisSupport" })}
+    />
+  );
+}
+
 /** Applies at once and is remembered by the theme provider itself. */
 function AppearanceRoute({ navigation }: any): React.ReactElement {
   const { id, setTheme } = useTheme();
@@ -284,6 +295,7 @@ export function ProfileStack(): React.ReactElement {
       <Stack.Screen name="Agreements" component={AgreementsRoute} />
       <Stack.Screen name="AppLock" component={AppLockRoute} />
       <Stack.Screen name="Goals" component={GoalsRoute} />
+      <Stack.Screen name="Licenses" component={LicensesRoute} />
       <Stack.Screen name="Appearance" component={AppearanceRoute} />
     </Stack.Navigator>
   );

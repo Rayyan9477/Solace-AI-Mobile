@@ -36,6 +36,7 @@ export interface ProfileDashboardScreenProps {
   onPrivacy?: () => void;
   onLanguage?: () => void;
   onWriteToUs?: () => void;
+  onLicenses?: () => void;
   onInvite?: () => void;
   onSettings?: () => void;
   onThoughtRecords?: () => void;
@@ -64,6 +65,7 @@ export function ProfileDashboardScreen({
   onPrivacy,
   onLanguage,
   onWriteToUs,
+  onLicenses,
   onInvite,
   onSettings,
   onThoughtRecords,
@@ -195,6 +197,15 @@ export function ProfileDashboardScreen({
             iconHue="aurora"
             label="Questions and feedback"
             onPress={onWriteToUs}
+          />
+          ) : null}
+          {onLicenses ? (
+          <SettingsRow
+            testID="row-licenses"
+            iconName="file-text"
+            iconHue="aurora"
+            label="Licenses"
+            onPress={onLicenses}
           />
           ) : null}
           {onInvite ? (

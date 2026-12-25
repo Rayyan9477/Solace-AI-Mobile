@@ -24,6 +24,7 @@ const TITLES: Record<string, string> = {
   HomeDashboard: "Home",
   JournalEntryDetail: "Journal entry",
   JournalList: "Journal",
+  Licenses: "Licenses",
   MindfulPlayer: "Practice",
   MindfulnessLibrary: "Mindfulness",
   MoodDay: "Mood",

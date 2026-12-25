@@ -114,6 +114,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
               Agreements: "agreements",
               Goals: "goals",
               AppLock: "lock",
+              Licenses: "licenses",
             },
           },
         },
