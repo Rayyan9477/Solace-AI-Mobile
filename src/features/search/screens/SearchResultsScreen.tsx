@@ -1,5 +1,5 @@
 /** Search: the field first, a few things to try, and results as cards. */
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   ScrollView,
   Text,
@@ -14,6 +14,7 @@ import { styles } from "./SearchResultsScreen.styles";
 
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
+import { NO_OUTLINE } from "@/shared/components/molecules/forms/GlassInput";
 import { FilterPills } from "@/shared/components/molecules/navigation/FilterPills";
 import { Chip, GlassCard, IconTile, type IconTileHue } from "@/shared/components/primitives";
 import { useHasTwoColumns } from "@/shared/layout/layout";
@@ -134,6 +135,7 @@ export function SearchResultsScreen({
   style,
 }: SearchResultsScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
+  const [isFocused, setIsFocused] = useState(false);
 
   // Counts are derived, never supplied — see the note on `SearchResults`.
   const counts = useMemo(
@@ -179,7 +181,7 @@ export function SearchResultsScreen({
           testID="search-input-wrap"
           style={[
             styles.searchField,
-            { backgroundColor: palette.midnight[700], borderColor: palette.aurora[300] },
+            { backgroundColor: palette.midnight[700], borderColor: isFocused ? palette.aurora[300] : palette.midnight[600] },
           ]}
         >
           <AppIcon name="search" size={20} color={palette.aurora[300]} />
@@ -188,10 +190,12 @@ export function SearchResultsScreen({
             value={query}
             onChangeText={(text) => onQueryChange?.(text)}
             autoFocus
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             placeholder="Your journal and practices"
             placeholderTextColor={palette.warm[500]}
             accessibilityLabel="Search your journal and practices"
-            style={[styles.searchInput, { color: palette.warm[50], fontFamily: fontFamily.sans }]}
+            style={[styles.searchInput, NO_OUTLINE, { color: palette.warm[50], fontFamily: fontFamily.sans }]}
             returnKeyType="search"
           />
           {query ? (

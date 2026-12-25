@@ -90,14 +90,19 @@ describe("SleepStack — logging a night", () => {
       await renderWithRepos(<SleepStack />, { databaseName: "sleepstack_log.db" });
 
     fireEvent.press(await findByTestId("log-sleep-button"));
+    // How it was is only kept when someone says it.
     fireEvent.press(await findByTestId("save-button"));
-    expect(await findByTestId("quality-text")).toBeTruthy();
+    expect(await findByTestId("log-sleep-button")).toBeTruthy();
+    expect(queryByTestId("quality-text")).toBeNull();
+    expect((await repos.sleep.list())[0]?.quality).toBeUndefined();
     // Nothing measured any stages, so none are shown.
     expect(queryByTestId("sleep-stages-card")).toBeNull();
 
     fireEvent.press(getByTestId("log-sleep-button"));
     fireEvent.press(await findByTestId("feeling-chip-calm"));
+    fireEvent.press(getByTestId("quality-okay"));
     fireEvent.press(getByTestId("save-button"));
+    expect(await findByTestId("quality-text")).toBeTruthy();
     await waitFor(async () => {
       const nights = await repos.sleep.list();
       expect(nights.map((night) => night.feelings)).toEqual([["calm"]]);

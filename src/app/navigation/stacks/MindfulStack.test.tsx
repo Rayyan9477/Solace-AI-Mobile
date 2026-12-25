@@ -2,12 +2,12 @@
  * MindfulStack adapter tests (Phase 1 truthfulness).
  *
  * `MindfulPlayerRoute` ignored its `sessionId` route param and hardcoded
- * `title="Monday reset"` with `narrator="MAYA WONG"` — a name that appears
+ * `title="Weekly reset"` with `narrator="MAYA WONG"` — a name that appears
  * nowhere else in the app or its content. Every session in the library
  * therefore opened the same player claiming to be a different session.
  *
  * Search made this reachable from a second entry point: tapping a "Body scan"
- * search result opened a player captioned "Monday reset". Playback itself is
+ * search result opened a player captioned "Weekly reset". Playback itself is
  * still Phase 2 work; what these tests pin is that the player describes the
  * session it was actually asked for.
  */
@@ -45,7 +45,7 @@ describe("MindfulStack — player resolves the session it was given", () => {
   it("shows the requested session's title", () => {
     const { getByText, queryByText } = renderPlayer("body-scan");
     expect(getByText("Body scan")).toBeTruthy();
-    expect(queryByText("Monday reset")).toBeNull();
+    expect(queryByText("Weekly reset")).toBeNull();
   });
 
   it("shows a different session's title when asked for a different one", () => {
@@ -67,7 +67,7 @@ describe("MindfulStack — player resolves the session it was given", () => {
 
   it("falls back to a neutral title for an unknown session id", () => {
     const { queryByText } = renderPlayer("no-such-session");
-    expect(queryByText("Monday reset")).toBeNull();
+    expect(queryByText("Weekly reset")).toBeNull();
     expect(queryByText("Body scan")).toBeNull();
   });
 });

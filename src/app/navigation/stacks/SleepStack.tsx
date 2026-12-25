@@ -106,7 +106,7 @@ function SleepLogEntryRoute({
   );
   const [bedtime, setBedtime] = React.useState(DEFAULT_BEDTIME);
   const [wokeUp, setWokeUp] = React.useState(guess.wokeUp);
-  const [quality, setQuality] = React.useState<QualityName>("okay");
+  const [quality, setQuality] = React.useState<QualityName | null>(null);
   const [feelings, setFeelings] = React.useState<string[]>([]);
   const [picking, setPicking] = React.useState<"bedtime" | "wokeUp" | null>(null);
   const [saving, setSaving] = React.useState(false);
@@ -128,7 +128,7 @@ function SleepLogEntryRoute({
     filledFrom.current = savedEntry.id;
     setBedtime(clockTime(savedEntry.bedtime));
     setWokeUp(clockTime(savedEntry.wokeUp));
-    setQuality(QUALITIES[(savedEntry.quality ?? 3) - 1] ?? "okay");
+    setQuality(QUALITIES[(savedEntry.quality ?? 0) - 1] ?? null);
     setFeelings([...(savedEntry.feelings ?? [])]);
   }, [savedEntry]);
 
@@ -138,7 +138,7 @@ function SleepLogEntryRoute({
       filledFrom.current = undefined;
       setBedtime(DEFAULT_BEDTIME);
       setWokeUp(guess.wokeUp);
-      setQuality("okay");
+      setQuality(null);
       setFeelings([]);
     }
     setDate(day);
@@ -163,7 +163,8 @@ function SleepLogEntryRoute({
     setSaving(true);
     const entry = {
       ...night,
-      quality: (QUALITIES.indexOf(quality) + 1) as SleepQuality,
+      // The times are worth keeping without it, and nobody said "okay".
+      quality: quality ? ((QUALITIES.indexOf(quality) + 1) as SleepQuality) : undefined,
       feelings,
     };
     try {

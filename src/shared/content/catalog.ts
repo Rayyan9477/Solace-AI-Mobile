@@ -56,7 +56,7 @@ const SESSIONS: readonly CatalogPractice[] = [
     id: "monday-reset",
     durationMinutes: 10,
     category: "MEDITATION",
-    title: "Monday reset",
+    title: "Weekly reset",
     caption: "10 min guided meditation",
     iconName: "sun",
     hue: "aurora",

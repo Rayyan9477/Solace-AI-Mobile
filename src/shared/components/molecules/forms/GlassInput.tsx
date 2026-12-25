@@ -60,7 +60,7 @@ export interface GlassInputProps {
 }
 
 /** The whole field shows the focus, not just the text part of it. */
-const NO_OUTLINE = (
+export const NO_OUTLINE = (
   Platform.OS === "web" ? { outlineStyle: "none" } : null
 ) as TextStyle | null;
 

@@ -37,7 +37,8 @@ export interface SleepLogEntryScreenProps {
   bedtime: string;
   /** Formatted display string e.g. "6:30 AM" */
   wokeUp: string;
-  quality: SleepQuality;
+  /** `null` while nobody has said. */
+  quality: SleepQuality | null;
   feelings: string[];
   onClose: () => void;
   onBedtimePress?: () => void;
