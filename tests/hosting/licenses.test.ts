@@ -38,10 +38,10 @@ it("has the license of each font and of the icons", () => {
 it("notices a package that is bundled and not listed", () => {
   const folder = mkdtempSync(join(tmpdir(), "solace-map-"));
   const map = join(folder, "app.js.map");
-  writeFileSync(map, JSON.stringify({ sources: ["/x/node_modules/react/index.js", "/x/node_modules/fuse.js/dist/a.js"] }));
-  const without = { ...list, packages: list.packages.filter((item: { name: string }) => item.name !== "fuse.js") };
+  writeFileSync(map, JSON.stringify({ sources: ["/x/node_modules/react/index.js", "/x/node_modules/sql.js/dist/a.js"] }));
+  const without = { ...list, packages: list.packages.filter((item: { name: string }) => item.name !== "sql.js") };
 
   expect(missingFrom(list, [map])).toEqual([]);
-  expect(missingFrom(without, [map])).toEqual([`fuse.js@${manifest("fuse.js").version}`]);
+  expect(missingFrom(without, [map])).toEqual([`sql.js@${manifest("sql.js").version}`]);
   rmSync(folder, { force: true, recursive: true });
 });

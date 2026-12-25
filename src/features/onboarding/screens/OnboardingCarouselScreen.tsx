@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { flexGrow: 1, justifyContent: "center" },
   title: {
-    fontFamily: "Fraunces_400Regular",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 32,
     lineHeight: 38,
     marginBottom: 12,

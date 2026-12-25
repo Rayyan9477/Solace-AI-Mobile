@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     paddingHorizontal: 20,
   },
-  headline: { fontFamily: "Fraunces_400Regular", fontSize: 32, lineHeight: 38 },
+  headline: { fontFamily: "Fraunces_500Medium", fontSize: 32, lineHeight: 38 },
   hero: { gap: 12, paddingBottom: 24, paddingHorizontal: 20, paddingTop: 16 },
   screen: { flex: 1 },
   scroll: { flexGrow: 1 },

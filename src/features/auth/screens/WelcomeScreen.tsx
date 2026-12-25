@@ -86,7 +86,7 @@ export function WelcomeScreen({
 
 const styles = StyleSheet.create({
   headline: {
-    fontFamily: "Fraunces_400Regular",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 32,
     lineHeight: 38,
     textAlign: "center",

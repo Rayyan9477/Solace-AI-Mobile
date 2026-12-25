@@ -134,7 +134,7 @@ exports[`SuggestionCard matches snapshot (default peach-border variant) 1`] = `
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular",
+                  "fontFamily": "Fraunces_500Medium",
                   "fontSize": 18,
                   "lineHeight": 24,
                   "marginBottom": 4,
@@ -270,7 +270,7 @@ exports[`SuggestionCard matches snapshot (glass variant) 1`] = `
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular",
+                  "fontFamily": "Fraunces_500Medium",
                   "fontSize": 18,
                   "lineHeight": 24,
                   "marginBottom": 4,

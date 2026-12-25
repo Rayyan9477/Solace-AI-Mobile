@@ -17,11 +17,12 @@ let engine: Promise<ArrayBuffer> | undefined;
  * no "Try again" could help. So it gets the file, and not its address.
  */
 async function downloadEngine(): Promise<ArrayBuffer> {
+  // Before the fonts, which the app can do without for a moment.
   // A connection can stop without ending. Then "Try again" has to come up.
   const giveUp = new AbortController();
   const limit = setTimeout(() => giveUp.abort(), DOWNLOAD_LIMIT_MS);
   try {
-    const response = await fetch(wasmUrl, { signal: giveUp.signal });
+    const response = await fetch(wasmUrl, { priority: "high", signal: giveUp.signal });
     if (!response.ok) throw new Error(`The database engine did not load (${response.status})`);
     return await response.arrayBuffer();
   } finally {

@@ -14,11 +14,8 @@ import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
 // Each weight from its own folder: from the top of the package, every weight
 // there is would be put into the web app and the phone apps.
-import { Fraunces_300Light } from "@expo-google-fonts/fraunces/300Light";
-import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
 import { Fraunces_400Regular_Italic } from "@expo-google-fonts/fraunces/400Regular_Italic";
 import { Fraunces_500Medium } from "@expo-google-fonts/fraunces/500Medium";
-import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
@@ -71,8 +68,11 @@ function AccountRepositories({ children }: { children: React.ReactNode }): React
   );
 }
 
-/** After this the system's own font has to do, until ours arrive. */
-const FONT_PATIENCE_MS = 1500;
+/**
+ * After this the system's own font has to do, until ours arrive. From the second
+ * visit on they are there in less.
+ */
+const FONT_PATIENCE_MS = 300;
 
 /**
  * App Component
@@ -81,11 +81,8 @@ const FONT_PATIENCE_MS = 1500;
  */
 function App(): React.ReactElement | null {
   const [fontsLoaded, fontError] = useFonts({
-    Fraunces_300Light,
-    Fraunces_400Regular,
     Fraunces_400Regular_Italic,
     Fraunces_500Medium,
-    Fraunces_600SemiBold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,

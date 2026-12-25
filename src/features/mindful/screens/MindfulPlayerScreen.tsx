@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   container: { flex: 1 },
   guidance: {
-    fontFamily: "Fraunces_400Regular",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 22,
     lineHeight: 30,
     // Room for three lines, so the controls do not jump as the words change.
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   },
   readAloudText: { fontFamily: "Inter_500Medium", fontSize: 16 },
   scroll: { gap: 24, paddingBottom: 24, paddingHorizontal: 20 },
-  timeLeft: { fontFamily: "Fraunces_400Regular", fontSize: 32, lineHeight: 38, textAlign: "center" },
+  timeLeft: { fontFamily: "Fraunces_500Medium", fontSize: 32, lineHeight: 38, textAlign: "center" },
   transport: { alignSelf: "center", maxWidth: 320, width: "100%" },
 });
 

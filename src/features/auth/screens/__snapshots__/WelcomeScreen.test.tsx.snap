@@ -177,7 +177,7 @@ exports[`renders and matches snapshot 1`] = `
             style={
               [
                 {
-                  "fontFamily": "Fraunces_400Regular",
+                  "fontFamily": "Fraunces_500Medium",
                   "fontSize": 32,
                   "lineHeight": 38,
                   "textAlign": "center",

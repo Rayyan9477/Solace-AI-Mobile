@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   optionLabels: { flex: 1 },
   optionSublabel: { fontFamily: "Inter_400Regular", fontSize: 14, lineHeight: 20, marginTop: 2 },
   optionsList: { gap: 12 },
-  question: { fontFamily: "Fraunces_400Regular", fontSize: 28, lineHeight: 35 },
+  question: { fontFamily: "Fraunces_500Medium", fontSize: 28, lineHeight: 35 },
   radioCircle: {
     alignItems: "center",
     borderRadius: 999,

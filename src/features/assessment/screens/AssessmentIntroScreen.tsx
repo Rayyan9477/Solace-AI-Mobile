@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   fact: { alignItems: "center", flexDirection: "row", gap: 12 },
   factLabel: { flex: 1, fontFamily: "Inter_400Regular", fontSize: 16, lineHeight: 23 },
   facts: { gap: 12, marginTop: 8 },
-  headline: { fontFamily: "Fraunces_400Regular", fontSize: 32, lineHeight: 38 },
+  headline: { fontFamily: "Fraunces_500Medium", fontSize: 32, lineHeight: 38 },
   headlineItalic: { fontFamily: "Fraunces_400Regular_Italic", fontStyle: "italic" },
   scroll: {
     alignSelf: "center",

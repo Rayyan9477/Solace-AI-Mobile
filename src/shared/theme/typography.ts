@@ -28,9 +28,9 @@ export const fontFamily = {
 
   /** Display serif — Fraunces regular/medium/semibold + italic accent */
   display: "Fraunces_500Medium",
-  displayBold: "Fraunces_600SemiBold",
+  displayBold: "Fraunces_500Medium",
   displayItalic: "Fraunces_400Regular_Italic",
-  displayRegular: "Fraunces_400Regular",
+  displayRegular: "Fraunces_500Medium",
 
   /** For figures. Once a typewriter face, which is harder to read. */
   mono: "Inter_400Regular",

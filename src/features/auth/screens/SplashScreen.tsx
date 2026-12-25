@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   },
   tagline: { fontSize: 18, lineHeight: 26, marginTop: 8, textAlign: "center" },
   wordmark: {
-    fontFamily: "Fraunces_400Regular",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 48,
     letterSpacing: -1,
     lineHeight: 58,

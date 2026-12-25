@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   planPrice: {
-    fontFamily: "Fraunces_300Light",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 28,
     lineHeight: 34,
   },
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   title: {
-    fontFamily: "Fraunces_400Regular",
+    fontFamily: "Fraunces_500Medium",
     fontSize: 30,
     lineHeight: 36,
     marginTop: 10,

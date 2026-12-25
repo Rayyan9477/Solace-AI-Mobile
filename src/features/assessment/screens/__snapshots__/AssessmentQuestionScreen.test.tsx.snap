@@ -188,7 +188,7 @@ exports[`AssessmentQuestionScreen renders and matches snapshot 1`] = `
           style={
             [
               {
-                "fontFamily": "Fraunces_400Regular",
+                "fontFamily": "Fraunces_500Medium",
                 "fontSize": 28,
                 "lineHeight": 35,
               },

@@ -354,7 +354,7 @@ exports[`SplashScreen matches snapshot 1`] = `
         style={
           [
             {
-              "fontFamily": "Fraunces_400Regular",
+              "fontFamily": "Fraunces_500Medium",
               "fontSize": 48,
               "letterSpacing": -1,
               "lineHeight": 58,
