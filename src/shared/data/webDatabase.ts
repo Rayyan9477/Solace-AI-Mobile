@@ -80,8 +80,12 @@ const copyOf = (name: string): string => `${name}#copy`;
 const copyDateOf = (name: string): string => `${name}#copied-at`;
 const damagedOf = (name: string): string => `${name}#damaged`;
 const COPY_AGE_MS = 20 * 60 * 60 * 1000;
-/** Then the old words must not live on in the copy. */
-const REMOVES = /^\s*(DELETE|UPDATE|DROP|VACUUM)\b/i;
+/**
+ * Then the old words must not live on in the copy. `INSERT OR REPLACE` does not
+ * count: that is an entry being typed, every two seconds. Its row is deleted in
+ * the end, and that counts.
+ */
+const REMOVES = /^\s*(DELETE|UPDATE|DROP|VACUUM)\b|\bDO UPDATE\b/i;
 
 const IDB_NAME = "solace-storage";
 const STORE = "databases";
@@ -174,12 +178,15 @@ export async function openWebDatabase(
 
   /** False when another tab saved since this one last read the file. */
   const save = async (): Promise<boolean> => {
-    const saved = await files.replace(
-      name,
-      revision,
-      { bytes: db.export(), revision: revision + 1 },
-      isRemoving,
-    );
+    const file = { bytes: db.export(), revision: revision + 1 };
+    let saved: boolean;
+    try {
+      saved = await files.replace(name, revision, file, isRemoving ? "renew" : undefined);
+    } catch (error) {
+      if (!isRemoving) throw error;
+      // No room for both. Deleting has to work on a full device all the more.
+      saved = await files.replace(name, revision, file, "drop");
+    }
     if (saved) {
       revision += 1;
       isRemoving = false;
@@ -323,9 +330,9 @@ interface FileStore {
   get(name: string): Promise<SavedFile | undefined>;
   /**
    * Save, but only over `expected`. Resolves to whether it was saved.
-   * @param withCopy - the copy, if there is one, becomes the same
+   * @param copy - the copy, if there is one, becomes the same or goes too
    */
-  replace(name: string, expected: number, file: SavedFile, withCopy?: boolean): Promise<boolean>;
+  replace(name: string, expected: number, file: SavedFile, copy?: "renew" | "drop"): Promise<boolean>;
   /** Like {@link replace}, and puts the damaged file aside. */
   replaceDamaged(name: string, damaged: SavedFile, file: SavedFile): Promise<boolean>;
   /** Copies the file if it is still `expected` and the copy is older than a day. */
@@ -543,17 +550,21 @@ async function openFileStore(): Promise<FileStore> {
           transaction.onabort = () => fail(transaction.error ?? new Error("Could not erase"));
         }).catch(fail);
       }),
-    replace: (name, expected, file, withCopy = false) =>
+    replace: (name, expected, file, copy) =>
       change(name, expected, (store) => {
+        if (copy === "drop") {
+          store.delete(copyOf(name));
+          store.delete(copyDateOf(name));
+        } else if (copy === "renew") {
+          const found = store.getKey(copyOf(name));
+          found.onsuccess = () => {
+            if (found.result === undefined) return;
+            const copiedAt = Date.now();
+            store.put({ ...file, copiedAt }, copyOf(name));
+            store.put(copiedAt, copyDateOf(name));
+          };
+        }
         store.put(file, name);
-        if (!withCopy) return;
-        const copy = store.getKey(copyOf(name));
-        copy.onsuccess = () => {
-          if (copy.result === undefined) return;
-          const copiedAt = Date.now();
-          store.put({ ...file, copiedAt }, copyOf(name));
-          store.put(copiedAt, copyDateOf(name));
-        };
       }),
     replaceDamaged: (name, damaged, file) =>
       change(name, damaged.revision, (store) => {

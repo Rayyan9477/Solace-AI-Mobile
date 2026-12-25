@@ -138,10 +138,14 @@ export function ThoughtRecordRoute({
   const isDirty = !isSameRecord(draft, record ?? EMPTY);
   const { forget, notice } = useKeptDraft({
     bringBack: (kept) => {
-      const text = (field: keyof ThoughtRecordContent): string => String(kept[field] ?? "");
+      // With what was typed while the diary was opening, if it was.
+      const typed = isDirty ? draft : EMPTY;
+      const text = (field: (typeof FIELD_BY_STEP)[keyof typeof FIELD_BY_STEP]): string =>
+        [String(kept[field] ?? ""), typed[field]].filter(Boolean).join("\n");
+      const chosen = Array.isArray(kept.distortions) ? kept.distortions.map(String) : [];
       setDraft({
         action: text("action"),
-        distortions: Array.isArray(kept.distortions) ? kept.distortions.map(String) : [],
+        distortions: [...new Set([...chosen, ...typed.distortions])],
         emotion: text("emotion"),
         reframe: text("reframe"),
         situation: text("situation"),

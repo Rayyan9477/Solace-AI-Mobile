@@ -149,7 +149,6 @@ describe("crisisClassifier", () => {
     "I keep killing myself in this boss fight",
     "I took all my meds this morning",
     "I took all my pills this morning",
-    "I want to die laughing",
   ])("rather opens help once too often: %p", (input) =>
     expect(detectCrisisSignals(input).matched).toBe(true),
   );

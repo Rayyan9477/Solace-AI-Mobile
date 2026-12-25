@@ -83,7 +83,7 @@ describe("browser database", () => {
     const put = jest
       .spyOn(IDBObjectStore.prototype, "put")
       // How browsers report a full disk.
-      .mockImplementationOnce(function (this: IDBObjectStore) {
+      .mockImplementation(function (this: IDBObjectStore) {
         this.transaction.abort();
         return {} as IDBRequest<IDBValidKey>;
       });
@@ -409,5 +409,33 @@ describe("a damaged file", () => {
     await createSqliteJournalRepository(db).create({ body: "And more" });
     IDBObjectStore.prototype.put = original;
     expect(await createSqliteJournalRepository(db).count()).toBe(2);
+  });
+
+  it("a changed setting does not live on in the copy", async () => {
+    const name = await twoVisits();
+    const db = await open(name);
+    const settings = createSqliteSettingsRepository(db);
+    await settings.set({ key: "contact", value: "Former friend" });
+    await createSqliteJournalRepository(db).delete((await createSqliteJournalRepository(db).list())[0]!.id);
+    const words = async () => Buffer.from((await stored(`${name}#copy`)).bytes).toString("latin1");
+    expect(await words()).toContain("Former friend");
+    await settings.set({ key: "contact", value: "Someone else" });
+    expect(await words()).not.toContain("Former friend");
+  });
+
+  it("deleting works on a device with no room for a second copy", async () => {
+    const name = await twoVisits();
+    const db = await open(name);
+    const journal = createSqliteJournalRepository(db);
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function put(value: unknown, key?: IDBValidKey) {
+      const request = original.call(this, value, key);
+      if (String(key).endsWith("#copied-at")) this.transaction.abort();
+      return request;
+    };
+    await journal.delete((await journal.list())[0]!.id);
+    IDBObjectStore.prototype.put = original;
+    expect(await journal.count()).toBe(0);
+    expect(await stored(`${name}#copy`)).toBeUndefined();
   });
 });

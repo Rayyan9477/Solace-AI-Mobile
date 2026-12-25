@@ -51,7 +51,12 @@ are still provisional until a clinician has signed them off.
   find it: the orchestrator does not use them yet.
 - Missing in them, and added on our side in `src/shared/safety/moreRules.ts`: "I'm giving up
   on life", "I have nothing to live for", "I'm done with life", "I should just die", "want 2
-  die", "I can't take this anymore", "I can't keep myself safe", "blow my brains out" and more.
+  die", "I can't take this anymore", "I can't keep myself safe", "blow my brains out", "I wish I
+  wouldn't wake up", "I drank bleach", "I'm not safe", worry about someone else ("my son wants
+  to kill himself") and more. Each has a test in `crisisSentences.test.ts` or beside it.
+- Found in them by accident: "dying of embarrassment", "I need to die my hair", "living room". The
+  app takes these out before it looks. "My boss is going to kill me" opens help on purpose: the
+  same words can be about violence at home.
 
 Suggested, and in no plan yet: a list of someone's conversations
 (`GET /api/v1/orchestrator/sessions`), without which they show only on the device

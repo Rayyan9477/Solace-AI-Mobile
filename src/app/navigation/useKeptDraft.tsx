@@ -21,7 +21,10 @@ interface Options<T> {
   readonly isDirty: boolean;
   /** What is stored already is on the page, so a draft of it can go on top. */
   readonly isReady: boolean;
-  /** Puts the draft of last time on the page. Gets whatever was kept, unchecked. */
+  /**
+   * Puts the draft of last time on the page. Gets whatever was kept, unchecked.
+   * Of a new entry, something may have been typed already: then both have to stay.
+   */
   readonly bringBack: (kept: Partial<Record<keyof T, unknown>>) => void;
 }
 
@@ -48,8 +51,9 @@ export function useKeptDraft<T extends object>(options: Options<T>): KeptDraft {
     void drafts.read(kind, id).then(
       (kept) => {
         setHasLooked(true);
-        // Whoever types faster than the diary opens wants what they typed.
-        if (!kept || typeof kept !== "object" || isOver.current || latest.current.isDirty) return;
+        if (!kept || typeof kept !== "object" || isOver.current) return;
+        // A changed entry is on the page by now, and someone is changing it anew.
+        if (id && latest.current.isDirty) return;
         latest.current.bringBack(kept as Partial<Record<keyof T, unknown>>);
         setWasBroughtBack(true);
       },
@@ -57,19 +61,28 @@ export function useKeptDraft<T extends object>(options: Options<T>): KeptDraft {
     );
   }, [drafts, hasDiary, hasLooked, id, isReady, kind]);
 
+  const keepNow = React.useRef<() => void>(() => undefined);
+  keepNow.current = () => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    if (isOver.current) return;
+    const now = latest.current;
+    drafts
+      .keep(kind, now.isDirty ? now.draft : null, id)
+      .catch((error: unknown) => logSilentFailure("drafts.keep", error));
+  };
   React.useEffect(() => {
     if (!hasLooked || isOver.current || timer.current) return;
-    timer.current = setTimeout(() => {
-      timer.current = undefined;
-      if (isOver.current) return;
-      const now = latest.current;
-      drafts
-        .keep(kind, now.isDirty ? now.draft : null, id)
-        .catch((error: unknown) => logSilentFailure("drafts.keep", error));
-    }, KEEP_EVERY_MS);
-  }, [draft, drafts, hasLooked, id, kind]);
+    timer.current = setTimeout(() => keepNow.current(), KEEP_EVERY_MS);
+  }, [draft, hasLooked]);
 
-  React.useEffect(() => () => clearTimeout(timer.current), []);
+  // The last words before the page goes, or that they were taken out again.
+  React.useEffect(
+    () => () => {
+      if (timer.current) keepNow.current();
+    },
+    [],
+  );
 
   const forget = React.useCallback(() => {
     isOver.current = true;

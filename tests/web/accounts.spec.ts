@@ -372,6 +372,23 @@ test("what was being written is there again when the session ended meanwhile", a
   await expect(page.getByText("I hear you: This took me an hour to write.", { exact: true })).toBeVisible();
 });
 
+test("a session that ends while help is open leads back to the talk, not to help again", async ({
+  app, context, page, servers,
+}) => {
+  app.expected.push(/status of 401/);
+  await signedIn(context, page, servers);
+  await startChat(page);
+  servers.endSessions("id-Ann");
+  await say(page, "I want to end it all");
+  await expect(app.$("call-988-button")).toBeVisible();
+  await app.$("close-button").click();
+  await app.$("email-input").fill("ann@example.com");
+  await app.$("password-input").fill(PASSWORD);
+  await app.$("sign-in-button").click();
+  await expect(app.$("message-input-field")).toBeVisible();
+  await expect(app.$("call-988-button")).toHaveCount(0);
+});
+
 test("a reply is shown as text, whatever is in it", async ({ app, context, page, servers }) => {
   await signedIn(context, page, servers);
   await startChat(page);

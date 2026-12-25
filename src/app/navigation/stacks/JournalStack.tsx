@@ -121,13 +121,17 @@ function TextJournalComposerScreenAdapter({
   const { check, openSupport } = useCrisisCheck(navigation);
   const isDirty = !isSameDraft(draft, stored);
   const { forget, notice } = useKeptDraft({
-    bringBack: ({ body, hashtags, moodLevel, title }) =>
+    bringBack: ({ body, hashtags, moodLevel, title }) => {
+      // With what was typed while the diary was opening, if it was.
+      const typed = isDirty ? latest.current : EMPTY_DRAFT;
+      const kept = Array.isArray(hashtags) ? hashtags.map(String) : [];
       change({
-        body: String(body ?? ""),
-        hashtags: Array.isArray(hashtags) ? hashtags.map(String) : [],
-        moodLevel: MOOD_LABELS[moodLevel as number] ? (moodLevel as MoodLevel) : null,
-        title: String(title ?? ""),
-      }),
+        body: [String(body ?? ""), typed.body].filter(Boolean).join("\n\n"),
+        hashtags: [...new Set([...kept, ...typed.hashtags])],
+        moodLevel: typed.moodLevel ?? (MOOD_LABELS[moodLevel as number] ? (moodLevel as MoodLevel) : null),
+        title: String(title || typed.title),
+      });
+    },
     draft,
     id: editingId,
     isDirty,

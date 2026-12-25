@@ -35,8 +35,8 @@ export function createSqliteDraftRepository(db: SQLiteDatabase): DraftRepository
         return;
       }
       await db.runAsync(
-        `INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
-         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+        // Not "DO UPDATE", for which browsers would write a second copy each time.
+        "INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES (?, ?, ?)",
         [key, JSON.stringify(draft), Date.now()],
       );
     },
