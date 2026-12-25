@@ -460,6 +460,7 @@ const styles = StyleSheet.create({
     borderRadius: shape.field,
     // Gives way to long words and links, which then break.
     flexShrink: 1,
+    maxWidth: "100%",
     paddingHorizontal: 14,
     paddingVertical: 10,
   },

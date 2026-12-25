@@ -160,6 +160,7 @@ test("a check-in after a practice is saved, and so is the next one", async ({ ap
   await app.openSignedIn("/mindful/complete?sessionMinutes=2&isSaved=true");
   await page.getByText(/how do you feel now/i).click();
   for (const note of ["after the practice", "a little later"]) {
+    await page.getByRole("radio", { name: "Content" }).last().click();
     await page.getByRole("textbox").last().fill(note);
     await app.$("log-mood-button").click();
     // Somewhere else than the form, or the next press would do nothing.

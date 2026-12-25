@@ -254,9 +254,9 @@ export async function openWebDatabase(
 
     runAsync: (statement, params = []) =>
       write(() => {
-        isRemoving ||= REMOVES.test(statement);
         db.run(statement, params.map(toSqlValue));
         const changes = db.getRowsModified();
+        isRemoving ||= REMOVES.test(statement) && changes > 0;
         const [row] = select<{ id: number }>(
           "SELECT last_insert_rowid() AS id",
           [],

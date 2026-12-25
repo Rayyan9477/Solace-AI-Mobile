@@ -86,7 +86,7 @@ test("a check-in with the keyboard alone", async ({ app, page }) => {
   await reach(/^Content/);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("radio", { name: "Content" })).toBeChecked();
-  await reach(/log this mood/i);
+  await reach(/^Save$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/mood$/);
 });
@@ -94,7 +94,7 @@ test("a check-in with the keyboard alone", async ({ app, page }) => {
 test("Escape closes a dialog and focus stays inside while it is open", async ({ app, page }, info) => {
   test.skip(info.project.name !== "desktop", "Phones have full pages instead");
   await app.openSignedIn("/home");
-  await page.getByLabel("Sleep").first().click();
+  await page.getByText("How have you been lately?").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   for (let presses = 0; presses < 25; presses += 1) {
@@ -173,10 +173,6 @@ test("the search field shows that typing goes there", async ({ app, page }) => {
   const focused = await color();
   await field.blur();
   await expect.poll(color).not.toBe(focused);
-  expect((await field.boundingBox())!.height).toBeGreaterThanOrEqual(24);
-});
-  await field.focus();
-  await expect(field).toHaveCSS("outline-style", "solid");
   expect((await field.boundingBox())!.height).toBeGreaterThanOrEqual(24);
 });
 

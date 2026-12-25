@@ -87,9 +87,9 @@ test("no page slides sideways", async ({ app, page }) => {
 test("the kinds of practice at home are not broken mid-word", async ({ app, page }) => {
   await app.openSignedIn("/home");
   await expect(app.$("article-card-body-scan")).toBeVisible();
-  // One line of the small capitals is under 24 pixels high.
+  // One line of them is under 24 pixels high.
   for (const kind of ["Breathing", "Meditation"]) {
-    const label = page.getByText(new RegExp(`\\[\\s*${kind}\\s*\\]`, "i")).first();
+    const label = page.getByText(kind, { exact: true }).last();
     expect((await label.boundingBox())!.height, kind).toBeLessThan(24);
   }
 });
