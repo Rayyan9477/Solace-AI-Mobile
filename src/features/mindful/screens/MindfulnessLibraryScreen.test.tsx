@@ -30,9 +30,9 @@ describe("MindfulnessLibraryScreen", () => {
     expect(getByTestId("mindfulness-library-screen")).toBeTruthy();
   });
 
-  it("displays the headline 'Find your calm'", () => {
+  it("says what the page is", () => {
     const { getByText } = renderScreen();
-    expect(getByText("Find your calm")).toBeTruthy();
+    expect(getByText("Mindful")).toBeTruthy();
   });
 
   it("renders the search button with a11y", () => {
@@ -128,17 +128,10 @@ describe("MindfulnessLibraryScreen", () => {
     expect(getByText("session")).toBeTruthy();
   });
 
-  it("search button meets 44pt touch target", () => {
-    const { getByTestId } = renderScreen();
-    const flat = Object.assign({}, ...[].concat(getByTestId("search-button").props.style));
-    expect(flat.minHeight).toBeGreaterThanOrEqual(44);
-    expect(flat.minWidth).toBeGreaterThanOrEqual(44);
-  });
-
-  it("category pills meet 36pt min height", () => {
+  it("category chips are tall enough to press", () => {
     const { getByTestId } = renderScreen();
     const flat = Object.assign({}, ...[].concat(getByTestId("category-sleep").props.style));
-    expect(flat.minHeight).toBeGreaterThanOrEqual(36);
+    expect(flat.minHeight).toBeGreaterThanOrEqual(44);
   });
 
   it("does not contain Freud branding", () => {

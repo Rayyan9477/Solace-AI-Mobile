@@ -25,7 +25,7 @@ describe("GlassAuroraCard", () => {
       ? Object.assign({}, ...getByTestId("hero").props.style.filter(Boolean))
       : getByTestId("hero").props.style;
     expect(style.borderRadius).toBe(24);
-    expect(style.borderWidth).toBe(1);
+    expect(style.borderWidth).toBeUndefined();
   });
 
   it("applies custom radius", () => {
@@ -38,16 +38,6 @@ describe("GlassAuroraCard", () => {
       ? Object.assign({}, ...getByTestId("hero").props.style.filter(Boolean))
       : getByTestId("hero").props.style;
     expect(style.borderRadius).toBe(32);
-  });
-
-  it("carries cosmic-tinted shadow colour", () => {
-    const { getByTestId } = renderWithTheme(
-      <GlassAuroraCard testID="hero"><Text>x</Text></GlassAuroraCard>,
-    );
-    const style = Array.isArray(getByTestId("hero").props.style)
-      ? Object.assign({}, ...getByTestId("hero").props.style.filter(Boolean))
-      : getByTestId("hero").props.style;
-    expect(style.shadowColor).toBe("#6B8FFF");
   });
 
   it("renders a stable snapshot", () => {

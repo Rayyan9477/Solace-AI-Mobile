@@ -67,7 +67,7 @@ it("2. matches snapshot", () => {
 it("3. greets by name, with the day below", () => {
   const { getByRole, getByText } = render(<HomeDashboardScreen {...baseProps} />);
   expect(getByRole("header", { name: /^Good \w+, Rayyan$/ })).toBeTruthy();
-  expect(getByText("TUESDAY · APRIL 9")).toBeTruthy();
+  expect(getByText("Tuesday · April 9")).toBeTruthy();
 });
 
 // ---------------------------------------------------------------------------

@@ -1,13 +1,4 @@
-/**
- * SplashScreen — prototype v4.2 #13 reskin (Sprint 7).
- *
- * Brand moment: midnight[950] full-screen, ConcentricRings (5 rings, sage→aurora→lavender)
- * with BreathingOrb inside, "[ SOLACE ]" peach kicker, Fraunces wordmark, aurora kicker.
- * Auto-advances after `delay` ms.
- *
- * Maps to `prototypes/screens/13-splash.js`.
- */
-
+/** The first moment: the name, and a circle that breathes. Goes on by itself. */
 import React, { useEffect, useRef } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 
@@ -15,11 +6,7 @@ import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useGlide } from "@/shared/motion";
 import { useTheme } from "@/shared/theme/useTheme";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import {
-  BracketLabel,
-  BreathingOrb,
-  ConcentricRings,
-} from "@/shared/components/primitives";
+import { BreathingOrb, ConcentricRings } from "@/shared/components/primitives";
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -38,7 +25,7 @@ export function SplashScreen({
   onComplete,
   testID = "splash-screen",
 }: SplashScreenProps): React.ReactElement {
-  const { palette } = useTheme();
+  const { palette, typography } = useTheme();
   const reduced = useReducedMotion();
 
   // Fade-up entrance for the wordmark cluster
@@ -91,12 +78,6 @@ export function SplashScreen({
 
       {/* Floating wordmark cluster */}
       <Animated.View style={[styles.wordmarkCluster, wordmarkStyle]}>
-        <View testID="bracket-solace-wrapper">
-          <BracketLabel variant="peach" style={styles.topKicker}>
-            SOLACE
-          </BracketLabel>
-        </View>
-
         <Text
           testID="wordmark-text"
           accessibilityRole="header"
@@ -106,11 +87,9 @@ export function SplashScreen({
           Solace AI
         </Text>
 
-        <View testID="bracket-companion-wrapper">
-          <BracketLabel variant="aurora" style={styles.bottomKicker}>
-            MENTAL HEALTH COMPANION
-          </BracketLabel>
-        </View>
+        <Text style={[styles.tagline, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+          Mental health companion
+        </Text>
       </Animated.View>
     </ScreenContainer>
   );
@@ -119,10 +98,6 @@ export function SplashScreen({
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  bottomKicker: {
-    marginTop: 8,
-    textAlign: "center",
-  },
   container: {
     alignItems: "center",
     flex: 1,
@@ -132,10 +107,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  topKicker: {
-    marginBottom: 8,
-    textAlign: "center",
-  },
+  tagline: { fontSize: 18, lineHeight: 26, marginTop: 8, textAlign: "center" },
   wordmark: {
     fontFamily: "Fraunces_400Regular",
     fontSize: 48,

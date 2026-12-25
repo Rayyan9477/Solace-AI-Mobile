@@ -1,41 +1,15 @@
 /**
- * SessionCompleteScreen — prototype v4.2 #32 (Sprint 8 Batch C, NEW).
- *
- * Celebration modal for end-of-session: radial midnight backdrop, decorative
- * BreathingOrb + peach blob, ConcentricRings hosting a sage→aurora gradient
- * checkmark orb, "[ Well done ]" bracket, Fraunces hero copy with italic
- * second line, 3-up stats grid (minutes / streak / mood points), and primary
- * "How do you feel now?" CTA + ghost "Back to library" link.
- *
- * Maps to `prototypes/screens/32-session-complete.js`.
+ * After a practice: a warm, short page. Someone who looked for help a short
+ * while ago gets no praise and no figures.
  */
-
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from "react-native";
 
-import { useTheme } from "@/shared/theme/useTheme";
 import { Button } from "@/shared/components/atoms/buttons/Button";
-import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
-import {
-  BracketLabel,
-  BreathingOrb,
-  ConcentricRings,
-  GlassCard,
-  SmokeBlob,
-} from "@/shared/components/primitives";
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
+import { BreathingOrb, GlassCard } from "@/shared/components/primitives";
+import { PageHeader } from "@/shared/layout/PageHeader";
+import { useTheme } from "@/shared/theme/useTheme";
 
 export interface SessionCompleteScreenProps {
   /** Minutes for this session. */
@@ -59,10 +33,6 @@ export interface SessionCompleteScreenProps {
   style?: StyleProp<ViewStyle>;
 }
 
-// ---------------------------------------------------------------------------
-// Component
-// ---------------------------------------------------------------------------
-
 export function SessionCompleteScreen({
   sessionMinutes,
   sessionTitle,
@@ -78,398 +48,102 @@ export function SessionCompleteScreen({
   style,
 }: SessionCompleteScreenProps): React.ReactElement {
   const { palette, typography } = useTheme();
-
+  const { fontFamily } = typography;
+  const figures = [
+    { id: "total", value: totalMinutes, label: "Minutes today" },
+    { id: "streak", value: streakDays, label: "Days of practice in a row" },
+    { id: "mood", value: sessionCount, label: "Practices so far" },
+  ];
 
   return (
-    <ScreenContainer
-      testID={testID}
-      backgroundColor={palette.midnight[950]}
-      style={[styles.container, style]}
-    >
-      {/* Radial midnight gradient backdrop */}
-      <LinearGradient
-        testID="session-complete-gradient"
-        colors={[palette.midnight[700], palette.midnight[950]]}
-        start={{ x: 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-
-      {/* Decorative blobs */}
-      <View
-        style={[styles.decoBlobWrap, styles.decoBlobLeft]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <BreathingOrb size={260} tint="cool" />
-      </View>
-      <View
-        style={[styles.decoBlobWrap, styles.decoBlobRight]}
-        pointerEvents="none"
-        accessibilityElementsHidden aria-hidden
-        importantForAccessibility="no-hide-descendants"
-      >
-        <SmokeBlob size={180} tint="peach" opacity={0.5} />
-      </View>
-
-      {/* Top-right close */}
-      <View style={styles.topRow}>
-        <TouchableOpacity
-          testID="close-button"
-          style={[
-            styles.iconBtn,
-            { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-          ]}
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel="Close celebration"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <AppIcon name="x" size={16} color={palette.warm[400]} />
-        </TouchableOpacity>
-      </View>
-
-      {/* Centered celebration */}
-      <View style={styles.center}>
-        {/* Decorative wave bars */}
-        <View
-          testID="wave-illustration"
-          style={styles.waveWrap}
-          pointerEvents="none"
-          accessibilityElementsHidden aria-hidden
-          importantForAccessibility="no-hide-descendants"
-        >
-          {[0.6, 0.85, 1, 0.85, 0.6].map((h, i) => (
-            <View
-              key={i}
-              style={[
-                styles.waveBar,
-                {
-                  backgroundColor: i % 2 === 0 ? palette.sage[300] : palette.aurora[300],
-                  height: 28 * h,
-                  opacity: 0.65 + h * 0.2,
-                },
-              ]}
-            />
-          ))}
-        </View>
-
-        {/* Success ring */}
+    <ScreenContainer testID={testID} backgroundColor={palette.midnight[950]} style={style}>
+      <PageHeader onClose={onClose} leaveTestID="close-button" />
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <View
           testID="success-ring"
           accessibilityRole="image"
           accessibilityLabel="Session completed successfully"
-          style={styles.ringWrap}
+          style={styles.orb}
         >
-          <ConcentricRings size={160} rings={3} tint="sage">
-            <View style={styles.checkOrb}>
-              <LinearGradient
-                colors={[palette.sage[300], palette.aurora[300], palette.lavender[300]]}
-                start={{ x: 0.2, y: 0.2 }}
-                end={{ x: 1, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
-              <AppIcon name="check" size={36} color={palette.midnight[950]} />
-            </View>
-          </ConcentricRings>
-
-          {/* Sparkles */}
-          <View
-            style={[styles.sparkle, styles.sparkleTopRight]}
-            pointerEvents="none"
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <AppIcon name="sparkles" size={14} color={palette.peach[300]} />
-          </View>
-          <View
-            style={[styles.sparkle, styles.sparkleBottomLeft]}
-            pointerEvents="none"
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <AppIcon name="sparkles" size={12} color={palette.aurora[300]} />
-          </View>
-          <View
-            style={[styles.sparkle, styles.sparkleMidRight]}
-            pointerEvents="none"
-            accessibilityElementsHidden aria-hidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <AppIcon name="sparkles" size={10} color={palette.lavender[300]} />
-          </View>
+          <BreathingOrb size={120} tint="cool" />
         </View>
 
         {isQuiet ? null : (
-        <BracketLabel variant="sage" style={styles.wellDone}>
-          Well done
-        </BracketLabel>
+          <Text style={[styles.word, { color: palette.sage[300], fontFamily: fontFamily.sansSemibold }]}>
+            Well done
+          </Text>
         )}
-
         <Text
           testID="hero-title"
           accessibilityRole="header"
-          style={[
-            styles.heroTitle,
-            { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-          ]}
+          style={[styles.title, { color: palette.warm[50], fontFamily: fontFamily.display }]}
         >
-          {sessionMinutes === 1 ? "That's 1 minute\n" : `That's ${sessionMinutes} minutes\n`}
-          <Text
-            style={[
-              styles.heroItalic,
-              { color: palette.warm[50], fontFamily: typography.fontFamily.displayItalic },
-            ]}
-          >
-            for yourself.
-          </Text>
+          {sessionMinutes === 1 ? "That's 1 minute for yourself." : `That's ${sessionMinutes} minutes for yourself.`}
         </Text>
-
-        <Text
-          style={[
-            styles.subtitle,
-            { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
-          ]}
-        >
+        <Text style={[styles.word, { color: palette.warm[200], fontFamily: fontFamily.sans }]}>
           {isSaved
             ? `You completed the ${sessionTitle}. It is saved in your history.`
             : `You completed the ${sessionTitle}. We couldn't save it in your history this time.`}
         </Text>
 
-        {/* Stats grid */}
         {isQuiet ? null : (
-        <View style={styles.statsRow} accessibilityRole="text">
-          <GlassCard radius={16} style={styles.statCard} testID="stat-total">
-            <Text
-              testID="stat-total-value"
-              style={[
-                styles.statValue,
-                { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-              ]}
-            >
-              {String(totalMinutes)}
-            </Text>
-            <BracketLabel variant="muted" style={styles.statLabel}>
-              Min today
-            </BracketLabel>
-          </GlassCard>
-
-          <GlassCard radius={16} style={styles.statCard} testID="stat-streak">
-            <Text
-              testID="stat-streak-value"
-              style={[
-                styles.statValue,
-                { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-              ]}
-            >
-              {String(streakDays)}
-              <Text
-                style={[
-                  styles.statUnit,
-                  { color: palette.warm[400], fontFamily: typography.fontFamily.mono },
-                ]}
-              >
-                d
-              </Text>
-            </Text>
-            <BracketLabel variant="muted" style={styles.statLabel}>
-              Practice streak
-            </BracketLabel>
-          </GlassCard>
-
-          <GlassCard radius={16} style={styles.statCard} testID="stat-mood">
-            <Text
-              testID="stat-mood-value"
-              style={[
-                styles.statValue,
-                { color: palette.warm[50], fontFamily: typography.fontFamily.displayRegular },
-              ]}
-            >
-              {String(sessionCount)}
-            </Text>
-            <BracketLabel variant="muted" style={styles.statLabel}>
-              Practices
-            </BracketLabel>
-          </GlassCard>
-        </View>
+          <View style={styles.figures}>
+            {figures.map((figure) => (
+              <GlassCard key={figure.id} style={styles.figure} testID={`stat-${figure.id}`}>
+                <Text
+                  testID={`stat-${figure.id}-value`}
+                  style={[styles.value, { color: palette.warm[50], fontFamily: fontFamily.display }]}
+                >
+                  {String(figure.value)}
+                </Text>
+                <Text style={[styles.label, { color: palette.warm[200], fontFamily: fontFamily.sans }]}>
+                  {figure.label}
+                </Text>
+              </GlassCard>
+            ))}
+          </View>
         )}
-      </View>
 
-      {/* Bottom CTAs */}
-      <View style={styles.ctaRow}>
-        <Button
-          testID="check-in-button"
-          label="How do you feel now?"
-          variant="primary"
-          fullWidth
-          onPress={onCheckIn}
-          accessibilityLabel="How do you feel now?"
-          style={styles.primaryBtn}
-        />
-        <TouchableOpacity
-          testID="back-link"
-          onPress={onBack}
-          accessibilityRole="link"
-          accessibilityLabel="Back to library"
-          style={styles.backLink}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-        >
-          <Text
-            style={[
-              styles.backLinkText,
-              { color: palette.warm[400], fontFamily: typography.fontFamily.sans },
-            ]}
-          >
-            Back to library
-          </Text>
-        </TouchableOpacity>
-      </View>
+        <View style={styles.actions}>
+          <Button
+            testID="check-in-button"
+            label="How do you feel now?"
+            variant="primary"
+            fullWidth
+            onPress={onCheckIn}
+            accessibilityLabel="How do you feel now?"
+          />
+          <TouchableOpacity testID="back-link" onPress={onBack} accessibilityRole="link" style={styles.back}>
+            <Text style={[styles.word, { color: palette.aurora[300], fontFamily: fontFamily.sansMedium }]}>
+              Back to practices
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
     </ScreenContainer>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Styles
-// ---------------------------------------------------------------------------
-
 const styles = StyleSheet.create({
-  backLink: {
+  actions: { alignSelf: "stretch", gap: 8, marginTop: 24 },
+  back: { alignItems: "center", justifyContent: "center", minHeight: 44 },
+  figure: { flexBasis: 90, flexGrow: 1, gap: 4, padding: 12 },
+  figures: { alignSelf: "stretch", flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 12 },
+  label: { fontSize: 13, lineHeight: 18, textAlign: "center" },
+  orb: { marginBottom: 8 },
+  scroll: {
     alignItems: "center",
-    minHeight: 44,
-    paddingVertical: 12,
-  },
-  backLinkText: {
-    fontSize: 13,
-  },
-  center: {
-    alignItems: "center",
-    flex: 1,
+    alignSelf: "center",
+    flexGrow: 1,
+    gap: 12,
     justifyContent: "center",
-    paddingHorizontal: 24,
-  },
-  checkOrb: {
-    alignItems: "center",
-    borderRadius: 999,
-    height: 96,
-    justifyContent: "center",
-    overflow: "hidden",
-    width: 96,
-  },
-  container: {
-    flex: 1,
-    overflow: "hidden",
-  },
-  ctaRow: {
-    paddingBottom: 24,
-    paddingHorizontal: 24,
-  },
-  decoBlobLeft: {
-    left: -40,
-    top: 60,
-  },
-  decoBlobRight: {
-    right: -20,
-    top: 100,
-  },
-  decoBlobWrap: {
-    position: "absolute",
-  },
-  heroItalic: {
-    fontSize: 32,
-    fontStyle: "italic",
-    lineHeight: 38,
-  },
-  heroTitle: {
-    fontSize: 32,
-    lineHeight: 38,
-    marginBottom: 12,
-    textAlign: "center",
-  },
-  iconBtn: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: "center",
-    minHeight: 44,
-    minWidth: 44,
-    width: 44,
-  },
-  primaryBtn: {
-    marginBottom: 4,
-  },
-  ringWrap: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 24,
-    position: "relative",
-  },
-  sparkle: {
-    position: "absolute",
-  },
-  sparkleBottomLeft: {
-    bottom: 16,
-    left: -4,
-  },
-  sparkleMidRight: {
-    right: -2,
-    top: 36,
-  },
-  sparkleTopRight: {
-    right: 4,
-    top: -2,
-  },
-  statCard: {
-    flex: 1,
-    paddingHorizontal: 8,
-    paddingVertical: 10,
-  },
-  statLabel: {
-    fontSize: 13,
-    marginTop: 4,
-    textAlign: "center",
-  },
-  statUnit: {
-    fontSize: 13,
-  },
-  statValue: {
-    fontSize: 22,
-    textAlign: "center",
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: 10,
-    marginTop: 24,
+    maxWidth: 480,
+    padding: 20,
     width: "100%",
   },
-  subtitle: {
-    fontSize: 14,
-    lineHeight: 19,
-    marginBottom: 4,
-    maxWidth: 300,
-    textAlign: "center",
-  },
-  topRow: {
-    alignItems: "flex-end",
-    paddingHorizontal: 24,
-    paddingTop: 12,
-  },
-  waveBar: {
-    borderRadius: 2,
-    width: 4,
-  },
-  waveWrap: {
-    alignItems: "flex-end",
-    flexDirection: "row",
-    gap: 4,
-    height: 36,
-    marginBottom: 16,
-  },
-  wellDone: {
-    marginBottom: 8,
-  },
+  title: { fontSize: 32, lineHeight: 38, textAlign: "center" },
+  value: { fontSize: 22, lineHeight: 28, textAlign: "center" },
+  word: { fontSize: 16, lineHeight: 23, textAlign: "center" },
 });
 
 export default SessionCompleteScreen;

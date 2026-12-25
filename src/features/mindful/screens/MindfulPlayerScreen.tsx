@@ -1,16 +1,4 @@
-/**
- * MindfulPlayerScreen — prototype v4.2 #31 Meditation Player reskin.
- *
- * Cosmic gradient artwork tile, scrub bar, 5-button TransportControls,
- * and 4 bottom action buttons. Maps to `prototypes/screens/31-mindful-player.js`.
- *
- * Backwards-compatible: the legacy API (soundName / instruction / elapsedTime /
- * totalTime / progress) has been replaced by the richer v4.2 prop surface;
- * consumers should migrate to the new MindfulPlayerScreenProps interface.
- *
- * @task Task 31: Mindful Player Screen v4.2 reskin
- */
-
+/** A guided practice: the words, the time left, and one large button. */
 import React, { useMemo } from "react";
 import {
   ScrollView,
@@ -28,7 +16,9 @@ import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
 import { TransportControls } from "@/shared/components/molecules/controls/TransportControls";
-import { BracketLabel, BreathingOrb } from "@/shared/components/primitives";
+import { BreathingOrb } from "@/shared/components/primitives";
+import { useIsShortWindow } from "@/shared/layout/layout";
+import { PageHeader } from "@/shared/layout/PageHeader";
 import { a11yState, a11yValue } from "@/shared/utils/a11y";
 
 // ---------------------------------------------------------------------------
@@ -48,8 +38,6 @@ export interface MindfulPlayerScreenProps {
   isPlaying: boolean;
   /** Optional category bracket (e.g., "MEDITATION") */
   category?: string;
-  /** Optional narrator/author bracket (e.g., "MAYA WONG") */
-  narrator?: string;
   /** Optional cover artwork variant */
   artworkVariant?: ArtworkVariant;
   onClose: () => void;
@@ -98,7 +86,6 @@ export function MindfulPlayerScreen({
   positionSeconds,
   isPlaying,
   category = "MEDITATION",
-  narrator,
   artworkVariant = "sage-aurora",
   onClose,
   onPlayPause,
@@ -111,6 +98,7 @@ export function MindfulPlayerScreen({
   style: _style,
 }: MindfulPlayerScreenProps): React.ReactElement {
   const { palette } = useTheme();
+  const isShort = useIsShortWindow();
   const reducedMotion = useReducedMotion();
 
   const progressRatio = useMemo(
@@ -121,12 +109,10 @@ export function MindfulPlayerScreen({
     [positionSeconds, durationSeconds],
   );
 
-  const currentTimeLabel = formatMMSS(positionSeconds);
-  const totalTimeLabel = formatMMSS(durationSeconds);
-
-  const durationMinutes = Math.round(durationSeconds / 60);
-  const categoryBracket = `${category} · ${durationMinutes} MIN`;
+  const timeLeft = formatMMSS(Math.max(0, durationSeconds - positionSeconds));
+  const kind = category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
   const artworkColors = ARTWORK_GRADIENTS[artworkVariant](palette);
+  const artworkSize = isShort ? 120 : 240;
 
   return (
     <ScreenContainer
@@ -134,67 +120,34 @@ export function MindfulPlayerScreen({
       backgroundColor={palette.midnight[950]}
       style={styles.container}
     >
+      <PageHeader
+        testID="session"
+        title={title}
+        subtitle={`${kind} · ${Math.round(durationSeconds / 60)} min`}
+        onClose={onClose}
+        leaveLabel="Close player"
+        leaveTestID="close-button"
+      />
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* ── Header ──────────────────────────────────────────────── */}
-        <View style={styles.header}>
-          <BracketLabel variant="aurora" style={styles.headerLabel}>
-            NOW PLAYING
-          </BracketLabel>
-          <TouchableOpacity
-            testID="close-button"
-            style={[
-              styles.iconButton,
-              { backgroundColor: palette.midnight[800], borderColor: palette.midnight[600] },
-            ]}
-            onPress={onClose}
-            accessibilityRole="button"
-            accessibilityLabel="Close player"
-          >
-            <AppIcon name="x" size={16} color={palette.warm[400]} />
-          </TouchableOpacity>
-        </View>
-
-        {/* ── Artwork tile ─────────────────────────────────────────── */}
-        <View style={styles.artworkWrapper}>
-          <LinearGradient
-            testID="artwork-tile"
-            colors={artworkColors}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.artworkTile}
-            accessibilityRole="image"
-            accessibilityLabel={`${title} cover art`}
-          >
-            <BreathingOrb
-              size={160}
-              tint="cool"
-              pulsing={!reducedMotion}
-              accessibilityLabel={undefined}
-            />
-          </LinearGradient>
-        </View>
-
-        {/* ── Session info ─────────────────────────────────────────── */}
-        <View style={styles.infoSection}>
-          <BracketLabel variant="aurora" style={styles.categoryLabel}>
-            {categoryBracket}
-          </BracketLabel>
-          <Text
-            testID="session-title"
-            accessibilityRole="header"
-            style={[styles.sessionTitle, { color: palette.warm[50] }]}
-          >
-            {title}
-          </Text>
-          {narrator ? (
-            <BracketLabel variant="muted" style={styles.narratorLabel}>
-              {`NARRATED BY · ${narrator}`}
-            </BracketLabel>
-          ) : null}
-        </View>
+        <LinearGradient
+          testID="artwork-tile"
+          colors={artworkColors}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.artworkTile, { height: artworkSize, width: artworkSize }]}
+          accessibilityRole="image"
+          accessibilityLabel={`${title} cover art`}
+        >
+          <BreathingOrb
+            size={artworkSize / 2}
+            tint="cool"
+            pulsing={!reducedMotion}
+            accessibilityLabel={undefined}
+          />
+        </LinearGradient>
 
         {guidance ? (
           <Text
@@ -206,12 +159,10 @@ export function MindfulPlayerScreen({
           </Text>
         ) : null}
 
-        {/* ── Progress bar ─────────────────────────────────────────── */}
-        <View
-          testID="progress-section"
-          style={styles.progressSection}
-          accessibilityRole="none"
-        >
+        <View testID="progress-section" style={styles.progressSection}>
+          <Text testID="time-left" style={[styles.timeLeft, { color: palette.warm[50] }]}>
+            {`${timeLeft} left`}
+          </Text>
           <View
             testID="progress-track"
             style={[styles.progressTrack, { backgroundColor: palette.midnight[700] }]}
@@ -226,20 +177,6 @@ export function MindfulPlayerScreen({
               end={{ x: 1, y: 0 }}
               style={[styles.progressFill, { width: `${progressRatio * 100}%` as `${number}%` }]}
             />
-          </View>
-          <View style={styles.timeRow}>
-            <Text
-              testID="current-time"
-              style={[styles.timeText, { color: palette.warm[200] }]}
-            >
-              {currentTimeLabel}
-            </Text>
-            <Text
-              testID="total-time"
-              style={[styles.timeText, { color: palette.warm[500] }]}
-            >
-              {totalTimeLabel}
-            </Text>
           </View>
         </View>
 
@@ -290,105 +227,36 @@ export function MindfulPlayerScreen({
 const styles = StyleSheet.create({
   artworkTile: {
     alignItems: "center",
-    borderRadius: 24,
-    height: 320,
+    alignSelf: "center",
+    borderRadius: 32,
     justifyContent: "center",
     overflow: "hidden",
-    width: 320,
   },
-  artworkWrapper: {
-    alignItems: "center",
-    marginBottom: 24,
-    marginTop: 8,
-  },
-  categoryLabel: {
-    marginBottom: 8,
-    textAlign: "center",
-  },
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   guidance: {
     fontFamily: "Fraunces_400Regular",
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: 22,
+    lineHeight: 30,
     // Room for three lines, so the controls do not jump as the words change.
-    marginHorizontal: 24,
-    minHeight: 81,
+    minHeight: 90,
     textAlign: "center",
   },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingTop: 8,
-  },
-  headerLabel: {
-    flex: 1,
-  },
-  iconButton: {
-    alignItems: "center",
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 36,
-    justifyContent: "center",
-    width: 36,
-  },
-  infoSection: {
-    alignItems: "center",
-    marginBottom: 24,
-    paddingHorizontal: 24,
-  },
-  narratorLabel: {
-    marginTop: 4,
-    textAlign: "center",
-  },
-  progressFill: {
-    borderRadius: 2,
-    height: 4,
-  },
-  progressSection: {
-    marginBottom: 28,
-    paddingHorizontal: 24,
-  },
-  progressTrack: {
-    borderRadius: 2,
-    height: 4,
-    marginBottom: 8,
-    overflow: "hidden",
-  },
+  progressFill: { borderRadius: 999, height: 8 },
+  progressSection: { gap: 8 },
+  progressTrack: { borderRadius: 999, height: 8, overflow: "hidden" },
   readAloud: {
     alignItems: "center",
     alignSelf: "center",
     borderRadius: 999,
     flexDirection: "row",
     gap: 8,
-    minHeight: 44,
-    paddingHorizontal: 18,
+    minHeight: 48,
+    paddingHorizontal: 20,
   },
-  readAloudText: { fontFamily: "Inter_500Medium", fontSize: 15 },
-  scroll: {
-    paddingBottom: 16,
-  },
-  sessionTitle: {
-    fontFamily: "Fraunces_400Regular",
-    fontSize: 28,
-    lineHeight: 34,
-    marginBottom: 4,
-    textAlign: "center",
-  },
-  timeRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  timeText: {
-    fontFamily: "FiraCode_400Regular",
-    fontSize: 13,
-  },
-  transport: {
-    marginBottom: 20,
-  },
+  readAloudText: { fontFamily: "Inter_500Medium", fontSize: 16 },
+  scroll: { gap: 24, paddingBottom: 24, paddingHorizontal: 20 },
+  timeLeft: { fontFamily: "Fraunces_400Regular", fontSize: 32, lineHeight: 38, textAlign: "center" },
+  transport: { alignSelf: "center", maxWidth: 320, width: "100%" },
 });
 
 export default MindfulPlayerScreen;

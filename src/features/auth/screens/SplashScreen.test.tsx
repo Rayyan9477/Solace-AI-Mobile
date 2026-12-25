@@ -50,11 +50,9 @@ describe("SplashScreen", () => {
     expect(getByText("Solace AI")).toBeTruthy();
   });
 
-  // 4. Bracket labels present
-  it("renders both bracket labels (SOLACE and MENTAL HEALTH COMPANION)", () => {
+  it("says what the app is", () => {
     const { getByText } = render(<SplashScreen onComplete={mockOnComplete} />);
-    expect(getByText("[ SOLACE ]")).toBeTruthy();
-    expect(getByText("[ MENTAL HEALTH COMPANION ]")).toBeTruthy();
+    expect(getByText("Mental health companion")).toBeTruthy();
   });
 
   // 5. ConcentricRings rendered

@@ -108,24 +108,11 @@ describe("SleepDashboardScreen", () => {
     expect(getByTestId("sleep-dashboard-screen")).toBeTruthy();
   });
 
-  it("renders the night-sky gradient backdrop", () => {
-    const { getByTestId } = renderScreen();
-    expect(getByTestId("night-sky-gradient")).toBeTruthy();
-  });
-
-  it("renders the decorative star field", () => {
-    const { UNSAFE_root } = renderScreen();
-    const found = UNSAFE_root.findAll(
-      (n: { props: { testID?: string } }) => n.props.testID === "star-field",
-    );
-    expect(found.length).toBeGreaterThan(0);
-  });
-
   it("renders the back button with a11y", () => {
     const { getByTestId } = renderScreen();
     const back = getByTestId("back-button");
     expect(back.props.accessibilityRole).toBe("button");
-    expect(back.props.accessibilityLabel).toBe("Go back");
+    expect(back.props.accessibilityLabel).toBe("Back");
   });
 
   it("invokes onBack when back pressed", () => {
@@ -135,7 +122,7 @@ describe("SleepDashboardScreen", () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
-  it("renders the more options button", () => {
+  it("offers all the nights, in words", () => {
     const { getByTestId } = renderScreen();
     expect(getByTestId("more-button").props.accessibilityRole).toBe("button");
   });
@@ -169,9 +156,9 @@ describe("SleepDashboardScreen", () => {
     );
   });
 
-  it("renders the quality text when a night is supplied", () => {
+  it("says how the night was, in a word", () => {
     const { getByTestId } = renderWithNight();
-    expect(getByTestId("quality-text")).toBeTruthy();
+    expect(getByTestId("quality-text").props.children).toBe("Good night");
   });
 
   it("renders the Sleep stages card when a night is supplied", () => {
@@ -202,9 +189,9 @@ describe("SleepDashboardScreen", () => {
     expect(getByText("Sleep stages")).toBeTruthy();
   });
 
-  it("displays the section title '7-day history'", () => {
+  it("heads the week in plain words", () => {
     const { getByText } = renderWithNight();
-    expect(getByText("7-day history")).toBeTruthy();
+    expect(getByText("Last 7 days")).toBeTruthy();
   });
 
   it("averages only the nights that were logged", () => {
@@ -214,7 +201,7 @@ describe("SleepDashboardScreen", () => {
         hours,
       })),
     });
-    expect(getByText(/7\.0h/)).toBeTruthy();
+    expect(getByText("Average 7 h a night")).toBeTruthy();
   });
 
   it("shows no sleep stages for a night nobody measured", () => {
@@ -225,19 +212,9 @@ describe("SleepDashboardScreen", () => {
     expect(queryByTestId("quality-text")).toBeNull();
   });
 
-  it("renders the bedtime / wake schedule mono caption", () => {
+  it("says when the night began and ended", () => {
     const { getByText } = renderWithNight();
-    expect(getByText("11:14 PM — 7:02 AM")).toBeTruthy();
-  });
-
-  it("touch targets meet 44pt", () => {
-    const { getByTestId } = renderScreen();
-    for (const id of ["back-button", "more-button"]) {
-      const node = getByTestId(id);
-      const flat = Object.assign({}, ...[].concat(node.props.style));
-      expect(flat.minHeight).toBeGreaterThanOrEqual(44);
-      expect(flat.minWidth).toBeGreaterThanOrEqual(44);
-    }
+    expect(getByText("11:14 PM to 7:02 AM")).toBeTruthy();
   });
 
   it("does not contain Freud branding", () => {
@@ -245,12 +222,10 @@ describe("SleepDashboardScreen", () => {
     expect(queryByText(/freud/i)).toBeNull();
   });
 
-  it("disables more button when onMore is undefined", () => {
-    const { getByTestId } = render(
+  it("shows no link to more nights when there is nowhere to go", () => {
+    const { queryByTestId } = render(
       <SleepDashboardScreen onBack={jest.fn()} onLogSleep={jest.fn()} />,
     );
-    expect(getByTestId("more-button").props.accessibilityState?.disabled).toBe(
-      true,
-    );
+    expect(queryByTestId("more-button")).toBeNull();
   });
 });

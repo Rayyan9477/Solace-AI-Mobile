@@ -40,12 +40,6 @@ describe("EmptyStateScreen", () => {
     expect(getByTestId("empty-state-screen")).toBeTruthy();
   });
 
-  // 3
-  it("renders default 'Start somewhere' bracket label", () => {
-    const { getByText } = render(<EmptyStateScreen {...baseProps} />);
-    expect(getByText(/START SOMEWHERE/i)).toBeTruthy();
-  });
-
   // 4
   it("renders default headline 'Your story / begins here.'", () => {
     const { getByText } = render(<EmptyStateScreen {...baseProps} />);
@@ -203,12 +197,12 @@ describe("EmptyStateScreen", () => {
   });
 
   // 19
-  it("renders custom header title bracket when provided", () => {
+  it("names the page when told to", () => {
     const { getByText, getByTestId } = render(
       <EmptyStateScreen {...baseProps} headerTitle="Journal" />,
     );
-    expect(getByTestId("empty-header-label")).toBeTruthy();
-    expect(getByText(/JOURNAL/i)).toBeTruthy();
+    expect(getByTestId("page-header-title").props.children).toBe("Journal");
+    expect(getByText("Journal")).toBeTruthy();
   });
 
   // 20

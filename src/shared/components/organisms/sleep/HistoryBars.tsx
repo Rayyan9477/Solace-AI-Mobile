@@ -37,7 +37,7 @@ export function HistoryBars({
 }: HistoryBarsProps): React.ReactElement {
   const ceiling = Math.max(LEAST_CEILING, ...days.map(({ hours }) => Math.ceil(hours)));
   const ticks = Array.from({ length: Math.floor(ceiling / TICK_HOURS) + 1 }, (_, index) => ({
-    label: `${index * TICK_HOURS}h`,
+    label: `${index * TICK_HOURS} h`,
     value: (index * TICK_HOURS) / ceiling,
   }));
 
@@ -51,7 +51,7 @@ export function HistoryBars({
           name: day.name,
           shortLabel: day.hours.toFixed(1),
           value: day.hours / ceiling,
-          valueLabel: day.hours > 0 ? `${day.hours.toFixed(1)}h` : undefined,
+          valueLabel: day.hours > 0 ? `${day.hours.toFixed(1)} h` : undefined,
         }))}
         height={height}
         variant="lavender"

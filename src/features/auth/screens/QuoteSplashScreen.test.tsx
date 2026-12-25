@@ -78,10 +78,9 @@ describe("QuoteSplashScreen", () => {
     expect(getByTestId("progress-bar")).toBeTruthy();
   });
 
-  // 6. Bracket label "A REMINDER" present
-  it("renders the '[ A REMINDER ]' bracket label", () => {
+  it("says that it is a reminder", () => {
     const { getByText } = render(<QuoteSplashScreen {...defaultProps} />);
-    expect(getByText("[ A REMINDER ]")).toBeTruthy();
+    expect(getByText("A reminder")).toBeTruthy();
   });
 
   // 7. onComplete called after default 3s delay

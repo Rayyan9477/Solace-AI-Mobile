@@ -1659,9 +1659,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -1674,7 +1674,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },
@@ -1744,9 +1744,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -1759,7 +1759,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },
@@ -1829,9 +1829,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -1844,7 +1844,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },
@@ -1914,9 +1914,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -1929,7 +1929,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },
@@ -1999,9 +1999,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -2014,7 +2014,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },
@@ -2084,9 +2084,9 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "gap": 8,
-                      "height": 36,
-                      "paddingHorizontal": 11,
-                      "paddingVertical": 5,
+                      "minHeight": 44,
+                      "paddingHorizontal": 14,
+                      "paddingVertical": 6,
                     },
                     {
                       "backgroundColor": "#161D3D",
@@ -2099,7 +2099,7 @@ exports[`TextJournalComposerScreen matches snapshot 1`] = `
                   style={
                     [
                       {
-                        "fontFamily": "FiraCode_400Regular",
+                        "fontFamily": "Inter_500Medium",
                         "fontSize": 14,
                         "lineHeight": 19,
                       },

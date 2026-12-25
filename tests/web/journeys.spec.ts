@@ -64,12 +64,12 @@ test("a journal entry is kept and found", async ({ app, page }) => {
 
 test("a night is kept", async ({ app, page }) => {
   await app.openSignedIn("/sleep/log");
-  await page.getByRole("radio", { name: "Deep" }).click();
-  await expect(page.getByRole("radio", { name: "Deep" })).toBeChecked();
+  await page.getByRole("radio", { name: "Good", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Good", exact: true })).toBeChecked();
   await app.$("save-button").click();
   await expect(page).toHaveURL(/\/sleep$/);
   await page.reload();
-  await expect(page.getByText(/7h|8h/).first()).toBeVisible();
+  await expect(page.getByText(/7 h|8 h/).first()).toBeVisible();
 });
 
 test("a conversation answers, and is there again", async ({ app, page }) => {

@@ -23,6 +23,7 @@ import {
 } from "../../../features/mindful/screens/MindfulnessLibraryScreen";
 import { SessionCompleteScreen } from "../../../features/mindful/screens/SessionCompleteScreen";
 import { SoundscapesScreen } from "../../../features/mindful/screens/SoundscapesScreen";
+import { AppIcon } from "../../../shared/components/atoms/display/AppIcon";
 import { Modal } from "../../../shared/components/molecules/overlays/Modal";
 import { ScreenSkeleton } from "../ScreenSkeleton";
 import { findPractice, PRACTICE_CATALOG } from "../../../shared/content/catalog";
@@ -138,7 +139,6 @@ function MindfulnessLibraryRoute({
       onSearch={() =>
         root?.navigate("SearchModal", { screen: "SearchResults" }, { pop: true })
       }
-      onSupport={() => root?.navigate("CrisisModal", { screen: "CrisisSupport" })}
       onCategoryChange={setCategory}
       onSelectSession={open}
       onFeatured={() => open("monday-reset")}
@@ -317,12 +317,15 @@ function PatternChoice({
               { borderColor: checked ? palette.aurora[300] : palette.midnight[600] },
             ]}
           >
-            <Text style={{ color: palette.warm[50], fontFamily: typography.fontFamily.sansMedium }}>
-              {title}
-            </Text>
-            <Text style={{ color: palette.warm[400], fontFamily: typography.fontFamily.sans }}>
-              {description}
-            </Text>
+            <View style={styles.choiceText}>
+              <Text style={[styles.choiceTitle, { color: palette.warm[50], fontFamily: typography.fontFamily.sansSemibold }]}>
+                {title}
+              </Text>
+              <Text style={[styles.choiceAbout, { color: palette.warm[200], fontFamily: typography.fontFamily.sans }]}>
+                {description}
+              </Text>
+            </View>
+            {checked ? <AppIcon name="check" size={20} color={palette.aurora[300]} /> : null}
           </TouchableOpacity>
         );
       })}
@@ -475,6 +478,9 @@ export function MindfulStack(): React.ReactElement {
 }
 
 const styles = StyleSheet.create({
-  choice: { borderRadius: 16, borderWidth: 1, gap: 4, padding: 14 },
+  choice: { alignItems: "center", borderRadius: 16, borderWidth: 1, flexDirection: "row", gap: 12, padding: 16 },
+  choiceAbout: { fontSize: 14, lineHeight: 21 },
+  choiceText: { flex: 1, gap: 4 },
+  choiceTitle: { fontSize: 16, lineHeight: 23 },
   choices: { gap: 10 },
 });

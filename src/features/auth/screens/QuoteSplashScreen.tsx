@@ -80,7 +80,7 @@ export function QuoteSplashScreen({
         {/* Top kicker */}
         <View testID="bracket-reminder-wrapper">
           <BracketLabel variant="peach" style={styles.kicker}>
-            A REMINDER
+            A reminder
           </BracketLabel>
         </View>
 

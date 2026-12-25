@@ -516,21 +516,18 @@ exports[`renders and matches snapshot 1`] = `
               testID="sign-in-button"
             >
               <View
+                collapsable={false}
                 style={
-                  [
-                    {
-                      "alignItems": "center",
-                      "flexDirection": "row",
-                      "justifyContent": "center",
-                    },
-                    {
-                      "transform": [
-                        {
-                          "scale": 1,
-                        },
-                      ],
-                    },
-                  ]
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "justifyContent": "center",
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  }
                 }
               >
                 <Text

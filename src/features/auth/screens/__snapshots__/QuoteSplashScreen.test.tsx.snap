@@ -72,7 +72,7 @@ exports[`QuoteSplashScreen matches snapshot 1`] = `
             ]
           }
         >
-          A REMINDER
+          A reminder
         </Text>
       </View>
       <Text

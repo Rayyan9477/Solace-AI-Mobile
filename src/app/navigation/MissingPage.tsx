@@ -20,11 +20,11 @@ export function MissingPage({
 }): React.ReactElement {
   return (
     <EmptyStateScreen
-      bracketLabel="Not found"
       headline={{ first: what, second: "isn't here." }}
       subtitle={text}
       prompts={[]}
       ctaLabel={back}
+      ctaIcon="arrow-left"
       onCta={onBack}
       testID={testID}
     />

@@ -348,31 +348,6 @@ exports[`SplashScreen matches snapshot 1`] = `
         }
       }
     >
-      <View
-        testID="bracket-solace-wrapper"
-      >
-        <Text
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 15,
-                "lineHeight": 21,
-              },
-              {
-                "color": "#F4A77E",
-                "fontFamily": "Inter_500Medium",
-              },
-              {
-                "marginBottom": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          SOLACE
-        </Text>
-      </View>
       <Text
         accessibilityLabel="Solace AI"
         accessibilityRole="header"
@@ -394,31 +369,24 @@ exports[`SplashScreen matches snapshot 1`] = `
       >
         Solace AI
       </Text>
-      <View
-        testID="bracket-companion-wrapper"
+      <Text
+        style={
+          [
+            {
+              "fontSize": 18,
+              "lineHeight": 26,
+              "marginTop": 8,
+              "textAlign": "center",
+            },
+            {
+              "color": "#C7BEA9",
+              "fontFamily": "Inter_400Regular",
+            },
+          ]
+        }
       >
-        <Text
-          accessibilityRole="text"
-          style={
-            [
-              {
-                "fontSize": 15,
-                "lineHeight": 21,
-              },
-              {
-                "color": "#8AA3FF",
-                "fontFamily": "Inter_500Medium",
-              },
-              {
-                "marginTop": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          MENTAL HEALTH COMPANION
-        </Text>
-      </View>
+        Mental health companion
+      </Text>
     </View>
   </View>
 </View>

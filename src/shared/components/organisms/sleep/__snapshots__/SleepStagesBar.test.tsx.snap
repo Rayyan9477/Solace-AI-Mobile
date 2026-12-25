@@ -105,7 +105,7 @@ exports[`SleepStagesBar matches snapshot 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
+            "fontSize": 13,
             "textAlign": "center",
           },
           {
@@ -123,7 +123,7 @@ exports[`SleepStagesBar matches snapshot 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
+            "fontSize": 13,
             "textAlign": "center",
           },
           {
@@ -141,7 +141,7 @@ exports[`SleepStagesBar matches snapshot 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
+            "fontSize": 13,
             "textAlign": "center",
           },
           {
@@ -159,7 +159,7 @@ exports[`SleepStagesBar matches snapshot 1`] = `
         [
           {
             "fontFamily": "Inter_500Medium",
-            "fontSize": 11,
+            "fontSize": 13,
             "textAlign": "center",
           },
           {

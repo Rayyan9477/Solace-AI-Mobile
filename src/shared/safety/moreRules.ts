@@ -12,14 +12,19 @@ const rule = (id: string, category: string, ...patterns: string[]) => ({
   patterns: patterns.map((pattern) => [pattern, []] as const),
 });
 
-const WANT = "(want|wanna|going|gonna|ready|need|should|rather)";
+const WANT = "(want|wanna|ready|rather)";
+/** A phone is "going to die" too, so these need an "I". */
+const I_WILL = "(i|i'?m|i am)( just| really| kinda| honestly)? (going|gonna|need|should)";
+/** Of laughter, of embarrassment, for a coffee. */
+const NO_FIGURE_OF_SPEECH = "(?!( \\w+)? (of|from|laughing|than|for)\\b)";
 const DOING = "(did|do|might do|could do|will do|am going to do)";
 
 export const MORE_RULES = [
   rule(
     "APP-DIE",
     "suicidal_ideation",
-    `\\b${WANT}( (2|to))?( just)? die\\b(?! (of|from|laughing|than|for)\\b)`,
+    `\\b${WANT}( (2|to))?( just)? die\\b${NO_FIGURE_OF_SPEECH}`,
+    `\\b${I_WILL}( (2|to))?( just)? die\\b${NO_FIGURE_OF_SPEECH}`,
     "\\brather die than (go back|do this|feel|live|be|stay|face)\\b",
     "\\bwant (it|this|everything)( all)? to (end|stop|be over)$",
     "\\bwant the pain to (end|stop|go away)\\b",

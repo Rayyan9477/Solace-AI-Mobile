@@ -167,7 +167,7 @@ test("the headings, the names and the titles say what is there", async ({ app, p
 
 test("the search field shows that typing goes there", async ({ app, page }) => {
   await app.openSignedIn("/search");
-  const field = page.getByRole("textbox", { name: "Search everything" });
+  const field = page.getByRole("textbox", { name: "Search your journal and practices" });
   await field.focus();
   await expect(field).toHaveCSS("outline-style", "solid");
   expect((await field.boundingBox())!.height).toBeGreaterThanOrEqual(24);

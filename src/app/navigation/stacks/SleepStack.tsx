@@ -9,6 +9,7 @@ import {
   averageBedtime,
   averageMinutes,
   clockTime,
+  formatDuration,
   minutesSlept,
   nightEnding,
   nightToLog,
@@ -258,8 +259,8 @@ function SleepInsightsRoute({
     ...(rated.length > 0
       ? [
           {
-            label: "Quality",
-            value: `${(rated.reduce((sum, q) => sum + q, 0) / rated.length).toFixed(1)}/5`,
+            label: "How it was",
+            value: `${(rated.reduce((sum, q) => sum + q, 0) / rated.length).toFixed(1)} of 5`,
           },
         ]
       : []),
@@ -357,7 +358,7 @@ function suggestionsFor(
       iconName: "zap",
       hue: "peach",
       title: "Several restless nights",
-      description: `You rated ${poor.length} of ${nights.length} nights restless or light. If it goes on for weeks, it is worth mentioning to a doctor.`,
+      description: `You rated ${poor.length} of ${nights.length} nights poor or very poor. If it goes on for weeks, it is worth mentioning to a doctor.`,
     });
   }
   return suggestions;
@@ -368,10 +369,6 @@ function formatClock({ hours, minutes }: ClockTime): string {
     hour: "numeric",
     minute: "2-digit",
   });
-}
-
-function formatDuration(minutes: number): string {
-  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
 export function SleepStack(): React.ReactElement {

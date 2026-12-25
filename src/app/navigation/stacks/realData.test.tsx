@@ -11,10 +11,15 @@ import { MoodStack } from "./MoodStack";
 jest.mock("../../../features/mood/screens/MoodSelectorScreen", () => {
   const { Text } = require("react-native");
   return {
-    MoodSelectorScreen: ({ onSetMood }: { onSetMood: () => void }) => (
-      <Text testID="save-mood" onPress={onSetMood}>
-        Save
-      </Text>
+    MoodSelectorScreen: ({ onMoodChange, onSetMood }: Record<string, (index?: number) => void>) => (
+      <>
+        <Text testID="choose-neutral" onPress={() => onMoodChange!(2)}>
+          Neutral
+        </Text>
+        <Text testID="save-mood" onPress={() => onSetMood!()}>
+          Save
+        </Text>
+      </>
     ),
   };
 });
@@ -28,7 +33,8 @@ it("shows a mood on the dashboard as soon as you come back from logging it", asy
     await renderWithRepos(<MoodStack />);
   expect(await findByTestId("weekly-chart-empty")).toBeTruthy();
   fireEvent.press(getByTestId("log-mood-fab"));
-  fireEvent.press(await findByTestId("save-mood"));
+  fireEvent.press(await findByTestId("choose-neutral"));
+  fireEvent.press(getByTestId("save-mood"));
   expect(await findByText("Average 3.0/5")).toBeTruthy();
   expect(queryByTestId("weekly-chart-empty") === null).toBe(true);
 });

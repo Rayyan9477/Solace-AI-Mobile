@@ -24,14 +24,14 @@ describe("GlassCard", () => {
     expect(getByText("hello")).toBeTruthy();
   });
 
-  it("defaults to radius=20", () => {
+  it("is a plain card with round corners and no border", () => {
     const { getByTestId } = renderWithTheme(<GlassCard testID="card"><></></GlassCard>);
     const node = getByTestId("card");
     const style = Array.isArray(node.props.style)
       ? Object.assign({}, ...node.props.style.filter(Boolean))
       : node.props.style;
-    expect(style.borderRadius).toBe(20);
-    expect(style.borderWidth).toBe(1);
+    expect(style.borderRadius).toBe(24);
+    expect(style.borderWidth).toBeUndefined();
   });
 
   it("applies custom radius", () => {

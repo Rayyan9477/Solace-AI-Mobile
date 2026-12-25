@@ -98,8 +98,6 @@ describe("SearchResultsScreen — truthfulness with no results", () => {
   });
 
   it("renders an idle prompt rather than results before anything is searched", () => {
-    // BracketLabel uppercases its children, so matching the raw casing of
-    // "24 results" is a false pass — match case-insensitively.
     const { getByTestId, queryByText, queryByTestId } = render(
       <SearchResultsScreen {...makeProps()} />,
     );
@@ -208,9 +206,9 @@ describe("SearchResultsScreen", () => {
   });
 
   // 7. Result count line — derived from the rows, not supplied
-  it("renders the bracket result-count line", () => {
+  it("says how many results there are", () => {
     const { getByText } = render(<SearchResultsScreen {...searched()} />);
-    expect(getByText(/3 RESULTS FOR "ANXIETY"/)).toBeTruthy();
+    expect(getByText('3 results for "anxiety"')).toBeTruthy();
   });
 
   // 8. Result count is announced live
@@ -293,21 +291,12 @@ describe("SearchResultsScreen", () => {
     expect(onResultPress).toHaveBeenCalledWith("journal-apr-3", "journal");
   });
 
-  // 17. All-N section links render
-  it("renders the All-N link buttons for each section", () => {
-    const { getByTestId } = render(<SearchResultsScreen {...searched()} />);
-    expect(getByTestId("practices-all-link")).toBeTruthy();
-    expect(getByTestId("journal-all-link")).toBeTruthy();
-  });
-
-  // 18. All-N link redirects to category
-  it("All-N link routes to its category via onCategoryChange", () => {
-    const onCategoryChange = jest.fn();
-    const { getByTestId } = render(
-      <SearchResultsScreen {...searched({ onCategoryChange })} />,
-    );
-    fireEvent.press(getByTestId("practices-all-link"));
-    expect(onCategoryChange).toHaveBeenCalledWith("practices");
+  it("offers words to try before anything is typed", () => {
+    const onQueryChange = jest.fn();
+    const { getByTestId } = render(<SearchResultsScreen {...makeProps({ onQueryChange })} />);
+    expect(getByTestId("search-input").props.autoFocus).toBe(true);
+    fireEvent.press(getByTestId("suggestion-rain"));
+    expect(onQueryChange).toHaveBeenCalledWith("Rain");
   });
 
   // 19. Journal mood

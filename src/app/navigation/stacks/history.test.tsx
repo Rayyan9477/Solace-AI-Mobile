@@ -117,7 +117,7 @@ it("opens any night from the list, to correct it", async () => {
     navigationState: { index: 1, routes: [{ name: "SleepDashboard" }, { name: "SleepInsights" }] },
   });
   fireEvent.press(await view.findByTestId(`night-${date}`));
-  expect(await view.findByText("That night you slept")).toBeTruthy();
+  expect(await view.findByText("An earlier night")).toBeTruthy();
   await waitFor(() =>
     expect(view.getByTestId("feeling-chip-foggy").props.accessibilityState.selected).toBe(true),
   );
