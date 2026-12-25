@@ -479,17 +479,19 @@ describe("ActiveChatScreen", () => {
   it("offers a person after something heavy, and opens nothing by itself", async () => {
     const onCrisisDetected = jest.fn();
     const onCrisisSupport = jest.fn();
-    const { getByTestId, findByTestId, queryByTestId } = renderWithTheme(
+    const { getByTestId, findByTestId, findByText, queryByTestId } = renderWithTheme(
       <ActiveChatScreen
         {...baseProps}
         initialMessages={[]}
         onCrisisDetected={onCrisisDetected}
         onCrisisSupport={onCrisisSupport}
+        onSendMessage={async () => ({ reply: "I hear you" })}
       />,
     );
     expect(queryByTestId("heavy-support-link")).toBeNull();
     fireEvent.changeText(getByTestId("message-input-field"), "I feel so hopeless");
     fireEvent.press(getByTestId("message-input-send-button"));
+    await findByText("I hear you");
     fireEvent.press(await findByTestId("heavy-support-link"));
     expect(onCrisisSupport).toHaveBeenCalledTimes(1);
     expect(onCrisisDetected).not.toHaveBeenCalled();

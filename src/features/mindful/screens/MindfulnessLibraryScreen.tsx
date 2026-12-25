@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
+import { findPractice } from "@/shared/content/catalog";
 import { useTheme } from "@/shared/theme/useTheme";
 import { AppIcon } from "@/shared/components/atoms/display/AppIcon";
 import { ScreenContainer } from "@/shared/components/atoms/layout";
@@ -70,11 +71,13 @@ const CATEGORIES: CategoryOption[] = [
   { id: "loving-kindness", label: "Loving-kindness" },
 ];
 
+const WEEKLY_RESET = findPractice("monday-reset")!;
+
 export const DEFAULT_FEATURED: FeaturedSession = {
-  id: "monday-reset",
-  title: "Monday reset",
+  id: WEEKLY_RESET.id,
+  title: WEEKLY_RESET.title,
   italicLine: "Meditation",
-  durationMinutes: 10,
+  durationMinutes: WEEKLY_RESET.durationMinutes ?? 10,
   category: "Featured",
 };
 

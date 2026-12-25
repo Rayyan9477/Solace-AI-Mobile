@@ -180,7 +180,7 @@ Execution rules + design system: [`DESIGN.md`](./DESIGN.md).
 
 ### What the migration changes
 - Palette: legacy brown/tan/olive/gold → cosmic midnight/aurora/sage/peach/lavender/warm/mist.
-- Typography: system sans → Fraunces (serif display) + Inter (body) + Fira Code (mono).
+- Typography: system sans → Fraunces (serif display) + Inter (everything else).
 - Themes: single static → 5 runtime-switchable presets (Cosmic Night default).
 - Accessibility: WCAG AA → AAA target (contrast audit in CI).
 - Screen count: ~150 fragmented screens → 42 prototype-aligned.

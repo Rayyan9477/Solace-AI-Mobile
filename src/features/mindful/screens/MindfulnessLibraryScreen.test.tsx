@@ -5,7 +5,8 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 
-import { MindfulnessLibraryScreen } from "./MindfulnessLibraryScreen";
+import { findPractice } from "@/shared/content/catalog";
+import { DEFAULT_FEATURED, DEFAULT_SESSIONS, MindfulnessLibraryScreen } from "./MindfulnessLibraryScreen";
 
 const baseProps = {
   onClose: jest.fn(),
@@ -53,7 +54,7 @@ describe("MindfulnessLibraryScreen", () => {
     const { getByTestId } = renderScreen();
     const featured = getByTestId("featured-card");
     expect(featured.props.accessibilityRole).toBe("button");
-    expect(featured.props.accessibilityLabel).toContain("Monday reset");
+    expect(featured.props.accessibilityLabel).toContain("Weekly reset");
     expect(featured.props.accessibilityLabel).toContain("10 minutes");
   });
 
@@ -138,4 +139,10 @@ describe("MindfulnessLibraryScreen", () => {
     const { queryByText } = renderScreen();
     expect(queryByText(/freud/i)).toBeNull();
   });
+});
+
+it("names each practice and its length as the catalog does", () => {
+  for (const { durationMinutes, id, title } of [DEFAULT_FEATURED, ...DEFAULT_SESSIONS]) {
+    expect(findPractice(id)).toMatchObject({ durationMinutes, title });
+  }
 });

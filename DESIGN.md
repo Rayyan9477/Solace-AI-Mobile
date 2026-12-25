@@ -186,9 +186,8 @@ decision, not a token nudge. Non-text contrast is likewise not yet gated.
 
 | Font | Use | Load via |
 |---|---|---|
-| **Fraunces** (variable serif) | Display headlines, italic accents, brand voice | `@expo-google-fonts/fraunces` |
+| **Fraunces** (serif, 500 and 400 italic only) | Titles, questions, large figures, italic accents | `@expo-google-fonts/fraunces` |
 | **Inter** (sans) | Body, labels, UI text | `@expo-google-fonts/inter` |
-| **Fira Code** (mono) | Numerical data, `[ BRACKET LABELS ]`, timestamps, version strings | `@expo-google-fonts/fira-code` |
 
 ### Scale (use these tokens, never raw `fontSize`)
 
@@ -203,7 +202,7 @@ typeScale.h4         // 18/24  Inter semi     — emphasis
 typeScale.bodyL      // 17/26  Inter          — primary body
 typeScale.bodyM      // 14/21  Inter          — default body
 typeScale.bodyS      // 12/17  Inter medium   — captions
-typeScale.mono       // 14/14  Fira Code      — numbers, brackets
+typeScale.mono       // 14/14  Inter          — old name, kept for its size
 typeScale.label      // 10/12  Inter, tracked // uppercase — bracket labels
 ```
 
@@ -211,8 +210,8 @@ typeScale.label      // 10/12  Inter, tracked // uppercase — bracket labels
 
 - **Max 3 type sizes per screen.** Count them in PR review.
 - **Headlines are Fraunces.** If an italic word is wanted, use Fraunces Italic (`fontFamily.displayItalic`).
-- **Numbers are mono.** Score, duration, count, time, version — always `typeScale.mono`.
-- **Bracket labels everywhere for section kickers.** `[ TUESDAY, APRIL 9 ]`, `[ YOUR STREAK ]` — Fira Code, uppercase, 1.5px tracking.
+- **Numbers are Inter**, large figures Fraunces.
+- **No brackets and no line above a title.** See the rules at the top.
 - **Never `fontWeight: 'bold'`.** Use font family tokens (`sansSemibold`, `displayBold`) — weight is tied to the loaded font file.
 
 ---
@@ -267,7 +266,9 @@ animations.easing.in      // cubic-bezier(0.55, 0, 1, 0.45) — exit
 animations.easing.spring  // { damping: 18, stiffness: 300 }
 ```
 
-### Reanimated spring presets
+### Spring presets
+
+Movements use React Native's own `Animated`, through `src/shared/motion`. There is no animation library.
 
 ```ts
 const SPRING_SNAPPY = { damping: 18, stiffness: 300 };  // buttons, toggles
@@ -354,7 +355,7 @@ Every instance uses the `<BreathingOrb size={N} />` primitive. Do not duplicate.
 
 ### Bracket Labels
 
-`[ SECTION NAME ]` in Fira Code, uppercase, 10px, 1.5px tracking, `text.muted` color. Use as section kickers above headlines and as navigation hints. This is from Draper Associates — it's our editorial signature.
+Gone since December 2026. `BracketLabel` shows its words in plain Inter, without brackets.
 
 ---
 
@@ -655,7 +656,7 @@ Your task:
 Constraints:
 - File ≤300 lines.
 - All strings human-written, no lorem ipsum.
-- Animations use Reanimated v4 + worklets; springs are SPRING_SNAPPY/GENTLE/BOUNCE from DESIGN.md § 4.
+- Animations use `useGlide` and `useLoop` from `src/shared/motion`.
 - a11y AAA — every interactive element has role + label + state.
 - Reduced-motion path: animations skip when useReducedMotion() returns true.
 - Haptic on primary action (light), success on completion.
@@ -769,9 +770,8 @@ Sleep             btn-lavender
 
 Display headline  Fraunces 32–52
 Italic accent     Fraunces Italic
-Section kicker    [ UPPER FIRA CODE TRACKED ]
 Body              Inter 14–17
-Numbers           Fira Code 14
+Numbers           Inter 14, large ones Fraunces
 
 Touch min         44×44
 CTA height        48+
